@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { useState } from "react";
 import { toast } from "sonner";
@@ -27,5 +27,5 @@ export const Route = createFileRoute("/_app/lembretes")({
 });
 
 function Lembretes() {
- return <div className="mx-auto w-full max-w-2xl pt-8"><h1 className="font-display text-3xl">Lembretes</h1><div className="mt-6 divide-y divide-border"><section className="py-5"><h2 className="font-display text-xl">Metas</h2><p className="mt-3 text-sm text-muted-foreground">Dia inteiro ou horário escolhido no Google Agenda.</p><Button asChild variant="outline" className="mt-4"><a href="/metas">Minhas metas</a></Button></section><section className="py-5"><h2 className="font-display text-xl">Hábitos diários</h2><p className="mt-3 text-sm text-muted-foreground">Eventos com repetição diária na sua agenda.</p><Button asChild variant="outline" className="mt-4"><a href="/habitos">Meus hábitos</a></Button></section></div></div>;
+ return <div className="mx-auto w-full max-w-2xl pt-8"><h1 className="font-display text-3xl">Lembretes</h1><div className="mt-6 divide-y divide-border"><section className="py-5"><h2 className="font-display text-xl">Metas</h2><p className="mt-3 text-sm text-muted-foreground">Dia inteiro ou horário escolhido no Google Agenda.</p><Button asChild variant="outline" className="mt-4"><Link to="/metas">Minhas metas</Link></Button></section><section className="py-5"><h2 className="font-display text-xl">Hábitos diários</h2><p className="mt-3 text-sm text-muted-foreground">Eventos com repetição diária na sua agenda.</p><Button asChild variant="outline" className="mt-4"><Link to="/habitos">Meus hábitos</Link></Button></section></div></div>;
 }

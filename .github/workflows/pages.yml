@@ -21,18 +21,9 @@ jobs:
     env:
       # Endereço do site: https://<usuario>.github.io/<repositório>/
       PAGES_BASE_PATH: /${{ github.event.repository.name }}/
-      # Valores públicos do Supabase, cadastrados em Settings > Secrets and variables > Actions > Variables.
-      VITE_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL }}
-      VITE_SUPABASE_PUBLISHABLE_KEY: ${{ vars.VITE_SUPABASE_PUBLISHABLE_KEY }}
     steps:
       - uses: actions/checkout@v4
       - uses: oven-sh/setup-bun@v2
-      - name: Conferir configuração do Supabase
-        run: |
-          if [ -z "$VITE_SUPABASE_URL" ] || [ -z "$VITE_SUPABASE_PUBLISHABLE_KEY" ]; then
-            echo "::error::Cadastre as variáveis VITE_SUPABASE_URL e VITE_SUPABASE_PUBLISHABLE_KEY em Settings > Secrets and variables > Actions > Variables."
-            exit 1
-          fi
       - run: bun install --frozen-lockfile
       - run: bun run test
       - run: bun run build

@@ -9,10 +9,7 @@ export function defaultPeriod(now = new Date()): JourneyPeriod {
   return { start_date: toISODate(new Date(now.getFullYear(), 0, 1)), end_date: toISODate(new Date(now.getFullYear(), 11, 31)) };
 }
 
-/**
- * Account data is cached in memory and synced to the cloud. The legacy browser
- * key remains available for importing progress on first sign-in.
- */
+/** All data lives in this browser's localStorage (no account, no server). */
 export interface StoredGoal {
   id: string;
   title: string;
@@ -69,44 +66,7 @@ function empty(): StoredData {
   return { period: defaultPeriod(), areas: AREAS.map(({ id, label, token }) => ({ id, label, token })), display_name: "", goals: [], steps: [], habits: [], logs: [], journal: [], reminders: null };
 }
 
-let cache: StoredData | null = null;
-let cloudUser: string | null = null;
-
-/** Loads the signed-in user's data from the cloud into memory. First sign-in uploads this browser's data. */
-export async function loadCloudData(userId: string): Promise<void> {
-  if (cloudUser === userId && cache) return;
-  const { supabase } = await import("@/integrations/supabase/client");
-  const { data } = await supabase.from("user_app_data").select("data").eq("user_id", userId).maybeSingle();
-  cloudUser = userId;
-  if (data?.data && Object.keys(data.data as object).length) {
-    cache = { ...empty(), ...(data.data as Partial<StoredData>) };
-  } else {
-    cache = readLocal();
-    await supabase.from("user_app_data").upsert({ user_id: userId, data: cache as never });
-  }
-}
-
-export function clearCloudData(): void {
-  clearTimeout(timer);
-  cache = null;
-  cloudUser = null;
-}
-
-let timer: ReturnType<typeof setTimeout> | undefined;
-function pushCloud() {
-  if (!cloudUser || !cache) return;
-  const uid = cloudUser;
-  const snapshot = structuredClone(cache);
-  clearTimeout(timer);
-  timer = setTimeout(async () => {
-    const { supabase } = await import("@/integrations/supabase/client");
-    if (cloudUser !== uid) return;
-    await supabase.from("user_app_data").upsert({ user_id: uid, data: snapshot as never, updated_at: new Date().toISOString() });
-  }, 400);
-}
-
 export function readData(): StoredData {
-  if (cache) return structuredClone(cache);
   return readLocal();
 }
 
@@ -123,11 +83,6 @@ function readLocal(): StoredData {
 export function writeData(update: (d: StoredData) => void): void {
   const data = readData();
   update(data);
-  if (cache) {
-    cache = data;
-    pushCloud();
-    return;
-  }
   window.localStorage.setItem(KEY, JSON.stringify(data));
 }
 
@@ -137,4 +92,22 @@ export function newId(): string {
 
 export function nowISO(): string {
   return new Date().toISOString();
+}
+
+/** Full backup as JSON text, to download and keep safe. */
+export function exportBackup(): string {
+  return JSON.stringify({ app: "life-hub", version: 1, exported_at: nowISO(), data: readData() }, null, 2);
+}
+
+/** Replaces this browser's data with a backup made by exportBackup (or the raw stored data). */
+export function importBackup(text: string): void {
+  let parsed: unknown;
+  try {
+    parsed = JSON.parse(text);
+  } catch {
+    throw new Error("Arquivo inválido: não é um backup do Life Hub.");
+  }
+  const raw = (parsed && typeof parsed === "object" && "data" in parsed ? (parsed as { data: unknown }).data : parsed) as Partial<StoredData> | null;
+  if (!raw || typeof raw !== "object" || !Array.isArray(raw.goals)) throw new Error("Arquivo inválido: não é um backup do Life Hub.");
+  window.localStorage.setItem(KEY, JSON.stringify({ ...empty(), ...raw }));
 }

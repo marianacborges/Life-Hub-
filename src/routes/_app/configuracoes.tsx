@@ -1,7 +1,7 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery, useSuspenseQuery } from "@tanstack/react-query";
 import { useRef, useState } from "react";
-import { CalendarRange, Check, Plus, Save } from "lucide-react";
+import { CalendarRange, Check, Download, Plus, Save, Upload } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -11,9 +11,8 @@ import { brandingQueryOptions, settingsQueryOptions } from "@/lib/queries";
 import { saveArea, saveJourneyPeriod } from "@/lib/mutations";
 import { appearanceQueryOptions, saveAppearance, THEMES, FONTS, type FontName } from "@/lib/preferences";
 import { queryClient } from "@/lib/query-client";
-import { supabase } from "@/integrations/supabase/client";
 import { Switch } from "@/components/ui/switch";
-import { newId, readData, writeData } from "@/lib/store";
+import { exportBackup, importBackup, newId, readData, writeData } from "@/lib/store";
 import { formatDateBR } from "@/lib/dates";
 
 export const Route = createFileRoute("/_app/configuracoes")({
@@ -74,7 +73,8 @@ function SettingsPage() {
       </section>
       <AppearanceSettings />
       <ProfileSettings />
-      <section className="mt-5 rounded-lg border border-border bg-card/70 p-5 sm:p-6"><h2 className="font-display text-xl">Lembretes</h2><p className="mt-3 text-sm text-muted-foreground">Google Agenda · dia inteiro ou horário escolhido · hábitos com repetição diária</p><Button asChild variant="outline" className="mt-4"><a href="/lembretes">Ver lembretes</a></Button></section>
+      <BackupSettings />
+      <section className="mt-5 rounded-lg border border-border bg-card/70 p-5 sm:p-6"><h2 className="font-display text-xl">Lembretes</h2><p className="mt-3 text-sm text-muted-foreground">Google Agenda · dia inteiro ou horário escolhido · hábitos com repetição diária</p><Button asChild variant="outline" className="mt-4"><Link to="/lembretes">Ver lembretes</Link></Button></section>
     </div>
   );
 }
@@ -119,5 +119,44 @@ function AppearanceSettings() {
 function ProfileSettings() {
  const { data } = useQuery(brandingQueryOptions());
  const [name,setName]=useState(readData().app_name||"Life Hub"); const [display,setDisplay]=useState(readData().display_name); const ref=useRef<HTMLInputElement>(null);
- return <section className="mt-5 rounded-lg border border-border bg-card/70 p-5 sm:p-6"><h2 className="font-display text-xl">Perfil & conta</h2><form className="mt-5 space-y-4" onSubmit={e=>{e.preventDefault();writeData(d=>{d.app_name=name.trim()||"Life Hub";d.display_name=display.trim();});void queryClient.invalidateQueries({queryKey:["branding"]});void queryClient.invalidateQueries({queryKey:["profile"]});toast.success("Perfil atualizado.");}}><div className="space-y-2"><Label htmlFor="app-name">Nome do aplicativo</Label><Input id="app-name" maxLength={40} value={name} onChange={e=>setName(e.target.value)} /></div><div className="space-y-2"><Label htmlFor="display-name">Seu nome</Label><Input id="display-name" value={display} onChange={e=>setDisplay(e.target.value)} /></div><div className="flex items-center gap-3">{data?.logo&&<img src={data.logo} alt="Sua imagem" className="size-14 rounded-lg object-cover" />}<Button type="button" variant="outline" onClick={()=>ref.current?.click()}>Trocar imagem</Button><input ref={ref} type="file" accept="image/*" className="hidden" onChange={e=>{const file=e.target.files?.[0];if(!file)return;const image=new Image();const url=URL.createObjectURL(file);image.onload=()=>{const canvas=document.createElement('canvas');canvas.width=160;canvas.height=160;const ctx=canvas.getContext('2d');if(!ctx){URL.revokeObjectURL(url);return;}const scale=Math.min(160/image.width,160/image.height);ctx.drawImage(image,(160-image.width*scale)/2,(160-image.height*scale)/2,image.width*scale,image.height*scale);writeData(d=>{d.app_logo=canvas.toDataURL('image/png');});void queryClient.invalidateQueries({queryKey:["branding"]});URL.revokeObjectURL(url);};image.onerror=()=>URL.revokeObjectURL(url);image.src=url;}} /></div><Button type="submit"><Save className="size-4" />Salvar perfil</Button></form><Button variant="ghost" className="mt-4" onClick={async()=>{await supabase.auth.signOut();window.location.assign(import.meta.env.BASE_URL + 'auth');}}>Sair da conta Google</Button></section>;
+ return <section className="mt-5 rounded-lg border border-border bg-card/70 p-5 sm:p-6"><h2 className="font-display text-xl">Perfil</h2><form className="mt-5 space-y-4" onSubmit={e=>{e.preventDefault();writeData(d=>{d.app_name=name.trim()||"Life Hub";d.display_name=display.trim();});void queryClient.invalidateQueries({queryKey:["branding"]});void queryClient.invalidateQueries({queryKey:["profile"]});toast.success("Perfil atualizado.");}}><div className="space-y-2"><Label htmlFor="app-name">Nome do aplicativo</Label><Input id="app-name" maxLength={40} value={name} onChange={e=>setName(e.target.value)} /></div><div className="space-y-2"><Label htmlFor="display-name">Seu nome</Label><Input id="display-name" value={display} onChange={e=>setDisplay(e.target.value)} /></div><div className="flex items-center gap-3">{data?.logo&&<img src={data.logo} alt="Sua imagem" className="size-14 rounded-lg object-cover" />}<Button type="button" variant="outline" onClick={()=>ref.current?.click()}>Trocar imagem</Button><input ref={ref} type="file" accept="image/*" className="hidden" onChange={e=>{const file=e.target.files?.[0];if(!file)return;const image=new Image();const url=URL.createObjectURL(file);image.onload=()=>{const canvas=document.createElement('canvas');canvas.width=160;canvas.height=160;const ctx=canvas.getContext('2d');if(!ctx){URL.revokeObjectURL(url);return;}const scale=Math.min(160/image.width,160/image.height);ctx.drawImage(image,(160-image.width*scale)/2,(160-image.height*scale)/2,image.width*scale,image.height*scale);writeData(d=>{d.app_logo=canvas.toDataURL('image/png');});void queryClient.invalidateQueries({queryKey:["branding"]});URL.revokeObjectURL(url);};image.onerror=()=>URL.revokeObjectURL(url);image.src=url;}} /></div><Button type="submit"><Save className="size-4" />Salvar perfil</Button></form></section>;
+}
+
+function downloadBackup() {
+  const blob = new Blob([exportBackup()], { type: "application/json" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = `life-hub-backup-${new Date().toISOString().slice(0, 10)}.json`;
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+function BackupSettings() {
+  const ref = useRef<HTMLInputElement>(null);
+  async function restore(file: File | undefined) {
+    if (!file) return;
+    if (!window.confirm("Restaurar este backup substitui todos os dados deste navegador. Continuar?")) return;
+    try {
+      importBackup(await file.text());
+      queryClient.clear();
+      toast.success("Backup restaurado.");
+      window.location.reload();
+    } catch (e) {
+      toast.error(e instanceof Error ? e.message : "Não foi possível restaurar o backup.");
+    }
+  }
+  return (
+    <section className="mt-5 rounded-lg border border-border bg-card/70 p-5 sm:p-6">
+      <h2 className="font-display text-xl">Backup</h2>
+      <p className="mt-2 text-sm text-muted-foreground">
+        Seus dados ficam só neste navegador. Baixe um backup de vez em quando e use-o para levar tudo para outro aparelho ou recuperar depois de limpar o navegador.
+      </p>
+      <div className="mt-4 flex flex-wrap gap-2">
+        <Button type="button" onClick={downloadBackup}><Download className="size-4" />Baixar backup</Button>
+        <Button type="button" variant="outline" onClick={() => ref.current?.click()}><Upload className="size-4" />Restaurar backup</Button>
+        <input ref={ref} type="file" accept="application/json,.json" className="hidden" onChange={(e) => { void restore(e.target.files?.[0]); e.target.value = ""; }} />
+      </div>
+    </section>
+  );
 }

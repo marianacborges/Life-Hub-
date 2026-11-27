@@ -1,4 +1,4 @@
-import { defineConfig, loadEnv } from "vite";
+import { defineConfig } from "vite";
 import { tanstackStart } from "@tanstack/react-start/plugin/vite";
 import viteReact from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
@@ -8,10 +8,7 @@ import { nitro } from "nitro/vite";
 // GitHub Pages: o build estático é servido em https://usuario.github.io/<repositório>/.
 const pagesBase = process.env["PAGES_BASE_PATH"];
 
-export default defineConfig(({ mode }) => {
-  // Em desenvolvimento, deixa SUPABASE_URL etc. do .env visíveis no servidor.
-  for (const [k, v] of Object.entries(loadEnv(mode, process.cwd(), ""))) process.env[k] ??= v;
-  if (pagesBase) process.env["VITE_STATIC_HOST"] = "github-pages";
+export default defineConfig(() => {
   return {
     base: pagesBase ?? "/",
     server: { port: 3000 },

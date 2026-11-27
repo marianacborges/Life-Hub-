@@ -1,6 +1,4 @@
-import { createFileRoute, Outlet, redirect } from "@tanstack/react-router";
-import { supabase } from "@/integrations/supabase/client";
-import { loadCloudData } from "@/lib/store";
+import { createFileRoute, Outlet } from "@tanstack/react-router";
 import { SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
 import { AppSidebar } from "@/components/app-sidebar";
 
@@ -8,14 +6,9 @@ import { AppearanceProvider } from "@/components/appearance-provider";
 import { VictoryTicket } from "@/components/victory-ticket";
 import { CustomizeProvider, EditModeToggle, EditToolbar, EditableText } from "@/components/edit-mode";
 
-// App shell. Client-only because everything is saved in this browser.
+// App shell. Client-only because everything is saved in this browser (localStorage).
 export const Route = createFileRoute("/_app")({
   ssr: false,
-  beforeLoad: async () => {
-    const { data } = await supabase.auth.getUser();
-    if (!data.user) throw redirect({ to: "/auth" });
-    await loadCloudData(data.user.id);
-  },
   component: AppLayout,
 });
 

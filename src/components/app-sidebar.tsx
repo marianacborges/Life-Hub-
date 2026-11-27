@@ -1,10 +1,9 @@
 import { Link, useNavigate, useRouterState } from "@tanstack/react-router";
-import { supabase } from "@/integrations/supabase/client";
-import { clearCloudData, readData, writeData } from "@/lib/store";
+import { readData, writeData } from "@/lib/store";
 import { useRef, useState } from "react";
 import { toast } from "sonner";
 import { queryClient } from "@/lib/query-client";
-import { ArrowDown, ArrowUp, Eye, EyeOff, LogOut, RotateCcw } from "lucide-react";
+import { ArrowDown, ArrowUp, Eye, EyeOff, RotateCcw } from "lucide-react";
 import { arrangeTabs, imageToDataUrl, moveTab, saveCustomization, useCustomization, useEditMode } from "@/lib/customize";
 import tabIcon from "@/assets/tab-icon.png";
 import { useQuery } from "@tanstack/react-query";
@@ -75,14 +74,6 @@ export function AppSidebar() {
     };
     img.src = URL.createObjectURL(file);
   }
-  async function signOut() {
-    await queryClient.cancelQueries();
-    queryClient.clear();
-    clearCloudData();
-    await supabase.auth.signOut();
-    navigate({ to: "/auth", replace: true });
-  }
-
   const areas = useAreas();
   const custom = useCustomization();
   const edit = useEditMode();
@@ -193,14 +184,6 @@ export function AppSidebar() {
             </p>
           </div>
         )}
-        <SidebarMenu>
-          <SidebarMenuItem>
-            <SidebarMenuButton onClick={signOut} className="flex items-center gap-2.5">
-              <LogOut className="size-4" />
-              {!collapsed && <span>Sair</span>}
-            </SidebarMenuButton>
-          </SidebarMenuItem>
-        </SidebarMenu>
       </SidebarFooter>
     </Sidebar>
   );
