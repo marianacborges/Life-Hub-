@@ -9,7 +9,7 @@ import { nitro } from "nitro/vite";
 const pagesBase = process.env["PAGES_BASE_PATH"];
 
 export default defineConfig(({ mode }) => {
-  // Em desenvolvimento, deixa SUPABASE_URL, ANTHROPIC_API_KEY etc. do .env visíveis no servidor.
+  // Em desenvolvimento, deixa SUPABASE_URL etc. do .env visíveis no servidor.
   for (const [k, v] of Object.entries(loadEnv(mode, process.cwd(), ""))) process.env[k] ??= v;
   if (pagesBase) process.env["VITE_STATIC_HOST"] = "github-pages";
   return {

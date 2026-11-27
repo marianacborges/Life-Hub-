@@ -1,8 +1,8 @@
 # Life Hub
 
-App pessoal para organizar metas e objetivos até o fim do ano: metas com etapas, contagens regressivas, hábitos com sequência de dias, diário, vitórias e um coach de IA.
+App pessoal para organizar metas e objetivos até o fim do ano: metas com etapas, contagens regressivas, hábitos com sequência de dias, diário e vitórias.
 
-Feito com React 19, TanStack Start, Tailwind 4, Supabase (login com Google e dados) e a API do Claude (coach).
+Feito com React 19, TanStack Start, Tailwind 4 e Supabase (login com Google e dados).
 
 ## Rodar no computador
 
@@ -35,8 +35,6 @@ O site fica em **https://marianacborges.github.io/Life-Hub-/** e é atualizado s
 3. No Supabase, em **Authentication > URL Configuration**, adicione `https://marianacborges.github.io/Life-Hub-/auth` em *Redirect URLs*.
 4. Abra a aba **Actions**, escolha "Publicar no GitHub Pages" e clique em **Run workflow** (ou faça um push).
 
-O GitHub Pages só serve arquivos estáticos, então o coach de IA ("Próximos passos") não funciona lá; todo o resto funciona.
-
 ## Publicar com servidor
 
-`bun run build` gera um servidor Node em `.output/` (com o coach de IA). Para Vercel, Netlify ou Cloudflare, defina `NITRO_PRESET` (por exemplo `vercel`) antes do build e cadastre no provedor as mesmas variáveis do `.env`.
+`bun run build` gera um servidor Node em `.output/`. Para Vercel, Netlify ou Cloudflare, defina `NITRO_PRESET` (por exemplo `vercel`) antes do build e cadastre no provedor as mesmas variáveis do `.env`.

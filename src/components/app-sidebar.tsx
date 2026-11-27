@@ -34,7 +34,6 @@ const NAV = [
   { title: "Vitórias", url: "/vitorias" },
   { title: "Hábitos", url: "/habitos" },
   { title: "Diário", url: "/diario" },
-  { title: "Próximos passos", url: "/proximos-passos" },
   { title: "Reset", url: "/reset" },
   { title: "Lembretes", url: "/lembretes" },
   { title: "Configurações", url: "/configuracoes" },

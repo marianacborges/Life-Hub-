@@ -19,7 +19,6 @@ import { Route as AppHabitosRouteImport } from './routes/_app/habitos'
 import { Route as AppLembretesRouteImport } from './routes/_app/lembretes'
 import { Route as AppMetasRouteImport } from './routes/_app/metas'
 import { Route as AppPainelRouteImport } from './routes/_app/painel'
-import { Route as AppProximosPassosRouteImport } from './routes/_app/proximos-passos'
 import { Route as AppResetRouteImport } from './routes/_app/reset'
 import { Route as AppVitoriasRouteImport } from './routes/_app/vitorias'
 import { Route as AppAreasAreaIdRouteImport } from './routes/_app/areas.$areaId'
@@ -75,11 +74,6 @@ const AppPainelRoute = AppPainelRouteImport.update({
   path: '/painel',
   getParentRoute: () => AppRouteRoute,
 } as any)
-const AppProximosPassosRoute = AppProximosPassosRouteImport.update({
-  id: '/proximos-passos',
-  path: '/proximos-passos',
-  getParentRoute: () => AppRouteRoute,
-} as any)
 const AppResetRoute = AppResetRouteImport.update({
   id: '/reset',
   path: '/reset',
@@ -116,7 +110,6 @@ export interface FileRoutesByFullPath {
   '/lembretes': typeof AppLembretesRoute
   '/metas': typeof AppMetasRoute
   '/painel': typeof AppPainelRoute
-  '/proximos-passos': typeof AppProximosPassosRoute
   '/reset': typeof AppResetRoute
   '/vitorias': typeof AppVitoriasRoute
   '/areas/$areaId': typeof AppAreasAreaIdRoute
@@ -133,7 +126,6 @@ export interface FileRoutesByTo {
   '/lembretes': typeof AppLembretesRoute
   '/metas': typeof AppMetasRoute
   '/painel': typeof AppPainelRoute
-  '/proximos-passos': typeof AppProximosPassosRoute
   '/reset': typeof AppResetRoute
   '/vitorias': typeof AppVitoriasRoute
   '/areas/$areaId': typeof AppAreasAreaIdRoute
@@ -152,7 +144,6 @@ export interface FileRoutesById {
   '/_app/lembretes': typeof AppLembretesRoute
   '/_app/metas': typeof AppMetasRoute
   '/_app/painel': typeof AppPainelRoute
-  '/_app/proximos-passos': typeof AppProximosPassosRoute
   '/_app/reset': typeof AppResetRoute
   '/_app/vitorias': typeof AppVitoriasRoute
   '/_app/areas/$areaId': typeof AppAreasAreaIdRoute
@@ -171,7 +162,6 @@ export interface FileRouteTypes {
     | '/lembretes'
     | '/metas'
     | '/painel'
-    | '/proximos-passos'
     | '/reset'
     | '/vitorias'
     | '/areas/$areaId'
@@ -188,7 +178,6 @@ export interface FileRouteTypes {
     | '/lembretes'
     | '/metas'
     | '/painel'
-    | '/proximos-passos'
     | '/reset'
     | '/vitorias'
     | '/areas/$areaId'
@@ -206,7 +195,6 @@ export interface FileRouteTypes {
     | '/_app/lembretes'
     | '/_app/metas'
     | '/_app/painel'
-    | '/_app/proximos-passos'
     | '/_app/reset'
     | '/_app/vitorias'
     | '/_app/areas/$areaId'
@@ -292,13 +280,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppPainelRouteImport
       parentRoute: typeof AppRouteRoute
     }
-    '/_app/proximos-passos': {
-      id: '/_app/proximos-passos'
-      path: '/proximos-passos'
-      fullPath: '/proximos-passos'
-      preLoaderRoute: typeof AppProximosPassosRouteImport
-      parentRoute: typeof AppRouteRoute
-    }
     '/_app/reset': {
       id: '/_app/reset'
       path: '/reset'
@@ -345,7 +326,6 @@ interface AppRouteRouteChildren {
   AppLembretesRoute: typeof AppLembretesRoute
   AppMetasRoute: typeof AppMetasRoute
   AppPainelRoute: typeof AppPainelRoute
-  AppProximosPassosRoute: typeof AppProximosPassosRoute
   AppResetRoute: typeof AppResetRoute
   AppVitoriasRoute: typeof AppVitoriasRoute
   AppAreasAreaIdRoute: typeof AppAreasAreaIdRoute
@@ -361,7 +341,6 @@ const AppRouteRouteChildren: AppRouteRouteChildren = {
   AppLembretesRoute: AppLembretesRoute,
   AppMetasRoute: AppMetasRoute,
   AppPainelRoute: AppPainelRoute,
-  AppProximosPassosRoute: AppProximosPassosRoute,
   AppResetRoute: AppResetRoute,
   AppVitoriasRoute: AppVitoriasRoute,
   AppAreasAreaIdRoute: AppAreasAreaIdRoute,
