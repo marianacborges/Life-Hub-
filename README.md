@@ -24,6 +24,19 @@ Outros comandos: `bun run test`, `bun run build`, `bun run start` (roda o build 
 4. Em **Authentication > URL Configuration**, coloque o endereço do app em *Site URL* e adicione `http://localhost:3000/auth` e `https://SEU-DOMINIO/auth` em *Redirect URLs*.
 5. Copie a URL e a chave publicável (Project Settings > API) para o `.env`.
 
-## Publicar
+## Publicar no GitHub Pages (grátis)
 
-`bun run build` gera um servidor Node em `.output/`. Para Vercel, Netlify ou Cloudflare, defina a variável `NITRO_PRESET` (por exemplo `vercel`) antes do build. Cadastre no provedor as mesmas variáveis do `.env`.
+O site fica em **https://marianacborges.github.io/life-hub-/** e é atualizado sozinho a cada push na `main`.
+
+1. No GitHub, abra **Settings > Pages** e, em *Source*, escolha **GitHub Actions**.
+2. Abra **Settings > Secrets and variables > Actions > Variables** e crie duas variáveis com os dados do Supabase:
+   - `VITE_SUPABASE_URL`
+   - `VITE_SUPABASE_PUBLISHABLE_KEY`
+3. No Supabase, em **Authentication > URL Configuration**, adicione `https://marianacborges.github.io/life-hub-/auth` em *Redirect URLs*.
+4. Abra a aba **Actions**, escolha "Publicar no GitHub Pages" e clique em **Run workflow** (ou faça um push).
+
+O GitHub Pages só serve arquivos estáticos, então o coach de IA ("Próximos passos") não funciona lá; todo o resto funciona.
+
+## Publicar com servidor
+
+`bun run build` gera um servidor Node em `.output/` (com o coach de IA). Para Vercel, Netlify ou Cloudflare, defina `NITRO_PRESET` (por exemplo `vercel`) antes do build e cadastre no provedor as mesmas variáveis do `.env`.

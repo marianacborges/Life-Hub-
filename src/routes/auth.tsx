@@ -38,7 +38,7 @@ function AuthPage() {
     // Redireciona para o Google; ao voltar para /auth o onAuthStateChange leva ao painel.
     const { error } = await supabase.auth.signInWithOAuth({
       provider: "google",
-      options: { redirectTo: window.location.origin + "/auth" },
+      options: { redirectTo: window.location.origin + import.meta.env.BASE_URL + "auth" },
     });
     if (error) {
       toast.error("Não foi possível entrar com o Google. Tente de novo.");

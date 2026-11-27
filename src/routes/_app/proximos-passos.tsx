@@ -42,6 +42,10 @@ function ProximosPassos() {
   async function ask(e: React.FormEvent) {
     e.preventDefault();
     if (!text.trim() || loading) return;
+    if (import.meta.env["VITE_STATIC_HOST"]) {
+      toast.error("O coach de IA precisa de um servidor e não funciona na versão publicada no GitHub Pages.");
+      return;
+    }
     setLoading(true);
     setResult("");
     try {
