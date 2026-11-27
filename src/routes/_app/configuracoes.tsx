@@ -1,0 +1,123 @@
+import { createFileRoute } from "@tanstack/react-router";
+import { useQuery, useSuspenseQuery } from "@tanstack/react-query";
+import { useRef, useState } from "react";
+import { CalendarRange, Check, Plus, Save } from "lucide-react";
+import { toast } from "sonner";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { COOL_COLORS, type StoredArea } from "@/lib/areas";
+import { brandingQueryOptions, settingsQueryOptions } from "@/lib/queries";
+import { saveArea, saveJourneyPeriod } from "@/lib/mutations";
+import { appearanceQueryOptions, saveAppearance, THEMES, FONTS, type FontName } from "@/lib/preferences";
+import { queryClient } from "@/lib/query-client";
+import { supabase } from "@/integrations/supabase/client";
+import { Switch } from "@/components/ui/switch";
+import { newId, readData, writeData } from "@/lib/store";
+import { formatDateBR } from "@/lib/dates";
+
+export const Route = createFileRoute("/_app/configuracoes")({
+  head: () => ({ meta: [
+    { title: "Configurações — Life Hub" },
+    { name: "description", content: "Escolha o início e o fim da sua jornada e personalize suas áreas com cores frias." },
+    { property: "og:title", content: "Configurações — Life Hub" },
+    { property: "og:description", content: "Personalize sua jornada, áreas, aparência e conta no Life Hub." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary_large_image" },
+  ] }),
+  loader: ({ context }) => context.queryClient.ensureQueryData(settingsQueryOptions()),
+  component: SettingsPage,
+});
+
+function SettingsPage() {
+  const { data } = useSuspenseQuery(settingsQueryOptions());
+  const [start, setStart] = useState(data.period.start_date);
+  const [end, setEnd] = useState(data.period.end_date);
+  const [adding, setAdding] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
+
+  async function savePeriod(e: React.FormEvent) {
+    e.preventDefault();
+    setBusy(true);
+    setError("");
+    try {
+      await saveJourneyPeriod({ start_date: start, end_date: end });
+      toast.success("Período atualizado. Seu progresso está guardado.");
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Não foi possível salvar o período.");
+    } finally { setBusy(false); }
+  }
+
+  return (
+    <div className="mx-auto w-full max-w-4xl pt-8">
+      <h1 className="font-display text-3xl font-semibold">Configurações</h1>
+      <section className="mt-8 rounded-lg border border-border bg-card/70 p-5 sm:p-6">
+        <h2 className="font-display flex items-center gap-2 text-xl font-medium"><CalendarRange className="size-5 text-primary" /> Minha jornada</h2>
+        <p className="mt-2 text-sm text-muted-foreground">{formatDateBR(data.period.start_date)} — {formatDateBR(data.period.end_date)}</p>
+        <form onSubmit={savePeriod} className="mt-5 grid gap-4 sm:grid-cols-2">
+          <div className="space-y-2"><Label htmlFor="journey-start">Dia de início</Label><Input id="journey-start" type="date" required value={start} onChange={(e) => setStart(e.target.value)} /></div>
+          <div className="space-y-2"><Label htmlFor="journey-end">Dia de fim</Label><Input id="journey-end" type="date" required min={start} value={end} onChange={(e) => setEnd(e.target.value)} /></div>
+          {error && <p role="alert" className="text-sm text-destructive sm:col-span-2">{error}</p>}
+          <div className="sm:col-span-2"><Button disabled={busy} type="submit"><Save className="size-4" />{busy ? "Salvando…" : "Salvar período"}</Button></div>
+        </form>
+      </section>
+      <section className="mt-5 rounded-lg border border-border bg-card/70 p-5 sm:p-6">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <h2 className="font-display text-xl font-medium">Minhas áreas</h2>
+          <Button variant="outline" onClick={() => setAdding(true)} disabled={adding}><Plus className="size-4" /> Nova área</Button>
+        </div>
+        <div className="mt-5 grid gap-4 sm:grid-cols-2">
+          {data.areas.map((area) => <AreaEditor key={`${area.id}:${area.label}:${area.token}`} area={area} />)}
+          {adding && <AreaEditor area={{ id: "", label: "", token: "ciano" }} isNew onDone={() => setAdding(false)} />}
+        </div>
+      </section>
+      <AppearanceSettings />
+      <ProfileSettings />
+      <section className="mt-5 rounded-lg border border-border bg-card/70 p-5 sm:p-6"><h2 className="font-display text-xl">Lembretes</h2><p className="mt-3 text-sm text-muted-foreground">Google Agenda · dia inteiro ou horário escolhido · hábitos com repetição diária</p><Button asChild variant="outline" className="mt-4"><a href="/lembretes">Ver lembretes</a></Button></section>
+    </div>
+  );
+}
+
+function AreaEditor({ area, isNew = false, onDone }: { area: StoredArea; isNew?: boolean; onDone?: () => void }) {
+  const [label, setLabel] = useState(area.label);
+  const [token, setToken] = useState(area.token);
+  const [busy, setBusy] = useState(false);
+  return (
+    <form aria-label={isNew ? "Nova área" : `Editar ${area.label}`} className="min-w-0 space-y-4 border-b border-border pb-5" onSubmit={async (e) => {
+      e.preventDefault();
+      setBusy(true);
+      try {
+        await saveArea({ id: area.id || newId(), label, token });
+        toast.success(isNew ? "Área adicionada." : "Área atualizada.");
+        onDone?.();
+      } catch (err) { toast.error(err instanceof Error ? err.message : "Não foi possível salvar."); }
+      finally { setBusy(false); }
+    }}>
+      <div className="space-y-2"><Label htmlFor={`area-${area.id || "new"}`}>Nome da área</Label><Input id={`area-${area.id || "new"}`} required maxLength={60} value={label} onChange={(e) => setLabel(e.target.value)} placeholder="Ex.: Espiritualidade" /></div>
+      <fieldset><legend className="mb-2 text-sm font-medium">Cor</legend><div className="flex flex-wrap gap-2">
+        {COOL_COLORS.map((color) => <Button key={color.token} type="button" variant="ghost" size="icon" aria-label={color.label} title={color.label} aria-pressed={token === color.token} onClick={() => setToken(color.token)} className="size-9 rounded-full p-1">
+          <span className={`flex size-7 items-center justify-center rounded-full ${color.className} ${token === color.token ? "ring-2 ring-ring ring-offset-2 ring-offset-background" : ""}`}>{token === color.token && <Check className="size-4 text-background" />}</span>
+        </Button>)}
+      </div></fieldset>
+      <div className="flex flex-wrap gap-2"><Button variant="secondary" type="submit" disabled={busy || !label.trim()}><Save className="size-4" />{busy ? "Salvando…" : isNew ? "Adicionar área" : "Salvar área"}</Button>{isNew && <Button variant="ghost" type="button" onClick={onDone}>Cancelar</Button>}</div>
+    </form>
+  );
+}
+function AppearanceSettings() {
+ const { data } = useQuery(appearanceQueryOptions());
+ if (!data) return null;
+ const names = { noite: "Noite Estrelada", pink: "Pink Y2K", menta: "Matcha & Menta", azul: "Azul Meia-Noite" };
+ return <section className="mt-5 rounded-lg border border-border bg-card/70 p-5 sm:p-6"><h2 className="font-display text-xl">Aparência & sons</h2>
+ <fieldset className="mt-5"><legend className="mb-3 text-sm">Tema</legend><div className="grid grid-cols-2 gap-2">{THEMES.map(theme=><Button key={theme} variant={data.theme===theme?"secondary":"outline"} aria-pressed={data.theme===theme} onClick={()=>void saveAppearance({theme})} className="h-auto min-h-12 justify-start whitespace-normal text-left"><span data-theme={theme} className="theme-swatch size-5 shrink-0 rounded-full" />{names[theme]}</Button>)}</div></fieldset>
+ <fieldset className="mt-5"><legend className="mb-3 text-sm">Cor de destaque</legend><div className="flex flex-wrap gap-2">{(["tema","lavanda","rosa","menta","ciano","dourado"] as const).map(accent=><Button key={accent} variant="ghost" size="icon" title={accent} aria-label={`Cor ${accent}`} aria-pressed={data.accent===accent} onClick={()=>void saveAppearance({accent})}><span data-color={accent} className={`accent-swatch size-7 rounded-full ${data.accent===accent?'ring-2 ring-ring ring-offset-2 ring-offset-background':''}`} /></Button>)}</div></fieldset>
+ <div className="mt-5 space-y-2"><Label htmlFor="background-style">Fundo</Label><select id="background-style" className="h-10 w-full rounded-md border border-input bg-background px-3 text-sm" value={data.background} onChange={e=>void saveAppearance({background:e.target.value as typeof data.background})}><option value="estrelado">Céu estrelado</option><option value="damasco">Damasco retrô</option><option value="liso">Liso</option></select></div>
+  <div className="mt-5 grid gap-4 sm:grid-cols-2">{([["titleFont","Fonte dos títulos e destaques"],["bodyFont","Fonte dos textos"]] as const).map(([key,label])=><div key={key} className="space-y-2"><Label htmlFor={`font-${key}`}>{label}</Label><select id={`font-${key}`} className="h-10 w-full rounded-md border border-input bg-background px-3 text-sm" value={data[key]} onChange={e=>void saveAppearance({[key]:e.target.value as FontName})}>{(Object.keys(FONTS) as FontName[]).map(f=><option key={f} value={f} style={{fontFamily:FONTS[f].stack}}>{FONTS[f].label}</option>)}</select><p className="text-sm text-muted-foreground" style={{fontFamily:FONTS[data[key]].stack}}>Girls do it better ✦ 123</p></div>)}</div>
+  <Button variant="ghost" className="mt-2" onClick={()=>void saveAppearance({titleFont:"sistema",bodyFont:"sistema"})}>Voltar fontes ao padrão</Button>
+  <div className="mt-5 flex items-center justify-between gap-3"><Label htmlFor="retro-sounds">Sons retrô</Label><Switch id="retro-sounds" checked={data.sound} onCheckedChange={sound=>void saveAppearance({sound})} /></div></section>;
+}
+function ProfileSettings() {
+ const { data } = useQuery(brandingQueryOptions());
+ const [name,setName]=useState(readData().app_name||"Life Hub"); const [display,setDisplay]=useState(readData().display_name); const ref=useRef<HTMLInputElement>(null);
+ return <section className="mt-5 rounded-lg border border-border bg-card/70 p-5 sm:p-6"><h2 className="font-display text-xl">Perfil & conta</h2><form className="mt-5 space-y-4" onSubmit={e=>{e.preventDefault();writeData(d=>{d.app_name=name.trim()||"Life Hub";d.display_name=display.trim();});void queryClient.invalidateQueries({queryKey:["branding"]});void queryClient.invalidateQueries({queryKey:["profile"]});toast.success("Perfil atualizado.");}}><div className="space-y-2"><Label htmlFor="app-name">Nome do aplicativo</Label><Input id="app-name" maxLength={40} value={name} onChange={e=>setName(e.target.value)} /></div><div className="space-y-2"><Label htmlFor="display-name">Seu nome</Label><Input id="display-name" value={display} onChange={e=>setDisplay(e.target.value)} /></div><div className="flex items-center gap-3">{data?.logo&&<img src={data.logo} alt="Sua imagem" className="size-14 rounded-lg object-cover" />}<Button type="button" variant="outline" onClick={()=>ref.current?.click()}>Trocar imagem</Button><input ref={ref} type="file" accept="image/*" className="hidden" onChange={e=>{const file=e.target.files?.[0];if(!file)return;const image=new Image();const url=URL.createObjectURL(file);image.onload=()=>{const canvas=document.createElement('canvas');canvas.width=160;canvas.height=160;const ctx=canvas.getContext('2d');if(!ctx){URL.revokeObjectURL(url);return;}const scale=Math.min(160/image.width,160/image.height);ctx.drawImage(image,(160-image.width*scale)/2,(160-image.height*scale)/2,image.width*scale,image.height*scale);writeData(d=>{d.app_logo=canvas.toDataURL('image/png');});void queryClient.invalidateQueries({queryKey:["branding"]});URL.revokeObjectURL(url);};image.onerror=()=>URL.revokeObjectURL(url);image.src=url;}} /></div><Button type="submit"><Save className="size-4" />Salvar perfil</Button></form><Button variant="ghost" className="mt-4" onClick={async()=>{await supabase.auth.signOut();window.location.assign('/auth');}}>Sair da conta Google</Button></section>;
+}

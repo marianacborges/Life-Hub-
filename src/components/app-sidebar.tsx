@@ -1,0 +1,226 @@
+import { Link, useNavigate, useRouterState } from "@tanstack/react-router";
+import { supabase } from "@/integrations/supabase/client";
+import { clearCloudData, readData, writeData } from "@/lib/store";
+import { useRef, useState } from "react";
+import { toast } from "sonner";
+import { queryClient } from "@/lib/query-client";
+import { ArrowDown, ArrowUp, Eye, EyeOff, LogOut, RotateCcw } from "lucide-react";
+import { arrangeTabs, imageToDataUrl, moveTab, saveCustomization, useCustomization, useEditMode } from "@/lib/customize";
+import tabIcon from "@/assets/tab-icon.png";
+import { useQuery } from "@tanstack/react-query";
+
+import {
+  Sidebar,
+  SidebarContent,
+  SidebarFooter,
+  SidebarGroup,
+  SidebarGroupContent,
+  SidebarGroupLabel,
+  SidebarHeader,
+  SidebarMenu,
+  SidebarMenuButton,
+  SidebarMenuItem,
+  useSidebar,
+} from "@/components/ui/sidebar";
+import { areaColor } from "@/lib/areas";
+import { formatDateBR, periodStats } from "@/lib/dates";
+import { brandingQueryOptions, profileQueryOptions, settingsQueryOptions, useAreas } from "@/lib/queries";
+import { defaultPeriod } from "@/lib/store";
+
+const NAV = [
+  { title: "Painel", url: "/painel" },
+  { title: "Metas", url: "/metas" },
+  { title: "Contagens", url: "/contagens" },
+  { title: "Vitórias", url: "/vitorias" },
+  { title: "Hábitos", url: "/habitos" },
+  { title: "Diário", url: "/diario" },
+  { title: "Próximos passos", url: "/proximos-passos" },
+  { title: "Reset", url: "/reset" },
+  { title: "Lembretes", url: "/lembretes" },
+  { title: "Configurações", url: "/configuracoes" },
+] as const;
+
+export function AppSidebar() {
+  const { state } = useSidebar();
+  const collapsed = state === "collapsed";
+  const pathname = useRouterState({
+    select: (router) => router.location.pathname,
+  });
+  const { data: profile } = useQuery(profileQueryOptions());
+  const navigate = useNavigate();
+  const { data: brand } = useQuery(brandingQueryOptions());
+  const [editing, setEditing] = useState(false);
+  const [draft, setDraft] = useState("");
+  const fileRef = useRef<HTMLInputElement>(null);
+  function saveName() {
+    const name = draft.trim();
+    if (name) writeData((d) => { d.app_name = name; });
+    setEditing(false);
+    queryClient.invalidateQueries({ queryKey: ["branding"] });
+  }
+  function pickLogo(file: File | undefined) {
+    if (!file || !file.type.startsWith("image/")) return;
+    const img = new Image();
+    img.onload = () => {
+      const size = 160;
+      const c = document.createElement("canvas");
+      c.width = size; c.height = size;
+      const ctx = c.getContext("2d");
+      if (!ctx) { URL.revokeObjectURL(img.src); return; }
+      const s = Math.min(img.width, img.height);
+      ctx.drawImage(img, (img.width - s) / 2, (img.height - s) / 2, s, s, 0, 0, size, size);
+      writeData((d) => { d.app_logo = c.toDataURL("image/png"); });
+      queryClient.invalidateQueries({ queryKey: ["branding"] });
+      toast.success("Imagem atualizada");
+      URL.revokeObjectURL(img.src);
+    };
+    img.src = URL.createObjectURL(file);
+  }
+  async function signOut() {
+    await queryClient.cancelQueries();
+    queryClient.clear();
+    clearCloudData();
+    await supabase.auth.signOut();
+    navigate({ to: "/auth", replace: true });
+  }
+
+  const areas = useAreas();
+  const custom = useCustomization();
+  const edit = useEditMode();
+  const { data: settings } = useQuery(settingsQueryOptions());
+  const period = settings?.period ?? defaultPeriod();
+  const stats = periodStats(period.start_date, period.end_date);
+  const left = stats.daysLeft;
+
+  return (
+    <Sidebar collapsible="icon">
+      <SidebarHeader className="gap-2 py-5">
+        <div className="flex items-center gap-3 px-1">
+          <button
+            type="button"
+            onClick={() => fileRef.current?.click()}
+            title="Trocar imagem"
+            className="halo grid size-9 shrink-0 place-items-center overflow-hidden rounded-xl bg-primary/15 text-primary"
+          >
+            {brand?.logo ? (
+              <img src={brand.logo} alt="Sua imagem" className="size-full object-cover" />
+            ) : (
+              <span className="block size-2.5 rounded-full bg-primary" />
+            )}
+          </button>
+          <input ref={fileRef} type="file" accept="image/*" className="hidden" onChange={(e) => { pickLogo(e.target.files?.[0]); e.target.value = ""; }} />
+          {!collapsed && (
+            <div className="min-w-0 flex-1">
+              {editing ? (
+                <input
+                  autoFocus
+                  value={draft}
+                  maxLength={40}
+                  onChange={(e) => setDraft(e.target.value)}
+                  onBlur={saveName}
+                  onKeyDown={(e) => { if (e.key === "Enter") saveName(); if (e.key === "Escape") setEditing(false); }}
+                  className="w-full rounded-md border border-input bg-background/60 px-2 py-1 text-sm"
+                />
+              ) : (
+                <button
+                  type="button"
+                  title="Mudar nome"
+                  onClick={() => { setDraft(brand?.name ?? ""); setEditing(true); }}
+                  className="font-display block w-full truncate text-left text-base leading-tight font-semibold"
+                >
+                  {brand?.name ?? "Life Hub"}
+                </button>
+              )}
+            </div>
+          )}
+        </div>
+      </SidebarHeader>
+
+      <SidebarContent>
+        <SidebarGroup>
+          <SidebarGroupLabel>Navegar</SidebarGroupLabel>
+          <SidebarGroupContent>
+            <SidebarMenu>
+              {arrangeTabs(NAV, custom, edit).map((item) => edit && !collapsed ? (
+                <SidebarMenuItem key={item.url}><TabEditor item={item} all={NAV.map((n) => n.url)} order={custom.order} /></SidebarMenuItem>
+              ) : (
+                <SidebarMenuItem key={item.url}>
+                  <SidebarMenuButton asChild isActive={pathname === item.url}>
+                    <Link to={item.url} className="flex items-center gap-2.5">
+                      <img src={item.icon ?? tabIcon} alt="" aria-hidden className="size-4 shrink-0 object-contain" />
+                      {!collapsed && <span>{item.label}</span>}
+                    </Link>
+                  </SidebarMenuButton>
+                </SidebarMenuItem>
+              ))}
+            </SidebarMenu>
+          </SidebarGroupContent>
+        </SidebarGroup>
+
+        <SidebarGroup>
+          <SidebarGroupLabel>Áreas</SidebarGroupLabel>
+          <SidebarGroupContent>
+            <SidebarMenu>
+              {areas.map((area) => (
+                <SidebarMenuItem key={area.id}>
+                  <SidebarMenuButton asChild isActive={pathname === `/areas/${area.id}`}>
+                    <Link
+                      to="/areas/$areaId"
+                      params={{ areaId: area.id }}
+                      className="flex items-center gap-2.5"
+                    >
+                      <span
+                        className={`size-2.5 shrink-0 rounded-full ${areaColor(areas, area.id)}`}
+                        aria-hidden
+                      />
+                      {!collapsed && <span className="truncate">{area.label}</span>}
+                    </Link>
+                  </SidebarMenuButton>
+                </SidebarMenuItem>
+              ))}
+            </SidebarMenu>
+          </SidebarGroupContent>
+        </SidebarGroup>
+      </SidebarContent>
+
+      <SidebarFooter className="gap-3">
+        {!collapsed && (
+          <div className="panel rounded-2xl px-3 py-2.5">
+            <p className="text-[11px] tracking-wide text-muted-foreground uppercase">
+              {stats.beforeStart ? "Começa em" : "Até"} {formatDateBR(stats.beforeStart ? period.start_date : period.end_date)}
+            </p>
+            <p className="font-display text-2xl font-semibold text-gold">
+              {left} {left === 1 ? "dia" : "dias"}
+            </p>
+          </div>
+        )}
+        <SidebarMenu>
+          <SidebarMenuItem>
+            <SidebarMenuButton onClick={signOut} className="flex items-center gap-2.5">
+              <LogOut className="size-4" />
+              {!collapsed && <span>Sair</span>}
+            </SidebarMenuButton>
+          </SidebarMenuItem>
+        </SidebarMenu>
+      </SidebarFooter>
+    </Sidebar>
+  );
+}
+
+function TabEditor({ item, all, order }: { item: { url: string; title: string; label: string; icon: string | null; hidden: boolean }; all: string[]; order: string[] }) {
+  const [label, setLabel] = useState(item.label);
+  const ref = useRef<HTMLInputElement>(null);
+  const set = (fn: (t: { label?: string; icon?: string | null; hidden?: boolean }) => void) => void saveCustomization((c) => { const t = c.tabs[item.url] ?? {}; fn(t); c.tabs[item.url] = t; });
+  const btn = "grid size-6 shrink-0 place-items-center rounded hover:bg-sidebar-accent";
+  return (
+    <div className={`flex items-center gap-1 rounded-md border border-dashed border-primary/60 p-1 ${item.hidden ? "opacity-50" : ""}`}>
+      <button type="button" title="Trocar ícone" className={btn} onClick={() => ref.current?.click()}>{item.icon ? <img src={item.icon} alt="" className="size-4 object-contain" /> : <img src={tabIcon} alt="" className="size-4 object-contain" />}</button>
+      <input ref={ref} type="file" accept="image/*" className="hidden" onChange={async (e) => { const f = e.target.files?.[0]; e.target.value = ""; if (f) { const url = await imageToDataUrl(f, 64); set((t) => { t.icon = url; }); } }} />
+      <input aria-label={`Nome da aba ${item.title}`} value={label} maxLength={30} onChange={(e) => setLabel(e.target.value)} onBlur={() => set((t) => { if (label.trim() === item.title || !label.trim()) delete t.label; else t.label = label.trim(); })} className="min-w-0 flex-1 rounded bg-background/50 px-1 text-sm" />
+      {item.icon && <button type="button" title="Ícone padrão" className={btn} onClick={() => set((t) => { t.icon = null; })}><RotateCcw className="size-3.5" /></button>}
+      <button type="button" title="Subir" className={btn} onClick={() => void saveCustomization((c) => { c.order = moveTab(c.order, all, item.url, -1); })}><ArrowUp className="size-3.5" /></button>
+      <button type="button" title="Descer" className={btn} onClick={() => void saveCustomization((c) => { c.order = moveTab(c.order, all, item.url, 1); })}><ArrowDown className="size-3.5" /></button>
+      <button type="button" title={item.hidden ? "Mostrar" : "Esconder"} className={btn} onClick={() => set((t) => { t.hidden = !t.hidden; })}>{item.hidden ? <EyeOff className="size-3.5" /> : <Eye className="size-3.5" />}</button>
+    </div>
+  );
+}

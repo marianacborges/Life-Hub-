@@ -1,0 +1,17 @@
+# AGENTS.md
+
+Regras do Life Hub para quem (pessoa ou agente) for mexer no código.
+
+## Application rules
+- Load uploaded typography through asset-backed @font-face declarations and semantic display/body tokens so all screens share the same font roles.
+- Persist journey settings and area definitions alongside goals in the browser store, with default fallbacks for older saved data, so personalization never removes existing progress.
+- Keep area IDs stable and resolve all display names and colors from settings; semantic cool-color tokens supply the palette so renaming an area preserves its goals and habits.
+- Store each goal's optional start date independently of the global journey period; editing the journey changes the countdown and new-goal defaults, not existing deadlines or completed steps.
+
+- Store appearance preferences with fallback defaults in the per-user app store; this preserves existing journey data while syncing personalization.
+- Build Google Calendar template URLs in a shared browser-safe utility; all-day events use exclusive end dates and habits use daily recurrence.
+- Centralize positive completion effects and emit a victory event consumed by one app-shell ticket dialog; this covers every marking path without duplicate dialogs.
+- Render victory tickets to a font-loaded 1080×1920 canvas using shared assets and semantic CSS palette tokens; previews and downloaded PNGs stay identical.
+- Use one shared branding query shape for the sidebar and account settings so cached personalization stays consistent across screens.
+- Derive the victories gallery from existing goal progress and completion dates, reusing the app-shell ticket dialog rather than duplicating saved goal data.
+- Use one dynamic area detail route keyed by stable area IDs and read-only analytics from existing goals and habit logs; this keeps custom areas and renamed areas consistent without duplicating progress.

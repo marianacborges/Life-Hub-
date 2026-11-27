@@ -1,0 +1,67 @@
+import { toISODate } from "./dates";
+
+export function greeting(now = new Date()): string {
+  const h = now.getHours();
+  if (h >= 5 && h < 12) return "Bom dia";
+  if (h >= 12 && h < 18) return "Boa tarde";
+  return "Boa noite";
+}
+
+/** Longest run of consecutive days in a list of ISO dates. */
+export function longestStreak(days: string[]): number {
+  const sorted = [...new Set(days)].sort();
+  let best = 0, run = 0, prev: string | null = null;
+  for (const d of sorted) {
+    if (prev) {
+      const p = new Date(prev + "T12:00:00"); p.setDate(p.getDate() + 1);
+      run = toISODate(p) === d ? run + 1 : 1;
+    } else run = 1;
+    best = Math.max(best, run); prev = d;
+  }
+  return best;
+}
+
+export const XP = { step: 10, habit: 5, goal: 50 } as const;
+export interface XpInput { stepsDone: number; habitLogs: number; goalsDone: number }
+export function totalXp(i: XpInput): number {
+  return i.stepsDone * XP.step + i.habitLogs * XP.habit + i.goalsDone * XP.goal;
+}
+
+export const LEVELS = [
+  { min: 0, name: "Estrela Iniciante" },
+  { min: 100, name: "Poeira Cósmica" },
+  { min: 300, name: "Estrela Brilhante" },
+  { min: 700, name: "Cometa Veloz" },
+  { min: 1500, name: "Galáxia Radiante" },
+  { min: 3000, name: "Constelação Lendária" },
+] as const;
+export function levelFor(xp: number) {
+  let idx = 0;
+  LEVELS.forEach((l, i) => { if (xp >= l.min) idx = i; });
+  const next = LEVELS[idx + 1];
+  const cur = LEVELS[idx]!;
+  const pct = next ? ((xp - cur.min) / (next.min - cur.min)) * 100 : 100;
+  return { level: idx + 1, name: cur.name, next: next?.min ?? null, pct };
+}
+
+export interface BadgeInput { goalsDone: number; bestStreak: number; areasWithGoals: number; totalAreas: number }
+export const BADGES = [
+  { id: "primeira-meta", label: "Primeira meta", hint: "Conclua 1 meta", test: (b: BadgeInput) => b.goalsDone >= 1 },
+  { id: "sete-dias", label: "7 dias seguidos", hint: "Faça um hábito 7 dias seguidos", test: (b: BadgeInput) => b.bestStreak >= 7 },
+  { id: "trinta-dias", label: "30 dias seguidos", hint: "Faça um hábito 30 dias seguidos", test: (b: BadgeInput) => b.bestStreak >= 30 },
+  { id: "todas-areas", label: "Todas as áreas", hint: "Tenha metas em todas as áreas", test: (b: BadgeInput) => b.totalAreas > 0 && b.areasWithGoals >= b.totalAreas },
+] as const;
+export function badges(b: BadgeInput) {
+  return BADGES.map(({ id, label, hint, test }) => ({ id, label, hint, earned: test(b) }));
+}
+
+/** Counts in the last 7 days including today. */
+export function weekSummary(habitDays: string[], stepDoneAt: (string | null)[], now = new Date()) {
+  const start = new Date(now.getFullYear(), now.getMonth(), now.getDate() - 6);
+  const from = toISODate(start), to = toISODate(now);
+  const inRange = (d: string) => d >= from && d <= to;
+  return {
+    habits: habitDays.filter(inRange).length,
+    steps: stepDoneAt.filter((d): d is string => !!d).map((d) => toISODate(new Date(d))).filter(inRange).length,
+  };
+}

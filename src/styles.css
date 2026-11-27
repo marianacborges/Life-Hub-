@@ -1,0 +1,328 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+
+/* Area colour classes built at runtime from the area token. */
+@source inline("bg-saude bg-carreira bg-financas bg-pessoal");
+@source inline("text-saude text-carreira text-financas text-pessoal");
+@source inline("border-saude border-carreira border-financas border-pessoal");
+@source inline("bg-ciano bg-petroleo");
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Design system definition.
+ *
+ * The @theme inline block maps CSS custom properties to Tailwind utility
+ * classes (e.g. --color-primary -> bg-primary, text-primary).
+ *
+ * The :root and .dark blocks define the actual color values using oklch.
+ * All colors MUST use oklch format.
+ *
+ * Theme: "Constelação" — a night-sky planner. Deep plum surfaces, violet
+ * light, amber-gold for the countdown. Every area (Saúde, Carreira,
+ * Finanças, Pessoal) owns one chromatic token so a goal's colour always
+ * tells you which part of life it belongs to.
+ */
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  /* Area tokens — one per life area, used as bg-<token> / text-<token>. */
+  --color-saude: var(--saude);
+  --color-carreira: var(--carreira);
+  --color-financas: var(--financas);
+  --color-pessoal: var(--pessoal);
+  --color-ciano: var(--ciano);
+  --color-petroleo: var(--petroleo);
+  /* Countdown / highlight gold. */
+  --color-gold: var(--gold);
+
+  --font-display: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+:root {
+  --radius: 0.875rem;
+  --background: oklch(0.985 0.006 300);
+  --foreground: oklch(0.24 0.05 292);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.24 0.05 292);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.24 0.05 292);
+  --primary: oklch(0.46 0.2 288);
+  --primary-foreground: oklch(0.98 0.01 300);
+  --secondary: oklch(0.95 0.014 296);
+  --secondary-foreground: oklch(0.32 0.07 288);
+  --muted: oklch(0.95 0.014 296);
+  --muted-foreground: oklch(0.53 0.035 290);
+  --accent: oklch(0.94 0.03 292);
+  --accent-foreground: oklch(0.32 0.07 288);
+  --destructive: oklch(0.55 0.2 22);
+  --destructive-foreground: oklch(0.98 0.01 300);
+  --border: oklch(0.89 0.016 294);
+  --input: oklch(0.89 0.016 294);
+  --ring: oklch(0.62 0.16 292);
+  --chart-1: oklch(0.6 0.19 288);
+  --chart-2: oklch(0.7 0.14 168);
+  --chart-3: oklch(0.79 0.15 82);
+  --chart-4: oklch(0.68 0.17 348);
+  --chart-5: oklch(0.66 0.14 258);
+  --sidebar: oklch(0.985 0.006 300);
+  --sidebar-foreground: oklch(0.24 0.05 292);
+  --sidebar-primary: oklch(0.46 0.2 288);
+  --sidebar-primary-foreground: oklch(0.98 0.01 300);
+  --sidebar-accent: oklch(0.94 0.03 292);
+  --sidebar-accent-foreground: oklch(0.32 0.07 288);
+  --sidebar-border: oklch(0.89 0.016 294);
+  --sidebar-ring: oklch(0.62 0.16 292);
+
+  --saude: oklch(0.66 0.13 168);
+  --carreira: oklch(0.58 0.19 292);
+  --financas: oklch(0.65 0.15 250);
+  --pessoal: oklch(0.68 0.12 305);
+  --ciano: oklch(0.70 0.12 210);
+  --petroleo: oklch(0.58 0.10 185);
+  --gold: oklch(0.78 0.14 84);
+}
+
+.dark {
+  --background: oklch(0.13 0.012 285);
+  --foreground: oklch(0.95 0.012 296);
+  --card: oklch(0.23 0.038 298);
+  --card-foreground: oklch(0.95 0.012 296);
+  --popover: oklch(0.23 0.038 298);
+  --popover-foreground: oklch(0.95 0.012 296);
+  --primary: oklch(0.74 0.15 300);
+  --primary-foreground: oklch(0.19 0.04 298);
+  --secondary: oklch(0.29 0.04 296);
+  --secondary-foreground: oklch(0.94 0.014 296);
+  --muted: oklch(0.29 0.04 296);
+  --muted-foreground: oklch(0.72 0.03 294);
+  --accent: oklch(0.33 0.06 296);
+  --accent-foreground: oklch(0.96 0.014 296);
+  --destructive: oklch(0.68 0.19 20);
+  --destructive-foreground: oklch(0.98 0.01 300);
+  --border: oklch(0.72 0.06 300 / 18%);
+  --input: oklch(0.72 0.06 300 / 26%);
+  --ring: oklch(0.66 0.15 300);
+  --chart-1: oklch(0.72 0.16 300);
+  --chart-2: oklch(0.76 0.14 168);
+  --chart-3: oklch(0.82 0.14 84);
+  --chart-4: oklch(0.74 0.17 348);
+  --chart-5: oklch(0.72 0.13 258);
+  --sidebar: oklch(0.16 0.022 296);
+  --sidebar-foreground: oklch(0.94 0.012 296);
+  --sidebar-primary: oklch(0.74 0.15 300);
+  --sidebar-primary-foreground: oklch(0.19 0.04 298);
+  --sidebar-accent: oklch(0.3 0.05 297);
+  --sidebar-accent-foreground: oklch(0.96 0.014 296);
+  --sidebar-border: oklch(0.72 0.06 300 / 16%);
+  --sidebar-ring: oklch(0.66 0.15 300);
+
+  --saude: oklch(0.78 0.14 168);
+  --carreira: oklch(0.74 0.16 300);
+  --financas: oklch(0.77 0.13 250);
+  --pessoal: oklch(0.80 0.12 305);
+  --ciano: oklch(0.80 0.12 210);
+  --petroleo: oklch(0.70 0.10 185);
+  --gold: oklch(0.84 0.14 86);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+  html {
+    color-scheme: dark;
+  }
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6,
+  strong,
+  b,
+  .font-display {
+    font-family: var(--font-display);
+    letter-spacing: 0;
+    overflow-wrap: anywhere;
+    line-height: 1.5;
+  }
+}
+
+/* Deep black night sky: a near-black base with faint nebula glows and a
+   fine field of micro-stars. Sits behind every screen; .panel cards stay
+   translucent plum so they float over the dark with soft contrast. */
+@utility sky-field {
+  background-color: var(--color-background);
+  background-image:
+    radial-gradient(
+      1100px 620px at 8% -10%,
+      color-mix(in oklab, var(--color-carreira) 16%, transparent),
+      transparent 62%
+    ),
+    radial-gradient(
+      900px 520px at 92% 6%,
+      color-mix(in oklab, var(--color-pessoal) 11%, transparent),
+      transparent 58%
+    ),
+    radial-gradient(
+      1200px 700px at 50% 108%,
+      color-mix(in oklab, var(--color-gold) 7%, transparent),
+      transparent 60%
+    ),
+    radial-gradient(1.6px 1.6px at 22% 28%, color-mix(in oklab, var(--color-foreground) 75%, transparent) 50%, transparent 51%),
+    radial-gradient(1.2px 1.2px at 68% 14%, color-mix(in oklab, var(--color-foreground) 60%, transparent) 50%, transparent 51%),
+    radial-gradient(1.8px 1.8px at 84% 62%, color-mix(in oklab, var(--color-foreground) 68%, transparent) 50%, transparent 51%),
+    radial-gradient(1.1px 1.1px at 38% 74%, color-mix(in oklab, var(--color-foreground) 50%, transparent) 50%, transparent 51%),
+    radial-gradient(1.4px 1.4px at 12% 88%, color-mix(in oklab, var(--color-foreground) 55%, transparent) 50%, transparent 51%),
+    radial-gradient(1.2px 1.2px at 55% 42%, color-mix(in oklab, var(--color-foreground) 45%, transparent) 50%, transparent 51%),
+    radial-gradient(1px 1px at 30% 8%, color-mix(in oklab, var(--color-foreground) 40%, transparent) 50%, transparent 51%),
+    radial-gradient(1px 1px at 76% 84%, color-mix(in oklab, var(--color-foreground) 42%, transparent) 50%, transparent 51%),
+    radial-gradient(1.3px 1.3px at 48% 58%, color-mix(in oklab, var(--color-foreground) 48%, transparent) 50%, transparent 51%),
+    radial-gradient(1px 1px at 6% 52%, color-mix(in oklab, var(--color-foreground) 38%, transparent) 50%, transparent 51%);
+  background-attachment: fixed;
+}
+
+/* Translucent panel that lets the sky read through a card. */
+@utility panel {
+  background-color: color-mix(in oklab, var(--color-card) 82%, transparent);
+  border: 1px solid var(--color-border);
+  backdrop-filter: blur(14px) saturate(120%);
+}
+
+/* The thin glow used on the active sidebar item and the countdown ring. */
+@utility halo {
+  box-shadow:
+    0 0 0 1px color-mix(in oklab, var(--color-primary) 40%, transparent),
+    0 12px 40px -14px color-mix(in oklab, var(--color-primary) 55%, transparent);
+}
+
+@keyframes confetti-fall {
+  0% {
+    transform: translate3d(0, -12vh, 0) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(var(--drift, 0px), 108vh, 0) rotate(720deg);
+    opacity: 0.9;
+  }
+}
+
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scale(0.85);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.15);
+  }
+}
+
+/* Personal themes and the holographic victory palette. */
+:root {
+ --ticket-ink: oklch(0.37 0.17 302);
+ --ticket-gold: oklch(0.64 0.15 84);
+ --ticket-wash: oklch(0.98 0.012 300 / 28%);
+ --cursor-text: oklch(0.72 0.19 305);
+  --type-soft-edge: var(--background);
+ --accent-rosa: oklch(0.78 0.16 345);
+ --accent-menta: oklch(0.80 0.13 165);
+ --accent-ciano: oklch(0.81 0.12 210);
+ --accent-lavanda: oklch(0.74 0.15 300);
+ --accent-dourado: oklch(0.84 0.14 86);
+}
+.dark[data-theme="pink"] { --background: oklch(0.17 0.025 340); --card: oklch(0.24 0.04 340); --primary: var(--accent-rosa); --sidebar: oklch(0.20 0.03 340); --secondary: oklch(0.30 0.04 340); --accent: oklch(0.34 0.06 340); }
+.dark[data-theme="menta"] { --background: oklch(0.18 0.027 170); --card: oklch(0.25 0.035 170); --primary: var(--accent-menta); --sidebar: oklch(0.21 0.03 170); --secondary: oklch(0.31 0.035 170); --accent: oklch(0.34 0.05 170); }
+.dark[data-theme="azul"] { --background: oklch(0.18 0.036 250); --card: oklch(0.25 0.04 250); --primary: var(--accent-ciano); --sidebar: oklch(0.21 0.035 250); --secondary: oklch(0.31 0.04 250); --accent: oklch(0.34 0.05 250); }
+.dark[data-accent="lavanda"] { --primary: var(--accent-lavanda); }
+.dark[data-accent="rosa"] { --primary: var(--accent-rosa); }
+.dark[data-accent="menta"] { --primary: var(--accent-menta); }
+.dark[data-accent="ciano"] { --primary: var(--accent-ciano); }
+.dark[data-accent="dourado"] { --primary: var(--accent-dourado); }
+.dark[data-theme] { --ring: var(--primary); --sidebar-primary: var(--primary); --sidebar-ring: var(--primary); }
+[data-background="damasco"] .sky-field { background-image: linear-gradient(color-mix(in oklab,var(--background) 78%, transparent),color-mix(in oklab,var(--background) 78%, transparent)),url('./assets/bg-damask.png'); background-size: cover; }
+[data-background="liso"] .sky-field { background-image: none; }
+.theme-swatch { background: var(--primary); }
+.victory-gallery-ticket { color: var(--ticket-ink); --type-soft-edge: var(--ticket-wash); clip-path: polygon(0 2%, 5% 0, 10% 2%, 15% 0, 20% 2%, 25% 0, 30% 2%, 35% 0, 40% 2%, 45% 0, 50% 2%, 55% 0, 60% 2%, 65% 0, 70% 2%, 75% 0, 80% 2%, 85% 0, 90% 2%, 95% 0, 100% 2%, 100% 98%, 95% 100%, 90% 98%, 85% 100%, 80% 98%, 75% 100%, 70% 98%, 65% 100%, 60% 98%, 55% 100%, 50% 98%, 45% 100%, 40% 98%, 35% 100%, 30% 98%, 25% 100%, 20% 98%, 15% 100%, 10% 98%, 5% 100%, 0 98%); }
+.theme-swatch[data-theme="noite"] { background: var(--accent-lavanda); }
+.theme-swatch[data-theme="pink"] { background: var(--accent-rosa); }
+.theme-swatch[data-theme="menta"] { background: var(--accent-menta); }
+.theme-swatch[data-theme="azul"] { background: var(--accent-ciano); }
+.accent-swatch[data-color="tema"] { background: var(--primary); }
+.accent-swatch[data-color="lavanda"] { background: var(--accent-lavanda); }
+.accent-swatch[data-color="rosa"] { background: var(--accent-rosa); }
+.accent-swatch[data-color="menta"] { background: var(--accent-menta); }
+.accent-swatch[data-color="ciano"] { background: var(--accent-ciano); }
+.accent-swatch[data-color="dourado"] { background: var(--accent-dourado); }
+@media (pointer: fine) {
+ html, body, body * { cursor: url('./assets/cursor-wand.png') 12 3, auto; }
+ button, a, select, summary, [role="button"], input[type="checkbox"], button *, a *, [role="button"] *, label:has(input[type="checkbox"]) { cursor: url('./assets/cursor-paw.png') 10 6, pointer !important; }
+ input:not([type="checkbox"]):not([type="file"]), textarea, [contenteditable="true"] { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='32' viewBox='0 0 24 32'%3E%3Cpath d='M7 3h10M12 3v26M7 29h10' stroke='%23b77bfa' stroke-width='2' fill='none'/%3E%3C/svg%3E") 12 16, text !important; }
+}
+input,textarea,[contenteditable="true"] { caret-color: var(--cursor-text); }
+/* Uploaded faces have a single heavy outline; avoid synthesized bold and
+   soften that outline without changing the user's chosen typefaces. */
+body { font-synthesis: none; font-weight: 400; }
+body :where(p,span,a,label,button,input,textarea,select,legend,li,h1,h2,h3,h4,h5,h6,strong,b,.font-display) {
+ font-weight: 400;
+ -webkit-text-stroke: 0.35px var(--type-soft-edge);
+}
+.panel,section,[data-slot="dialog-content"],[data-slot="popover-content"] { --type-soft-edge: var(--card); }
+button[data-slot="button"] { --type-soft-edge: var(--background); }
+::selection { background: color-mix(in oklab,var(--pessoal) 30%,transparent); color: var(--foreground); }
+@media (prefers-reduced-motion: reduce) { *,*::before,*::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
+
+/* Edit mode: user-chosen card corners and background image */
+.panel { border-radius: var(--card-radius, 1.75rem) !important; }
+[data-custom-bg] .sky-field { background-image: linear-gradient(color-mix(in oklab,var(--background) 55%, transparent),color-mix(in oklab,var(--background) 55%, transparent)), var(--custom-bg-image); background-size: cover; background-position: center; background-attachment: fixed; }

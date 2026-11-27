@@ -1,0 +1,16 @@
+# Melhorias aprovadas — Life Hub
+- [x] Criar telas por área com metas, hábitos e gráficos; testar e conferir com conta conectada
+- [x] Deixar as letras mais leves e fáceis de ler, especialmente no painel
+- [x] Criar aba Vitórias com metas concluídas, ingressos, datas e áreas
+- [x] Configurações empilhadas: jornada, áreas, aparência, perfil e lembretes
+- [x] Temas, cores e fundo personalizados salvos por conta
+- [x] Cursores varinha, patinha e texto roxo
+- [x] Confetes pixelados e sons retrô com liga/desliga
+- [x] Google Agenda para metas/hábitos: dia inteiro ou horário escolhido, hábitos diários; nunca Reset
+- [x] Ingresso holográfico de vitória 9:16 e download PNG
+- [x] Girls Hub como nome padrão e frase do dia em Valve (fontes depois trocadas por system-ui)
+- [x] Testes e verificação dos fluxos com sessão real
+- [x] Múltiplas contagens regressivas com metas vinculadas, página Contagens e mini-cards no painel
+- [x] Novo design interno: fundo preto estrelado e painel em 5 blocos (saudação, frase, contagens, foco de hoje, áreas)
+- [x] Borboleta pixel art como ícone das abas da barra lateral
+- [x] Modo editável: fontes, cores, fundo, abas (nome/ícone/ordem/esconder), textos do painel, arredondamento
