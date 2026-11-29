@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery, useSuspenseQuery } from "@tanstack/react-query";
-import { useRef, useState } from "react";
-import { BellRing, CalendarRange, Check, Download, Dumbbell, Plus, Save, Upload } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { BellRing, CalendarRange, Check, Cloud, Download, Dumbbell, Plus, RefreshCw, Save, Upload } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -15,6 +15,7 @@ import { Switch } from "@/components/ui/switch";
 import { exportBackup, importBackup, newId, readData, writeData } from "@/lib/store";
 import { formatDateBR } from "@/lib/dates";
 import { saveWorkoutSettings, workoutSettingsQueryOptions, type WorkoutSettings } from "@/lib/workouts";
+import { connectDrive, disconnectDrive, GOOGLE_CLIENT_ID, loadGoogle, syncNow, useSyncState } from "@/lib/drive-sync";
 import { canVibrate, restFinishedAlert, unlockAudio } from "@/lib/workout-alerts";
 
 export const Route = createFileRoute("/_app/configuracoes")({
@@ -76,6 +77,7 @@ function SettingsPage() {
       <AppearanceSettings />
       <ProfileSettings />
       <WorkoutSettingsSection />
+      <SyncSettings />
       <BackupSettings />
       <section className="mt-5 rounded-lg border border-border bg-card/70 p-5 sm:p-6"><h2 className="font-display text-xl">Lembretes</h2><p className="mt-3 text-sm text-muted-foreground">Google Agenda · dia inteiro ou horário escolhido · hábitos com repetição diária</p><Button asChild variant="outline" className="mt-4"><Link to="/lembretes">Ver lembretes</Link></Button></section>
     </div>
@@ -203,6 +205,47 @@ function WorkoutSettingsSection() {
         ))}
       </div>
       <Button type="button" variant="outline" className="mt-5" onClick={() => { unlockAudio(); restFinishedAlert(data); }}><BellRing className="size-4" /> Testar aviso</Button>
+    </section>
+  );
+}
+
+function SyncSettings() {
+  const sync = useSyncState();
+  const [busy, setBusy] = useState(false);
+  // Carrega o login do Google antes do clique, para a janela não ser bloqueada.
+  useEffect(() => { if (GOOGLE_CLIENT_ID) void loadGoogle().catch(() => {}); }, []);
+  async function connect() {
+    setBusy(true);
+    try { await connectDrive(); toast.success("Sincronização ligada."); }
+    catch (e) { toast.error(e instanceof Error ? e.message : "Não foi possível conectar."); }
+    finally { setBusy(false); }
+  }
+  const on = sync.status !== "off" && sync.status !== "unconfigured";
+  const when = sync.last_synced_at ? new Date(sync.last_synced_at).toLocaleString("pt-BR", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" }) : null;
+  const statusText =
+    sync.status === "syncing" ? "Sincronizando…"
+    : sync.status === "needs-login" ? "O login do Google expirou. Toque em Reconectar para voltar a sincronizar."
+    : sync.status === "error" ? `Não foi possível sincronizar: ${sync.error ?? ""}`
+    : when ? `Sincronizado em ${when}.` : "Ligada.";
+  return (
+    <section id="sincronizacao" className="mt-5 scroll-mt-20 rounded-lg border border-border bg-card/70 p-5 sm:p-6">
+      <h2 className="font-display flex items-center gap-2 text-xl font-medium"><Cloud className="size-5 text-primary" /> Sincronização</h2>
+      {sync.status === "unconfigured" ? (
+        <p className="mt-2 text-sm text-muted-foreground">A sincronização com o Google Drive ainda não foi configurada neste site (falta o ID do cliente do Google; veja o README do projeto).</p>
+      ) : (
+        <>
+          <p className="mt-2 text-sm text-muted-foreground">
+            Mantém celular e computador iguais usando o seu Google Drive. Os dados ficam numa pasta oculta do seu Drive que só o Life Hub acessa. Conecte em cada aparelho com a mesma conta Google.
+          </p>
+          {on && <p role="status" className={`mt-3 text-sm ${sync.status === "error" || sync.status === "needs-login" ? "text-destructive" : ""}`}>{statusText}</p>}
+          <div className="mt-4 flex flex-wrap gap-2">
+            {!on && <Button type="button" disabled={busy} onClick={() => void connect()}><Cloud className="size-4" /> Conectar ao Google Drive</Button>}
+            {sync.status === "needs-login" && <Button type="button" disabled={busy} onClick={() => void connect()}><Cloud className="size-4" /> Reconectar</Button>}
+            {on && sync.status !== "needs-login" && <Button type="button" variant="outline" disabled={sync.status === "syncing"} onClick={() => void syncNow()}><RefreshCw className="size-4" /> Sincronizar agora</Button>}
+            {on && <Button type="button" variant="ghost" onClick={() => { if (window.confirm("Desligar a sincronização neste aparelho? Os dados continuam aqui e no Drive.")) disconnectDrive(); }}>Desconectar</Button>}
+          </div>
+        </>
+      )}
     </section>
   );
 }

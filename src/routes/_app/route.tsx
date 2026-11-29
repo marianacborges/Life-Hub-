@@ -4,6 +4,7 @@ import { AppSidebar } from "@/components/app-sidebar";
 
 import { AppearanceProvider } from "@/components/appearance-provider";
 import { VictoryTicket } from "@/components/victory-ticket";
+import { SyncEngine, SyncStatusButton } from "@/components/sync-status";
 import { CustomizeProvider, EditModeToggle, EditToolbar, EditableText } from "@/components/edit-mode";
 
 // App shell. Client-only because everything is saved in this browser (localStorage).
@@ -19,6 +20,7 @@ function AppLayout() {
       <VictoryTicket />
       <CustomizeProvider />
       <EditToolbar />
+      <SyncEngine />
       <AppSidebar />
       <div className="flex min-w-0 flex-1 flex-col">
         <header className="sticky top-0 z-20 flex h-14 items-center gap-3 border-b border-border/60 bg-background/70 px-4 backdrop-blur-md">
@@ -26,7 +28,10 @@ function AppLayout() {
           <span className="font-display text-sm font-medium tracking-wide text-muted-foreground">
             <EditableText id="header.tagline" fallback="GIRLS DO IT BETTER" />
           </span>
-          <EditModeToggle />
+          <div className="ml-auto flex items-center gap-2">
+            <SyncStatusButton />
+            <EditModeToggle />
+          </div>
         </header>
         <main className="flex-1 px-4 pb-20 sm:px-8 lg:px-12">
           <Outlet />

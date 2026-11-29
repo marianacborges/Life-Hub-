@@ -85,9 +85,35 @@ function readLocal(): StoredData {
   }
 }
 
+const REV_KEY = "life-hub:rev";
+export const DATA_CHANGED_EVENT = "life-hub:data-changed";
+
+/** Contador de alterações deste aparelho; a sincronização compara com o último enviado. */
+export function localRevision(): { rev: number; modified_at: number } {
+  if (typeof window === "undefined") return { rev: 0, modified_at: 0 };
+  try {
+    const raw = JSON.parse(window.localStorage.getItem(REV_KEY) ?? "null") as { rev?: number; modified_at?: number } | null;
+    return { rev: raw?.rev ?? 0, modified_at: raw?.modified_at ?? 0 };
+  } catch {
+    return { rev: 0, modified_at: 0 };
+  }
+}
+
+function markChanged() {
+  const { rev } = localRevision();
+  window.localStorage.setItem(REV_KEY, JSON.stringify({ rev: rev + 1, modified_at: Date.now() }));
+  window.dispatchEvent(new Event(DATA_CHANGED_EVENT));
+}
+
 export function writeData(update: (d: StoredData) => void): void {
   const data = readData();
   update(data);
+  window.localStorage.setItem(KEY, JSON.stringify(data));
+  markChanged();
+}
+
+/** Troca todos os dados (usado pela sincronização) sem contar como alteração feita aqui. */
+export function replaceData(data: StoredData): void {
   window.localStorage.setItem(KEY, JSON.stringify(data));
 }
 
@@ -115,4 +141,5 @@ export function importBackup(text: string): void {
   const raw = (parsed && typeof parsed === "object" && "data" in parsed ? (parsed as { data: unknown }).data : parsed) as Partial<StoredData> | null;
   if (!raw || typeof raw !== "object" || !Array.isArray(raw.goals)) throw new Error("Arquivo inválido: não é um backup do Life Hub.");
   window.localStorage.setItem(KEY, JSON.stringify({ ...empty(), ...raw }));
+  markChanged();
 }
