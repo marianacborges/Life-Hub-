@@ -19,10 +19,14 @@ import { Route as AppLembretesRouteImport } from './routes/_app/lembretes'
 import { Route as AppMetasRouteImport } from './routes/_app/metas'
 import { Route as AppPainelRouteImport } from './routes/_app/painel'
 import { Route as AppResetRouteImport } from './routes/_app/reset'
+import { Route as AppTreinosRouteImport } from './routes/_app/treinos'
 import { Route as AppVitoriasRouteImport } from './routes/_app/vitorias'
 import { Route as AppAreasAreaIdRouteImport } from './routes/_app/areas.$areaId'
 import { Route as AppContagensCountdownIdRouteImport } from './routes/_app/contagens_.$countdownId'
 import { Route as AppMetasGoalIdRouteImport } from './routes/_app/metas_.$goalId'
+import { Route as AppTreinosWorkoutIdRouteImport } from './routes/_app/treinos_.$workoutId'
+import { Route as AppTreinosExecutarRouteImport } from './routes/_app/treinos_.executar'
+import { Route as AppTreinosHistoricoRouteImport } from './routes/_app/treinos_.historico'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -73,6 +77,11 @@ const AppResetRoute = AppResetRouteImport.update({
   path: '/reset',
   getParentRoute: () => AppRouteRoute,
 } as any)
+const AppTreinosRoute = AppTreinosRouteImport.update({
+  id: '/treinos',
+  path: '/treinos',
+  getParentRoute: () => AppRouteRoute,
+} as any)
 const AppVitoriasRoute = AppVitoriasRouteImport.update({
   id: '/vitorias',
   path: '/vitorias',
@@ -93,6 +102,21 @@ const AppMetasGoalIdRoute = AppMetasGoalIdRouteImport.update({
   path: '/metas/$goalId',
   getParentRoute: () => AppRouteRoute,
 } as any)
+const AppTreinosWorkoutIdRoute = AppTreinosWorkoutIdRouteImport.update({
+  id: '/treinos_/$workoutId',
+  path: '/treinos/$workoutId',
+  getParentRoute: () => AppRouteRoute,
+} as any)
+const AppTreinosExecutarRoute = AppTreinosExecutarRouteImport.update({
+  id: '/treinos_/executar',
+  path: '/treinos/executar',
+  getParentRoute: () => AppRouteRoute,
+} as any)
+const AppTreinosHistoricoRoute = AppTreinosHistoricoRouteImport.update({
+  id: '/treinos_/historico',
+  path: '/treinos/historico',
+  getParentRoute: () => AppRouteRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -104,10 +128,14 @@ export interface FileRoutesByFullPath {
   '/metas': typeof AppMetasRoute
   '/painel': typeof AppPainelRoute
   '/reset': typeof AppResetRoute
+  '/treinos': typeof AppTreinosRoute
   '/vitorias': typeof AppVitoriasRoute
   '/areas/$areaId': typeof AppAreasAreaIdRoute
   '/contagens/$countdownId': typeof AppContagensCountdownIdRoute
   '/metas/$goalId': typeof AppMetasGoalIdRoute
+  '/treinos/$workoutId': typeof AppTreinosWorkoutIdRoute
+  '/treinos/executar': typeof AppTreinosExecutarRoute
+  '/treinos/historico': typeof AppTreinosHistoricoRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -119,10 +147,14 @@ export interface FileRoutesByTo {
   '/metas': typeof AppMetasRoute
   '/painel': typeof AppPainelRoute
   '/reset': typeof AppResetRoute
+  '/treinos': typeof AppTreinosRoute
   '/vitorias': typeof AppVitoriasRoute
   '/areas/$areaId': typeof AppAreasAreaIdRoute
   '/contagens/$countdownId': typeof AppContagensCountdownIdRoute
   '/metas/$goalId': typeof AppMetasGoalIdRoute
+  '/treinos/$workoutId': typeof AppTreinosWorkoutIdRoute
+  '/treinos/executar': typeof AppTreinosExecutarRoute
+  '/treinos/historico': typeof AppTreinosHistoricoRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -136,10 +168,14 @@ export interface FileRoutesById {
   '/_app/metas': typeof AppMetasRoute
   '/_app/painel': typeof AppPainelRoute
   '/_app/reset': typeof AppResetRoute
+  '/_app/treinos': typeof AppTreinosRoute
   '/_app/vitorias': typeof AppVitoriasRoute
   '/_app/areas/$areaId': typeof AppAreasAreaIdRoute
   '/_app/contagens_/$countdownId': typeof AppContagensCountdownIdRoute
   '/_app/metas_/$goalId': typeof AppMetasGoalIdRoute
+  '/_app/treinos_/$workoutId': typeof AppTreinosWorkoutIdRoute
+  '/_app/treinos_/executar': typeof AppTreinosExecutarRoute
+  '/_app/treinos_/historico': typeof AppTreinosHistoricoRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -153,10 +189,14 @@ export interface FileRouteTypes {
     | '/metas'
     | '/painel'
     | '/reset'
+    | '/treinos'
     | '/vitorias'
     | '/areas/$areaId'
     | '/contagens/$countdownId'
     | '/metas/$goalId'
+    | '/treinos/$workoutId'
+    | '/treinos/executar'
+    | '/treinos/historico'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -168,10 +208,14 @@ export interface FileRouteTypes {
     | '/metas'
     | '/painel'
     | '/reset'
+    | '/treinos'
     | '/vitorias'
     | '/areas/$areaId'
     | '/contagens/$countdownId'
     | '/metas/$goalId'
+    | '/treinos/$workoutId'
+    | '/treinos/executar'
+    | '/treinos/historico'
   id:
     | '__root__'
     | '/'
@@ -184,10 +228,14 @@ export interface FileRouteTypes {
     | '/_app/metas'
     | '/_app/painel'
     | '/_app/reset'
+    | '/_app/treinos'
     | '/_app/vitorias'
     | '/_app/areas/$areaId'
     | '/_app/contagens_/$countdownId'
     | '/_app/metas_/$goalId'
+    | '/_app/treinos_/$workoutId'
+    | '/_app/treinos_/executar'
+    | '/_app/treinos_/historico'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -267,6 +315,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppResetRouteImport
       parentRoute: typeof AppRouteRoute
     }
+    '/_app/treinos': {
+      id: '/_app/treinos'
+      path: '/treinos'
+      fullPath: '/treinos'
+      preLoaderRoute: typeof AppTreinosRouteImport
+      parentRoute: typeof AppRouteRoute
+    }
     '/_app/vitorias': {
       id: '/_app/vitorias'
       path: '/vitorias'
@@ -295,6 +350,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppMetasGoalIdRouteImport
       parentRoute: typeof AppRouteRoute
     }
+    '/_app/treinos_/$workoutId': {
+      id: '/_app/treinos_/$workoutId'
+      path: '/treinos/$workoutId'
+      fullPath: '/treinos/$workoutId'
+      preLoaderRoute: typeof AppTreinosWorkoutIdRouteImport
+      parentRoute: typeof AppRouteRoute
+    }
+    '/_app/treinos_/executar': {
+      id: '/_app/treinos_/executar'
+      path: '/treinos/executar'
+      fullPath: '/treinos/executar'
+      preLoaderRoute: typeof AppTreinosExecutarRouteImport
+      parentRoute: typeof AppRouteRoute
+    }
+    '/_app/treinos_/historico': {
+      id: '/_app/treinos_/historico'
+      path: '/treinos/historico'
+      fullPath: '/treinos/historico'
+      preLoaderRoute: typeof AppTreinosHistoricoRouteImport
+      parentRoute: typeof AppRouteRoute
+    }
   }
 }
 
@@ -307,10 +383,14 @@ interface AppRouteRouteChildren {
   AppMetasRoute: typeof AppMetasRoute
   AppPainelRoute: typeof AppPainelRoute
   AppResetRoute: typeof AppResetRoute
+  AppTreinosRoute: typeof AppTreinosRoute
   AppVitoriasRoute: typeof AppVitoriasRoute
   AppAreasAreaIdRoute: typeof AppAreasAreaIdRoute
   AppContagensCountdownIdRoute: typeof AppContagensCountdownIdRoute
   AppMetasGoalIdRoute: typeof AppMetasGoalIdRoute
+  AppTreinosWorkoutIdRoute: typeof AppTreinosWorkoutIdRoute
+  AppTreinosExecutarRoute: typeof AppTreinosExecutarRoute
+  AppTreinosHistoricoRoute: typeof AppTreinosHistoricoRoute
 }
 
 const AppRouteRouteChildren: AppRouteRouteChildren = {
@@ -322,10 +402,14 @@ const AppRouteRouteChildren: AppRouteRouteChildren = {
   AppMetasRoute: AppMetasRoute,
   AppPainelRoute: AppPainelRoute,
   AppResetRoute: AppResetRoute,
+  AppTreinosRoute: AppTreinosRoute,
   AppVitoriasRoute: AppVitoriasRoute,
   AppAreasAreaIdRoute: AppAreasAreaIdRoute,
   AppContagensCountdownIdRoute: AppContagensCountdownIdRoute,
   AppMetasGoalIdRoute: AppMetasGoalIdRoute,
+  AppTreinosWorkoutIdRoute: AppTreinosWorkoutIdRoute,
+  AppTreinosExecutarRoute: AppTreinosExecutarRoute,
+  AppTreinosHistoricoRoute: AppTreinosHistoricoRoute,
 }
 
 const AppRouteRouteWithChildren = AppRouteRoute._addFileChildren(

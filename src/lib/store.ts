@@ -58,6 +58,11 @@ export interface StoredData {
   logs: { habit_id: string; day: string }[];
   journal: { id: string; body: string; mood: string; created_at: string }[];
   reminders: ReminderSettings | null;
+  /** Aba Treinos. Ausente em dados antigos: os treinos de exemplo aparecem até a primeira edição. */
+  workouts?: import("./workouts").StoredWorkout[];
+  workout_settings?: Partial<import("./workouts").WorkoutSettings>;
+  workout_session?: import("./workouts").WorkoutSession | null;
+  workout_history?: import("./workouts").WorkoutLog[];
 }
 
 const KEY = "constelacao:v1";

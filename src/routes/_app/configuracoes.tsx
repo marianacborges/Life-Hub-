@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery, useSuspenseQuery } from "@tanstack/react-query";
 import { useRef, useState } from "react";
-import { CalendarRange, Check, Download, Plus, Save, Upload } from "lucide-react";
+import { BellRing, CalendarRange, Check, Download, Dumbbell, Plus, Save, Upload } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -14,6 +14,8 @@ import { queryClient } from "@/lib/query-client";
 import { Switch } from "@/components/ui/switch";
 import { exportBackup, importBackup, newId, readData, writeData } from "@/lib/store";
 import { formatDateBR } from "@/lib/dates";
+import { saveWorkoutSettings, workoutSettingsQueryOptions, type WorkoutSettings } from "@/lib/workouts";
+import { canVibrate, restFinishedAlert, unlockAudio } from "@/lib/workout-alerts";
 
 export const Route = createFileRoute("/_app/configuracoes")({
   head: () => ({ meta: [
@@ -73,6 +75,7 @@ function SettingsPage() {
       </section>
       <AppearanceSettings />
       <ProfileSettings />
+      <WorkoutSettingsSection />
       <BackupSettings />
       <section className="mt-5 rounded-lg border border-border bg-card/70 p-5 sm:p-6"><h2 className="font-display text-xl">Lembretes</h2><p className="mt-3 text-sm text-muted-foreground">Google Agenda · dia inteiro ou horário escolhido · hábitos com repetição diária</p><Button asChild variant="outline" className="mt-4"><Link to="/lembretes">Ver lembretes</Link></Button></section>
     </div>
@@ -157,6 +160,49 @@ function BackupSettings() {
         <Button type="button" variant="outline" onClick={() => ref.current?.click()}><Upload className="size-4" />Restaurar backup</Button>
         <input ref={ref} type="file" accept="application/json,.json" className="hidden" onChange={(e) => { void restore(e.target.files?.[0]); e.target.value = ""; }} />
       </div>
+    </section>
+  );
+}
+
+function WorkoutSettingsSection() {
+  const { data } = useQuery(workoutSettingsQueryOptions());
+  const [sets, setSets] = useState<string | null>(null);
+  const [between, setBetween] = useState<string | null>(null);
+  if (!data) return null;
+  const save = (patch: Partial<WorkoutSettings>) =>
+    saveWorkoutSettings(patch).catch((err: unknown) => toast.error(err instanceof Error ? err.message : "Não foi possível salvar."));
+  const toggles: { key: "auto_start_timer" | "auto_advance" | "sound" | "vibration"; label: string; hint: string }[] = [
+    { key: "auto_start_timer", label: "Iniciar o cronômetro sozinho", hint: "Começa o descanso assim que você conclui uma série." },
+    { key: "auto_advance", label: "Avançar para o próximo exercício sozinho", hint: "Desligado, você avança manualmente ao terminar as séries." },
+    { key: "sound", label: "Aviso sonoro no fim do descanso", hint: "" },
+    { key: "vibration", label: "Vibrar no fim do descanso", hint: canVibrate() ? "" : "Este aparelho ou navegador não permite vibração." },
+  ];
+  return (
+    <section id="treinos" className="mt-5 scroll-mt-20 rounded-lg border border-border bg-card/70 p-5 sm:p-6">
+      <h2 className="font-display flex items-center gap-2 text-xl font-medium"><Dumbbell className="size-5 text-primary" /> Treinos</h2>
+      <form
+        className="mt-5 grid gap-4 sm:grid-cols-2"
+        onSubmit={(e) => {
+          e.preventDefault();
+          void save({ rest_between_sets: Number(sets ?? data.rest_between_sets), rest_between_exercises: Number(between ?? data.rest_between_exercises) }).then(() => {
+            setSets(null); setBetween(null); toast.success("Descanso padrão salvo.");
+          });
+        }}
+      >
+        <div className="space-y-2"><Label htmlFor="rest-sets">Descanso padrão entre séries (segundos)</Label><Input id="rest-sets" type="number" inputMode="numeric" min={0} max={3600} required value={sets ?? data.rest_between_sets} onChange={(e) => setSets(e.target.value)} /></div>
+        <div className="space-y-2"><Label htmlFor="rest-exercises">Descanso padrão entre exercícios (segundos)</Label><Input id="rest-exercises" type="number" inputMode="numeric" min={0} max={3600} required value={between ?? data.rest_between_exercises} onChange={(e) => setBetween(e.target.value)} /></div>
+        <p className="text-xs text-muted-foreground sm:col-span-2">Cada exercício pode ter o próprio descanso entre séries; o padrão vale para os que não têm.</p>
+        <div className="sm:col-span-2"><Button type="submit" disabled={sets === null && between === null}><Save className="size-4" /> Salvar descanso</Button></div>
+      </form>
+      <div className="mt-6 space-y-4">
+        {toggles.map((t) => (
+          <div key={t.key} className="flex items-center justify-between gap-3">
+            <div><Label htmlFor={`w-${t.key}`}>{t.label}</Label>{t.hint && <p className="mt-0.5 text-xs text-muted-foreground">{t.hint}</p>}</div>
+            <Switch id={`w-${t.key}`} checked={data[t.key]} onCheckedChange={(v) => void save({ [t.key]: v })} />
+          </div>
+        ))}
+      </div>
+      <Button type="button" variant="outline" className="mt-5" onClick={() => { unlockAudio(); restFinishedAlert(data); }}><BellRing className="size-4" /> Testar aviso</Button>
     </section>
   );
 }
