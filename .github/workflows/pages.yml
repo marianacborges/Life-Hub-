@@ -32,6 +32,12 @@ jobs:
       - run: bun run build
       # Links diretos (ex.: /painel) caem no 404.html, que carrega o mesmo app.
       - run: cp .output/public/index.html .output/public/404.html
+      # Lista de arquivos para o app abrir sem internet; o número da versão no sw.js faz o app instalado se atualizar.
+      - name: Preparar uso offline
+        working-directory: .output/public
+        run: |
+          node -e "const fs=require('fs');fs.writeFileSync('precache.json',JSON.stringify(fs.readdirSync('assets').map(f=>'assets/'+f)))"
+          echo "// versão: ${{ github.sha }}" >> sw.js
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

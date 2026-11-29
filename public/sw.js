@@ -1,0 +1,61 @@
+// Service worker do Life Hub: permite instalar como app e abrir sem internet.
+// Páginas: busca na rede primeiro (sempre a versão mais nova) e usa a cópia guardada se estiver offline.
+// Arquivos de /assets/ têm nome com hash, então podem vir direto da cópia guardada.
+const CACHE = "life-hub-v1";
+
+// precache.json (gerado na publicação) lista todos os arquivos do app, para todas as telas abrirem offline.
+async function precache() {
+  const c = await caches.open(CACHE);
+  await c.addAll(["./", "./manifest.webmanifest", "./favicon.png"]);
+  try {
+    const list = await (await fetch("./precache.json", { cache: "no-store" })).json();
+    await c.addAll(list);
+  } catch {
+    /* sem a lista, as telas vão sendo guardadas conforme são abertas */
+  }
+}
+
+self.addEventListener("install", (event) => {
+  event.waitUntil(precache().then(() => self.skipWaiting()));
+});
+
+self.addEventListener("activate", (event) => {
+  event.waitUntil(
+    caches.keys().then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim()),
+  );
+});
+
+self.addEventListener("fetch", (event) => {
+  const req = event.request;
+  const url = new URL(req.url);
+  if (req.method !== "GET" || url.origin !== self.location.origin) return;
+
+  if (req.mode === "navigate") {
+    event.respondWith(
+      fetch(req)
+        .then((res) => {
+          const copy = res.clone();
+          caches.open(CACHE).then((c) => c.put("./", copy));
+          return res;
+        })
+        .catch(() => caches.match("./")),
+    );
+    return;
+  }
+
+  if (url.pathname.includes("/assets/")) {
+    event.respondWith(
+      caches.match(req).then(
+        (hit) =>
+          hit ||
+          fetch(req).then((res) => {
+            if (res.ok) {
+              const copy = res.clone();
+              caches.open(CACHE).then((c) => c.put(req, copy));
+            }
+            return res;
+          }),
+      ),
+    );
+  }
+});

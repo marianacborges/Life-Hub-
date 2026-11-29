@@ -8,7 +8,7 @@ import {
   Scripts,
   type ErrorComponentProps,
 } from "@tanstack/react-router";
-import { type ReactNode } from "react";
+import { useEffect, type ReactNode } from "react";
 import { Toaster } from "@/components/ui/sonner";
 
 import appCss from "../styles.css?url";
@@ -77,6 +77,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
+      { name: "theme-color", content: "#13101c" },
+      { name: "apple-mobile-web-app-capable", content: "yes" },
+      { name: "apple-mobile-web-app-title", content: "Life Hub" },
       { title: "Life Hub — metas e objetivos até o fim do ano" },
       {
         name: "description",
@@ -102,6 +105,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         href: appCss,
       },
       { rel: "icon", href: import.meta.env.BASE_URL + "favicon.png", type: "image/png" },
+      { rel: "manifest", href: import.meta.env.BASE_URL + "manifest.webmanifest" },
+      { rel: "apple-touch-icon", href: import.meta.env.BASE_URL + "icons/apple-touch-icon.png" },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Nunito:wght@400;600&family=Quicksand:wght@400;600&family=Lora:wght@400;600&family=Playfair+Display:wght@400;600&family=Pixelify+Sans:wght@400;600&family=VT323&family=Pacifico&family=Space+Grotesk:wght@400;600&display=swap" },
     ],
@@ -128,6 +133,12 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+
+  // Permite instalar como app (Chrome/Android) e abrir sem internet. Só no site publicado.
+  useEffect(() => {
+    if (!import.meta.env.PROD || !("serviceWorker" in navigator)) return;
+    navigator.serviceWorker.register(import.meta.env.BASE_URL + "sw.js", { scope: import.meta.env.BASE_URL }).catch(() => {});
+  }, []);
 
   return (
     <QueryClientProvider client={queryClient}>
