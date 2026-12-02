@@ -1,0 +1,268 @@
+import { Link } from "@tanstack/react-router";
+import { useQuery } from "@tanstack/react-query";
+import { habitsQueryOptions } from "@/lib/queries";
+import { removeHabitLog, toggleHabitLog } from "@/lib/mutations";
+import {
+  MONTHS,
+  WEEKDAYS_SHORT,
+  daysInMonth,
+  monthMatrix,
+  parseISO,
+  todayISO,
+  weekNumber,
+  type PlannerItem,
+} from "@/lib/planner";
+import { Paper, useAreaStyle } from "./parts";
+
+/* ------------------------------ Anual ------------------------------ */
+
+export function YearView({ date, byDate }: { date: string; byDate: Map<string, PlannerItem[]> }) {
+  const year = parseISO(date).getFullYear();
+  const today = todayISO();
+  const currentMonth = parseISO(date).getMonth();
+  return (
+    <Paper sticker="star" label={`Ano ${year}`}>
+      <h2 className="paper-title text-3xl">
+        {year}{" "}
+        <small className="paper-muted text-base font-normal">— toque num mês para abrir</small>
+      </h2>
+      <div className="mt-4 grid grid-cols-1 gap-4 min-[480px]:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+        {MONTHS.map((name, m) => (
+          <Link
+            key={name}
+            to="/planner"
+            search={{ v: "mes", d: `${year}-${String(m + 1).padStart(2, "0")}-01` }}
+            aria-label={`Abrir ${name}`}
+            className={`paper-cell block rounded-xl border p-3 transition-shadow hover:shadow-md ${m === currentMonth && year === parseISO(today).getFullYear() ? "bg-white outline-2 outline-[var(--paper-accent)]" : ""}`}
+          >
+            <h3 className="paper-title text-base">{name}</h3>
+            <div className="mt-1.5 grid grid-cols-7 gap-y-1 text-center text-[11px] tabular-nums">
+              {WEEKDAYS_SHORT.map((d, i) => (
+                <span key={i} className="paper-muted font-semibold">
+                  {d[0]}
+                </span>
+              ))}
+              {monthMatrix(year, m)
+                .flat()
+                .map((d, i) =>
+                  d ? (
+                    <span
+                      key={d}
+                      className={`relative mx-auto grid size-6 place-items-center rounded-full ${d === today ? "paper-today font-bold" : ""}`}
+                    >
+                      {parseISO(d).getDate()}
+                      {byDate.has(d) && (
+                        <i
+                          aria-hidden
+                          className="area-dot absolute -bottom-0.5 left-1/2 size-1 -translate-x-1/2 rounded-full"
+                        />
+                      )}
+                    </span>
+                  ) : (
+                    <span key={`x${i}`} />
+                  ),
+                )}
+            </div>
+          </Link>
+        ))}
+      </div>
+      <p className="paper-muted mt-4 text-xs">
+        <i className="area-dot mr-1 inline-block size-2 rounded-full" /> dia com compromissos ·{" "}
+        <span className="paper-today mr-1 inline-block size-3 rounded-full align-middle" /> hoje
+      </p>
+    </Paper>
+  );
+}
+
+/* ------------------------------ Mensal ------------------------------ */
+
+export function MonthView({ date, byDate }: { date: string; byDate: Map<string, PlannerItem[]> }) {
+  const d = parseISO(date);
+  const year = d.getFullYear();
+  const month = d.getMonth();
+  const weeks = monthMatrix(year, month);
+  const today = todayISO();
+  const areaStyle = useAreaStyle();
+
+  return (
+    <div className="flex min-w-0 flex-col gap-4">
+      <Paper sticker="heart" label={`${MONTHS[month]} ${year}`}>
+        <h2 className="paper-title text-3xl">
+          {MONTHS[month]} <small className="paper-muted text-base font-normal">{year}</small>
+        </h2>
+        <div className="mt-4 flex gap-1.5">
+          {/* números das semanas: abrem a visão semanal */}
+          <div className="hidden flex-col pt-7 sm:flex">
+            {weeks.map((w) => {
+              const first = w.find(Boolean)!;
+              return (
+                <Link
+                  key={first}
+                  to="/planner"
+                  search={{ v: "semana", d: first }}
+                  aria-label={`Abrir semana ${weekNumber(first)}`}
+                  className="grid h-[5.5rem] w-6 place-items-center text-[11px] font-bold text-[var(--paper-accent)] hover:underline [writing-mode:vertical-rl] rotate-180"
+                >
+                  S{weekNumber(first)}
+                </Link>
+              );
+            })}
+          </div>
+          <div className="min-w-0 flex-1">
+            <div className="grid grid-cols-7 pb-1.5 text-center text-[10px] font-bold tracking-wider uppercase sm:text-left sm:text-xs">
+              {WEEKDAYS_SHORT.map((w) => (
+                <span key={w} className="paper-muted sm:pl-1">
+                  {w}
+                </span>
+              ))}
+            </div>
+            <div className="grid grid-cols-7 border-t border-l border-[var(--paper-rule)]">
+              {weeks.flat().map((day, i) => {
+                if (!day)
+                  return (
+                    <div
+                      key={`x${i}`}
+                      className="h-14 border-r border-b border-[var(--paper-rule)] sm:h-[5.5rem]"
+                    />
+                  );
+                const items = byDate.get(day) ?? [];
+                return (
+                  <Link
+                    key={day}
+                    to="/planner"
+                    search={{ v: "dia", d: day }}
+                    aria-label={`${parseISO(day).getDate()} de ${MONTHS[month]}${items.length ? `, ${items.length} ${items.length === 1 ? "item" : "itens"}` : ""}`}
+                    className={`paper-cell block h-14 min-w-0 overflow-hidden border-r border-b p-1 hover:bg-white sm:h-[5.5rem] ${day === today ? "!bg-[#f3ecff]" : ""}`}
+                  >
+                    <span
+                      className={`inline-grid size-5 place-items-center rounded-full text-xs font-bold ${day === today ? "paper-today" : ""}`}
+                    >
+                      {parseISO(day).getDate()}
+                    </span>
+                    {/* celular: bolinhas; telas maiores: até 3 itens */}
+                    <span className="mt-0.5 flex justify-center gap-0.5 sm:hidden">
+                      {items.slice(0, 3).map((it) => (
+                        <i
+                          key={it.id}
+                          className="area-dot size-1.5 rounded-full"
+                          style={areaStyle(it.area)}
+                        />
+                      ))}
+                    </span>
+                    <span className="hidden sm:block">
+                      {items.slice(0, 3).map((it) => (
+                        <span
+                          key={it.id}
+                          className={`area-chip mt-0.5 block truncate rounded px-1 text-[10.5px] leading-tight ${it.done ? "line-through opacity-60" : ""}`}
+                          style={areaStyle(it.area)}
+                        >
+                          {it.time && <b className="font-bold">{it.time} </b>}
+                          {it.title}
+                        </span>
+                      ))}
+                      {items.length > 3 && (
+                        <span className="block text-[10px] font-bold text-[var(--paper-accent)]">
+                          +{items.length - 3}
+                        </span>
+                      )}
+                    </span>
+                  </Link>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+        <p className="paper-muted mt-2 text-xs italic">
+          Toque num dia para abrir a página do dia
+          <span className="hidden sm:inline">
+            {" "}
+            · toque em S{weekNumber(weeks[0]!.find(Boolean)!)}… para abrir a semana
+          </span>
+          .
+        </p>
+      </Paper>
+      <HabitTracker year={year} month={month} />
+    </div>
+  );
+}
+
+function HabitTracker({ year, month }: { year: number; month: number }) {
+  const { data: habits = [] } = useQuery(habitsQueryOptions());
+  const areaStyle = useAreaStyle();
+  const days = daysInMonth(year, month);
+  const today = todayISO();
+  return (
+    <Paper lined tape="mint" label="Rastreador de hábitos">
+      <h3 className="paper-title text-lg">Rastreador de hábitos</h3>
+      {habits.length === 0 ? (
+        <p className="paper-muted mt-2 text-sm">
+          Nenhum hábito ainda.{" "}
+          <Link to="/habitos" className="font-medium text-[var(--paper-accent)] underline">
+            Crie na aba Hábitos
+          </Link>
+          .
+        </p>
+      ) : (
+        <div className="mt-2 overflow-x-auto pb-1">
+          <table className="border-separate border-spacing-x-0.5 border-spacing-y-1">
+            <thead>
+              <tr>
+                <th className="sticky left-0 z-10 bg-[var(--paper)]" />
+                {days.map((d) => (
+                  <th
+                    key={d}
+                    scope="col"
+                    className={`w-5 min-w-5 text-center text-[10px] font-semibold ${d === today ? "paper-today rounded" : "paper-muted"}`}
+                  >
+                    {parseISO(d).getDate()}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {habits.map((h) => {
+                const done = new Set(h.logs);
+                return (
+                  <tr key={h.id}>
+                    <th
+                      scope="row"
+                      className="sticky left-0 z-10 max-w-28 truncate bg-[var(--paper)] pr-2 text-left text-xs font-normal sm:max-w-44 sm:text-sm"
+                    >
+                      <i
+                        className="area-dot mr-1.5 inline-block size-2 rounded-full"
+                        style={areaStyle(h.area)}
+                      />
+                      {h.name}
+                    </th>
+                    {days.map((d) => {
+                      const on = done.has(d);
+                      const future = d > today;
+                      return (
+                        <td key={d} className="text-center">
+                          <button
+                            type="button"
+                            disabled={future}
+                            aria-pressed={on}
+                            aria-label={`${h.name} em ${parseISO(d).getDate()}`}
+                            onClick={() =>
+                              void (on ? removeHabitLog(h.id, d) : toggleHabitLog(h.id, d))
+                            }
+                            style={areaStyle(h.area)}
+                            className={`size-4 rounded-full border-[1.5px] border-[var(--area,var(--paper-accent))] disabled:opacity-30 ${on ? "area-dot" : ""} ${d === today ? "outline-2 outline-offset-1 outline-[var(--paper-today)]/30" : ""}`}
+                          />
+                        </td>
+                      );
+                    })}
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+      )}
+      <p className="paper-muted mt-1 text-xs italic">
+        Toque numa bolinha para marcar o hábito naquele dia.
+      </p>
+    </Paper>
+  );
+}

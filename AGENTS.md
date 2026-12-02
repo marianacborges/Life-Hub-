@@ -14,3 +14,4 @@ Regras do Life Hub para quem (pessoa ou agente) for mexer no código.
 - Use one shared branding query shape for the sidebar and account settings so cached personalization stays consistent across screens.
 - Derive the victories gallery from existing goal progress and completion dates, reusing the app-shell ticket dialog rather than duplicating saved goal data.
 - Use one dynamic area detail route keyed by stable area IDs and read-only analytics from existing goals and habit logs; this keeps custom areas and renamed areas consistent without duplicating progress.
+- Keep the planner paper look in the `--paper-*`, `--washi-*` and `--font-paper` tokens in `src/styles.css`; planner items and day notes are id-keyed arrays (note id = date) so sync merges them per item and per day.

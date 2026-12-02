@@ -1,6 +1,6 @@
 # Life Hub
 
-App pessoal para organizar metas e objetivos até o fim do ano: metas com etapas, contagens regressivas, hábitos com sequência de dias, diário e vitórias.
+App pessoal para organizar metas e objetivos até o fim do ano: planner (visão anual, mensal, semanal e diária com compromissos e rastreador de hábitos), metas com etapas, contagens regressivas, hábitos com sequência de dias, diário e vitórias.
 
 Feito com React 19, TanStack Start e Tailwind 4. Não tem servidor nem banco de dados: **tudo fica salvo no navegador** e, se você quiser, sincronizado pelo seu Google Drive.
 

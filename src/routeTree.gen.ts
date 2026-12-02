@@ -16,6 +16,7 @@ import { Route as AppContagensRouteImport } from './routes/_app/contagens'
 import { Route as AppHabitosRouteImport } from './routes/_app/habitos'
 import { Route as AppMetasRouteImport } from './routes/_app/metas'
 import { Route as AppPainelRouteImport } from './routes/_app/painel'
+import { Route as AppPlannerRouteImport } from './routes/_app/planner'
 import { Route as AppTreinosRouteImport } from './routes/_app/treinos'
 import { Route as AppVitoriasRouteImport } from './routes/_app/vitorias'
 import { Route as AppAreasAreaIdRouteImport } from './routes/_app/areas.$areaId'
@@ -57,6 +58,11 @@ const AppMetasRoute = AppMetasRouteImport.update({
 const AppPainelRoute = AppPainelRouteImport.update({
   id: '/painel',
   path: '/painel',
+  getParentRoute: () => AppRouteRoute,
+} as any)
+const AppPlannerRoute = AppPlannerRouteImport.update({
+  id: '/planner',
+  path: '/planner',
   getParentRoute: () => AppRouteRoute,
 } as any)
 const AppTreinosRoute = AppTreinosRouteImport.update({
@@ -107,6 +113,7 @@ export interface FileRoutesByFullPath {
   '/habitos': typeof AppHabitosRoute
   '/metas': typeof AppMetasRoute
   '/painel': typeof AppPainelRoute
+  '/planner': typeof AppPlannerRoute
   '/treinos': typeof AppTreinosRoute
   '/vitorias': typeof AppVitoriasRoute
   '/areas/$areaId': typeof AppAreasAreaIdRoute
@@ -123,6 +130,7 @@ export interface FileRoutesByTo {
   '/habitos': typeof AppHabitosRoute
   '/metas': typeof AppMetasRoute
   '/painel': typeof AppPainelRoute
+  '/planner': typeof AppPlannerRoute
   '/treinos': typeof AppTreinosRoute
   '/vitorias': typeof AppVitoriasRoute
   '/areas/$areaId': typeof AppAreasAreaIdRoute
@@ -141,6 +149,7 @@ export interface FileRoutesById {
   '/_app/habitos': typeof AppHabitosRoute
   '/_app/metas': typeof AppMetasRoute
   '/_app/painel': typeof AppPainelRoute
+  '/_app/planner': typeof AppPlannerRoute
   '/_app/treinos': typeof AppTreinosRoute
   '/_app/vitorias': typeof AppVitoriasRoute
   '/_app/areas/$areaId': typeof AppAreasAreaIdRoute
@@ -159,6 +168,7 @@ export interface FileRouteTypes {
     | '/habitos'
     | '/metas'
     | '/painel'
+    | '/planner'
     | '/treinos'
     | '/vitorias'
     | '/areas/$areaId'
@@ -175,6 +185,7 @@ export interface FileRouteTypes {
     | '/habitos'
     | '/metas'
     | '/painel'
+    | '/planner'
     | '/treinos'
     | '/vitorias'
     | '/areas/$areaId'
@@ -192,6 +203,7 @@ export interface FileRouteTypes {
     | '/_app/habitos'
     | '/_app/metas'
     | '/_app/painel'
+    | '/_app/planner'
     | '/_app/treinos'
     | '/_app/vitorias'
     | '/_app/areas/$areaId'
@@ -256,6 +268,13 @@ declare module '@tanstack/react-router' {
       path: '/painel'
       fullPath: '/painel'
       preLoaderRoute: typeof AppPainelRouteImport
+      parentRoute: typeof AppRouteRoute
+    }
+    '/_app/planner': {
+      id: '/_app/planner'
+      path: '/planner'
+      fullPath: '/planner'
+      preLoaderRoute: typeof AppPlannerRouteImport
       parentRoute: typeof AppRouteRoute
     }
     '/_app/treinos': {
@@ -323,6 +342,7 @@ interface AppRouteRouteChildren {
   AppHabitosRoute: typeof AppHabitosRoute
   AppMetasRoute: typeof AppMetasRoute
   AppPainelRoute: typeof AppPainelRoute
+  AppPlannerRoute: typeof AppPlannerRoute
   AppTreinosRoute: typeof AppTreinosRoute
   AppVitoriasRoute: typeof AppVitoriasRoute
   AppAreasAreaIdRoute: typeof AppAreasAreaIdRoute
@@ -339,6 +359,7 @@ const AppRouteRouteChildren: AppRouteRouteChildren = {
   AppHabitosRoute: AppHabitosRoute,
   AppMetasRoute: AppMetasRoute,
   AppPainelRoute: AppPainelRoute,
+  AppPlannerRoute: AppPlannerRoute,
   AppTreinosRoute: AppTreinosRoute,
   AppVitoriasRoute: AppVitoriasRoute,
   AppAreasAreaIdRoute: AppAreasAreaIdRoute,

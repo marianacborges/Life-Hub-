@@ -26,9 +26,9 @@ import { formatDateBR, periodStats } from "@/lib/dates";
 import { brandingQueryOptions, profileQueryOptions, settingsQueryOptions, useAreas } from "@/lib/queries";
 import { defaultPeriod } from "@/lib/store";
 
-type NavUrl = "/painel" | "/habitos" | "/treinos" | "/metas" | "/contagens" | "/vitorias" | "/configuracoes";
+type NavUrl = "/planner" | "/painel" | "/habitos" | "/treinos" | "/metas" | "/contagens" | "/vitorias" | "/configuracoes";
 const NAV_GROUPS: { label: string; items: { title: string; url: NavUrl }[] }[] = [
-  { label: "Dia a dia", items: [{ title: "Painel", url: "/painel" }, { title: "Hábitos", url: "/habitos" }, { title: "Treinos", url: "/treinos" }] },
+  { label: "Dia a dia", items: [{ title: "Planner", url: "/planner" }, { title: "Painel", url: "/painel" }, { title: "Hábitos", url: "/habitos" }, { title: "Treinos", url: "/treinos" }] },
   { label: "Objetivos", items: [{ title: "Metas", url: "/metas" }, { title: "Contagens", url: "/contagens" }, { title: "Vitórias", url: "/vitorias" }] },
   { label: "Ajustes", items: [{ title: "Configurações", url: "/configuracoes" }] },
 ];

@@ -326,3 +326,59 @@ button[data-slot="button"] { --type-soft-edge: var(--background); }
 /* Edit mode: user-chosen card corners and background image */
 .panel { border-radius: var(--card-radius, 1.75rem) !important; }
 [data-custom-bg] .sky-field { background-image: linear-gradient(color-mix(in oklab,var(--background) 55%, transparent),color-mix(in oklab,var(--background) 55%, transparent)), var(--custom-bg-image); background-size: cover; background-position: center; background-attachment: fixed; }
+
+/* ============================== Planner ==============================
+   Folhas de papel por cima do fundo do app. Todas as cores do papel ficam
+   nestas variáveis, para ajustar o layout depois num lugar só. */
+:root {
+  --paper: #fbf6ee;
+  --paper-ink: #3a2f4d;
+  --paper-title: #3b2b55;
+  --paper-muted: #8b7f9c;
+  --paper-rule: #e6dccd;
+  --paper-dot: #d9cdbd;
+  --paper-accent: #8a5cc8;
+  --paper-today: #3b2b55;
+  --paper-cell: rgb(255 255 255 / 55%);
+  --washi-pink: repeating-linear-gradient(45deg, #f7b6cf 0 8px, #fbd3e1 8px 16px);
+  --washi-mint: repeating-linear-gradient(-45deg, #b9e3d5 0 8px, #dcf3ea 8px 16px);
+  --font-paper: "Lora", Georgia, "Times New Roman", serif;
+}
+.planner-paper {
+  --type-soft-edge: var(--paper);
+  position: relative;
+  background-color: var(--paper);
+  color: var(--paper-ink);
+  border-radius: 10px 22px 22px 10px;
+  box-shadow: 0 18px 40px rgb(0 0 0 / 45%);
+  padding: 1.5rem 1.25rem 1.25rem 2rem;
+}
+@media (min-width: 640px) { .planner-paper { padding: 1.75rem 2rem 1.5rem 2.5rem; } }
+/* furinhos da espiral */
+.planner-paper::before {
+  content: ""; position: absolute; left: 10px; top: 24px; bottom: 24px; width: 6px; border-radius: 3px; opacity: .6;
+  background: repeating-linear-gradient(#cfc3b2 0 6px, transparent 6px 26px);
+}
+.paper-dotted { background-image: radial-gradient(var(--paper-dot) 1.1px, transparent 1.3px); background-size: 18px 18px; }
+.paper-lined { background-image: linear-gradient(transparent 27px, var(--paper-rule) 28px); background-size: 100% 28px; }
+.paper-title { font-family: var(--font-paper); color: var(--paper-title); font-weight: 700 !important; line-height: 1.1; }
+.paper-muted { color: var(--paper-muted); }
+.paper-label { color: var(--paper-accent); font-size: .75rem; text-transform: uppercase; letter-spacing: .1em; font-weight: 600 !important; }
+.washi { position: absolute; top: -10px; height: 24px; width: 120px; opacity: .85; box-shadow: 0 1px 2px rgb(0 0 0 / 15%); pointer-events: none; }
+.washi-pink { left: 56px; transform: rotate(-4deg); background: var(--washi-pink); }
+.washi-mint { right: 64px; transform: rotate(3deg); background: var(--washi-mint); }
+.sticker { position: absolute; right: 1.5rem; top: 1rem; width: 2.5rem; height: 2.5rem; filter: drop-shadow(0 2px 2px rgb(0 0 0 / 20%)); pointer-events: none; }
+.paper-cell { background: var(--paper-cell); border-color: var(--paper-rule); }
+.paper-today { background: var(--paper-today); color: #fff; }
+/* item com a cor da área: --area vem do token da área */
+.area-chip { background: color-mix(in srgb, var(--area, var(--paper-accent)) 22%, white); border-left: 3px solid var(--area, var(--paper-accent)); color: var(--paper-ink); }
+.area-dot { background: var(--area, var(--paper-accent)); }
+.month-tab { writing-mode: vertical-rl; transform: rotate(180deg); border-radius: 0 7px 7px 0; box-shadow: 2px 1px 3px rgb(0 0 0 / 25%); color: var(--paper-title); }
+.paper-check { border: 1.5px solid var(--paper-muted); }
+.paper-check[aria-checked="true"] { background: var(--paper-today); border-color: var(--paper-today); color: #fff; }
+.sticky-note { background: #fff3b8; color: #4a3b10; transform: rotate(-1deg); box-shadow: 0 6px 12px rgb(0 0 0 / 15%); --type-soft-edge: #fff3b8; }
+.planner-paper input, .planner-paper textarea, .planner-paper select { color: var(--paper-ink); background: rgb(255 255 255 / 75%); border-color: var(--paper-rule); }
+.planner-paper input::placeholder, .planner-paper textarea::placeholder { color: var(--paper-muted); }
+/* O app deixa todo texto com peso normal; nas folhas do planner o negrito volta. */
+.planner-paper b, .planner-paper strong, .planner-paper .font-bold { font-weight: 700; }
+.planner-paper .font-semibold, .planner-paper th { font-weight: 600; }

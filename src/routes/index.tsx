@@ -18,6 +18,6 @@ export const Route = createFileRoute("/")({
     ],
   }),
   beforeLoad: () => {
-    throw redirect({ to: "/painel", replace: true });
+    throw redirect({ to: "/planner", replace: true });
   },
 });

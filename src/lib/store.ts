@@ -64,6 +64,9 @@ export interface StoredData {
   workout_settings?: Partial<import("./workouts").WorkoutSettings>;
   workout_session?: import("./workouts").WorkoutSession | null;
   workout_history?: import("./workouts").WorkoutLog[];
+  /** Planner: compromissos/tarefas por dia e nota do dia. */
+  planner_items?: import("./planner").PlannerItem[];
+  planner_notes?: import("./planner").PlannerNote[];
 }
 
 const KEY = "constelacao:v1";
