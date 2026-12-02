@@ -5,7 +5,7 @@ import { AppSidebar } from "@/components/app-sidebar";
 import { AppearanceProvider } from "@/components/appearance-provider";
 import { VictoryTicket } from "@/components/victory-ticket";
 import { SyncEngine, SyncStatusButton } from "@/components/sync-status";
-import { CustomizeProvider, EditModeToggle, EditToolbar, EditableText } from "@/components/edit-mode";
+import { CustomizeProvider, EditToolbar, EditableText } from "@/components/edit-mode";
 
 // App shell. Client-only because everything is saved in this browser (localStorage).
 export const Route = createFileRoute("/_app")({
@@ -30,7 +30,6 @@ function AppLayout() {
           </span>
           <div className="ml-auto flex items-center gap-2">
             <SyncStatusButton />
-            <EditModeToggle />
           </div>
         </header>
         <main className="flex-1 px-4 pb-20 sm:px-8 lg:px-12">

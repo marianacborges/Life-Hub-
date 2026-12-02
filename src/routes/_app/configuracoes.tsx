@@ -14,6 +14,7 @@ import { queryClient } from "@/lib/query-client";
 import { Switch } from "@/components/ui/switch";
 import { exportBackup, importBackup, newId, readData, writeData } from "@/lib/store";
 import { formatDateBR } from "@/lib/dates";
+import { EditModeToggle } from "@/components/edit-mode";
 import { saveWorkoutSettings, workoutSettingsQueryOptions, type WorkoutSettings } from "@/lib/workouts";
 import { connectDrive, disconnectDrive, GOOGLE_CLIENT_ID, loadGoogle, syncNow, useSyncState } from "@/lib/drive-sync";
 import { canVibrate, restFinishedAlert, unlockAudio } from "@/lib/workout-alerts";
@@ -75,6 +76,11 @@ function SettingsPage() {
         </div>
       </section>
       <AppearanceSettings />
+      <section className="mt-5 rounded-lg border border-border bg-card/70 p-5 sm:p-6">
+        <h2 className="font-display text-xl">Personalizar telas</h2>
+        <p className="mt-2 text-sm text-muted-foreground">Mude nomes e ícones das abas do menu, textos do painel, fontes, tamanho das letras, arredondamento e fundo. Com o modo ligado, você pode navegar pelas telas para editar; para sair, toque em Concluir ou no X do painel de edição.</p>
+        <div className="mt-4"><EditModeToggle /></div>
+      </section>
       <ProfileSettings />
       <WorkoutSettingsSection />
       <SyncSettings />

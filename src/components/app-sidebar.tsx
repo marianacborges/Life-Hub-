@@ -3,7 +3,7 @@ import { readData, writeData } from "@/lib/store";
 import { useRef, useState } from "react";
 import { toast } from "sonner";
 import { queryClient } from "@/lib/query-client";
-import { ArrowDown, ArrowUp, Eye, EyeOff, RotateCcw } from "lucide-react";
+import { ArrowDown, ArrowUp, ArrowUpRight, Eye, EyeOff, RotateCcw } from "lucide-react";
 import { arrangeTabs, imageToDataUrl, moveTab, saveCustomization, useCustomization, useEditMode } from "@/lib/customize";
 import tabIcon from "@/assets/tab-icon.png";
 import { useQuery } from "@tanstack/react-query";
@@ -210,6 +210,7 @@ function TabEditor({ item, all }: { item: { url: string; title: string; label: s
       <button type="button" title="Subir" className={btn} onClick={() => void saveCustomization((c) => { c.order = moveInGroup(c.order, all, item.url, -1); })}><ArrowUp className="size-3.5" /></button>
       <button type="button" title="Descer" className={btn} onClick={() => void saveCustomization((c) => { c.order = moveInGroup(c.order, all, item.url, 1); })}><ArrowDown className="size-3.5" /></button>
       <button type="button" title={item.hidden ? "Mostrar" : "Esconder"} className={btn} onClick={() => set((t) => { t.hidden = !t.hidden; })}>{item.hidden ? <EyeOff className="size-3.5" /> : <Eye className="size-3.5" />}</button>
+      <Link to={item.url as NavUrl} title={`Abrir ${item.label}`} aria-label={`Abrir ${item.label}`} className={btn}><ArrowUpRight className="size-3.5" /></Link>
     </div>
   );
 }

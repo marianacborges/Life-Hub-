@@ -23,9 +23,10 @@ export function CustomizeProvider() {
   return null;
 }
 
+/** Liga/desliga o modo de edição. Fica só em Configurações; para sair, use "Concluir" aqui ou o X do painel de edição. */
 export function EditModeToggle() {
   const on = useEditMode();
-  return <Button size="sm" variant={on ? "default" : "outline"} className="ml-auto" onClick={() => setEditMode(!on)}>{on ? <Check className="size-4" /> : <Pencil className="size-4" />}{on ? "Concluir" : "Editar"}</Button>;
+  return <Button variant={on ? "default" : "outline"} onClick={() => setEditMode(!on)}>{on ? <Check className="size-4" /> : <Pencil className="size-4" />}{on ? "Concluir edição" : "Personalizar o app"}</Button>;
 }
 
 /** Text that becomes editable in edit mode; saved by id. */
