@@ -1,16 +1,9 @@
 import { useState, type CSSProperties, type ReactNode } from "react";
-import { Link } from "@tanstack/react-router";
 import { Check } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { useAreas } from "@/lib/queries";
-import {
-  MONTHS,
-  parseISO,
-  savePlannerItem,
-  type PlannerItem,
-  type PlannerView,
-} from "@/lib/planner";
+import { savePlannerItem, type PlannerItem, type PlannerView } from "@/lib/planner";
 
 /** Estilo com a cor da área (ou a cor padrão do papel, sem área). */
 export function useAreaStyle() {
@@ -80,32 +73,6 @@ export function Sticker({ kind }: { kind: StickerKind }) {
     <svg aria-hidden className="sticker" viewBox="0 0 40 40">
       {path}
     </svg>
-  );
-}
-
-/** Abas dos meses na lateral, como num planner físico (só em telas maiores). */
-export function MonthTabs({ date }: { date: string }) {
-  const d = parseISO(date);
-  const year = d.getFullYear();
-  return (
-    <nav aria-label="Meses" className="-ml-1 hidden shrink-0 flex-col gap-[3px] pt-8 sm:flex">
-      {MONTHS.map((m, i) => {
-        const on = i === d.getMonth();
-        return (
-          <Link
-            key={m}
-            to="/planner"
-            search={{ v: "mes", d: `${year}-${String(i + 1).padStart(2, "0")}-01` }}
-            aria-label={m}
-            aria-current={on ? "page" : undefined}
-            className={`month-tab px-[5px] py-2 text-[10.5px] font-bold tracking-wider uppercase transition-opacity hover:opacity-100 ${on ? "px-[9px] opacity-100" : "opacity-70"}`}
-            style={{ background: `hsl(${(i * 30) % 360} 60% 85%)` }}
-          >
-            {m.slice(0, 3)}
-          </Link>
-        );
-      })}
-    </nav>
   );
 }
 

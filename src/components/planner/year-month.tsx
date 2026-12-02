@@ -92,7 +92,7 @@ export function MonthView({ date, byDate }: { date: string; byDate: Map<string, 
         </h2>
         <div className="mt-4 flex gap-1.5">
           {/* números das semanas: abrem a visão semanal */}
-          <div className="hidden flex-col pt-7 sm:flex">
+          <div className="flex flex-col pt-[1.45rem] sm:pt-7">
             {weeks.map((w) => {
               const first = w.find(Boolean)!;
               return (
@@ -101,7 +101,7 @@ export function MonthView({ date, byDate }: { date: string; byDate: Map<string, 
                   to="/planner"
                   search={{ v: "semana", d: first }}
                   aria-label={`Abrir semana ${weekNumber(first)}`}
-                  className="grid h-[5.5rem] w-6 place-items-center text-[11px] font-bold text-[var(--paper-accent)] hover:underline [writing-mode:vertical-rl] rotate-180"
+                  className="grid h-14 w-4 place-items-center text-[10px] sm:h-[5.5rem] sm:w-6 sm:text-[11px] font-bold text-[var(--paper-accent)] hover:underline [writing-mode:vertical-rl] rotate-180"
                 >
                   S{weekNumber(first)}
                 </Link>
@@ -174,11 +174,7 @@ export function MonthView({ date, byDate }: { date: string; byDate: Map<string, 
         </div>
         <p className="paper-muted mt-2 text-xs italic">
           Toque num dia para abrir a página do dia
-          <span className="hidden sm:inline">
-            {" "}
-            · toque em S{weekNumber(weeks[0]!.find(Boolean)!)}… para abrir a semana
-          </span>
-          .
+          <span> · toque em S{weekNumber(weeks[0]!.find(Boolean)!)}… para abrir a semana</span>.
         </p>
       </Paper>
       <HabitTracker year={year} month={month} />

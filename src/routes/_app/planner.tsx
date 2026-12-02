@@ -1,7 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { ChevronLeft, ChevronRight } from "lucide-react";
-import { MonthTabs } from "@/components/planner/parts";
 import { MonthView, YearView } from "@/components/planner/year-month";
 import { DayView, WeekView } from "@/components/planner/week-day";
 import { habitsQueryOptions, settingsQueryOptions } from "@/lib/queries";
@@ -105,7 +104,7 @@ function PlannerPage() {
             </span>
           ))}
         </nav>
-        <div className="flex w-full flex-wrap items-center gap-2 sm:w-auto">
+        <div className="flex flex-wrap items-center gap-2">
           <Link
             to="/planner"
             search={{ v: view, d: shift(view, date, -1) }}
@@ -129,24 +128,6 @@ function PlannerPage() {
           >
             Hoje
           </Link>
-          <div
-            role="tablist"
-            aria-label="Visão"
-            className="ml-auto flex flex-1 rounded-xl border border-border bg-card/70 p-[3px] sm:ml-0 sm:flex-none"
-          >
-            {VIEWS.map((x) => (
-              <Link
-                key={x.id}
-                role="tab"
-                aria-selected={x.id === view}
-                to="/planner"
-                search={{ v: x.id, d: date }}
-                className={`flex-1 rounded-lg px-3 py-1.5 text-center text-sm ${x.id === view ? "bg-primary font-semibold text-primary-foreground" : "text-muted-foreground hover:text-foreground"}`}
-              >
-                {x.label}
-              </Link>
-            ))}
-          </div>
         </div>
       </div>
 
@@ -157,7 +138,6 @@ function PlannerPage() {
           {view === "semana" && <WeekView date={date} byDate={byDate} />}
           {view === "dia" && <DayView key={date} date={date} byDate={byDate} />}
         </div>
-        <MonthTabs date={date} />
       </div>
     </div>
   );
