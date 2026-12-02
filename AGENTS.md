@@ -9,7 +9,6 @@ Regras do Life Hub para quem (pessoa ou agente) for mexer no código.
 - Store each goal's optional start date independently of the global journey period; editing the journey changes the countdown and new-goal defaults, not existing deadlines or completed steps.
 
 - Store appearance preferences with fallback defaults in the per-user app store; this preserves existing journey data while syncing personalization.
-- Build Google Calendar template URLs in a shared browser-safe utility; all-day events use exclusive end dates and habits use daily recurrence.
 - Centralize positive completion effects and emit a victory event consumed by one app-shell ticket dialog; this covers every marking path without duplicate dialogs.
 - Render victory tickets to a font-loaded 1080×1920 canvas using shared assets and semantic CSS palette tokens; previews and downloaded PNGs stay identical.
 - Use one shared branding query shape for the sidebar and account settings so cached personalization stays consistent across screens.

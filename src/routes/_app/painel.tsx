@@ -7,7 +7,6 @@ import { ArrowUpRight, Check, Flame, Plus } from "lucide-react";
 import {
   goalsQueryOptions,
   habitsQueryOptions,
-  journalQueryOptions,
   profileQueryOptions,
   goalProgress,
   type GoalWithSteps,
@@ -43,7 +42,6 @@ export const Route = createFileRoute("/_app/painel")({
       context.queryClient.ensureQueryData(profileQueryOptions()),
       context.queryClient.ensureQueryData(goalsQueryOptions()),
       context.queryClient.ensureQueryData(habitsQueryOptions()),
-      context.queryClient.ensureQueryData(journalQueryOptions()),
       context.queryClient.ensureQueryData(settingsQueryOptions()),
     ]);
   },
@@ -62,7 +60,6 @@ function Painel() {
   const { data: profile } = useQuery(profileQueryOptions());
   const { data: goals = [] } = useQuery(goalsQueryOptions());
   const { data: habits = [] } = useQuery(habitsQueryOptions());
-  const { data: journal = [] } = useQuery(journalQueryOptions());
   const { data: countdowns = [] } = useQuery(countdownsQueryOptions());
 
   const areas = useAreas();
@@ -284,7 +281,7 @@ function Painel() {
               </li>
             )}
           </ul>
-          {(finished.length > 0 || journal[0]) && (
+          {finished.length > 0 && (
             <div className="mt-6 border-t border-border pt-4">
               {finished.length > 0 && (
                 <p className="text-sm text-muted-foreground">
@@ -293,16 +290,6 @@ function Painel() {
                   <Link to="/vitorias" className="text-primary hover:underline">
                     ver vitórias
                   </Link>
-                </p>
-              )}
-              {journal[0] && (
-                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-                  <span className="text-xs tracking-wide text-gold uppercase">
-                    Última anotação
-                  </span>
-                  <br />
-                  {journal[0].body.slice(0, 140)}
-                  {journal[0].body.length > 140 ? "…" : ""}
                 </p>
               )}
             </div>

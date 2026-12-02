@@ -1,0 +1,154 @@
+import { queryOptions } from "@tanstack/react-query";
+import { toISODate } from "./dates";
+import { newId, nowISO, readData, writeData, type StoredData } from "./store";
+import { queryClient } from "./query-client";
+import { playChime } from "./celebrations";
+
+/**
+ * Listas da aba Hábitos.
+ * - "diario": checklist diário; cada item vale só no dia em que foi marcado (desmarca sozinho no dia seguinte).
+ * - "reset": fica marcado até tocar em "Recomeçar". Listas antigas da aba Reset entram como "reset".
+ */
+export type ChecklistKind = "diario" | "reset";
+
+export interface ChecklistItem {
+  id: string;
+  text: string;
+  done: boolean;
+  /** Dia (AAAA-MM-DD) em que foi marcado; usado nas listas diárias. */
+  done_on?: string | null | undefined;
+}
+
+export interface StoredChecklist {
+  id: string;
+  title: string;
+  kind?: ChecklistKind | undefined;
+  items: ChecklistItem[];
+  created_at: string;
+}
+
+export const KIND_LABEL: Record<ChecklistKind, string> = {
+  diario: "Checklist diário",
+  reset: "Reset",
+};
+
+export const kindOf = (l: StoredChecklist): ChecklistKind => l.kind ?? "reset";
+
+export function isChecked(
+  list: StoredChecklist,
+  item: ChecklistItem,
+  today = toISODate(new Date()),
+): boolean {
+  return kindOf(list) === "diario" ? item.done && item.done_on === today : item.done;
+}
+
+function lists(d: StoredData): StoredChecklist[] {
+  d.checklists ??= [];
+  return d.checklists;
+}
+function find(d: StoredData, id: string): StoredChecklist {
+  const l = lists(d).find((x) => x.id === id);
+  if (!l) throw new Error("Lista não encontrada.");
+  return l;
+}
+
+export function addList(d: StoredData, title: string, kind: ChecklistKind): string {
+  const t = title.trim();
+  if (!t) throw new Error("Dê um nome à lista.");
+  const id = newId();
+  lists(d).unshift({ id, title: t, kind, items: [], created_at: nowISO() });
+  return id;
+}
+
+export function renameList(d: StoredData, id: string, title: string): void {
+  const t = title.trim();
+  if (!t) throw new Error("Dê um nome à lista.");
+  find(d, id).title = t;
+}
+
+export function changeKind(d: StoredData, id: string, kind: ChecklistKind): void {
+  const l = find(d, id);
+  l.kind = kind;
+  l.items.forEach((i) => {
+    i.done = false;
+    i.done_on = null;
+  });
+}
+
+export function removeList(d: StoredData, id: string): void {
+  d.checklists = lists(d).filter((x) => x.id !== id);
+}
+
+export function addItem(d: StoredData, listId: string, text: string): void {
+  const t = text.trim();
+  if (!t) return;
+  find(d, listId).items.push({ id: newId(), text: t, done: false, done_on: null });
+}
+
+export function removeItem(d: StoredData, listId: string, itemId: string): void {
+  const l = find(d, listId);
+  l.items = l.items.filter((i) => i.id !== itemId);
+}
+
+/** Marca/desmarca e devolve se ficou marcado. */
+export function toggleItem(
+  d: StoredData,
+  listId: string,
+  itemId: string,
+  today = toISODate(new Date()),
+): boolean {
+  const l = find(d, listId);
+  const item = l.items.find((i) => i.id === itemId);
+  if (!item) return false;
+  const now = !isChecked(l, item, today);
+  item.done = now;
+  item.done_on = now ? today : null;
+  return now;
+}
+
+export function restartList(d: StoredData, listId: string): void {
+  find(d, listId).items.forEach((i) => {
+    i.done = false;
+    i.done_on = null;
+  });
+}
+
+/* ----------------------- consultas e gravações ----------------------- */
+
+export function checklistsQueryOptions() {
+  return queryOptions({
+    queryKey: ["checklists"],
+    queryFn: async () => readData().checklists ?? [],
+  });
+}
+
+async function run(fn: (d: StoredData) => unknown) {
+  let thrown: unknown;
+  writeData((d) => {
+    try {
+      fn(d);
+    } catch (e) {
+      thrown = e;
+    }
+  });
+  if (thrown) throw thrown;
+  await queryClient.invalidateQueries({ queryKey: ["checklists"] });
+}
+
+export const createChecklist = (title: string, kind: ChecklistKind) =>
+  run((d) => addList(d, title, kind));
+export const renameChecklist = (id: string, title: string) => run((d) => renameList(d, id, title));
+export const setChecklistKind = (id: string, kind: ChecklistKind) =>
+  run((d) => changeKind(d, id, kind));
+export const deleteChecklist = (id: string) => run((d) => removeList(d, id));
+export const addChecklistItem = (id: string, text: string) => run((d) => addItem(d, id, text));
+export const deleteChecklistItem = (id: string, itemId: string) =>
+  run((d) => removeItem(d, id, itemId));
+export const restartChecklist = (id: string) => run((d) => restartList(d, id));
+export async function toggleChecklistItem(id: string, itemId: string) {
+  let checked = false;
+  await run((d) => {
+    checked = toggleItem(d, id, itemId);
+  });
+  if (checked) playChime();
+}

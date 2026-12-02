@@ -2,9 +2,9 @@ import { celebrate, playChime } from "./celebrations";
 import { readData } from "./store";
 import { queryClient } from "@/lib/query-client";
 import type { AreaId } from "@/lib/areas";
-import type { Goal, GoalStatus, GoalStep, Habit, ReminderSettings } from "@/lib/queries";
+import type { Goal, GoalStatus, GoalStep, Habit } from "@/lib/queries";
 import { newId, nowISO, writeData } from "@/lib/store";
-import type { JourneyPeriod } from "@/lib/store";
+import type { JourneyPeriod, StoredData } from "@/lib/store";
 import { COOL_COLORS, type StoredArea } from "@/lib/areas";
 import { validatePeriod } from "@/lib/dates";
 
@@ -24,6 +24,31 @@ export async function saveArea(area: StoredArea): Promise<void> {
     else d.areas.push(value);
   });
   await refresh("settings");
+}
+
+/** Quantas metas e hábitos estão numa área (para avisar antes de remover). */
+export function areaUsage(d: Pick<StoredData, "goals" | "habits">, areaId: string) {
+  return { goals: d.goals.filter((g) => g.area === areaId).length, habits: d.habits.filter((h) => h.area === areaId).length };
+}
+
+/** Remove uma área; as metas e hábitos dela passam para outra área (nada é apagado). Sempre sobra pelo menos uma. */
+export function removeAreaFrom(d: StoredData, areaId: string, moveTo: string | null): void {
+  if (!d.areas.some((a) => a.id === areaId)) return;
+  if (d.areas.length <= 1) throw new Error("Mantenha pelo menos uma área.");
+  const used = areaUsage(d, areaId);
+  if (used.goals + used.habits > 0) {
+    if (!moveTo || moveTo === areaId || !d.areas.some((a) => a.id === moveTo)) throw new Error("Escolha para qual área mover as metas e os hábitos.");
+    d.goals.forEach((g) => { if (g.area === areaId) g.area = moveTo; });
+    d.habits.forEach((h) => { if (h.area === areaId) h.area = moveTo; });
+  }
+  d.areas = d.areas.filter((a) => a.id !== areaId);
+}
+
+export async function removeArea(areaId: string, moveTo: string | null): Promise<void> {
+  let thrown: unknown;
+  writeData((d) => { try { removeAreaFrom(d, areaId, moveTo); } catch (e) { thrown = e; } });
+  if (thrown) throw thrown;
+  await Promise.all(["settings", "goals", "habits"].map((k) => refresh(k)));
 }
 
 export async function changeGoalPeriod(goal: Goal, start_date: string | null, due_date: string | null): Promise<void> {
@@ -202,29 +227,4 @@ export async function removeHabitLog(habitId: string, day: string): Promise<void
     d.logs = d.logs.filter((l) => !(l.habit_id === habitId && l.day === day));
   });
   await refresh("habits");
-}
-
-/* ------------------------------ journal ------------------------------ */
-
-export async function addJournalEntry(body: string, mood: string): Promise<void> {
-  writeData((d) => {
-    d.journal.push({ id: newId(), body, mood, created_at: nowISO() });
-  });
-  await refresh("journal");
-}
-
-export async function deleteJournalEntry(id: string): Promise<void> {
-  writeData((d) => {
-    d.journal = d.journal.filter((j) => j.id !== id);
-  });
-  await refresh("journal");
-}
-
-/* ---------------------------- reminders ---------------------------- */
-
-export async function saveReminderSettings(settings: ReminderSettings): Promise<void> {
-  writeData((d) => {
-    d.reminders = settings;
-  });
-  await refresh("reminder-settings");
 }

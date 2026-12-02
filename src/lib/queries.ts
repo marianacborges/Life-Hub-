@@ -128,22 +128,6 @@ export function habitsQueryOptions() {
   });
 }
 
-export function journalQueryOptions() {
-  return queryOptions({
-    queryKey: ["journal"],
-    queryFn: async (): Promise<JournalEntry[]> =>
-      [...readData().journal].sort((a, b) => b.created_at.localeCompare(a.created_at)),
-  });
-}
-
-export function reminderSettingsQueryOptions() {
-  return queryOptions({
-    queryKey: ["reminder-settings"],
-    queryFn: async (): Promise<ReminderSettings> =>
-      readData().reminders ?? DEFAULT_REMINDER_SETTINGS,
-  });
-}
-
 export function profileQueryOptions() {
   return queryOptions({
     queryKey: ["profile"],

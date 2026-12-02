@@ -1,5 +1,4 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { calendarURL } from '@/lib/calendar';
 import { DEFAULT_APPEARANCE, saveAppearance } from '@/lib/preferences';
 import { readData, writeData } from '@/lib/store';
 import { addStep, createGoal, createHabit, removeHabitLog, setGoalStatus, toggleHabitLog, toggleStep } from '@/lib/mutations';
@@ -9,27 +8,6 @@ import { queryClient } from '@/lib/query-client';
 vi.mock('@/lib/celebrations', () => ({ celebrate: vi.fn(), playChime: vi.fn() }));
 beforeEach(() => { localStorage.clear(); queryClient.clear(); vi.clearAllMocks(); });
 
-describe('Google Agenda', () => {
- it('uses an exclusive next-day end for an all-day goal', () => {
-  const url = new URL(calendarURL({ title: 'Ler', details: 'Life Hub', date: '2026-12-31' }));
-  expect(url.searchParams.get('dates')).toBe('20261231/20270101');
-  expect(url.searchParams.get('text')).toBe('Ler');
-  expect(url.searchParams.get('recur')).toBeNull();
- });
- it('repeats habits daily', () => {
-  expect(new URL(calendarURL({ title: 'Água', details: '', date: '2026-10-20', daily: true })).searchParams.get('recur')).toBe('RRULE:FREQ=DAILY');
- });
- it('uses the chosen time', () => {
-  const dates = new URL(calendarURL({ title: 'Ler', details: '', date: '2026-10-20', time: '15:30' })).searchParams.get('dates');
-  const start = new Date(2026, 9, 20, 15, 30);
-  const compact = (d: Date) => d.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}Z$/, 'Z');
-  expect(dates).toBe(`${compact(start)}/${compact(new Date(start.getTime() + 1800000))}`);
- });
- it('rejects impossible dates and times', () => {
-  expect(() => calendarURL({ title: '', details: '', date: '2026-02-30' })).toThrow();
-  expect(() => calendarURL({ title: '', details: '', date: '2026-10-20', time: '25:00' })).toThrow();
- });
-});
 it('keeps progress when saving appearance and falls back for older accounts', async () => {
  writeData(d => { d.display_name = 'Mariana'; });
  expect(DEFAULT_APPEARANCE.sound).toBe(false);

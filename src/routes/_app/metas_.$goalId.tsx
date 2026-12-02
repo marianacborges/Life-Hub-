@@ -7,7 +7,6 @@ import { Check, Pause, Play, Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { VictoryButton } from "@/components/victory-ticket";
-import { CalendarButton } from "@/components/calendar-button";
 import { areaColor } from "@/lib/areas";
 import { formatDateBR } from "@/lib/dates";
 import { goalProgress, goalsQueryOptions, settingsQueryOptions, useAreas } from "@/lib/queries";
@@ -72,7 +71,6 @@ function GoalPage() {
 
         <div className="mt-5 flex flex-wrap items-end gap-2">
           <VictoryButton goal={g} />
-          <CalendarButton title={g.title} details={[g.description, areas.find(a=>a.id===g.area)?.label, ...g.steps.map(s=>`${s.done ? "✓" : "□"} ${s.title}`), "Life Hub"].filter(Boolean).join("\n")} date={g.due_date} />
           {g.status !== "concluida" && (
             <Button variant="secondary" className="rounded-2xl" onClick={() => void setGoalStatus(g.id, paused ? "ativa" : "pausada")}>
               {paused ? <><Play className="size-4" /> Retomar</> : <><Pause className="size-4" /> Pausar</>}

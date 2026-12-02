@@ -13,12 +13,9 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AppRouteRouteImport } from './routes/_app/route'
 import { Route as AppConfiguracoesRouteImport } from './routes/_app/configuracoes'
 import { Route as AppContagensRouteImport } from './routes/_app/contagens'
-import { Route as AppDiarioRouteImport } from './routes/_app/diario'
 import { Route as AppHabitosRouteImport } from './routes/_app/habitos'
-import { Route as AppLembretesRouteImport } from './routes/_app/lembretes'
 import { Route as AppMetasRouteImport } from './routes/_app/metas'
 import { Route as AppPainelRouteImport } from './routes/_app/painel'
-import { Route as AppResetRouteImport } from './routes/_app/reset'
 import { Route as AppTreinosRouteImport } from './routes/_app/treinos'
 import { Route as AppVitoriasRouteImport } from './routes/_app/vitorias'
 import { Route as AppAreasAreaIdRouteImport } from './routes/_app/areas.$areaId'
@@ -47,19 +44,9 @@ const AppContagensRoute = AppContagensRouteImport.update({
   path: '/contagens',
   getParentRoute: () => AppRouteRoute,
 } as any)
-const AppDiarioRoute = AppDiarioRouteImport.update({
-  id: '/diario',
-  path: '/diario',
-  getParentRoute: () => AppRouteRoute,
-} as any)
 const AppHabitosRoute = AppHabitosRouteImport.update({
   id: '/habitos',
   path: '/habitos',
-  getParentRoute: () => AppRouteRoute,
-} as any)
-const AppLembretesRoute = AppLembretesRouteImport.update({
-  id: '/lembretes',
-  path: '/lembretes',
   getParentRoute: () => AppRouteRoute,
 } as any)
 const AppMetasRoute = AppMetasRouteImport.update({
@@ -70,11 +57,6 @@ const AppMetasRoute = AppMetasRouteImport.update({
 const AppPainelRoute = AppPainelRouteImport.update({
   id: '/painel',
   path: '/painel',
-  getParentRoute: () => AppRouteRoute,
-} as any)
-const AppResetRoute = AppResetRouteImport.update({
-  id: '/reset',
-  path: '/reset',
   getParentRoute: () => AppRouteRoute,
 } as any)
 const AppTreinosRoute = AppTreinosRouteImport.update({
@@ -122,12 +104,9 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/configuracoes': typeof AppConfiguracoesRoute
   '/contagens': typeof AppContagensRoute
-  '/diario': typeof AppDiarioRoute
   '/habitos': typeof AppHabitosRoute
-  '/lembretes': typeof AppLembretesRoute
   '/metas': typeof AppMetasRoute
   '/painel': typeof AppPainelRoute
-  '/reset': typeof AppResetRoute
   '/treinos': typeof AppTreinosRoute
   '/vitorias': typeof AppVitoriasRoute
   '/areas/$areaId': typeof AppAreasAreaIdRoute
@@ -141,12 +120,9 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/configuracoes': typeof AppConfiguracoesRoute
   '/contagens': typeof AppContagensRoute
-  '/diario': typeof AppDiarioRoute
   '/habitos': typeof AppHabitosRoute
-  '/lembretes': typeof AppLembretesRoute
   '/metas': typeof AppMetasRoute
   '/painel': typeof AppPainelRoute
-  '/reset': typeof AppResetRoute
   '/treinos': typeof AppTreinosRoute
   '/vitorias': typeof AppVitoriasRoute
   '/areas/$areaId': typeof AppAreasAreaIdRoute
@@ -162,12 +138,9 @@ export interface FileRoutesById {
   '/_app': typeof AppRouteRouteWithChildren
   '/_app/configuracoes': typeof AppConfiguracoesRoute
   '/_app/contagens': typeof AppContagensRoute
-  '/_app/diario': typeof AppDiarioRoute
   '/_app/habitos': typeof AppHabitosRoute
-  '/_app/lembretes': typeof AppLembretesRoute
   '/_app/metas': typeof AppMetasRoute
   '/_app/painel': typeof AppPainelRoute
-  '/_app/reset': typeof AppResetRoute
   '/_app/treinos': typeof AppTreinosRoute
   '/_app/vitorias': typeof AppVitoriasRoute
   '/_app/areas/$areaId': typeof AppAreasAreaIdRoute
@@ -183,12 +156,9 @@ export interface FileRouteTypes {
     | '/'
     | '/configuracoes'
     | '/contagens'
-    | '/diario'
     | '/habitos'
-    | '/lembretes'
     | '/metas'
     | '/painel'
-    | '/reset'
     | '/treinos'
     | '/vitorias'
     | '/areas/$areaId'
@@ -202,12 +172,9 @@ export interface FileRouteTypes {
     | '/'
     | '/configuracoes'
     | '/contagens'
-    | '/diario'
     | '/habitos'
-    | '/lembretes'
     | '/metas'
     | '/painel'
-    | '/reset'
     | '/treinos'
     | '/vitorias'
     | '/areas/$areaId'
@@ -222,12 +189,9 @@ export interface FileRouteTypes {
     | '/_app'
     | '/_app/configuracoes'
     | '/_app/contagens'
-    | '/_app/diario'
     | '/_app/habitos'
-    | '/_app/lembretes'
     | '/_app/metas'
     | '/_app/painel'
-    | '/_app/reset'
     | '/_app/treinos'
     | '/_app/vitorias'
     | '/_app/areas/$areaId'
@@ -273,25 +237,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppContagensRouteImport
       parentRoute: typeof AppRouteRoute
     }
-    '/_app/diario': {
-      id: '/_app/diario'
-      path: '/diario'
-      fullPath: '/diario'
-      preLoaderRoute: typeof AppDiarioRouteImport
-      parentRoute: typeof AppRouteRoute
-    }
     '/_app/habitos': {
       id: '/_app/habitos'
       path: '/habitos'
       fullPath: '/habitos'
       preLoaderRoute: typeof AppHabitosRouteImport
-      parentRoute: typeof AppRouteRoute
-    }
-    '/_app/lembretes': {
-      id: '/_app/lembretes'
-      path: '/lembretes'
-      fullPath: '/lembretes'
-      preLoaderRoute: typeof AppLembretesRouteImport
       parentRoute: typeof AppRouteRoute
     }
     '/_app/metas': {
@@ -306,13 +256,6 @@ declare module '@tanstack/react-router' {
       path: '/painel'
       fullPath: '/painel'
       preLoaderRoute: typeof AppPainelRouteImport
-      parentRoute: typeof AppRouteRoute
-    }
-    '/_app/reset': {
-      id: '/_app/reset'
-      path: '/reset'
-      fullPath: '/reset'
-      preLoaderRoute: typeof AppResetRouteImport
       parentRoute: typeof AppRouteRoute
     }
     '/_app/treinos': {
@@ -377,12 +320,9 @@ declare module '@tanstack/react-router' {
 interface AppRouteRouteChildren {
   AppConfiguracoesRoute: typeof AppConfiguracoesRoute
   AppContagensRoute: typeof AppContagensRoute
-  AppDiarioRoute: typeof AppDiarioRoute
   AppHabitosRoute: typeof AppHabitosRoute
-  AppLembretesRoute: typeof AppLembretesRoute
   AppMetasRoute: typeof AppMetasRoute
   AppPainelRoute: typeof AppPainelRoute
-  AppResetRoute: typeof AppResetRoute
   AppTreinosRoute: typeof AppTreinosRoute
   AppVitoriasRoute: typeof AppVitoriasRoute
   AppAreasAreaIdRoute: typeof AppAreasAreaIdRoute
@@ -396,12 +336,9 @@ interface AppRouteRouteChildren {
 const AppRouteRouteChildren: AppRouteRouteChildren = {
   AppConfiguracoesRoute: AppConfiguracoesRoute,
   AppContagensRoute: AppContagensRoute,
-  AppDiarioRoute: AppDiarioRoute,
   AppHabitosRoute: AppHabitosRoute,
-  AppLembretesRoute: AppLembretesRoute,
   AppMetasRoute: AppMetasRoute,
   AppPainelRoute: AppPainelRoute,
-  AppResetRoute: AppResetRoute,
   AppTreinosRoute: AppTreinosRoute,
   AppVitoriasRoute: AppVitoriasRoute,
   AppAreasAreaIdRoute: AppAreasAreaIdRoute,

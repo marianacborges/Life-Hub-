@@ -1,14 +1,14 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery, useSuspenseQuery } from "@tanstack/react-query";
 import { useEffect, useRef, useState } from "react";
-import { BellRing, CalendarRange, Check, Cloud, Download, Dumbbell, Plus, RefreshCw, Save, Upload } from "lucide-react";
+import { BellRing, CalendarRange, Check, Cloud, Download, Dumbbell, Plus, RefreshCw, Save, Trash2, Upload } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { COOL_COLORS, type StoredArea } from "@/lib/areas";
 import { brandingQueryOptions, settingsQueryOptions } from "@/lib/queries";
-import { saveArea, saveJourneyPeriod } from "@/lib/mutations";
+import { areaUsage, removeArea, saveArea, saveJourneyPeriod } from "@/lib/mutations";
 import { appearanceQueryOptions, saveAppearance, THEMES, FONTS, type FontName } from "@/lib/preferences";
 import { queryClient } from "@/lib/query-client";
 import { Switch } from "@/components/ui/switch";
@@ -70,7 +70,7 @@ function SettingsPage() {
           <Button variant="outline" onClick={() => setAdding(true)} disabled={adding}><Plus className="size-4" /> Nova área</Button>
         </div>
         <div className="mt-5 grid gap-4 sm:grid-cols-2">
-          {data.areas.map((area) => <AreaEditor key={`${area.id}:${area.label}:${area.token}`} area={area} />)}
+          {data.areas.map((area) => <AreaEditor key={`${area.id}:${area.label}:${area.token}`} area={area} all={data.areas} />)}
           {adding && <AreaEditor area={{ id: "", label: "", token: "ciano" }} isNew onDone={() => setAdding(false)} />}
         </div>
       </section>
@@ -79,15 +79,29 @@ function SettingsPage() {
       <WorkoutSettingsSection />
       <SyncSettings />
       <BackupSettings />
-      <section className="mt-5 rounded-lg border border-border bg-card/70 p-5 sm:p-6"><h2 className="font-display text-xl">Lembretes</h2><p className="mt-3 text-sm text-muted-foreground">Google Agenda · dia inteiro ou horário escolhido · hábitos com repetição diária</p><Button asChild variant="outline" className="mt-4"><Link to="/lembretes">Ver lembretes</Link></Button></section>
     </div>
   );
 }
 
-function AreaEditor({ area, isNew = false, onDone }: { area: StoredArea; isNew?: boolean; onDone?: () => void }) {
+function AreaEditor({ area, all = [], isNew = false, onDone }: { area: StoredArea; all?: StoredArea[]; isNew?: boolean; onDone?: () => void }) {
   const [label, setLabel] = useState(area.label);
   const [token, setToken] = useState(area.token);
   const [busy, setBusy] = useState(false);
+  const [removing, setRemoving] = useState<{ goals: number; habits: number } | null>(null);
+  const others = all.filter((a) => a.id !== area.id);
+  const [moveTo, setMoveTo] = useState(others[0]?.id ?? "");
+  async function remove() {
+    try {
+      await removeArea(area.id, (others.some((o) => o.id === moveTo) ? moveTo : others[0]?.id) ?? null);
+      toast.success(`Área "${area.label}" removida.`);
+    } catch (err) { toast.error(err instanceof Error ? err.message : "Não foi possível remover."); }
+  }
+  function askRemove() {
+    const used = areaUsage(readData(), area.id);
+    if (used.goals + used.habits === 0) {
+      if (window.confirm(`Remover a área "${area.label}"? Você pode criar de novo quando quiser.`)) void remove();
+    } else setRemoving(used);
+  }
   return (
     <form aria-label={isNew ? "Nova área" : `Editar ${area.label}`} className="min-w-0 space-y-4 border-b border-border pb-5" onSubmit={async (e) => {
       e.preventDefault();
@@ -105,7 +119,21 @@ function AreaEditor({ area, isNew = false, onDone }: { area: StoredArea; isNew?:
           <span className={`flex size-7 items-center justify-center rounded-full ${color.className} ${token === color.token ? "ring-2 ring-ring ring-offset-2 ring-offset-background" : ""}`}>{token === color.token && <Check className="size-4 text-background" />}</span>
         </Button>)}
       </div></fieldset>
-      <div className="flex flex-wrap gap-2"><Button variant="secondary" type="submit" disabled={busy || !label.trim()}><Save className="size-4" />{busy ? "Salvando…" : isNew ? "Adicionar área" : "Salvar área"}</Button>{isNew && <Button variant="ghost" type="button" onClick={onDone}>Cancelar</Button>}</div>
+      <div className="flex flex-wrap gap-2"><Button variant="secondary" type="submit" disabled={busy || !label.trim()}><Save className="size-4" />{busy ? "Salvando…" : isNew ? "Adicionar área" : "Salvar área"}</Button>{isNew && <Button variant="ghost" type="button" onClick={onDone}>Cancelar</Button>}{!isNew && others.length > 0 && !removing && <Button type="button" variant="ghost" onClick={askRemove}><Trash2 className="size-4" /> Remover área</Button>}</div>
+      {removing && (
+        <div role="alertdialog" aria-label={`Remover ${area.label}`} className="space-y-3 rounded-xl border border-destructive/40 p-4">
+          <p className="text-sm">
+            "{area.label}" tem {removing.goals} {removing.goals === 1 ? "meta" : "metas"} e {removing.habits} {removing.habits === 1 ? "hábito" : "hábitos"}. Nada é apagado: escolha para qual área eles vão.
+          </p>
+          <select value={moveTo} onChange={(e) => setMoveTo(e.target.value)} aria-label="Mover para a área" className="w-full rounded-md border border-input bg-background px-3 py-2 text-sm">
+            {others.map((a) => <option key={a.id} value={a.id}>{a.label}</option>)}
+          </select>
+          <div className="flex flex-wrap gap-2">
+            <Button type="button" variant="destructive" onClick={() => void remove()}><Trash2 className="size-4" /> Mover e remover</Button>
+            <Button type="button" variant="ghost" onClick={() => setRemoving(null)}>Cancelar</Button>
+          </div>
+        </div>
+      )}
     </form>
   );
 }

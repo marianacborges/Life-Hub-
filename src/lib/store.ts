@@ -51,7 +51,8 @@ export interface StoredData {
   customize?: import("./customize").Customization;
   app_name?: string;
   app_logo?: string | null;
-  checklists?: { id: string; title: string; items: { id: string; text: string; done: boolean }[]; created_at: string }[];
+  /** Listas da aba Hábitos (Checklist diário ou Reset). */
+  checklists?: import("./checklists").StoredChecklist[];
   goals: StoredGoal[];
   steps: StoredStep[];
   habits: StoredHabit[];

@@ -26,18 +26,12 @@ import { formatDateBR, periodStats } from "@/lib/dates";
 import { brandingQueryOptions, profileQueryOptions, settingsQueryOptions, useAreas } from "@/lib/queries";
 import { defaultPeriod } from "@/lib/store";
 
-const NAV = [
-  { title: "Painel", url: "/painel" },
-  { title: "Metas", url: "/metas" },
-  { title: "Contagens", url: "/contagens" },
-  { title: "Vitórias", url: "/vitorias" },
-  { title: "Hábitos", url: "/habitos" },
-  { title: "Treinos", url: "/treinos" },
-  { title: "Diário", url: "/diario" },
-  { title: "Reset", url: "/reset" },
-  { title: "Lembretes", url: "/lembretes" },
-  { title: "Configurações", url: "/configuracoes" },
-] as const;
+type NavUrl = "/painel" | "/habitos" | "/treinos" | "/metas" | "/contagens" | "/vitorias" | "/configuracoes";
+const NAV_GROUPS: { label: string; items: { title: string; url: NavUrl }[] }[] = [
+  { label: "Dia a dia", items: [{ title: "Painel", url: "/painel" }, { title: "Hábitos", url: "/habitos" }, { title: "Treinos", url: "/treinos" }] },
+  { label: "Objetivos", items: [{ title: "Metas", url: "/metas" }, { title: "Contagens", url: "/contagens" }, { title: "Vitórias", url: "/vitorias" }] },
+  { label: "Ajustes", items: [{ title: "Configurações", url: "/configuracoes" }] },
+];
 
 export function AppSidebar() {
   const { state } = useSidebar();
@@ -128,25 +122,32 @@ export function AppSidebar() {
       </SidebarHeader>
 
       <SidebarContent>
-        <SidebarGroup>
-          <SidebarGroupLabel>Navegar</SidebarGroupLabel>
-          <SidebarGroupContent>
-            <SidebarMenu>
-              {arrangeTabs(NAV, custom, edit).map((item) => edit && !collapsed ? (
-                <SidebarMenuItem key={item.url}><TabEditor item={item} all={NAV.map((n) => n.url)} order={custom.order} /></SidebarMenuItem>
-              ) : (
-                <SidebarMenuItem key={item.url}>
-                  <SidebarMenuButton asChild isActive={pathname === item.url}>
-                    <Link to={item.url} className="flex items-center gap-2.5">
-                      <img src={item.icon ?? tabIcon} alt="" aria-hidden className="size-4 shrink-0 object-contain" />
-                      {!collapsed && <span>{item.label}</span>}
-                    </Link>
-                  </SidebarMenuButton>
-                </SidebarMenuItem>
-              ))}
-            </SidebarMenu>
-          </SidebarGroupContent>
-        </SidebarGroup>
+        {NAV_GROUPS.map((group) => {
+          const urls: string[] = group.items.map((n) => n.url);
+          const tabs = arrangeTabs(group.items, custom, edit);
+          if (tabs.length === 0) return null;
+          return (
+            <SidebarGroup key={group.label}>
+              <SidebarGroupLabel>{group.label}</SidebarGroupLabel>
+              <SidebarGroupContent>
+                <SidebarMenu>
+                  {tabs.map((item) => edit && !collapsed ? (
+                    <SidebarMenuItem key={item.url}><TabEditor item={item} all={urls} /></SidebarMenuItem>
+                  ) : (
+                    <SidebarMenuItem key={item.url}>
+                      <SidebarMenuButton asChild isActive={pathname === item.url || pathname.startsWith(item.url + "/")}>
+                        <Link to={item.url} className="flex items-center gap-2.5">
+                          <img src={item.icon ?? tabIcon} alt="" aria-hidden className="size-4 shrink-0 object-contain" />
+                          {!collapsed && <span>{item.label}</span>}
+                        </Link>
+                      </SidebarMenuButton>
+                    </SidebarMenuItem>
+                  ))}
+                </SidebarMenu>
+              </SidebarGroupContent>
+            </SidebarGroup>
+          );
+        })}
 
         <SidebarGroup>
           <SidebarGroupLabel>Áreas</SidebarGroupLabel>
@@ -190,7 +191,12 @@ export function AppSidebar() {
   );
 }
 
-function TabEditor({ item, all, order }: { item: { url: string; title: string; label: string; icon: string | null; hidden: boolean }; all: string[]; order: string[] }) {
+/** Sobe/desce a aba dentro do grupo dela, sem mexer na ordem dos outros grupos. */
+function moveInGroup(order: string[], group: string[], url: string, dir: -1 | 1): string[] {
+  return [...order.filter((u) => !group.includes(u)), ...moveTab(order, group, url, dir)];
+}
+
+function TabEditor({ item, all }: { item: { url: string; title: string; label: string; icon: string | null; hidden: boolean }; all: string[] }) {
   const [label, setLabel] = useState(item.label);
   const ref = useRef<HTMLInputElement>(null);
   const set = (fn: (t: { label?: string; icon?: string | null; hidden?: boolean }) => void) => void saveCustomization((c) => { const t = c.tabs[item.url] ?? {}; fn(t); c.tabs[item.url] = t; });
@@ -201,8 +207,8 @@ function TabEditor({ item, all, order }: { item: { url: string; title: string; l
       <input ref={ref} type="file" accept="image/*" className="hidden" onChange={async (e) => { const f = e.target.files?.[0]; e.target.value = ""; if (f) { const url = await imageToDataUrl(f, 64); set((t) => { t.icon = url; }); } }} />
       <input aria-label={`Nome da aba ${item.title}`} value={label} maxLength={30} onChange={(e) => setLabel(e.target.value)} onBlur={() => set((t) => { if (label.trim() === item.title || !label.trim()) delete t.label; else t.label = label.trim(); })} className="min-w-0 flex-1 rounded bg-background/50 px-1 text-sm" />
       {item.icon && <button type="button" title="Ícone padrão" className={btn} onClick={() => set((t) => { t.icon = null; })}><RotateCcw className="size-3.5" /></button>}
-      <button type="button" title="Subir" className={btn} onClick={() => void saveCustomization((c) => { c.order = moveTab(c.order, all, item.url, -1); })}><ArrowUp className="size-3.5" /></button>
-      <button type="button" title="Descer" className={btn} onClick={() => void saveCustomization((c) => { c.order = moveTab(c.order, all, item.url, 1); })}><ArrowDown className="size-3.5" /></button>
+      <button type="button" title="Subir" className={btn} onClick={() => void saveCustomization((c) => { c.order = moveInGroup(c.order, all, item.url, -1); })}><ArrowUp className="size-3.5" /></button>
+      <button type="button" title="Descer" className={btn} onClick={() => void saveCustomization((c) => { c.order = moveInGroup(c.order, all, item.url, 1); })}><ArrowDown className="size-3.5" /></button>
       <button type="button" title={item.hidden ? "Mostrar" : "Esconder"} className={btn} onClick={() => set((t) => { t.hidden = !t.hidden; })}>{item.hidden ? <EyeOff className="size-3.5" /> : <Eye className="size-3.5" />}</button>
     </div>
   );

@@ -5,7 +5,6 @@ import { z } from "zod";
 import { Plus } from "lucide-react";
 import { toast } from "sonner";
 
-import { CalendarButton } from "@/components/calendar-button";
 import { VictoryButton } from "@/components/victory-ticket";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -118,7 +117,9 @@ function NewGoalForm({ onDone }: { onDone: () => void }) {
   const { data: settings } = useQuery(settingsQueryOptions());
   const [title, setTitle] = useState("");
   const [description, setDescription] = useState("");
-  const [area, setArea] = useState<AreaId>("saude");
+  const [area, setArea] = useState<AreaId>("");
+  // Começa na primeira área existente (as áreas podem ser renomeadas ou removidas).
+  const chosenArea = areas.some((a) => a.id === area) ? area : (areas[0]?.id ?? "");
   const [start, setStart] = useState(settings?.period.start_date ?? "");
   const [due, setDue] = useState(settings?.period.end_date ?? "");
   const [busy, setBusy] = useState(false);
@@ -132,7 +133,7 @@ function NewGoalForm({ onDone }: { onDone: () => void }) {
       await createGoal({
         title: title.trim(),
         description: description.trim(),
-        area,
+        area: chosenArea,
         countdown_id: countdownId === "none" ? null : countdownId,
         start_date: start || null,
         due_date: due || null,
@@ -178,7 +179,7 @@ function NewGoalForm({ onDone }: { onDone: () => void }) {
 
       <div className="space-y-1.5">
         <Label>Área</Label>
-        <Select value={area} onValueChange={(v) => setArea(v as AreaId)}>
+        <Select value={chosenArea} onValueChange={(v) => setArea(v as AreaId)}>
           <SelectTrigger className="w-full rounded-xl">
             <SelectValue />
           </SelectTrigger>
@@ -297,7 +298,7 @@ function GoalCard({ goal }: { goal: GoalWithSteps }) {
           apagar
         </button>
       </div>
-      <div className="mt-4 flex flex-wrap gap-2"><CalendarButton title={goal.title} details={`${goal.description}\n${areas.find(a=>a.id===goal.area)?.label ?? ""}\nLife Hub`} date={goal.due_date} /><VictoryButton goal={goal} /></div>
+      <div className="mt-4 flex flex-wrap gap-2"><VictoryButton goal={goal} /></div>
     </li>
   );
 }
