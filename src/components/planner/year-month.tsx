@@ -21,7 +21,7 @@ export function YearView({ date, byDate }: { date: string; byDate: Map<string, P
   const today = todayISO();
   const currentMonth = parseISO(date).getMonth();
   return (
-    <Paper part="ano" label={`Ano ${year}`}>
+    <Paper label={`Ano ${year}`}>
       <h2 className="paper-title text-3xl">
         {year}{" "}
         <small className="paper-muted text-base font-normal">— toque num mês para abrir</small>
@@ -85,8 +85,8 @@ export function MonthView({ date, byDate }: { date: string; byDate: Map<string, 
   const areaStyle = useAreaStyle();
 
   return (
-    <div className="flex min-w-0 flex-col gap-10">
-      <Paper part="mes" label={`${MONTHS[month]} ${year}`}>
+    <div className="flex min-w-0 flex-col gap-4">
+      <Paper label={`${MONTHS[month]} ${year}`}>
         <h2 className="paper-title text-3xl">
           {MONTHS[month]} <small className="paper-muted text-base font-normal">{year}</small>
         </h2>
@@ -188,7 +188,7 @@ function HabitTracker({ year, month }: { year: number; month: number }) {
   const days = daysInMonth(year, month);
   const today = todayISO();
   return (
-    <Paper part="habitos" arrows={false} label="Rastreador de hábitos">
+    <Paper arrows={false} label="Rastreador de hábitos">
       <h3 className="paper-title text-lg">Rastreador de hábitos</h3>
       {habits.length === 0 ? (
         <p className="paper-muted mt-2 text-sm">

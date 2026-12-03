@@ -2,17 +2,6 @@ import { createContext, useContext, useState, type CSSProperties, type ReactNode
 import { Link } from "@tanstack/react-router";
 import { Check, ChevronLeft, ChevronRight, Copy, Minus, X } from "lucide-react";
 import { toast } from "sonner";
-import stkBorboleta from "@/assets/planner-stickers/borboleta.png";
-import stkBrilhos from "@/assets/planner-stickers/brilhos.png";
-import stkEstrela from "@/assets/planner-stickers/estrela.png";
-import stkJesus from "@/assets/planner-stickers/jesus.png";
-import stkLivros from "@/assets/planner-stickers/livros.png";
-import stkLua from "@/assets/planner-stickers/lua.png";
-import stkPeixe from "@/assets/planner-stickers/peixe.png";
-import stkSapo from "@/assets/planner-stickers/sapo.png";
-import stkSaturno from "@/assets/planner-stickers/saturno.png";
-import stkTotoro from "@/assets/planner-stickers/totoro.png";
-import washiEstrelas from "@/assets/planner-stickers/washi-estrelas.png";
 import { Button } from "@/components/ui/button";
 import { useAreas } from "@/lib/queries";
 import { savePlannerItem, shift, type PlannerItem, type PlannerView } from "@/lib/planner";
@@ -26,28 +15,6 @@ export function useAreaStyle() {
   };
 }
 
-export type PlannerPart = "ano" | "mes" | "habitos" | "semana" | "dia";
-
-/** Cada adesivo aparece uma vez só, nos cantos de cima de uma parte do planner (sorteado uma vez). */
-const DECOR: Record<PlannerPart, { left: string; right: string; washi?: boolean }> = {
-  ano: { left: stkTotoro, right: stkEstrela },
-  mes: { left: stkJesus, right: stkSapo, washi: true },
-  habitos: { left: stkBorboleta, right: stkLua },
-  semana: { left: stkBrilhos, right: stkLivros },
-  dia: { left: stkPeixe, right: stkSaturno },
-};
-
-function Decorations({ part }: { part: PlannerPart }) {
-  const d = DECOR[part];
-  return (
-    <>
-      {d.washi && <img src={washiEstrelas} alt="" aria-hidden className="deco-washi" />}
-      <img src={d.left} alt="" aria-hidden className="deco deco-left" />
-      <img src={d.right} alt="" aria-hidden className="deco deco-right" />
-    </>
-  );
-}
-
 /** Visão e data atuais, para as setinhas da barra de baixo da janela. */
 export const PlannerNavContext = createContext<{ view: PlannerView; date: string } | null>(null);
 
@@ -57,13 +24,11 @@ export const PlannerNavContext = createContext<{ view: PlannerView; date: string
  */
 export function Paper({
   children,
-  part,
   className = "",
   label,
   arrows = true,
 }: {
   children: ReactNode;
-  part: PlannerPart;
   className?: string;
   label?: string;
   arrows?: boolean;
@@ -72,7 +37,6 @@ export function Paper({
   const arrow = "grid h-full w-8 place-items-center text-[var(--win-line)]";
   return (
     <section aria-label={label} className={`planner-paper ${className}`}>
-      <Decorations part={part} />
       <div aria-hidden className="win-bar">
         <X className="size-4" strokeWidth={2.25} />
         <Copy className="size-3.5" strokeWidth={2.25} />

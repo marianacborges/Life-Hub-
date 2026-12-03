@@ -77,7 +77,7 @@ function PlannerPage() {
     "grid size-9 place-items-center rounded-xl border border-border bg-background/40 hover:bg-accent";
   return (
     <div className="mx-auto w-full max-w-[90rem] pt-6 pb-10">
-      <div className="mb-9 flex flex-wrap items-center justify-between gap-3">
+      <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
         <nav
           aria-label="Caminho"
           className="flex flex-wrap items-center gap-1 text-[15px] text-muted-foreground"

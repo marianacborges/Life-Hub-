@@ -357,7 +357,7 @@ button[data-slot="button"] { --type-soft-edge: var(--background); }
   border-radius: 16px;
   box-shadow: 0 18px 40px rgb(0 0 0 / 40%);
 }
-.win-bar { border-radius: 14px 14px 0 0; display: flex; align-items: center; gap: .65rem; height: 2.4rem; padding: 0 .9rem 0 2.7rem; background: var(--win-bar); border-bottom: 2px solid var(--win-line); color: var(--win-line); }
+.win-bar { border-radius: 14px 14px 0 0; display: flex; align-items: center; gap: .65rem; height: 2.4rem; padding: 0 .9rem; background: var(--win-bar); border-bottom: 2px solid var(--win-line); color: var(--win-line); }
 .win-body { position: relative; flex: 1; min-width: 0; padding: 1.25rem 1rem 1.25rem; }
 @media (min-width: 640px) { .win-body { padding: 1.5rem 1.75rem 1.5rem; } }
 .win-foot { position: relative; border-radius: 0 0 14px 14px; display: flex; align-items: center; height: 2.4rem; padding: 0 .35rem; background: var(--win-foot); border-top: 2px solid var(--win-line); }
@@ -365,12 +365,6 @@ button[data-slot="button"] { --type-soft-edge: var(--background); }
 .paper-title { font-family: var(--font-paper); color: var(--paper-title); font-weight: 700 !important; line-height: 1.1; }
 .paper-muted { color: var(--paper-muted); }
 .paper-label { color: var(--paper-accent); font-size: .75rem; text-transform: uppercase; letter-spacing: .1em; font-weight: 600 !important; }
-/* adesivos nos cantos de cima da janela, meio para fora, sem cobrir o conteúdo */
-.deco { position: absolute; z-index: 3; top: -1.35rem; width: 3rem; height: 3rem; pointer-events: none; object-fit: contain; filter: drop-shadow(0 2px 2px rgb(0 0 0 / 30%)); }
-@media (min-width: 640px) { .deco { top: -1.6rem; width: 3.6rem; height: 3.6rem; } }
-.deco-left { left: -.6rem; transform: rotate(-10deg); }
-.deco-right { right: -.6rem; transform: rotate(9deg); }
-.deco-washi { position: absolute; z-index: 2; top: -.6rem; left: 50%; width: 7.5rem; height: auto; transform: translateX(-50%) rotate(-3deg); pointer-events: none; opacity: .95; }
 .paper-cell { background: var(--paper-cell); border-color: var(--paper-rule); }
 .paper-today { background: var(--paper-today); color: #fff; }
 /* item com a cor da área: --area vem do token da área */

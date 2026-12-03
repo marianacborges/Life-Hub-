@@ -32,7 +32,7 @@ export function WeekView({ date, byDate }: { date: string; byDate: Map<string, P
   const { data: habits = [] } = useQuery(habitsQueryOptions());
 
   return (
-    <Paper part="semana" label={`Semana ${weekNumber(date)}`}>
+    <Paper label={`Semana ${weekNumber(date)}`}>
       <h2 className="paper-title text-3xl">
         Semana {weekNumber(date)}{" "}
         <small className="paper-muted text-base font-normal">
@@ -184,10 +184,7 @@ export function DayView({ date, byDate }: { date: string; byDate: Map<string, Pl
   };
 
   return (
-    <Paper
-      part="dia"
-      label={`${WEEKDAYS_LONG[d.getDay()]}, ${d.getDate()} de ${MONTHS[d.getMonth()]}`}
-    >
+    <Paper label={`${WEEKDAYS_LONG[d.getDay()]}, ${d.getDate()} de ${MONTHS[d.getMonth()]}`}>
       <h2 className="paper-title text-3xl">
         {WEEKDAYS_LONG[d.getDay()]}, {d.getDate()}{" "}
         <small className="paper-muted text-base font-normal">
