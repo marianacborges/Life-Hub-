@@ -515,4 +515,6 @@ button[data-slot="button"] { --type-soft-edge: var(--background); }
   animation: xmas-blink 1.8s ease-in-out infinite alternate;
 }
 @keyframes xmas-blink { from { opacity: 1; } to { opacity: .35; box-shadow: none; } }
+.xmas-sticker { position: absolute; z-index: 2; width: 3.2rem; height: 3.2rem; object-fit: contain; pointer-events: none; filter: drop-shadow(0 2px 2px rgb(0 0 0 / 30%)); }
+@media (min-width: 640px) { .xmas-sticker { width: 4rem; height: 4rem; } }
 .xmas-card { background-image: linear-gradient(120deg, color-mix(in srgb, var(--primary) 22%, transparent), transparent 60%); }

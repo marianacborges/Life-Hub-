@@ -1,7 +1,7 @@
 import { useEffect, useRef } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { appearanceQueryOptions } from "@/lib/preferences";
-import { PixelTree } from "./pixel-art";
+import { NATAL_CARD } from "./stickers";
 
 export function useChristmas(): boolean {
   const { data } = useQuery(appearanceQueryOptions());
@@ -126,9 +126,15 @@ export function ChristmasCard() {
   return (
     <section
       aria-label="Contagem de Natal"
-      className="panel xmas-card mt-6 flex items-center gap-5 rounded-[1.75rem] px-6 py-5"
+      className="panel xmas-card relative mt-8 flex items-center gap-5 rounded-[1.75rem] px-6 py-5"
     >
-      <PixelTree className="size-16 shrink-0" label="Árvore de Natal" />
+      <img src={NATAL_CARD.left} alt="" aria-hidden className="xmas-sticker -top-6 -left-3 -rotate-12" />
+      <img src={NATAL_CARD.right} alt="" aria-hidden className="xmas-sticker -top-6 -right-3 rotate-6" />
+      <img
+        src={NATAL_CARD.title}
+        alt="Merry Christmas"
+        className="w-28 shrink-0 drop-shadow-md sm:w-36"
+      />
       <div className="min-w-0">
         <p className="text-[11px] tracking-[0.2em] text-gold uppercase">Edição de Natal</p>
         <p className="font-display mt-1 text-2xl">{c.title}</p>

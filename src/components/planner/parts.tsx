@@ -20,6 +20,7 @@ import stkSapo from "@/assets/planner-stickers/sapo.png";
 import stkSaturno from "@/assets/planner-stickers/saturno.png";
 import stkTotoro from "@/assets/planner-stickers/totoro.png";
 import washiEstrelas from "@/assets/planner-stickers/washi-estrelas.png";
+import { NATAL_DECOR } from "@/components/christmas/stickers";
 import { Button } from "@/components/ui/button";
 import { useAreas } from "@/lib/queries";
 import {
@@ -60,8 +61,8 @@ const DECOR: Record<PlannerPart, { left: string; right: string; washi?: boolean 
   dia: { left: stkPeixe, right: stkSaturno },
 };
 
-function Decorations({ part }: { part: PlannerPart }) {
-  const d = DECOR[part];
+function Decorations({ part, natal }: { part: PlannerPart; natal: boolean }) {
+  const d = natal ? NATAL_DECOR[part] : DECOR[part];
   return (
     <>
       {d.washi && <img src={washiEstrelas} alt="" aria-hidden className="deco-washi" />}
@@ -96,7 +97,7 @@ export function Paper({
   const arrow = "grid h-full w-8 place-items-center text-[var(--win-line)]";
   return (
     <section aria-label={label} className={`planner-paper ${className}`}>
-      <Decorations part={part} />
+      <Decorations part={part} natal={natal} />
       <div aria-hidden className="win-bar">
         <X className="size-4" strokeWidth={2.25} />
         <Copy className="size-3.5" strokeWidth={2.25} />
