@@ -78,7 +78,10 @@ function Habitos() {
 
   return (
     <div className="mx-auto w-full max-w-3xl pt-8">
-      <h1 className="font-display text-3xl font-semibold">Hábitos de hoje <ChristmasTitleSticker page="habitos" /></h1>
+      <h1 className="font-display text-3xl font-semibold">
+        Hábitos de hoje <ChristmasTitleSticker page="habitos" />
+      </h1>
+      <DailyChecklistsTop />
       <form onSubmit={add} className="panel mt-6 flex flex-wrap gap-2 rounded-2xl p-4">
         <Input
           value={name}
@@ -156,6 +159,20 @@ function Habitos() {
 
 /* ------------------------------ listas ------------------------------ */
 
+/** Checklists diários no topo da tela (as listas Reset continuam embaixo, em Listas). */
+function DailyChecklistsTop() {
+  const { data: lists } = useSuspenseQuery(checklistsQueryOptions());
+  const daily = lists.filter((l) => kindOf(l) === "diario");
+  if (daily.length === 0) return null;
+  return (
+    <section aria-label="Checklist diário" className="mt-6 grid gap-4 sm:grid-cols-2">
+      {daily.map((l) => (
+        <ChecklistCard key={l.id} list={l} />
+      ))}
+    </section>
+  );
+}
+
 function Checklists() {
   const { data: lists } = useSuspenseQuery(checklistsQueryOptions());
   const [title, setTitle] = useState("");
@@ -212,9 +229,11 @@ function Checklists() {
         </p>
       ) : (
         <div className="mt-4 grid gap-4 sm:grid-cols-2">
-          {lists.map((l) => (
-            <ChecklistCard key={l.id} list={l} />
-          ))}
+          {lists
+            .filter((l) => kindOf(l) !== "diario")
+            .map((l) => (
+              <ChecklistCard key={l.id} list={l} />
+            ))}
         </div>
       )}
     </section>
