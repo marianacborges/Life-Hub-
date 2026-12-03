@@ -77,3 +77,24 @@ describe("junção da sincronização", () => {
     expect(mergeData(null, local, {} as D, true).workouts).toBeUndefined();
   });
 });
+
+describe("comparação sem depender da ordem dos campos", () => {
+  it("dados iguais com campos em outra ordem (como o banco devolve) são iguais", async () => {
+    const { sameData, mergeData } = await import("@/lib/sync-merge");
+    const local = {
+      display_name: "Ana",
+      goals: [{ id: "g1", title: "Correr", done: false }],
+      period: { start_date: "a", end_date: "b" },
+    };
+    const fromDb = {
+      goals: [{ done: false, id: "g1", title: "Correr" }],
+      period: { end_date: "b", start_date: "a" },
+      display_name: "Ana",
+    };
+    expect(sameData(local, fromDb)).toBe(true);
+    expect(sameData(local, { ...fromDb, display_name: "Bia" })).toBe(false);
+    // Sem mudanças nos dois lados, a junção não inventa diferença.
+    const merged = mergeData(local as never, local as never, fromDb as never, false);
+    expect(sameData(merged, fromDb)).toBe(true);
+  });
+});
