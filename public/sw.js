@@ -59,3 +59,14 @@ self.addEventListener("fetch", (event) => {
     );
   }
 });
+
+// Tocar no aviso de um compromisso abre (ou traz para frente) o app.
+self.addEventListener("notificationclick", (event) => {
+  event.notification.close();
+  event.waitUntil(
+    self.clients.matchAll({ type: "window", includeUncontrolled: true }).then((list) => {
+      const open = list.find((c) => c.url.startsWith(self.registration.scope));
+      return open ? open.focus() : self.clients.openWindow(self.registration.scope);
+    }),
+  );
+});

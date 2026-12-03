@@ -1,4 +1,11 @@
-import { createContext, useContext, useState, type CSSProperties, type ReactNode } from "react";
+import {
+  createContext,
+  useContext,
+  useEffect,
+  useState,
+  type CSSProperties,
+  type ReactNode,
+} from "react";
 import { Link } from "@tanstack/react-router";
 import { Check, ChevronLeft, ChevronRight, Copy, Minus, X } from "lucide-react";
 import { toast } from "sonner";
@@ -15,7 +22,21 @@ import stkTotoro from "@/assets/planner-stickers/totoro.png";
 import washiEstrelas from "@/assets/planner-stickers/washi-estrelas.png";
 import { Button } from "@/components/ui/button";
 import { useAreas } from "@/lib/queries";
-import { savePlannerItem, shift, type PlannerItem, type PlannerView } from "@/lib/planner";
+import {
+  ALERT_OPTIONS,
+  REPEAT_OPTIONS,
+  WEEKDAYS_SHORT,
+  parseISO,
+  plannerItemsQueryOptions,
+  plannerSettingsQueryOptions,
+  savePlannerItem,
+  shift,
+  splitEntryId,
+  type PlannerItem,
+  type PlannerView,
+  type RepeatFreq,
+} from "@/lib/planner";
+import { useQuery } from "@tanstack/react-query";
 
 /** Estilo com a cor da área (ou a cor padrão do papel, sem área). */
 export function useAreaStyle() {
@@ -148,7 +169,7 @@ export const viewSearch = (v: PlannerView, d: string) => ({ v, d });
 /** Formulário de compromisso/tarefa: título, horário opcional, área e observação. */
 export function ItemForm({
   date,
-  item,
+  item: entry,
   compact = false,
   onDone,
 }: {
@@ -158,27 +179,54 @@ export function ItemForm({
   onDone?: () => void;
 }) {
   const areas = useAreas();
+  const { data: stored = [] } = useQuery(plannerItemsQueryOptions());
+  const { data: settings } = useQuery(plannerSettingsQueryOptions());
+  // Ao editar um dia de uma repetição, edita-se a série inteira.
+  const item = entry
+    ? (stored.find((s) => s.id === splitEntryId(entry.id)[0]) ?? entry)
+    : undefined;
   const [title, setTitle] = useState(item?.title ?? "");
   const [time, setTime] = useState(item?.time ?? "");
   const [area, setArea] = useState(item?.area ?? "");
   const [notes, setNotes] = useState(item?.notes ?? "");
+  const [day, setDay] = useState(item?.date ?? date);
+  const [freq, setFreq] = useState<RepeatFreq | "none">(item?.repeat?.freq ?? "none");
+  const [days, setDays] = useState<number[]>(
+    item?.repeat?.days ?? [parseISO(item?.date ?? date).getDay()],
+  );
+  const [until, setUntil] = useState(item?.repeat?.until ?? "");
+  const [alert, setAlert] = useState<string>(
+    item
+      ? String(item.alert ?? "")
+      : String(settings?.alerts_enabled ? (settings.default_alert ?? "") : ""),
+  );
   const [open, setOpen] = useState(!compact || !!item);
+  const [alertTouched, setAlertTouched] = useState(false);
+  // Item novo: quando as configurações chegam, usa o aviso padrão (se ninguém mexeu ainda).
+  const defaultAlert = settings?.alerts_enabled ? String(settings.default_alert ?? "") : "";
+  useEffect(() => {
+    if (!item && !alertTouched) setAlert(defaultAlert);
+  }, [item, alertTouched, defaultAlert]);
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
     try {
       await savePlannerItem({
         id: item?.id,
-        date: item?.date ?? date,
+        date: day,
         title,
         time: time || null,
         area: area || null,
         notes,
+        repeat: freq === "none" ? null : { freq, days, until: until || null },
+        alert: alert === "" ? null : Number(alert),
       });
       if (!item) {
         setTitle("");
         setTime("");
         setNotes("");
+        setFreq("none");
+        setUntil("");
         if (compact) setOpen(false);
       }
       onDone?.();
@@ -249,6 +297,93 @@ export function ItemForm({
           aria-label="Observação"
           className="rounded-md border px-2 py-1 text-sm"
         />
+      )}
+      {!compact && (
+        <div className="grid gap-2 sm:grid-cols-2">
+          <label className="grid gap-1 text-xs">
+            <span className="paper-muted">{freq === "none" ? "Dia" : "Começa em"}</span>
+            <input
+              type="date"
+              required
+              value={day}
+              onChange={(e) => setDay(e.target.value)}
+              aria-label={freq === "none" ? "Dia" : "Começa em"}
+              className={field}
+            />
+          </label>
+          <label className="grid gap-1 text-xs">
+            <span className="paper-muted">Avisar</span>
+            <select
+              value={alert}
+              onChange={(e) => {
+                setAlert(e.target.value);
+                setAlertTouched(true);
+              }}
+              aria-label="Avisar"
+              className={field}
+            >
+              {ALERT_OPTIONS.map((o) => (
+                <option key={o.label} value={o.minutes === null ? "" : String(o.minutes)}>
+                  {o.label}
+                </option>
+              ))}
+            </select>
+          </label>
+          <label className="grid gap-1 text-xs">
+            <span className="paper-muted">Repetir</span>
+            <select
+              value={freq}
+              onChange={(e) => setFreq(e.target.value as RepeatFreq | "none")}
+              aria-label="Repetir"
+              className={field}
+            >
+              {REPEAT_OPTIONS.map((o) => (
+                <option key={o.id} value={o.id}>
+                  {o.label}
+                </option>
+              ))}
+            </select>
+          </label>
+          {freq !== "none" && (
+            <label className="grid gap-1 text-xs">
+              <span className="paper-muted">Até (opcional)</span>
+              <input
+                type="date"
+                value={until}
+                min={day}
+                onChange={(e) => setUntil(e.target.value)}
+                aria-label="Repetir até"
+                className={field}
+              />
+            </label>
+          )}
+          {(freq === "weekly" || freq === "biweekly") && (
+            <fieldset className="sm:col-span-2">
+              <legend className="paper-muted mb-1 text-xs">Nos dias</legend>
+              <div className="flex flex-wrap gap-1">
+                {WEEKDAYS_SHORT.map((w, i) => {
+                  const on = days.includes(i);
+                  return (
+                    <button
+                      key={w}
+                      type="button"
+                      aria-pressed={on}
+                      onClick={() => setDays(on ? days.filter((x) => x !== i) : [...days, i])}
+                      className={`h-7 rounded-md border px-2 text-xs ${on ? "paper-today border-transparent" : ""}`}
+                    >
+                      {w}
+                    </button>
+                  );
+                })}
+              </div>
+            </fieldset>
+          )}
+          {alert !== "" && !settings?.alerts_enabled && (
+            <p className="paper-muted text-xs sm:col-span-2">
+              Para receber o aviso, ligue os avisos em Configurações → Planner.
+            </p>
+          )}
+        </div>
       )}
       <div className="flex flex-wrap gap-1.5">
         <Button type="submit" size="sm" disabled={!title.trim()}>

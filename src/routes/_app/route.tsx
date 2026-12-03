@@ -5,6 +5,7 @@ import { AppSidebar } from "@/components/app-sidebar";
 import { AppearanceProvider } from "@/components/appearance-provider";
 import { VictoryTicket } from "@/components/victory-ticket";
 import { SyncEngine, SyncStatusButton } from "@/components/sync-status";
+import { PlannerAlerts } from "@/components/planner-alerts";
 import { CustomizeProvider, EditToolbar, EditableText } from "@/components/edit-mode";
 
 // App shell. Client-only because everything is saved in this browser (localStorage).
@@ -21,6 +22,7 @@ function AppLayout() {
       <CustomizeProvider />
       <EditToolbar />
       <SyncEngine />
+      <PlannerAlerts />
       <AppSidebar />
       <div className="flex min-w-0 flex-1 flex-col">
         <header className="sticky top-0 z-20 flex h-14 items-center gap-3 border-b border-border/60 bg-background/70 px-4 backdrop-blur-md">

@@ -15,6 +15,8 @@ import { Switch } from "@/components/ui/switch";
 import { exportBackup, importBackup, newId, readData, writeData } from "@/lib/store";
 import { formatDateBR } from "@/lib/dates";
 import { AREA_ICONS } from "@/lib/area-icons";
+import { ALERT_OPTIONS, plannerSettingsQueryOptions, savePlannerSettings } from "@/lib/planner";
+import { notificationsSupported } from "@/components/planner-alerts";
 import { EditModeToggle } from "@/components/edit-mode";
 import { saveWorkoutSettings, workoutSettingsQueryOptions, type WorkoutSettings } from "@/lib/workouts";
 import { connectDrive, disconnectDrive, GOOGLE_CLIENT_ID, loadGoogle, syncNow, useSyncState } from "@/lib/drive-sync";
@@ -83,6 +85,7 @@ function SettingsPage() {
         <div className="mt-4"><EditModeToggle /></div>
       </section>
       <ProfileSettings />
+      <PlannerSettingsSection />
       <WorkoutSettingsSection />
       <SyncSettings />
       <BackupSettings />
@@ -286,6 +289,48 @@ function SyncSettings() {
           </div>
         </>
       )}
+    </section>
+  );
+}
+
+function PlannerSettingsSection() {
+  const { data } = useQuery(plannerSettingsQueryOptions());
+  const [perm, setPerm] = useState(() => (notificationsSupported() ? Notification.permission : "denied"));
+  if (!data) return null;
+  async function toggle(on: boolean) {
+    if (on) {
+      if (!notificationsSupported()) return void toast.error("Este navegador não mostra avisos.");
+      const p = Notification.permission === "default" ? await Notification.requestPermission() : Notification.permission;
+      setPerm(p);
+      if (p !== "granted") return void toast.error("Os avisos foram bloqueados. Libere as notificações do site nas configurações do navegador.");
+    }
+    await savePlannerSettings({ alerts_enabled: on });
+  }
+  async function test() {
+    const reg = await Promise.race([navigator.serviceWorker?.getRegistration(), new Promise<undefined>((r) => setTimeout(() => r(undefined), 1500))]);
+    const icon = import.meta.env.BASE_URL + "icons/icon-192.png";
+    if (reg) await reg.showNotification("Life Hub", { body: "Assim aparece o aviso de um compromisso.", icon });
+    else new Notification("Life Hub", { body: "Assim aparece o aviso de um compromisso.", icon });
+  }
+  return (
+    <section id="planner" className="mt-5 scroll-mt-20 rounded-lg border border-border bg-card/70 p-5 sm:p-6">
+      <h2 className="font-display flex items-center gap-2 text-xl font-medium"><BellRing className="size-5 text-primary" /> Planner</h2>
+      <div className="mt-4 flex items-center justify-between gap-3">
+        <div>
+          <Label htmlFor="alerts-on">Avisos dos compromissos</Label>
+          <p className="mt-0.5 text-xs text-muted-foreground">Aparecem como notificação no celular ou no computador, com o app aberto ou em segundo plano.</p>
+        </div>
+        <Switch id="alerts-on" checked={data.alerts_enabled && perm === "granted"} onCheckedChange={(v) => void toggle(v)} />
+      </div>
+      {perm === "denied" && notificationsSupported() && <p className="mt-2 text-xs text-destructive">As notificações estão bloqueadas para este site no navegador.</p>}
+      <div className="mt-4 grid gap-2 sm:max-w-xs">
+        <Label htmlFor="default-alert">Aviso padrão para compromissos novos</Label>
+        <select id="default-alert" value={data.default_alert === null ? "" : String(data.default_alert)} onChange={(e) => void savePlannerSettings({ default_alert: e.target.value === "" ? null : Number(e.target.value) })} className="h-9 rounded-md border border-input bg-background px-2 text-sm">
+          {ALERT_OPTIONS.map((o) => <option key={o.label} value={o.minutes === null ? "" : String(o.minutes)}>{o.label}</option>)}
+        </select>
+        <p className="text-xs text-muted-foreground">Cada compromisso pode ter o próprio aviso. Tarefas sem horário avisam contando 9h.</p>
+      </div>
+      {data.alerts_enabled && perm === "granted" && <Button type="button" variant="outline" className="mt-4" onClick={() => void test()}><BellRing className="size-4" /> Testar aviso</Button>}
     </section>
   );
 }

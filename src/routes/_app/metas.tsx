@@ -1,3 +1,4 @@
+import { WishList } from "@/components/wish-list";
 import { createFileRoute, Link, useSearch } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
@@ -108,6 +109,8 @@ function Metas() {
           </li>
         )}
       </ul>
+
+      <WishList />
     </div>
   );
 }

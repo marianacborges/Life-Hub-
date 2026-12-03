@@ -16,7 +16,61 @@ export interface PlannerItem {
   area: string | null;
   done: boolean;
   created_at: string;
+  /** Repetição (sem ela, acontece só em `date`). */
+  repeat?: Repeat | null | undefined;
+  /** Dias em que a repetição foi marcada como feita / pulada (adiada ou apagada só naquele dia). */
+  done_dates?: string[] | undefined;
+  skip_dates?: string[] | undefined;
+  /** Aviso: minutos antes (0 = na hora). null/ausente = sem aviso. */
+  alert?: number | null | undefined;
 }
+
+export type RepeatFreq = "daily" | "weekdays" | "weekly" | "biweekly" | "monthly" | "yearly";
+export interface Repeat {
+  freq: RepeatFreq;
+  /** Dias da semana (0 = dom) para semanal / a cada 2 semanas. */
+  days?: number[] | undefined;
+  /** Último dia (AAAA-MM-DD), opcional. */
+  until?: string | null | undefined;
+}
+
+export const REPEAT_OPTIONS: { id: RepeatFreq | "none"; label: string }[] = [
+  { id: "none", label: "Não repete" },
+  { id: "daily", label: "Todo dia" },
+  { id: "weekdays", label: "Dias úteis (seg a sex)" },
+  { id: "weekly", label: "Toda semana" },
+  { id: "biweekly", label: "A cada 2 semanas" },
+  { id: "monthly", label: "Todo mês" },
+  { id: "yearly", label: "Todo ano" },
+];
+
+export const ALERT_OPTIONS: { minutes: number | null; label: string }[] = [
+  { minutes: null, label: "Sem aviso" },
+  { minutes: 0, label: "Na hora" },
+  { minutes: 5, label: "5 minutos antes" },
+  { minutes: 10, label: "10 minutos antes" },
+  { minutes: 15, label: "15 minutos antes" },
+  { minutes: 30, label: "30 minutos antes" },
+  { minutes: 60, label: "1 hora antes" },
+  { minutes: 120, label: "2 horas antes" },
+  { minutes: 1440, label: "1 dia antes" },
+  { minutes: 2880, label: "2 dias antes" },
+];
+
+/** Um dia de um item: o próprio item ou uma repetição dele (id = "serie@data"). */
+export interface PlannerEntry extends PlannerItem {
+  series_id: string;
+  recurring: boolean;
+}
+
+export interface PlannerSettings {
+  alerts_enabled: boolean;
+  default_alert: number | null;
+}
+export const DEFAULT_PLANNER_SETTINGS: PlannerSettings = {
+  alerts_enabled: false,
+  default_alert: 10,
+};
 
 /** Nota do dia; o id é a própria data, para a sincronização juntar dia a dia. */
 export interface PlannerNote {
@@ -140,7 +194,7 @@ export function shift(view: PlannerView, iso: string, dir: -1 | 1): string {
 
 /* ------------------------------ itens ------------------------------ */
 
-export function sortItems(items: PlannerItem[]): PlannerItem[] {
+export function sortItems<T extends PlannerItem>(items: T[]): T[] {
   return [...items].sort((a, b) => {
     if (a.time && b.time) return a.time.localeCompare(b.time);
     if (a.time) return -1;
@@ -149,9 +203,68 @@ export function sortItems(items: PlannerItem[]): PlannerItem[] {
   });
 }
 
-export function itemsByDate(items: PlannerItem[]): Map<string, PlannerItem[]> {
-  const map = new Map<string, PlannerItem[]>();
-  for (const it of sortItems(items)) {
+/** O item acontece neste dia? */
+export function occursOn(it: PlannerItem, date: string): boolean {
+  if (date < it.date) return false;
+  const r = it.repeat;
+  if (!r) return date === it.date;
+  if (r.until && date > r.until) return false;
+  if (it.skip_dates?.includes(date)) return false;
+  const d = parseISO(date);
+  const start = parseISO(it.date);
+  const days = r.days?.length ? r.days : [start.getDay()];
+  switch (r.freq) {
+    case "daily":
+      return true;
+    case "weekdays":
+      return d.getDay() >= 1 && d.getDay() <= 5;
+    case "weekly":
+      return days.includes(d.getDay());
+    case "biweekly": {
+      const weeks = Math.round(
+        (parseISO(startOfWeek(date)).getTime() - parseISO(startOfWeek(it.date)).getTime()) /
+          (7 * 86400000),
+      );
+      return weeks % 2 === 0 && days.includes(d.getDay());
+    }
+    case "monthly":
+      return d.getDate() === start.getDate();
+    case "yearly":
+      return d.getDate() === start.getDate() && d.getMonth() === start.getMonth();
+  }
+}
+
+/** Todos os dias de cada item entre `from` e `to` (inclusive), com as repetições. */
+export function expandItems(items: PlannerItem[], from: string, to: string): PlannerEntry[] {
+  const out: PlannerEntry[] = [];
+  for (const it of items) {
+    if (!it.repeat) {
+      if (it.date >= from && it.date <= to) out.push({ ...it, series_id: it.id, recurring: false });
+      continue;
+    }
+    for (let day = it.date > from ? it.date : from; day <= to; day = addDays(day, 1)) {
+      if (it.repeat.until && day > it.repeat.until) break;
+      if (occursOn(it, day))
+        out.push({
+          ...it,
+          id: `${it.id}@${day}`,
+          date: day,
+          done: !!it.done_dates?.includes(day),
+          series_id: it.id,
+          recurring: true,
+        });
+    }
+  }
+  return out;
+}
+
+export function itemsByDate(
+  items: PlannerItem[],
+  from: string,
+  to: string,
+): Map<string, PlannerEntry[]> {
+  const map = new Map<string, PlannerEntry[]>();
+  for (const it of sortItems(expandItems(items, from, to))) {
     const list = map.get(it.date) ?? [];
     list.push(it);
     map.set(it.date, list);
@@ -166,6 +279,8 @@ export type PlannerItemInput = {
   time: string | null;
   notes: string;
   area: string | null;
+  repeat?: Repeat | null | undefined;
+  alert?: number | null | undefined;
 };
 
 function clean(input: PlannerItemInput) {
@@ -175,7 +290,35 @@ function clean(input: PlannerItemInput) {
   const time = input.time?.trim() || null;
   if (time && !/^([01]\d|2[0-3]):[0-5]\d$/.test(time))
     throw new Error("Use um horário válido (ex.: 14:30).");
-  return { title, date: input.date, time, notes: input.notes.trim(), area: input.area || null };
+  let repeat: Repeat | null = null;
+  if (input.repeat) {
+    const until = input.repeat.until || null;
+    if (until && (!isISODate(until) || until < input.date))
+      throw new Error("O fim da repetição precisa ser depois do início.");
+    const days =
+      input.repeat.freq === "weekly" || input.repeat.freq === "biweekly"
+        ? [...new Set(input.repeat.days ?? [])].filter((n) => n >= 0 && n <= 6).sort()
+        : undefined;
+    if (days && days.length === 0) throw new Error("Escolha pelo menos um dia da semana.");
+    repeat = { freq: input.repeat.freq, ...(days ? { days } : {}), until };
+  }
+  const alert =
+    input.alert === undefined || input.alert === null ? null : Math.max(0, Math.round(input.alert));
+  return {
+    title,
+    date: input.date,
+    time,
+    notes: input.notes.trim(),
+    area: input.area || null,
+    repeat,
+    alert,
+  };
+}
+
+/** "serie@data" → ["serie", "data"]; id simples → [id, null]. */
+export function splitEntryId(id: string): [string, string | null] {
+  const at = id.indexOf("@");
+  return at < 0 ? [id, null] : [id.slice(0, at), id.slice(at + 1)];
 }
 
 export function upsertItem(d: StoredData, input: PlannerItemInput): string {
@@ -191,15 +334,63 @@ export function upsertItem(d: StoredData, input: PlannerItemInput): string {
   return id;
 }
 
+/** Apaga o item (ou toda a repetição). */
 export function removeItem(d: StoredData, id: string): void {
-  d.planner_items = (d.planner_items ?? []).filter((i) => i.id !== id);
+  const [series] = splitEntryId(id);
+  d.planner_items = (d.planner_items ?? []).filter((i) => i.id !== series);
+}
+
+/** Apaga só um dia de uma repetição. */
+export function removeOccurrence(d: StoredData, id: string): void {
+  const [series, day] = splitEntryId(id);
+  const it = (d.planner_items ?? []).find((i) => i.id === series);
+  if (!it) return;
+  if (!day || !it.repeat) return removeItem(d, series);
+  it.skip_dates = [...new Set([...(it.skip_dates ?? []), day])];
 }
 
 export function flipItem(d: StoredData, id: string): boolean {
-  const it = (d.planner_items ?? []).find((i) => i.id === id);
+  const [series, day] = splitEntryId(id);
+  const it = (d.planner_items ?? []).find((i) => i.id === series);
   if (!it) return false;
+  if (day && it.repeat) {
+    const set = new Set(it.done_dates ?? []);
+    const now = !set.has(day);
+    if (now) set.add(day);
+    else set.delete(day);
+    it.done_dates = [...set];
+    return now;
+  }
   it.done = !it.done;
   return it.done;
+}
+
+/**
+ * Leva um dia do item para outra data. Item simples: muda a data (e desmarca).
+ * Repetição: pula aquele dia e cria uma cópia avulsa na nova data.
+ */
+export function moveEntry(d: StoredData, id: string, to: string): void {
+  if (!isISODate(to)) throw new Error("Data inválida.");
+  const [series, day] = splitEntryId(id);
+  const it = (d.planner_items ?? []).find((i) => i.id === series);
+  if (!it) return;
+  if (!day || !it.repeat) {
+    it.date = to;
+    it.done = false;
+    return;
+  }
+  it.skip_dates = [...new Set([...(it.skip_dates ?? []), day])];
+  d.planner_items!.push({
+    id: newId(),
+    date: to,
+    title: it.title,
+    time: it.time,
+    notes: it.notes,
+    area: it.area,
+    alert: it.alert ?? null,
+    done: false,
+    created_at: nowISO(),
+  });
 }
 
 export function writeNote(d: StoredData, date: string, text: string): void {
@@ -248,6 +439,35 @@ async function run<T>(key: string, fn: (d: StoredData) => T): Promise<T> {
 export const savePlannerItem = (input: PlannerItemInput) =>
   run("planner-items", (d) => upsertItem(d, input));
 export const deletePlannerItem = (id: string) => run("planner-items", (d) => removeItem(d, id));
+export const deletePlannerOccurrence = (id: string) =>
+  run("planner-items", (d) => removeOccurrence(d, id));
+export const movePlannerEntry = (id: string, to: string) =>
+  run("planner-items", (d) => moveEntry(d, id, to));
+/** Adiar para o dia seguinte ao dia do item. */
+export const postponePlannerEntry = (entry: { id: string; date: string }) =>
+  movePlannerEntry(entry.id, addDays(entry.date, 1));
+
+export function plannerSettingsQueryOptions() {
+  return queryOptions({
+    queryKey: ["planner-settings"],
+    queryFn: async (): Promise<PlannerSettings> => ({
+      ...DEFAULT_PLANNER_SETTINGS,
+      ...readData().planner_settings,
+    }),
+  });
+}
+export const savePlannerSettings = (patch: Partial<PlannerSettings>) =>
+  run("planner-settings", (d) => {
+    d.planner_settings = { ...DEFAULT_PLANNER_SETTINGS, ...d.planner_settings, ...patch };
+  });
+
+/** Horário em que o aviso de um dia do item deve aparecer (sem horário, conta 9h). */
+export function alertAt(entry: Pick<PlannerItem, "date" | "time" | "alert">): number | null {
+  if (entry.alert === null || entry.alert === undefined) return null;
+  const [y = 1970, m = 1, day = 1] = entry.date.split("-").map(Number);
+  const [h = 9, min = 0] = (entry.time ?? "09:00").split(":").map(Number);
+  return new Date(y, m - 1, day, h, min).getTime() - entry.alert * 60000;
+}
 export const togglePlannerItem = (id: string) => run("planner-items", (d) => flipItem(d, id));
 export const savePlannerNote = (date: string, text: string) =>
   run("planner-notes", (d) => writeNote(d, date, text));

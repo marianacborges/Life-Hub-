@@ -90,7 +90,9 @@ describe("compromissos e tarefas", () => {
       notes: "",
       area: null,
     });
-    const day = itemsByDate(readData().planner_items!).get("2026-12-02")!;
+    const day = itemsByDate(readData().planner_items!, "2026-12-01", "2026-12-31").get(
+      "2026-12-02",
+    )!;
     expect(day.map((i) => i.title)).toEqual(["Dentista", "Reunião", "Comprar presente"]);
 
     await togglePlannerItem(dentista);
@@ -135,5 +137,148 @@ describe("nota do dia", () => {
     expect(readData().planner_notes).toHaveLength(1);
     await savePlannerNote("2026-12-02", "   ");
     expect(readData().planner_notes).toHaveLength(0);
+  });
+});
+
+import {
+  alertAt,
+  deletePlannerOccurrence,
+  expandItems,
+  movePlannerEntry,
+  occursOn,
+  postponePlannerEntry,
+  type PlannerItem,
+} from "@/lib/planner";
+import { addWish, deleteWish, toggleWish } from "@/lib/wishes";
+
+const base = (over: Partial<PlannerItem>): PlannerItem => ({
+  id: "s",
+  date: "2026-12-02",
+  title: "Pilates",
+  time: "18:00",
+  notes: "",
+  area: null,
+  done: false,
+  created_at: "",
+  ...over,
+});
+
+describe("repetição", () => {
+  it("todo dia, dias úteis, semanal, a cada 2 semanas, mensal e anual", () => {
+    expect(occursOn(base({ repeat: { freq: "daily" } }), "2026-12-05")).toBe(true);
+    expect(occursOn(base({ repeat: { freq: "daily" } }), "2026-12-01")).toBe(false); // antes do início
+    expect(occursOn(base({ repeat: { freq: "weekdays" } }), "2026-12-05")).toBe(false); // sábado
+    expect(occursOn(base({ repeat: { freq: "weekdays" } }), "2026-12-07")).toBe(true); // segunda
+    const weekly = base({ repeat: { freq: "weekly", days: [1, 3] } });
+    expect(["2026-12-07", "2026-12-08", "2026-12-09"].map((d) => occursOn(weekly, d))).toEqual([
+      true,
+      false,
+      true,
+    ]);
+    const bi = base({ repeat: { freq: "biweekly", days: [3] } });
+    expect(["2026-12-02", "2026-12-09", "2026-12-16"].map((d) => occursOn(bi, d))).toEqual([
+      true,
+      false,
+      true,
+    ]);
+    expect(occursOn(base({ repeat: { freq: "monthly" } }), "2027-01-02")).toBe(true);
+    expect(occursOn(base({ repeat: { freq: "yearly" } }), "2027-12-02")).toBe(true);
+    expect(occursOn(base({ repeat: { freq: "daily", until: "2026-12-04" } }), "2026-12-05")).toBe(
+      false,
+    );
+  });
+
+  it("marca, adia e apaga só um dia da repetição", async () => {
+    const { savePlannerItem, togglePlannerItem } = await import("@/lib/planner");
+    const id = await savePlannerItem({
+      date: "2026-12-02",
+      title: "Pilates",
+      time: "18:00",
+      notes: "",
+      area: null,
+      repeat: { freq: "daily" },
+    });
+    const day = (d: string) => expandItems(readData().planner_items!, d, d)[0];
+    await togglePlannerItem(`${id}@2026-12-03`);
+    expect(day("2026-12-03")?.done).toBe(true);
+    expect(day("2026-12-04")?.done).toBe(false);
+
+    await postponePlannerEntry({ id: `${id}@2026-12-04`, date: "2026-12-04" });
+    const on5 = expandItems(readData().planner_items!, "2026-12-05", "2026-12-05");
+    expect(on5).toHaveLength(2); // a repetição + a cópia adiada
+    expect(expandItems(readData().planner_items!, "2026-12-04", "2026-12-04")).toHaveLength(0);
+
+    await deletePlannerOccurrence(`${id}@2026-12-06`);
+    expect(expandItems(readData().planner_items!, "2026-12-06", "2026-12-06")).toHaveLength(0);
+    expect(expandItems(readData().planner_items!, "2026-12-07", "2026-12-07")).toHaveLength(1);
+  });
+
+  it("adiar/mover item simples muda a data e desmarca", async () => {
+    const { savePlannerItem, togglePlannerItem } = await import("@/lib/planner");
+    const id = await savePlannerItem({
+      date: "2026-12-02",
+      title: "Mercado",
+      time: null,
+      notes: "",
+      area: null,
+    });
+    await togglePlannerItem(id);
+    await movePlannerEntry(id, "2026-12-10");
+    expect(readData().planner_items!.find((i) => i.id === id)).toMatchObject({
+      date: "2026-12-10",
+      done: false,
+    });
+  });
+
+  it("recusa semanal sem dias e fim antes do início", async () => {
+    const { savePlannerItem } = await import("@/lib/planner");
+    await expect(
+      savePlannerItem({
+        date: "2026-12-02",
+        title: "X",
+        time: null,
+        notes: "",
+        area: null,
+        repeat: { freq: "weekly", days: [] },
+      }),
+    ).rejects.toThrow();
+    await expect(
+      savePlannerItem({
+        date: "2026-12-02",
+        title: "X",
+        time: null,
+        notes: "",
+        area: null,
+        repeat: { freq: "daily", until: "2026-12-01" },
+      }),
+    ).rejects.toThrow();
+  });
+});
+
+describe("avisos", () => {
+  it("calcula a hora do aviso (sem horário conta 9h)", () => {
+    expect(alertAt({ date: "2026-12-02", time: "14:30", alert: 10 })).toBe(
+      new Date(2026, 11, 2, 14, 20).getTime(),
+    );
+    expect(alertAt({ date: "2026-12-02", time: null, alert: 1440 })).toBe(
+      new Date(2026, 11, 1, 9, 0).getTime(),
+    );
+    expect(alertAt({ date: "2026-12-02", time: "14:30", alert: null })).toBeNull();
+  });
+});
+
+describe("desejos", () => {
+  it("adiciona, marca e apaga", async () => {
+    const id = await addWish({ title: " Ler Torto Arado ", category: "livros" });
+    expect(readData().wishes?.[0]).toMatchObject({
+      title: "Ler Torto Arado",
+      category: "livros",
+      done: false,
+    });
+    await toggleWish(id);
+    expect(readData().wishes?.[0]?.done).toBe(true);
+    await deleteWish(id);
+    expect(readData().wishes).toHaveLength(0);
+    await expect(addWish({ title: "  ", category: "livros" })).rejects.toThrow();
   });
 });

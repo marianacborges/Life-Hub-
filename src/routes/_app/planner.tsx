@@ -10,10 +10,12 @@ import {
   VIEWS,
   WEEKDAYS_SHORT,
   isISODate,
+  addDays,
   itemsByDate,
   parseISO,
   plannerItemsQueryOptions,
   plannerNotesQueryOptions,
+  plannerSettingsQueryOptions,
   shift,
   startOfWeek,
   todayISO,
@@ -47,6 +49,7 @@ export const Route = createFileRoute("/_app/planner")({
     Promise.all([
       context.queryClient.ensureQueryData(plannerItemsQueryOptions()),
       context.queryClient.ensureQueryData(plannerNotesQueryOptions()),
+      context.queryClient.ensureQueryData(plannerSettingsQueryOptions()),
       context.queryClient.ensureQueryData(habitsQueryOptions()),
       context.queryClient.ensureQueryData(settingsQueryOptions()),
     ]),
@@ -58,7 +61,9 @@ function PlannerPage() {
   const view: PlannerView = search.v ?? "mes";
   const date = search.d ?? todayISO();
   const { data: items } = useSuspenseQuery(plannerItemsQueryOptions());
-  const byDate = itemsByDate(items);
+  // Repetições abertas do ano inteiro (com folga para semanas que viram o ano).
+  const yearOf = date.slice(0, 4);
+  const byDate = itemsByDate(items, addDays(`${yearOf}-01-01`, -7), addDays(`${yearOf}-12-31`, 7));
   const d = parseISO(date);
   const year = String(d.getFullYear());
   const firstOfMonth = `${year}-${String(d.getMonth() + 1).padStart(2, "0")}-01`;

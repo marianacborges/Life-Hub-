@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
-import { Pencil, Trash2 } from "lucide-react";
+import { ArrowRight, Bell, Pencil, Repeat, Trash2 } from "lucide-react";
 import { habitsQueryOptions } from "@/lib/queries";
 import { removeHabitLog, toggleHabitLog } from "@/lib/mutations";
 import {
@@ -9,6 +9,9 @@ import {
   WEEKDAYS_LONG,
   WEEKDAYS_SHORT,
   deletePlannerItem,
+  deletePlannerOccurrence,
+  movePlannerEntry,
+  postponePlannerEntry,
   parseISO,
   plannerNotesQueryOptions,
   savePlannerNote,
@@ -16,7 +19,7 @@ import {
   togglePlannerItem,
   weekDays,
   weekNumber,
-  type PlannerItem,
+  type PlannerEntry,
 } from "@/lib/planner";
 import { ItemForm, Paper, PaperCheck, useAreaStyle } from "./parts";
 
@@ -25,8 +28,9 @@ const dayMonth = (d: string) =>
 
 /* ------------------------------ Semanal ------------------------------ */
 
-export function WeekView({ date, byDate }: { date: string; byDate: Map<string, PlannerItem[]> }) {
+export function WeekView({ date, byDate }: { date: string; byDate: Map<string, PlannerEntry[]> }) {
   const days = weekDays(date);
+  const [over, setOver] = useState<string | null>(null);
   const today = todayISO();
   const areaStyle = useAreaStyle();
   const { data: habits = [] } = useQuery(habitsQueryOptions());
@@ -46,7 +50,18 @@ export function WeekView({ date, byDate }: { date: string; byDate: Map<string, P
             <article
               key={d}
               aria-label={`${WEEKDAYS_LONG[i]}, ${parseISO(d).getDate()}`}
-              className={`paper-cell flex min-h-40 flex-col rounded-xl border p-2.5 ${d === today ? "bg-white outline-2 outline-[var(--paper-accent)]" : ""}`}
+              onDragOver={(e) => {
+                e.preventDefault();
+                setOver(d);
+              }}
+              onDragLeave={() => setOver((o) => (o === d ? null : o))}
+              onDrop={(e) => {
+                e.preventDefault();
+                setOver(null);
+                const id = e.dataTransfer.getData("text/plain");
+                if (id && !id.endsWith(`@${d}`)) void movePlannerEntry(id, d);
+              }}
+              className={`paper-cell flex min-h-40 flex-col rounded-xl border p-2.5 ${d === today ? "bg-white outline-2 outline-[var(--paper-accent)]" : ""} ${over === d ? "ring-2 ring-[var(--paper-accent)]" : ""}`}
             >
               <Link
                 to="/planner"
@@ -63,7 +78,16 @@ export function WeekView({ date, byDate }: { date: string; byDate: Map<string, P
               </Link>
               <ul className="mt-2 flex flex-1 flex-col gap-1.5">
                 {items.map((it) => (
-                  <li key={it.id} className="flex items-start gap-1.5 text-xs leading-snug">
+                  <li
+                    key={it.id}
+                    draggable
+                    onDragStart={(e) => {
+                      e.dataTransfer.setData("text/plain", it.id);
+                      e.dataTransfer.effectAllowed = "move";
+                    }}
+                    title="Arraste para outro dia"
+                    className="group flex cursor-grab items-start gap-1.5 text-xs leading-snug active:cursor-grabbing"
+                  >
                     <PaperCheck
                       checked={it.done}
                       label={it.title}
@@ -74,7 +98,21 @@ export function WeekView({ date, byDate }: { date: string; byDate: Map<string, P
                     >
                       {it.time && <b className="font-bold">{it.time} </b>}
                       {it.title}
+                      {it.recurring && (
+                        <Repeat aria-label="Repete" className="paper-muted ml-1 inline size-3" />
+                      )}
                     </span>
+                    {!it.done && (
+                      <button
+                        type="button"
+                        aria-label={`Adiar ${it.title} para o dia seguinte`}
+                        title="Adiar para o dia seguinte"
+                        onClick={() => void postponePlannerEntry(it)}
+                        className="paper-muted shrink-0 opacity-50 group-hover:opacity-100 hover:text-[var(--paper-accent)]"
+                      >
+                        <ArrowRight className="size-3.5" />
+                      </button>
+                    )}
                     {it.area && (
                       <i
                         className="area-dot mt-1 size-2 shrink-0 rounded-full"
@@ -115,8 +153,8 @@ export function WeekView({ date, byDate }: { date: string; byDate: Map<string, P
         })}
       </div>
       <p className="paper-muted mt-3 text-xs italic">
-        As bolinhas embaixo de cada dia são os hábitos (cheia = feito). Toque no dia para abrir a
-        página diária.
+        Arraste um item para outro dia ou use a setinha para adiar. As bolinhas embaixo de cada dia
+        são os hábitos (cheia = feito). Toque no dia para abrir a página diária.
       </p>
     </Paper>
   );
@@ -124,7 +162,7 @@ export function WeekView({ date, byDate }: { date: string; byDate: Map<string, P
 
 /* ------------------------------ Diária ------------------------------ */
 
-export function DayView({ date, byDate }: { date: string; byDate: Map<string, PlannerItem[]> }) {
+export function DayView({ date, byDate }: { date: string; byDate: Map<string, PlannerEntry[]> }) {
   const d = parseISO(date);
   const items = byDate.get(date) ?? [];
   const timed = items.filter((i) => i.time);
@@ -132,6 +170,7 @@ export function DayView({ date, byDate }: { date: string; byDate: Map<string, Pl
   const { data: habits = [] } = useQuery(habitsQueryOptions());
   const areaStyle = useAreaStyle();
   const [editing, setEditing] = useState<string | null>(null);
+  const [deleting, setDeleting] = useState<string | null>(null);
   const today = todayISO();
 
   // Linha do tempo das 8h às 18h, esticada se houver compromisso fora disso.
@@ -139,7 +178,41 @@ export function DayView({ date, byDate }: { date: string; byDate: Map<string, Pl
   const from = Math.min(8, ...hours);
   const to = Math.max(18, ...hours);
 
-  const row = (it: PlannerItem) => {
+  const row = (it: PlannerEntry) => {
+    if (deleting === it.id)
+      return (
+        <div
+          key={it.id}
+          role="alertdialog"
+          aria-label={`Apagar ${it.title}`}
+          className="flex flex-wrap items-center gap-2 rounded-lg border border-dashed border-[var(--paper-rule)] px-2.5 py-2 text-sm"
+        >
+          <span className="mr-auto">Apagar "{it.title}"?</span>
+          <button
+            type="button"
+            className="rounded-md border px-2 py-0.5 text-xs"
+            onClick={() => {
+              void deletePlannerOccurrence(it.id);
+              setDeleting(null);
+            }}
+          >
+            Só neste dia
+          </button>
+          <button
+            type="button"
+            className="rounded-md border px-2 py-0.5 text-xs text-red-700"
+            onClick={() => {
+              void deletePlannerItem(it.id);
+              setDeleting(null);
+            }}
+          >
+            Toda a repetição
+          </button>
+          <button type="button" className="px-1 text-xs" onClick={() => setDeleting(null)}>
+            Cancelar
+          </button>
+        </div>
+      );
     if (editing === it.id)
       return <ItemForm key={it.id} date={date} item={it} onDone={() => setEditing(null)} />;
     return (
@@ -158,8 +231,25 @@ export function DayView({ date, byDate }: { date: string; byDate: Map<string, Pl
         <div className={`min-w-0 flex-1 text-sm ${it.done ? "paper-muted line-through" : ""}`}>
           {it.time && <b className="font-bold">{it.time} </b>}
           {it.title}
+          {it.recurring && (
+            <Repeat aria-label="Repete" className="paper-muted ml-1.5 inline size-3.5" />
+          )}
+          {it.alert !== null && it.alert !== undefined && (
+            <Bell aria-label="Com aviso" className="paper-muted ml-1 inline size-3.5" />
+          )}
           {it.notes && <small className="paper-muted block text-xs">{it.notes}</small>}
         </div>
+        {!it.done && (
+          <button
+            type="button"
+            aria-label={`Adiar ${it.title} para amanhã`}
+            title="Adiar para amanhã"
+            onClick={() => void postponePlannerEntry(it)}
+            className="paper-muted opacity-60 hover:opacity-100"
+          >
+            <ArrowRight className="size-3.5" />
+          </button>
+        )}
         {!it.time && it.area && <i className="area-dot mt-1.5 size-2 shrink-0 rounded-full" />}
         <button
           type="button"
@@ -173,7 +263,8 @@ export function DayView({ date, byDate }: { date: string; byDate: Map<string, Pl
           type="button"
           aria-label={`Apagar ${it.title}`}
           onClick={() => {
-            if (window.confirm(`Apagar "${it.title}"?`)) void deletePlannerItem(it.id);
+            if (it.recurring) setDeleting(it.id);
+            else if (window.confirm(`Apagar "${it.title}"?`)) void deletePlannerItem(it.id);
           }}
           className="paper-muted opacity-60 hover:text-red-700 hover:opacity-100"
         >

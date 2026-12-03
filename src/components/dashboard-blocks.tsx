@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
-import { CalendarDays, Check, Plus, Sparkles } from "lucide-react";
+import { ArrowRight, CalendarDays, Check, Plus, Sparkles } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -10,6 +10,8 @@ import { goalsQueryOptions, habitsQueryOptions, useAreas } from "@/lib/queries";
 import {
   plannerItemsQueryOptions,
   savePlannerItem,
+  expandItems,
+  postponePlannerEntry,
   sortItems,
   todayISO,
   togglePlannerItem,
@@ -21,7 +23,7 @@ export function TodayAgenda() {
   const { data: items = [] } = useQuery(plannerItemsQueryOptions());
   const areas = useAreas();
   const today = todayISO();
-  const list = sortItems(items.filter((i) => i.date === today));
+  const list = sortItems(expandItems(items, today, today));
   const [title, setTitle] = useState("");
   const [time, setTime] = useState("");
   const color = (id: string | null) => {
@@ -79,6 +81,17 @@ export function TodayAgenda() {
             >
               {it.title}
             </span>
+            {!it.done && (
+              <button
+                type="button"
+                aria-label={`Adiar ${it.title} para amanhã`}
+                title="Adiar para amanhã"
+                onClick={() => void postponePlannerEntry(it)}
+                className="shrink-0 text-muted-foreground hover:text-foreground"
+              >
+                <ArrowRight className="size-4" />
+              </button>
+            )}{" "}
             {it.area && (
               <i
                 aria-hidden
