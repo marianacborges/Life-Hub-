@@ -112,11 +112,11 @@ function EventForm({
 }) {
   const [title, setTitle] = useState(event?.title ?? "");
   const [repeat, setRepeat] = useState<EventRepeat | null>(event?.repeat ?? null);
-  const options: { id: EventRepeat | null; label: string; hint?: string }[] = [
+  const options: { id: EventRepeat | null; label: string }[] = [
     { id: null, label: "Não repetir" },
-    { id: "weekly", label: "Semanal", hint: repeatLabel("weekly", date) },
-    { id: "monthly", label: "Mensal", hint: repeatLabel("monthly", date) },
-    { id: "yearly", label: "Anual", hint: repeatLabel("yearly", date) },
+    { id: "weekly", label: "Semanal" },
+    { id: "monthly", label: "Mensal" },
+    { id: "yearly", label: "Anual" },
   ];
 
   async function submit(e: React.FormEvent) {
@@ -157,10 +157,9 @@ function EventForm({
                 type="button"
                 aria-pressed={on}
                 onClick={() => setRepeat(o.id)}
-                className={`rounded-lg border px-2.5 py-1 text-left text-xs leading-tight ${on ? "paper-today border-transparent" : "border-[var(--paper-rule)] bg-white/60"}`}
+                className={`rounded-lg border px-3 py-1 text-xs font-semibold ${on ? "paper-today border-transparent" : "border-[var(--paper-rule)] bg-white/60"}`}
               >
-                <b className="font-semibold">{o.label}</b>
-                {o.hint && <span className="block opacity-80">({o.hint})</span>}
+                {o.label}
               </button>
             );
           })}
