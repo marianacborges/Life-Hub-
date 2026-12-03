@@ -168,7 +168,7 @@ export function ItemForm({
     <form
       onSubmit={submit}
       aria-label={item ? `Editar ${item.title}` : "Novo compromisso ou tarefa"}
-      className={`mt-2 grid gap-2 ${compact ? "" : "rounded-xl border border-dashed border-[#cdbfe6] p-3"}`}
+      className={`mt-2 grid gap-2 ${compact ? "" : "rounded-xl border border-dashed border-[var(--paper-rule)] p-3"}`}
     >
       <input
         autoFocus={compact}

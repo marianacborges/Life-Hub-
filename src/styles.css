@@ -127,38 +127,40 @@
 }
 
 .dark {
-  --background: oklch(0.13 0.012 285);
-  --foreground: oklch(0.95 0.012 296);
-  --card: oklch(0.23 0.038 298);
-  --card-foreground: oklch(0.95 0.012 296);
-  --popover: oklch(0.23 0.038 298);
-  --popover-foreground: oklch(0.95 0.012 296);
-  --primary: oklch(0.74 0.15 300);
-  --primary-foreground: oklch(0.19 0.04 298);
-  --secondary: oklch(0.29 0.04 296);
-  --secondary-foreground: oklch(0.94 0.014 296);
-  --muted: oklch(0.29 0.04 296);
-  --muted-foreground: oklch(0.72 0.03 294);
-  --accent: oklch(0.33 0.06 296);
-  --accent-foreground: oklch(0.96 0.014 296);
+  /* Paleta do site: Brown Coffee #461D3A · Japanese Violet #502A50 · Dark Raspberry #7E2A53
+     · Pearly Purple #BA71A2 · Classic Rose #ECD0EC (tons intermediários derivados delas). */
+  --background: #461d3a;
+  --foreground: #ecd0ec;
+  --card: #502a50;
+  --card-foreground: #ecd0ec;
+  --popover: #502a50;
+  --popover-foreground: #ecd0ec;
+  --primary: #ba71a2;
+  --primary-foreground: #3a1530;
+  --secondary: #5e3460;
+  --secondary-foreground: #ecd0ec;
+  --muted: #5e3460;
+  --muted-foreground: #cfa9c9;
+  --accent: #7e2a53;
+  --accent-foreground: #ecd0ec;
   --destructive: oklch(0.68 0.19 20);
-  --destructive-foreground: oklch(0.98 0.01 300);
-  --border: oklch(0.72 0.06 300 / 18%);
-  --input: oklch(0.72 0.06 300 / 26%);
-  --ring: oklch(0.66 0.15 300);
-  --chart-1: oklch(0.72 0.16 300);
+  --destructive-foreground: #ecd0ec;
+  --border: rgb(236 208 236 / 18%);
+  --input: rgb(236 208 236 / 26%);
+  --ring: #ba71a2;
+  --chart-1: #ba71a2;
   --chart-2: oklch(0.76 0.14 168);
-  --chart-3: oklch(0.82 0.14 84);
-  --chart-4: oklch(0.74 0.17 348);
+  --chart-3: #ecd0ec;
+  --chart-4: #7e2a53;
   --chart-5: oklch(0.72 0.13 258);
-  --sidebar: oklch(0.16 0.022 296);
-  --sidebar-foreground: oklch(0.94 0.012 296);
-  --sidebar-primary: oklch(0.74 0.15 300);
-  --sidebar-primary-foreground: oklch(0.19 0.04 298);
-  --sidebar-accent: oklch(0.3 0.05 297);
-  --sidebar-accent-foreground: oklch(0.96 0.014 296);
-  --sidebar-border: oklch(0.72 0.06 300 / 16%);
-  --sidebar-ring: oklch(0.66 0.15 300);
+  --sidebar: #3b1731;
+  --sidebar-foreground: #ecd0ec;
+  --sidebar-primary: #ba71a2;
+  --sidebar-primary-foreground: #3a1530;
+  --sidebar-accent: #502a50;
+  --sidebar-accent-foreground: #ecd0ec;
+  --sidebar-border: rgb(236 208 236 / 16%);
+  --sidebar-ring: #ba71a2;
 
   --saude: oklch(0.78 0.14 168);
   --carreira: oklch(0.74 0.16 300);
@@ -166,7 +168,7 @@
   --pessoal: oklch(0.80 0.12 305);
   --ciano: oklch(0.80 0.12 210);
   --petroleo: oklch(0.70 0.10 185);
-  --gold: oklch(0.84 0.14 86);
+  --gold: #ecd0ec;
 }
 
 @layer base {
@@ -295,7 +297,7 @@
 [data-background="liso"] .sky-field { background-image: none; }
 .theme-swatch { background: var(--primary); }
 .victory-gallery-ticket { color: var(--ticket-ink); --type-soft-edge: var(--ticket-wash); clip-path: polygon(0 2%, 5% 0, 10% 2%, 15% 0, 20% 2%, 25% 0, 30% 2%, 35% 0, 40% 2%, 45% 0, 50% 2%, 55% 0, 60% 2%, 65% 0, 70% 2%, 75% 0, 80% 2%, 85% 0, 90% 2%, 95% 0, 100% 2%, 100% 98%, 95% 100%, 90% 98%, 85% 100%, 80% 98%, 75% 100%, 70% 98%, 65% 100%, 60% 98%, 55% 100%, 50% 98%, 45% 100%, 40% 98%, 35% 100%, 30% 98%, 25% 100%, 20% 98%, 15% 100%, 10% 98%, 5% 100%, 0 98%); }
-.theme-swatch[data-theme="noite"] { background: var(--accent-lavanda); }
+.theme-swatch[data-theme="noite"] { background: #ba71a2; }
 .theme-swatch[data-theme="pink"] { background: var(--accent-rosa); }
 .theme-swatch[data-theme="menta"] { background: var(--accent-menta); }
 .theme-swatch[data-theme="azul"] { background: var(--accent-ciano); }
@@ -331,19 +333,20 @@ button[data-slot="button"] { --type-soft-edge: var(--background); }
    Janelinhas retrô rosas por cima do fundo do app. Todas as cores ficam
    nestas variáveis, para ajustar o layout depois num lugar só. */
 :root {
-  --paper: #ffe6f0;
-  --paper-ink: #3a2f4d;
-  --paper-title: #3b2b55;
-  --paper-muted: #8b7f9c;
-  --paper-rule: #f3c6d8;
+  --paper: #f7e7f6;
+  --paper-ink: #461d3a;
+  --paper-title: #461d3a;
+  --paper-muted: #8c5f84;
+  --paper-rule: #e3bfe1;
   --paper-dot: #d9cdbd;
-  --paper-accent: #8a5cc8;
-  --paper-today: #3b2b55;
+  --paper-accent: #7e2a53;
+  --paper-today: #7e2a53;
+  --paper-today-cell: #efd7ee;
   --paper-cell: rgb(255 255 255 / 60%);
-  --win-line: #2e2230;
-  --win-bar: #ffc6dd;
+  --win-line: #461d3a;
+  --win-bar: #ecd0ec;
   --win-foot: #ffffff;
-  --win-thumb: #ffc6dd;
+  --win-thumb: #ba71a2;
   --font-paper: "Lora", Georgia, "Times New Roman", serif;
 }
 .planner-paper {

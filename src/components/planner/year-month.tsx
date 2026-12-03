@@ -132,7 +132,7 @@ export function MonthView({ date, byDate }: { date: string; byDate: Map<string, 
                     to="/planner"
                     search={{ v: "dia", d: day }}
                     aria-label={`${parseISO(day).getDate()} de ${MONTHS[month]}${items.length ? `, ${items.length} ${items.length === 1 ? "item" : "itens"}` : ""}`}
-                    className={`paper-cell block h-14 min-w-0 overflow-hidden border-r border-b p-1 hover:bg-white sm:h-[5.5rem] ${day === today ? "!bg-[#f3ecff]" : ""}`}
+                    className={`paper-cell block h-14 min-w-0 overflow-hidden border-r border-b p-1 hover:bg-white sm:h-[5.5rem] ${day === today ? "!bg-[var(--paper-today-cell)]" : ""}`}
                   >
                     <span
                       className={`inline-grid size-5 place-items-center rounded-full text-xs font-bold ${day === today ? "paper-today" : ""}`}
