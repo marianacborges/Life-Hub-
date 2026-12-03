@@ -21,9 +21,6 @@ jobs:
     env:
       # Endereço do site: https://<usuario>.github.io/<repositório>/
       PAGES_BASE_PATH: /${{ github.event.repository.name }}/
-      # ID do cliente OAuth do Google para a sincronização (Settings > Secrets and variables > Actions > Variables).
-      # Sem ele, o app funciona normalmente, só sem sincronização.
-      VITE_GOOGLE_CLIENT_ID: ${{ vars.VITE_GOOGLE_CLIENT_ID }}
     steps:
       - uses: actions/checkout@v4
       - uses: oven-sh/setup-bun@v2

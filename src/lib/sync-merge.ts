@@ -1,5 +1,5 @@
 /**
- * Junta três versões dos dados (a última sincronizada, a deste aparelho e a do Drive)
+ * Junta três versões dos dados (a última sincronizada, a deste aparelho e a da nuvem)
  * sem perder o que foi feito em cada aparelho:
  * - listas com itens identificados (metas, hábitos, treinos, diário…) são juntadas item a item;
  *   adições dos dois lados entram, exclusões só valem se o outro lado não editou o item;

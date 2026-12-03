@@ -8,6 +8,9 @@ export const queryClient = new QueryClient({
       staleTime: 30_000,
       retry: 1,
       refetchOnWindowFocus: false,
+      // Os dados ficam no próprio aparelho: as telas atualizam mesmo sem internet.
+      networkMode: "always",
     },
+    mutations: { networkMode: "always" },
   },
 });

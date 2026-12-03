@@ -15,3 +15,4 @@ Regras do Life Hub para quem (pessoa ou agente) for mexer no código.
 - Derive the victories gallery from existing goal progress and completion dates, reusing the app-shell ticket dialog rather than duplicating saved goal data.
 - Use one dynamic area detail route keyed by stable area IDs and read-only analytics from existing goals and habit logs; this keeps custom areas and renamed areas consistent without duplicating progress.
 - Keep the planner retro-window look in the `--paper-*`, `--win-*` and `--font-paper` tokens in `src/styles.css`; planner items and day notes are id-keyed arrays (note id = date) so sync merges them per item and per day.
+- Sync is Supabase (`src/lib/cloud-sync.ts`): the browser store stays the source of truth (works offline); one `life_hub_state` row per user with RLS, optimistic `version` checks, Realtime notices carrying the new row, and the three-way `mergeData` so edits on two devices never overwrite each other.

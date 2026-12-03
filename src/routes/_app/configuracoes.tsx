@@ -21,7 +21,7 @@ import { EditModeToggle } from "@/components/edit-mode";
 import { saveCustomization, useCustomization } from "@/lib/customize";
 import { PixelTree } from "@/components/christmas/pixel-art";
 import { saveWorkoutSettings, workoutSettingsQueryOptions, type WorkoutSettings } from "@/lib/workouts";
-import { connectDrive, disconnectDrive, GOOGLE_CLIENT_ID, loadGoogle, syncNow, useSyncState } from "@/lib/drive-sync";
+import { signIn, signOut, signUp, syncNow, useSyncState } from "@/lib/cloud-sync";
 import { canVibrate, restFinishedAlert, unlockAudio } from "@/lib/workout-alerts";
 
 export const Route = createFileRoute("/_app/configuracoes")({
@@ -261,39 +261,59 @@ function WorkoutSettingsSection() {
 function SyncSettings() {
   const sync = useSyncState();
   const [busy, setBusy] = useState(false);
-  // Carrega o login do Google antes do clique, para a janela não ser bloqueada.
-  useEffect(() => { if (GOOGLE_CLIENT_ID) void loadGoogle().catch(() => {}); }, []);
-  async function connect() {
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [sent, setSent] = useState(false);
+  async function run(kind: "entrar" | "criar") {
     setBusy(true);
-    try { await connectDrive(); toast.success("Sincronização ligada."); }
-    catch (e) { toast.error(e instanceof Error ? e.message : "Não foi possível conectar."); }
+    try {
+      if (kind === "entrar") { await signIn(email, password); toast.success("Conectado. Seus dados vão sincronizar sozinhos."); }
+      else if (await signUp(email, password)) setSent(true);
+      else toast.success("Conta criada e conectada.");
+      setPassword("");
+    } catch (e) { toast.error(e instanceof Error ? e.message : "Não foi possível conectar."); }
     finally { setBusy(false); }
   }
-  const on = sync.status !== "off" && sync.status !== "unconfigured";
+  const on = sync.status !== "off";
   const when = sync.last_synced_at ? new Date(sync.last_synced_at).toLocaleString("pt-BR", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" }) : null;
   const statusText =
     sync.status === "syncing" ? "Sincronizando…"
-    : sync.status === "needs-login" ? "O login do Google expirou. Toque em Reconectar para voltar a sincronizar."
+    : sync.status === "needs-login" ? "Sua sessão expirou. Entre de novo para voltar a sincronizar."
     : sync.status === "error" ? `Não foi possível sincronizar: ${sync.error ?? ""}`
-    : when ? `Sincronizado em ${when}.` : "Ligada.";
+    : when ? `Sincronizado em ${when}.` : "Conectado.";
   return (
     <section id="sincronizacao" className="mt-5 scroll-mt-20 rounded-lg border border-border bg-card/70 p-5 sm:p-6">
       <h2 className="font-display flex items-center gap-2 text-xl font-medium"><Cloud className="size-5 text-primary" /> Sincronização</h2>
-      {sync.status === "unconfigured" ? (
-        <p className="mt-2 text-sm text-muted-foreground">A sincronização com o Google Drive ainda não foi configurada neste site (falta o ID do cliente do Google; veja o README do projeto).</p>
-      ) : (
+      <p className="mt-2 text-sm text-muted-foreground">
+        Mantém celular e computador iguais, quase na hora: o que você digita num aparelho aparece no outro em poucos segundos. Entre com a mesma conta em cada aparelho. O app continua funcionando sem internet e envia quando a conexão voltar.
+      </p>
+      {on && sync.status !== "needs-login" ? (
         <>
-          <p className="mt-2 text-sm text-muted-foreground">
-            Mantém celular e computador iguais usando o seu Google Drive. Os dados ficam numa pasta oculta do seu Drive que só o Life Hub acessa. Conecte em cada aparelho com a mesma conta Google.
+          <p className="mt-3 text-sm">Conectado como <strong className="font-medium">{sync.email}</strong></p>
+          <p role="status" className={`mt-1 text-sm ${sync.status === "error" ? "text-destructive" : "text-muted-foreground"}`}>
+            {statusText}{sync.status !== "error" && sync.live ? " Tempo real ligado." : ""}
           </p>
-          {on && <p role="status" className={`mt-3 text-sm ${sync.status === "error" || sync.status === "needs-login" ? "text-destructive" : ""}`}>{statusText}</p>}
           <div className="mt-4 flex flex-wrap gap-2">
-            {!on && <Button type="button" disabled={busy} onClick={() => void connect()}><Cloud className="size-4" /> Conectar ao Google Drive</Button>}
-            {sync.status === "needs-login" && <Button type="button" disabled={busy} onClick={() => void connect()}><Cloud className="size-4" /> Reconectar</Button>}
-            {on && sync.status !== "needs-login" && <Button type="button" variant="outline" disabled={sync.status === "syncing"} onClick={() => void syncNow()}><RefreshCw className="size-4" /> Sincronizar agora</Button>}
-            {on && <Button type="button" variant="ghost" onClick={() => { if (window.confirm("Desligar a sincronização neste aparelho? Os dados continuam aqui e no Drive.")) disconnectDrive(); }}>Desconectar</Button>}
+            <Button type="button" variant="outline" disabled={sync.status === "syncing"} onClick={() => void syncNow()}><RefreshCw className="size-4" /> Sincronizar agora</Button>
+            <Button type="button" variant="ghost" onClick={() => { if (window.confirm("Sair da conta neste aparelho? Os dados continuam aqui e na nuvem.")) void signOut(); }}>Sair</Button>
           </div>
         </>
+      ) : sent ? (
+        <p role="status" className="mt-4 rounded-md border border-border p-3 text-sm">
+          Enviamos um link de confirmação para <strong className="font-medium">{email}</strong>. Abra o e-mail, toque no link e depois volte aqui e toque em <strong className="font-medium">Entrar</strong>.
+          <Button type="button" variant="link" className="h-auto px-1" onClick={() => setSent(false)}>Voltar</Button>
+        </p>
+      ) : (
+        <form className="mt-4 grid gap-3 sm:max-w-md" onSubmit={(e) => { e.preventDefault(); void run("entrar"); }}>
+          {sync.status === "needs-login" && <p role="status" className="text-sm text-destructive">{statusText}</p>}
+          <div className="space-y-1.5"><Label htmlFor="sync-email">E-mail</Label><Input id="sync-email" type="email" autoComplete="email" required value={email} onChange={(e) => setEmail(e.target.value)} /></div>
+          <div className="space-y-1.5"><Label htmlFor="sync-pass">Senha</Label><Input id="sync-pass" type="password" autoComplete="current-password" minLength={6} required value={password} onChange={(e) => setPassword(e.target.value)} /></div>
+          <div className="flex flex-wrap gap-2">
+            <Button type="submit" disabled={busy}><Cloud className="size-4" /> Entrar</Button>
+            <Button type="button" variant="outline" disabled={busy || !email || password.length < 6} onClick={() => void run("criar")}>Criar conta</Button>
+          </div>
+          <p className="text-xs text-muted-foreground">Primeira vez? Toque em <strong className="font-medium">Criar conta</strong> num aparelho só. Nos outros, use <strong className="font-medium">Entrar</strong> com o mesmo e-mail e senha.</p>
+        </form>
       )}
     </section>
   );
