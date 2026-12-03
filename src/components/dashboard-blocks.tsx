@@ -6,7 +6,7 @@ import { calendarEventsQueryOptions, eventsByDate } from "@/lib/calendar-events"
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { weekRecap } from "@/lib/motivation";
+import { monthStars, weekRecap } from "@/lib/motivation";
 import { goalsQueryOptions, habitsQueryOptions, useAreas } from "@/lib/queries";
 import {
   plannerItemsQueryOptions,
@@ -203,6 +203,49 @@ export function WeekRecap() {
           </div>
         ))}
       </div>
+    </section>
+  );
+}
+
+/* --------------------------- Progresso do mês --------------------------- */
+
+/** Porcentagem de "dias estrela" do mês: todos os hábitos e tarefas do dia concluídos. */
+export function MonthProgress() {
+  const { data: habits = [] } = useQuery(habitsQueryOptions());
+  const { data: items = [] } = useQuery(plannerItemsQueryOptions());
+  const now = new Date();
+  const first = todayISO().slice(0, 8) + "01";
+  const r = monthStars({ habits, entries: expandItems(items, first, todayISO()) }, now);
+  const month = now.toLocaleDateString("pt-BR", { month: "long" });
+  return (
+    <section aria-label="Progresso do mês" className="panel mt-4 rounded-[1.75rem] p-7">
+      <div className="flex flex-wrap items-baseline justify-between gap-3">
+        <p className="text-[11px] tracking-[0.2em] text-gold uppercase">Progresso do mês</p>
+        <p className="text-sm text-muted-foreground">
+          <span className="font-semibold text-foreground">{r.stars}</span>{" "}
+          {r.stars === 1 ? "dia estrela" : "dias estrela"} em {r.elapsed}{" "}
+          {r.elapsed === 1 ? "dia" : "dias"} de {month}
+        </p>
+      </div>
+      <p className="font-display mt-2 text-5xl leading-none font-semibold text-gold">
+        {r.percent}%
+      </p>
+      <div
+        className="mt-4 h-2 w-full overflow-hidden rounded-full bg-muted"
+        role="progressbar"
+        aria-valuenow={r.percent}
+        aria-valuemin={0}
+        aria-valuemax={100}
+        aria-label="Dias estrela no mês"
+      >
+        <div
+          className="h-full rounded-full bg-gold transition-[width] duration-700"
+          style={{ width: `${r.percent}%` }}
+        />
+      </div>
+      <p className="mt-3 text-xs text-muted-foreground">
+        Dia estrela: quando você conclui todos os hábitos e todas as tarefas do dia.
+      </p>
     </section>
   );
 }

@@ -18,6 +18,7 @@ import { AREA_ICONS } from "@/lib/area-icons";
 import { ALERT_OPTIONS, plannerSettingsQueryOptions, savePlannerSettings } from "@/lib/planner";
 import { notificationsSupported } from "@/components/planner-alerts";
 import { EditModeToggle } from "@/components/edit-mode";
+import { saveCustomization, useCustomization } from "@/lib/customize";
 import { PixelTree } from "@/components/christmas/pixel-art";
 import { saveWorkoutSettings, workoutSettingsQueryOptions, type WorkoutSettings } from "@/lib/workouts";
 import { connectDrive, disconnectDrive, GOOGLE_CLIENT_ID, loadGoogle, syncNow, useSyncState } from "@/lib/drive-sync";
@@ -210,6 +211,8 @@ function BackupSettings() {
 
 function WorkoutSettingsSection() {
   const { data } = useQuery(workoutSettingsQueryOptions());
+  const custom = useCustomization();
+  const showInMenu = !custom.tabs["/treinos"]?.hidden;
   const [sets, setSets] = useState<string | null>(null);
   const [between, setBetween] = useState<string | null>(null);
   if (!data) return null;
@@ -239,6 +242,10 @@ function WorkoutSettingsSection() {
         <div className="sm:col-span-2"><Button type="submit" disabled={sets === null && between === null}><Save className="size-4" /> Salvar descanso</Button></div>
       </form>
       <div className="mt-6 space-y-4">
+        <div className="flex items-center justify-between gap-3">
+          <div><Label htmlFor="w-menu">Mostrar Treinos no menu lateral</Label><p className="mt-0.5 text-xs text-muted-foreground">Desligado, a aba some do menu, mas seus treinos e o histórico continuam salvos.</p></div>
+          <Switch id="w-menu" checked={showInMenu} onCheckedChange={(v) => void saveCustomization((c) => { c.tabs["/treinos"] = { ...c.tabs["/treinos"], hidden: !v }; })} />
+        </div>
         {toggles.map((t) => (
           <div key={t.key} className="flex items-center justify-between gap-3">
             <div><Label htmlFor={`w-${t.key}`}>{t.label}</Label>{t.hint && <p className="mt-0.5 text-xs text-muted-foreground">{t.hint}</p>}</div>

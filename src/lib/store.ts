@@ -70,6 +70,8 @@ export interface StoredData {
   planner_week_goals?: import("./planner").WeekGoal[];
   planner_events?: import("./calendar-events").CalendarEvent[];
   planner_settings?: Partial<import("./planner").PlannerSettings>;
+  /** Frase-resumo opcional no topo da aba Metas. */
+  goals_summary?: string;
   /** Lista de desejos (aba Metas). */
   wishes?: import("./wishes").Wish[];
 }

@@ -17,6 +17,7 @@ import {
   savePlannerNote,
   todayISO,
   togglePlannerItem,
+  choosePlannerOption,
   weekDays,
   weekNumber,
   weekNoteId,
@@ -307,7 +308,7 @@ export function DayView({ date, byDate }: { date: string; byDate: Map<string, Pl
   const from = Math.min(8, ...hours);
   const to = Math.max(18, ...hours);
 
-  const row = (it: PlannerEntry) => {
+  const row = (it: PlannerEntry, options: PlannerEntry[] = []) => {
     if (deleting === it.id)
       return (
         <div
@@ -368,6 +369,41 @@ export function DayView({ date, byDate }: { date: string; byDate: Map<string, Pl
           )}
           {it.notes && <small className="paper-muted block text-xs">{it.notes}</small>}
         </div>
+        {options.length > 1 &&
+          (it.chosen ? (
+            <button
+              type="button"
+              aria-pressed
+              aria-label={`Desmarcar ${it.title} como opção escolhida`}
+              title="Tocar de novo desmarca"
+              onClick={() =>
+                void choosePlannerOption(
+                  it.id,
+                  date,
+                  options.map((o) => o.id),
+                )
+              }
+              className="paper-today shrink-0 rounded-full px-2 py-0.5 text-[11px] font-semibold"
+            >
+              {date === today ? "Escolhida hoje" : "Escolhida"}
+            </button>
+          ) : (
+            <button
+              type="button"
+              aria-pressed={false}
+              aria-label={`Escolher ${it.title}`}
+              onClick={() =>
+                void choosePlannerOption(
+                  it.id,
+                  date,
+                  options.map((o) => o.id),
+                )
+              }
+              className="paper-muted shrink-0 rounded-full border border-[var(--paper-rule)] px-2 py-0.5 text-[11px] hover:text-[var(--paper-accent)]"
+            >
+              Escolher
+            </button>
+          ))}
         {!it.done && (
           <button
             type="button"
@@ -427,7 +463,7 @@ export function DayView({ date, byDate }: { date: string; byDate: Map<string, Pl
                     {String(h).padStart(2, "0")}:00
                   </span>
                   <div className="flex flex-1 flex-col gap-1 border-t border-dashed border-[var(--paper-rule)] pt-1">
-                    {here.map(row)}
+                    {here.map((it) => row(it, here))}
                   </div>
                 </li>
               );
@@ -436,7 +472,7 @@ export function DayView({ date, byDate }: { date: string; byDate: Map<string, Pl
         </div>
         <div>
           <h3 className="paper-label">Tarefas</h3>
-          <div className="mt-1">{tasks.map(row)}</div>
+          <div className="mt-1">{tasks.map((it) => row(it))}</div>
           {tasks.length === 0 && (
             <p className="paper-muted mt-2 text-sm">Nenhuma tarefa para este dia.</p>
           )}

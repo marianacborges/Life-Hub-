@@ -126,6 +126,9 @@ function Habitos() {
             <span className={`flex-1 ${h.done_today ? "text-muted-foreground line-through" : ""}`}>
               {h.name}
             </span>
+            <span className="text-xs text-muted-foreground" title="Dias concluídos neste mês">
+              {h.logs.filter((d) => d.startsWith(todayISO().slice(0, 7))).length} no mês
+            </span>
             <span className="flex items-center gap-1 text-xs text-gold">
               <Flame className="size-3.5" /> {h.streak} {h.streak === 1 ? "dia" : "dias"}
             </span>

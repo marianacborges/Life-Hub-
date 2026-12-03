@@ -90,3 +90,33 @@ export function weekRecap(d: WeekRecapInput, now = new Date()) {
     perDay: days.map((day) => ({ day, count: d.logs.filter((l) => l.day === day).length })),
   };
 }
+
+export interface MonthStarsInput {
+  habits: { created_at: string; logs: string[] }[];
+  /** Itens do planner já expandidos (um por dia, com as repetições). */
+  entries: { date: string; done: boolean }[];
+}
+/**
+ * "Dia estrela": o dia em que todos os hábitos (os que já existiam) e todos os itens do planner
+ * daquele dia foram concluídos. A porcentagem conta os dias do mês até hoje.
+ */
+export function monthStars(d: MonthStarsInput, now = new Date()) {
+  const y = now.getFullYear();
+  const m = now.getMonth();
+  const elapsed = now.getDate();
+  const starDays: string[] = [];
+  for (let n = 1; n <= elapsed; n++) {
+    const day = toISODate(new Date(y, m, n));
+    const habits = d.habits.filter((h) => toISODate(new Date(h.created_at)) <= day);
+    const items = d.entries.filter((e) => e.date === day);
+    if (habits.length + items.length === 0) continue;
+    if (habits.every((h) => h.logs.includes(day)) && items.every((i) => i.done)) starDays.push(day);
+  }
+  return {
+    stars: starDays.length,
+    elapsed,
+    daysInMonth: new Date(y, m + 1, 0).getDate(),
+    percent: Math.round((starDays.length / elapsed) * 100),
+    starDays,
+  };
+}

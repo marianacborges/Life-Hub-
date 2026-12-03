@@ -1,7 +1,8 @@
 import { WishList } from "@/components/wish-list";
 import { createFileRoute, Link, useSearch } from "@tanstack/react-router";
-import { useQuery } from "@tanstack/react-query";
-import { useState } from "react";
+import { queryOptions, useQuery } from "@tanstack/react-query";
+import { useEffect, useState } from "react";
+import { readData, writeData } from "@/lib/store";
 import { z } from "zod";
 import { Plus } from "lucide-react";
 import { toast } from "sonner";
@@ -88,6 +89,7 @@ function Metas() {
             {" · "}
             {shown.length} {shown.length === 1 ? "meta" : "metas"}
           </p>
+          <GoalsSummary />
         </div>
         <Button
           onClick={() => setCreating((v) => !v)}
@@ -304,5 +306,38 @@ function GoalCard({ goal }: { goal: GoalWithSteps }) {
       </div>
       <div className="mt-4 flex flex-wrap gap-2"><VictoryButton goal={goal} /></div>
     </li>
+  );
+}
+
+const goalsSummaryQuery = () =>
+  queryOptions({ queryKey: ["goals-summary"], queryFn: async () => readData().goals_summary ?? "" });
+
+/** Frase-resumo opcional das metas, salva neste navegador (e no backup/sincronização). */
+function GoalsSummary() {
+  const { data: saved = "" } = useQuery(goalsSummaryQuery());
+  const [text, setText] = useState(saved);
+  useEffect(() => setText(saved), [saved]);
+  function save() {
+    const t = text.trim().slice(0, 160);
+    if (t === saved) return;
+    writeData((d) => {
+      if (t) d.goals_summary = t;
+      else delete d.goals_summary;
+    });
+    void queryClient.invalidateQueries({ queryKey: ["goals-summary"] });
+  }
+  return (
+    <input
+      value={text}
+      onChange={(e) => setText(e.target.value)}
+      onBlur={save}
+      onKeyDown={(e) => {
+        if (e.key === "Enter") (e.target as HTMLInputElement).blur();
+      }}
+      maxLength={160}
+      aria-label="Frase-resumo das metas"
+      placeholder="Escreva uma frase-resumo das suas metas (opcional)"
+      className="mt-2 w-full min-w-0 border-0 border-b border-dashed border-transparent bg-transparent px-0 py-0.5 text-sm text-foreground italic outline-none placeholder:text-muted-foreground/70 hover:border-border focus:border-primary sm:min-w-[26rem]"
+    />
   );
 }

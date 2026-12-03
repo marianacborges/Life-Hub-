@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { habitsQueryOptions } from "@/lib/queries";
@@ -6,8 +7,11 @@ import {
   MONTHS,
   WEEKDAYS_SHORT,
   daysInMonth,
+  monthGoalId,
   monthMatrix,
   parseISO,
+  plannerNotesQueryOptions,
+  savePlannerNote,
   todayISO,
   weekNumber,
   type PlannerItem,
@@ -195,6 +199,7 @@ export function MonthView({ date, byDate }: { date: string; byDate: Map<string, 
           Toque num dia para abrir a página do dia
           <span> · toque em S{weekNumber(weeks[0]!.find(Boolean)!)}… para abrir a semana</span>.
         </p>
+        <MonthGoal year={year} month={month} />
       </Paper>
       <HabitTracker year={year} month={month} />
     </div>
@@ -237,6 +242,8 @@ function HabitTracker({ year, month }: { year: number; month: number }) {
             <tbody>
               {habits.map((h) => {
                 const done = new Set(h.logs);
+                const count = days.filter((d) => done.has(d)).length;
+                const pct = Math.round((count / days.length) * 100);
                 return (
                   <tr key={h.id}>
                     <th
@@ -248,6 +255,12 @@ function HabitTracker({ year, month }: { year: number; month: number }) {
                         style={areaStyle(h.area)}
                       />
                       {h.name}
+                      <small
+                        className="paper-muted block text-[10px] tabular-nums sm:text-[11px]"
+                        aria-label={`${count} de ${days.length} dias (${pct}%)`}
+                      >
+                        {count}/{days.length} ({pct}%)
+                      </small>
                     </th>
                     {days.map((d) => {
                       const on = done.has(d);
@@ -279,5 +292,35 @@ function HabitTracker({ year, month }: { year: number; month: number }) {
         Toque numa bolinha para marcar o hábito naquele dia.
       </p>
     </Paper>
+  );
+}
+
+/** "Meta do mês": uma frase salva junto das notas do planner (id mes-AAAA-MM). */
+function MonthGoal({ year, month }: { year: number; month: number }) {
+  const id = monthGoalId(year, month);
+  const { data: notes = [] } = useQuery(plannerNotesQueryOptions());
+  const saved = notes.find((n) => n.id === id)?.text ?? "";
+  const [text, setText] = useState(saved);
+  useEffect(() => setText(saved), [saved, id]);
+  return (
+    <div className="mt-3 flex flex-wrap items-center gap-2">
+      <label htmlFor={`meta-${id}`} className="paper-label shrink-0">
+        Meta do mês
+      </label>
+      <input
+        id={`meta-${id}`}
+        value={text}
+        onChange={(e) => setText(e.target.value)}
+        onBlur={() => {
+          if (text.trim() !== saved) void savePlannerNote(id, text);
+        }}
+        onKeyDown={(e) => {
+          if (e.key === "Enter") (e.target as HTMLInputElement).blur();
+        }}
+        maxLength={200}
+        placeholder={`O que você quer alcançar em ${MONTHS[month]!.toLowerCase()}?`}
+        className="h-8 min-w-0 flex-1 rounded-md border px-2 text-sm"
+      />
+    </div>
   );
 }

@@ -23,6 +23,8 @@ export interface PlannerItem {
   skip_dates?: string[] | undefined;
   /** Aviso: minutos antes (0 = na hora). null/ausente = sem aviso. */
   alert?: number | null | undefined;
+  /** Dias em que este item foi a "opção escolhida" do seu horário (quando há mais de uma). */
+  chosen_dates?: string[] | undefined;
 }
 
 export type RepeatFreq = "daily" | "weekdays" | "weekly" | "biweekly" | "monthly" | "yearly";
@@ -61,6 +63,8 @@ export const ALERT_OPTIONS: { minutes: number | null; label: string }[] = [
 export interface PlannerEntry extends PlannerItem {
   series_id: string;
   recurring: boolean;
+  /** Foi a opção escolhida do horário neste dia. */
+  chosen: boolean;
 }
 
 export interface PlannerSettings {
@@ -74,7 +78,7 @@ export const DEFAULT_PLANNER_SETTINGS: PlannerSettings = {
 
 /** Nota do dia; o id é a própria data, para a sincronização juntar dia a dia. */
 export interface PlannerNote {
-  id: string; // AAAA-MM-DD (nota do dia) ou semana-AAAA-MM-DD (nota da semana, pelo domingo)
+  id: string; // AAAA-MM-DD (nota do dia), semana-AAAA-MM-DD (nota da semana, pelo domingo) ou mes-AAAA-MM (meta do mês)
   text: string;
   updated_at: string;
 }
@@ -239,7 +243,13 @@ export function expandItems(items: PlannerItem[], from: string, to: string): Pla
   const out: PlannerEntry[] = [];
   for (const it of items) {
     if (!it.repeat) {
-      if (it.date >= from && it.date <= to) out.push({ ...it, series_id: it.id, recurring: false });
+      if (it.date >= from && it.date <= to)
+        out.push({
+          ...it,
+          series_id: it.id,
+          recurring: false,
+          chosen: !!it.chosen_dates?.includes(it.date),
+        });
       continue;
     }
     for (let day = it.date > from ? it.date : from; day <= to; day = addDays(day, 1)) {
@@ -252,6 +262,7 @@ export function expandItems(items: PlannerItem[], from: string, to: string): Pla
           done: !!it.done_dates?.includes(day),
           series_id: it.id,
           recurring: true,
+          chosen: !!it.chosen_dates?.includes(day),
         });
     }
   }
@@ -394,7 +405,8 @@ export function moveEntry(d: StoredData, id: string, to: string): void {
 }
 
 export function writeNote(d: StoredData, date: string, text: string): void {
-  if (!isISODate(date.replace(/^semana-/, ""))) throw new Error("Data inválida.");
+  const valid = /^mes-\d{4}-(0[1-9]|1[0-2])$/.test(date) || isISODate(date.replace(/^semana-/, ""));
+  if (!valid) throw new Error("Data inválida.");
   d.planner_notes ??= [];
   const t = text.trim();
   const existing = d.planner_notes.find((n) => n.id === date);
@@ -469,6 +481,33 @@ export function alertAt(entry: Pick<PlannerItem, "date" | "time" | "alert">): nu
   return new Date(y, m - 1, day, h, min).getTime() - entry.alert * 60000;
 }
 export const togglePlannerItem = (id: string) => run("planner-items", (d) => flipItem(d, id));
+
+/**
+ * Marca `entryId` como a opção escolhida do seu horário em `date` (e desmarca as outras opções
+ * do mesmo horário). Tocar de novo na escolhida desmarca. Devolve se ficou escolhida.
+ */
+export function chooseOption(
+  d: StoredData,
+  entryId: string,
+  date: string,
+  optionIds: string[],
+): boolean {
+  const items = d.planner_items ?? [];
+  const find = (id: string) => items.find((i) => i.id === splitEntryId(id)[0]);
+  const target = find(entryId);
+  if (!target) return false;
+  const was = !!target.chosen_dates?.includes(date);
+  for (const id of new Set([...optionIds, entryId])) {
+    const it = find(id);
+    if (!it?.chosen_dates) continue;
+    it.chosen_dates = it.chosen_dates.filter((x) => x !== date);
+    if (!it.chosen_dates.length) delete it.chosen_dates;
+  }
+  if (!was) target.chosen_dates = [...(target.chosen_dates ?? []), date];
+  return !was;
+}
+export const choosePlannerOption = (entryId: string, date: string, optionIds: string[]) =>
+  run("planner-items", (d) => chooseOption(d, entryId, date, optionIds));
 export const savePlannerNote = (date: string, text: string) =>
   run("planner-notes", (d) => writeNote(d, date, text));
 
@@ -519,3 +558,7 @@ export const deleteWeekGoal = (id: string) =>
   run("planner-week-goals", (d) => {
     d.planner_week_goals = (d.planner_week_goals ?? []).filter((x) => x.id !== id);
   });
+
+/** Id da "Meta do mês" na lista de notas do planner (ex.: mes-2026-12). */
+export const monthGoalId = (year: number, month: number) =>
+  `mes-${year}-${String(month + 1).padStart(2, "0")}`;

@@ -16,7 +16,7 @@ import {
 import { areaColor } from "@/lib/areas";
 import { formatDateBR, periodStats } from "@/lib/dates";
 import { defaultPeriod } from "@/lib/store";
-import { TodayAgenda, WeekRecap } from "@/components/dashboard-blocks";
+import { MonthProgress, TodayAgenda, WeekRecap } from "@/components/dashboard-blocks";
 import { ChristmasCard, useChristmas } from "@/components/christmas/christmas";
 import { removeHabitLog, toggleHabitLog } from "@/lib/mutations";
 import { todayISO } from "@/lib/dates";
@@ -113,6 +113,7 @@ function Painel() {
         <TodayAgenda />
         <WeekRecap />
       </div>
+      <MonthProgress />
 
       {/* Bloco 3 — Contagens regressivas */}
       <div className="mt-4 grid gap-4 lg:grid-cols-[1.15fr_1fr]">
