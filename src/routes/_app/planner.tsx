@@ -5,6 +5,7 @@ import { PlannerNavContext } from "@/components/planner/parts";
 import { MonthView, YearView } from "@/components/planner/year-month";
 import { DayView, WeekView } from "@/components/planner/week-day";
 import { habitsQueryOptions, settingsQueryOptions } from "@/lib/queries";
+import { calendarEventsQueryOptions } from "@/lib/calendar-events";
 import {
   MONTHS,
   VIEWS,
@@ -49,6 +50,7 @@ export const Route = createFileRoute("/_app/planner")({
     Promise.all([
       context.queryClient.ensureQueryData(plannerItemsQueryOptions()),
       context.queryClient.ensureQueryData(plannerNotesQueryOptions()),
+      context.queryClient.ensureQueryData(calendarEventsQueryOptions()),
       context.queryClient.ensureQueryData(plannerSettingsQueryOptions()),
       context.queryClient.ensureQueryData(habitsQueryOptions()),
       context.queryClient.ensureQueryData(settingsQueryOptions()),

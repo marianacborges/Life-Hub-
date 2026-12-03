@@ -28,6 +28,7 @@ import {
   type PlannerEntry,
 } from "@/lib/planner";
 import { ItemForm, Paper, PaperCheck, useAreaStyle } from "./parts";
+import { DayEvents, EventTag, useEventsByDate } from "./events";
 
 const dayMonth = (d: string) =>
   `${parseISO(d).getDate()} ${MONTHS[parseISO(d).getMonth()]!.slice(0, 3).toLowerCase()}`;
@@ -42,6 +43,7 @@ export function WeekView({ date, byDate }: { date: string; byDate: Map<string, P
   const areaStyle = useAreaStyle();
   const { data: habits = [] } = useQuery(habitsQueryOptions());
   const months = new Set(days.map((d) => parseISO(d).getMonth()));
+  const events = useEventsByDate(days[0]!, days[6]!);
   const year = parseISO(days[3]!).getFullYear();
 
   return (
@@ -106,6 +108,13 @@ export function WeekView({ date, byDate }: { date: string; byDate: Map<string, P
                     {parseISO(d).getDate()}
                   </b>
                 </Link>
+                {events.has(d) && (
+                  <div className="flex flex-col gap-1 px-2 pt-2 text-[11px]">
+                    {events.get(d)!.map((ev) => (
+                      <EventTag key={ev.id} ev={ev} className="py-0.5" />
+                    ))}
+                  </div>
+                )}
                 <ul className="flex flex-col gap-1.5 p-2">
                   {items.map((it) => (
                     <li
@@ -405,6 +414,7 @@ export function DayView({ date, byDate }: { date: string; byDate: Map<string, Pl
           de {MONTHS[d.getMonth()]!.toLowerCase()}
         </small>
       </h2>
+      <DayEvents date={date} />
       <div className="mt-5 grid gap-8 lg:grid-cols-[1.25fr_1fr]">
         <div>
           <h3 className="paper-label">Compromissos</h3>

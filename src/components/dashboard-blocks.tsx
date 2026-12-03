@@ -1,7 +1,8 @@
 import { useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
-import { ArrowRight, CalendarDays, Check, Plus, Sparkles } from "lucide-react";
+import { ArrowRight, CalendarDays, Check, Plus, Sparkles, Star } from "lucide-react";
+import { calendarEventsQueryOptions, eventsByDate } from "@/lib/calendar-events";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -24,6 +25,8 @@ export function TodayAgenda() {
   const areas = useAreas();
   const today = todayISO();
   const list = sortItems(expandItems(items, today, today));
+  const { data: stored = [] } = useQuery(calendarEventsQueryOptions());
+  const events = eventsByDate(stored, today, today).get(today) ?? [];
   const [title, setTitle] = useState("");
   const [time, setTime] = useState("");
   const color = (id: string | null) => {
@@ -60,6 +63,18 @@ export function TodayAgenda() {
       <p className="mt-0.5 text-xs text-muted-foreground">
         {list.length === 0 ? "Nada marcado para hoje." : `${done} de ${list.length} feitos`}
       </p>
+      {events.length > 0 && (
+        <ul className="mt-3 flex flex-wrap gap-1.5" aria-label="Datas de hoje">
+          {events.map((ev) => (
+            <li
+              key={ev.id}
+              className="flex items-center gap-1.5 rounded-full bg-gold/15 px-2.5 py-1 text-xs font-semibold text-gold"
+            >
+              <Star aria-hidden className="size-3 fill-current" /> {ev.title}
+            </li>
+          ))}
+        </ul>
+      )}
       <ul className="mt-3 flex-1 space-y-1.5">
         {list.map((it) => (
           <li key={it.id} className="flex items-center gap-2.5 text-sm">

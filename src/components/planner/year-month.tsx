@@ -13,6 +13,7 @@ import {
   type PlannerItem,
 } from "@/lib/planner";
 import { Paper, useAreaStyle } from "./parts";
+import { EventTag, useEventsByDate } from "./events";
 
 /* ------------------------------ Anual ------------------------------ */
 
@@ -20,6 +21,7 @@ export function YearView({ date, byDate }: { date: string; byDate: Map<string, P
   const year = parseISO(date).getFullYear();
   const today = todayISO();
   const currentMonth = parseISO(date).getMonth();
+  const events = useEventsByDate(`${year}-01-01`, `${year}-12-31`);
   return (
     <Paper part="ano" label={`Ano ${year}`}>
       <h2 className="paper-title text-3xl">
@@ -48,7 +50,11 @@ export function YearView({ date, byDate }: { date: string; byDate: Map<string, P
                   d ? (
                     <span
                       key={d}
-                      className={`relative mx-auto grid size-6 place-items-center rounded-full ${d === today ? "paper-today font-bold" : ""}`}
+                      className={`relative mx-auto grid size-6 place-items-center rounded-full ${d === today ? "paper-today font-bold" : events.has(d) ? "cal-event font-bold" : ""}`}
+                      title={events
+                        .get(d)
+                        ?.map((e) => e.title)
+                        .join(", ")}
                     >
                       {parseISO(d).getDate()}
                       {byDate.has(d) && (
@@ -68,6 +74,8 @@ export function YearView({ date, byDate }: { date: string; byDate: Map<string, P
       </div>
       <p className="paper-muted mt-4 text-xs">
         <i className="area-dot mr-1 inline-block size-2 rounded-full" /> dia com compromissos ·{" "}
+        <span className="cal-event mr-1 inline-block size-3 rounded-full align-middle" /> data no
+        calendário ·{" "}
         <span className="paper-today mr-1 inline-block size-3 rounded-full align-middle" /> hoje
       </p>
     </Paper>
@@ -83,6 +91,9 @@ export function MonthView({ date, byDate }: { date: string; byDate: Map<string, 
   const weeks = monthMatrix(year, month);
   const today = todayISO();
   const areaStyle = useAreaStyle();
+  const firstDay = weeks[0]!.find(Boolean)!;
+  const lastDay = weeks[weeks.length - 1]!.filter(Boolean).at(-1)!;
+  const events = useEventsByDate(firstDay, lastDay);
 
   return (
     <div className="flex min-w-0 flex-col gap-10">
@@ -126,12 +137,14 @@ export function MonthView({ date, byDate }: { date: string; byDate: Map<string, 
                     />
                   );
                 const items = byDate.get(day) ?? [];
+                const evs = events.get(day) ?? [];
+                const room = Math.max(0, 3 - evs.length);
                 return (
                   <Link
                     key={day}
                     to="/planner"
                     search={{ v: "dia", d: day }}
-                    aria-label={`${parseISO(day).getDate()} de ${MONTHS[month]}${items.length ? `, ${items.length} ${items.length === 1 ? "item" : "itens"}` : ""}`}
+                    aria-label={`${parseISO(day).getDate()} de ${MONTHS[month]}${evs.map((e) => `, ${e.title}`).join("")}${items.length ? `, ${items.length} ${items.length === 1 ? "item" : "itens"}` : ""}`}
                     className={`paper-cell block h-14 min-w-0 overflow-hidden border-r border-b p-1 hover:bg-white sm:h-[5.5rem] ${day === today ? "!bg-[var(--paper-today-cell)]" : ""}`}
                   >
                     <span
@@ -141,6 +154,9 @@ export function MonthView({ date, byDate }: { date: string; byDate: Map<string, 
                     </span>
                     {/* celular: bolinhas; telas maiores: até 3 itens */}
                     <span className="mt-0.5 flex justify-center gap-0.5 sm:hidden">
+                      {evs.length > 0 && (
+                        <i className="cal-event-dot size-1.5 rounded-full bg-[var(--paper-accent)]" />
+                      )}
                       {items.slice(0, 3).map((it) => (
                         <i
                           key={it.id}
@@ -150,7 +166,14 @@ export function MonthView({ date, byDate }: { date: string; byDate: Map<string, 
                       ))}
                     </span>
                     <span className="hidden sm:block">
-                      {items.slice(0, 3).map((it) => (
+                      {evs.slice(0, 3).map((ev) => (
+                        <EventTag
+                          key={ev.id}
+                          ev={ev}
+                          className="mt-0.5 text-[10.5px] leading-tight"
+                        />
+                      ))}
+                      {items.slice(0, room).map((it) => (
                         <span
                           key={it.id}
                           className={`area-chip mt-0.5 block truncate rounded px-1 text-[10.5px] leading-tight ${it.done ? "line-through opacity-60" : ""}`}
@@ -160,9 +183,9 @@ export function MonthView({ date, byDate }: { date: string; byDate: Map<string, 
                           {it.title}
                         </span>
                       ))}
-                      {items.length > 3 && (
+                      {items.length > room && (
                         <span className="block text-[10px] font-bold text-[var(--paper-accent)]">
-                          +{items.length - 3}
+                          +{items.length - room}
                         </span>
                       )}
                     </span>

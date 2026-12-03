@@ -303,3 +303,40 @@ describe("semana", () => {
     expect(readData().planner_notes?.[0]?.id).toBe("semana-2026-11-29");
   });
 });
+
+describe("datas no calendário", () => {
+  it("repete por semana, mês e ano, edita e exclui", async () => {
+    const { saveCalendarEvent, deleteCalendarEvent, eventsByDate, repeatLabel } =
+      await import("@/lib/calendar-events");
+    const feriado = await saveCalendarEvent({
+      date: "2026-12-03",
+      title: " Feriado ",
+      repeat: null,
+    });
+    await saveCalendarEvent({ date: "2026-12-03", title: "Aniversário", repeat: "yearly" });
+    await saveCalendarEvent({ date: "2026-12-03", title: "Reunião", repeat: "weekly" });
+    await saveCalendarEvent({ date: "2026-12-03", title: "Conta", repeat: "monthly" });
+    const ev = () => readData().planner_events!;
+    const on = (d: string) => (eventsByDate(ev(), d, d).get(d) ?? []).map((e) => e.title);
+    expect(on("2026-12-03")).toEqual(["Feriado", "Aniversário", "Reunião", "Conta"]);
+    expect(on("2026-12-10")).toEqual(["Reunião"]);
+    expect(on("2027-01-03")).toEqual(["Conta"]);
+    expect(on("2027-12-03")).toEqual(["Aniversário", "Conta"]);
+    expect(on("2026-11-26")).toEqual([]);
+    expect(repeatLabel("weekly", "2026-12-03")).toBe("toda quinta");
+    expect(repeatLabel("monthly", "2026-12-03")).toBe("todo dia 3");
+    expect(repeatLabel("yearly", "2026-12-03")).toBe("todo 3 de dezembro");
+    await saveCalendarEvent({
+      id: feriado,
+      date: "2026-12-03",
+      title: "Feriado local",
+      repeat: null,
+    });
+    expect(on("2026-12-03")[0]).toBe("Feriado local");
+    await deleteCalendarEvent(feriado);
+    expect(ev()).toHaveLength(3);
+    await expect(
+      saveCalendarEvent({ date: "2026-12-03", title: " ", repeat: null }),
+    ).rejects.toThrow();
+  });
+});
