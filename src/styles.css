@@ -492,16 +492,16 @@ button[data-slot="button"] { --type-soft-edge: var(--background); }
    então vale por cima de qualquer tema enquanto estiver ligada. */
 .dark[data-edition="natal"] {
   color-scheme: dark;
-  --background: #0d2818; --foreground: #fbf3e4;
-  --card: #143522; --card-foreground: #fbf3e4; --popover: #143522; --popover-foreground: #fbf3e4;
+  --background: #061c11; --foreground: #fbf3e4;
+  --card: #0c281a; --card-foreground: #fbf3e4; --popover: #0c281a; --popover-foreground: #fbf3e4;
   --primary: #c8102e; --primary-foreground: #fff7e6;
-  --secondary: #1b4230; --secondary-foreground: #fbf3e4;
-  --muted: #1b4230; --muted-foreground: #c9d8c4;
+  --secondary: #113222; --secondary-foreground: #fbf3e4;
+  --muted: #113222; --muted-foreground: #c9d8c4;
   --accent: #e8b44c; --accent-foreground: #2a1a05;
   --border: rgb(255 255 255 / 15%); --input: rgb(255 255 255 / 24%); --ring: #e8b44c;
-  --sidebar: #0a2013; --sidebar-foreground: #fbf3e4; --sidebar-primary: #c8102e; --sidebar-primary-foreground: #fff7e6;
-  --sidebar-accent: #143522; --sidebar-accent-foreground: #fbf3e4; --sidebar-border: rgb(255 255 255 / 15%); --sidebar-ring: #e8b44c;
-  --gold: #f0c75e; --type-soft-edge: #0d2818;
+  --sidebar: #04140b; --sidebar-foreground: #fbf3e4; --sidebar-primary: #c8102e; --sidebar-primary-foreground: #fff7e6;
+  --sidebar-accent: #0c281a; --sidebar-accent-foreground: #fbf3e4; --sidebar-border: rgb(255 255 255 / 15%); --sidebar-ring: #e8b44c;
+  --gold: #f0c75e; --type-soft-edge: #061c11;
   --paper: #fff8ec; --paper-ink: #5a1a12; --paper-title: #5a1a12; --paper-muted: #8a6a52; --paper-rule: #f1d9b8;
   --paper-accent: #c8102e; --paper-today: #c8102e; --paper-today-cell: #fbe3d6;
   --win-line: #5a1a12; --win-bar: #c8102e; --win-foot: #ffffff; --win-thumb: #2f8f4e;
