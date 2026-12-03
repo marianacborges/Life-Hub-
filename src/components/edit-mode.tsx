@@ -30,14 +30,14 @@ export function EditModeToggle() {
 }
 
 /** Text that becomes editable in edit mode; saved by id. */
-export function EditableText({ id, fallback }: { id: string; fallback: string }) {
+export function EditableText({ id, fallback, label, placeholder }: { id: string; fallback: string; label?: string; placeholder?: string }) {
   const on = useEditMode(); const c = useCustomization();
   const value = c.texts[id]?.trim() || fallback;
   const [draft, setDraft] = useState(value);
   useEffect(() => setDraft(value), [value]);
   if (!on) return <>{value}</>;
   const save = () => void saveCustomization((x) => { if (draft.trim() && draft.trim() !== fallback) x.texts[id] = draft.trim(); else delete x.texts[id]; });
-  return <input aria-label={`Editar texto: ${fallback}`} value={draft} maxLength={80} onChange={(e) => setDraft(e.target.value)} onBlur={save} onKeyDown={(e) => { if (e.key === "Enter") (e.target as HTMLInputElement).blur(); }} className="w-full min-w-0 rounded-md border border-dashed border-primary bg-background/50 px-2 font-[inherit] text-[length:inherit]" />;
+  return <input aria-label={label ?? `Editar texto: ${fallback}`} placeholder={placeholder} value={draft} maxLength={80} onChange={(e) => setDraft(e.target.value)} onBlur={save} onKeyDown={(e) => { if (e.key === "Enter") (e.target as HTMLInputElement).blur(); }} className="w-full min-w-0 rounded-md border border-dashed border-primary bg-background/50 px-2 font-[inherit] text-[length:inherit]" />;
 }
 
 export function EditToolbar() {

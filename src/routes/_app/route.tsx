@@ -29,7 +29,12 @@ function AppLayout() {
         <header className="sticky top-0 z-20 relative flex h-14 items-center gap-3 border-b border-border/60 bg-background/70 px-4 backdrop-blur-md">
           <SidebarTrigger className="size-8" />
           <span className="font-display text-sm font-medium tracking-wide text-muted-foreground">
-            <EditableText id="header.tagline" fallback="GIRLS DO IT BETTER" />
+            <EditableText
+              id="header.tagline"
+              fallback=""
+              label="Frase do topo"
+              placeholder="Escreva uma frase (opcional)"
+            />
           </span>
           <div className="ml-auto flex items-center gap-2">
             <SyncStatusButton />
