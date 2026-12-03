@@ -216,12 +216,19 @@ export function WeekView({ date, byDate }: { date: string; byDate: Map<string, P
             Mude o título, horário, área, dia, aviso ou repetição deste item.
           </DialogDescription>
           {editing && (
-            <ItemForm
-              key={editing.id}
-              date={editing.date}
-              item={editing}
-              onDone={() => setEditing(null)}
-            />
+            <>
+              <ItemForm
+                key={editing.id}
+                date={editing.date}
+                item={editing}
+                onDone={() => setEditing(null)}
+              />
+              <DeleteEntry
+                key={`x-${editing.id}`}
+                entry={editing}
+                onDone={() => setEditing(null)}
+              />
+            </>
           )}
         </DialogContent>
       </Dialog>
@@ -231,6 +238,56 @@ export function WeekView({ date, byDate }: { date: string; byDate: Map<string, P
         página diária.
       </p>
     </Paper>
+  );
+}
+
+/** Botão de excluir da janela de edição; num item que repete, pergunta se é só aquele dia. */
+function DeleteEntry({ entry, onDone }: { entry: PlannerEntry; onDone: () => void }) {
+  const [asking, setAsking] = useState(false);
+  const btn = "rounded-md border px-2.5 py-1 text-xs";
+  async function remove(only: boolean) {
+    await (only ? deletePlannerOccurrence(entry.id) : deletePlannerItem(entry.id));
+    onDone();
+  }
+  if (!asking)
+    return (
+      <button
+        type="button"
+        onClick={() => setAsking(true)}
+        className="mt-1 inline-flex items-center gap-1.5 self-start text-sm text-red-700 hover:underline"
+      >
+        <Trash2 className="size-4" /> Excluir tarefa
+      </button>
+    );
+  return (
+    <div
+      role="alertdialog"
+      aria-label={`Excluir ${entry.title}`}
+      className="mt-1 flex flex-wrap items-center gap-2 rounded-lg border border-dashed border-red-700/40 px-3 py-2 text-sm"
+    >
+      <span className="mr-auto">Excluir "{entry.title}"?</span>
+      {entry.recurring ? (
+        <>
+          <button type="button" className={btn} onClick={() => void remove(true)}>
+            Só neste dia
+          </button>
+          <button
+            type="button"
+            className={`${btn} text-red-700`}
+            onClick={() => void remove(false)}
+          >
+            Toda a repetição
+          </button>
+        </>
+      ) : (
+        <button type="button" className={`${btn} text-red-700`} onClick={() => void remove(false)}>
+          Excluir
+        </button>
+      )}
+      <button type="button" className="px-1 text-xs" onClick={() => setAsking(false)}>
+        Cancelar
+      </button>
+    </div>
   );
 }
 
