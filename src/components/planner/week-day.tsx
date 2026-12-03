@@ -29,6 +29,7 @@ import {
   type PlannerEntry,
 } from "@/lib/planner";
 import { ItemForm, Paper, PaperCheck, useAreaStyle } from "./parts";
+import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { DayEvents, EventTag, useEventsByDate } from "./events";
 
 const dayMonth = (d: string) =>
@@ -39,6 +40,7 @@ const dayMonth = (d: string) =>
 /** Semana em colunas altas (domingo a sábado), com notas e metas da semana ao lado. */
 export function WeekView({ date, byDate }: { date: string; byDate: Map<string, PlannerEntry[]> }) {
   const days = weekDays(date);
+  const [editing, setEditing] = useState<PlannerEntry | null>(null);
   const [over, setOver] = useState<string | null>(null);
   const today = todayISO();
   const areaStyle = useAreaStyle();
@@ -133,15 +135,19 @@ export function WeekView({ date, byDate }: { date: string; byDate: Map<string, P
                         label={it.title}
                         onToggle={() => void togglePlannerItem(it.id)}
                       />
-                      <span
-                        className={`min-w-0 flex-1 [overflow-wrap:break-word] ${it.done ? "paper-muted line-through" : ""}`}
+                      <button
+                        type="button"
+                        onClick={() => setEditing(it)}
+                        aria-label={`Editar ${it.title}`}
+                        title="Toque para editar"
+                        className={`min-w-0 flex-1 cursor-pointer text-left [overflow-wrap:break-word] hover:underline ${it.done ? "paper-muted line-through" : ""}`}
                       >
                         {it.time && <b className="font-bold">{it.time} </b>}
                         {it.title}
                         {it.recurring && (
                           <Repeat aria-label="Repete" className="paper-muted ml-1 inline size-3" />
                         )}
-                      </span>
+                      </button>
                       {!it.done && (
                         <button
                           type="button"
@@ -200,9 +206,29 @@ export function WeekView({ date, byDate }: { date: string; byDate: Map<string, P
           <WeekGoals date={date} />
         </aside>
       </div>
+      <Dialog open={!!editing} onOpenChange={(o) => !o && setEditing(null)}>
+        <DialogContent
+          className="paper-dialog max-h-[92svh] overflow-y-auto p-5 sm:max-w-xl"
+          onOpenAutoFocus={(e) => e.preventDefault()}
+        >
+          <DialogTitle className="paper-title text-xl">Editar</DialogTitle>
+          <DialogDescription className="sr-only">
+            Mude o título, horário, área, dia, aviso ou repetição deste item.
+          </DialogDescription>
+          {editing && (
+            <ItemForm
+              key={editing.id}
+              date={editing.date}
+              item={editing}
+              onDone={() => setEditing(null)}
+            />
+          )}
+        </DialogContent>
+      </Dialog>
       <p className="paper-muted mt-3 text-xs italic">
-        Arraste um item para outro dia ou use a setinha para adiar. As bolinhas embaixo de cada dia
-        são os hábitos (cheia = feito). Toque no dia para abrir a página diária.
+        Toque num item para editar. Arraste um item para outro dia ou use a setinha para adiar. As
+        bolinhas embaixo de cada dia são os hábitos (cheia = feito). Toque no dia para abrir a
+        página diária.
       </p>
     </Paper>
   );

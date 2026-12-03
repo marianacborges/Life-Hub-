@@ -457,6 +457,8 @@ button[data-slot="button"] { --type-soft-edge: var(--background); }
   border-radius: 16px;
   box-shadow: 0 18px 40px rgb(0 0 0 / 40%);
 }
+/* Janela de edição do planner (diálogo): mesmas cores do papel, sem mudar a posição do diálogo. */
+.paper-dialog { --type-soft-edge: var(--paper); background-color: var(--paper); color: var(--paper-ink); border: 2px solid var(--win-line); border-radius: 16px; }
 .win-bar { border-radius: 14px 14px 0 0; display: flex; align-items: center; gap: .65rem; height: 2.4rem; padding: 0 .9rem 0 2.7rem; background: var(--win-bar); border-bottom: 2px solid var(--win-line); color: var(--win-line); }
 .win-body { position: relative; flex: 1; min-width: 0; padding: 1.25rem 1rem 1.25rem; }
 @media (min-width: 640px) { .win-body { padding: 1.5rem 1.75rem 1.5rem; } }
@@ -483,10 +485,10 @@ button[data-slot="button"] { --type-soft-edge: var(--background); }
 .paper-check { border: 1.5px solid var(--paper-muted); }
 .paper-check[aria-checked="true"] { background: var(--paper-today); border-color: var(--paper-today); color: #fff; }
 .sticky-note { background: #fff3b8; color: #4a3b10; transform: rotate(-1deg); box-shadow: 0 6px 12px rgb(0 0 0 / 15%); --type-soft-edge: #fff3b8; }
-.planner-paper input, .planner-paper textarea, .planner-paper select { color: var(--paper-ink); background: rgb(255 255 255 / 75%); border-color: var(--paper-rule); }
-.planner-paper input::placeholder, .planner-paper textarea::placeholder { color: var(--paper-muted); }
+.planner-paper input, .planner-paper textarea, .planner-paper select, .paper-dialog input, .paper-dialog textarea, .paper-dialog select { color: var(--paper-ink); background: rgb(255 255 255 / 75%); border-color: var(--paper-rule); }
+.planner-paper input::placeholder, .planner-paper textarea::placeholder, .paper-dialog input::placeholder, .paper-dialog textarea::placeholder { color: var(--paper-muted); }
 /* O app deixa todo texto com peso normal; nas folhas do planner o negrito volta. */
-.planner-paper b, .planner-paper strong, .planner-paper .font-bold { font-weight: 700; }
+.planner-paper b, .planner-paper strong, .planner-paper .font-bold, .paper-dialog b, .paper-dialog .font-bold { font-weight: 700; }
 .planner-paper .font-semibold, .planner-paper th { font-weight: 600; }
 /* Temas claros: sem o contorno suave das letras (feito para fundo escuro, aqui deixa o texto lavado). */
 .dark[data-theme="rosas"] body *, .dark[data-theme="entardecer"] body * { -webkit-text-stroke-width: 0; }
