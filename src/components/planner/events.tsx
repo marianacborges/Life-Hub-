@@ -21,13 +21,23 @@ export function useEventsByDate(from: string, to: string) {
 }
 
 /** Etiqueta com estrelinha (feriado, aniversário…) nas visões do planner. */
-export function EventTag({ ev, className = "" }: { ev: CalendarEvent; className?: string }) {
+export function EventTag({
+  ev,
+  className = "",
+  wrap = false,
+}: {
+  ev: CalendarEvent;
+  className?: string;
+  wrap?: boolean;
+}) {
   return (
     <span
-      className={`cal-tag flex min-w-0 items-center gap-1 rounded px-1 font-semibold ${className}`}
+      className={`cal-tag flex min-w-0 ${wrap ? "items-start" : "items-center"} gap-1 rounded px-1.5 py-0.5 ${className}`}
     >
-      <Star aria-hidden className="size-2.5 shrink-0 fill-current" />
-      <span className="truncate">{ev.title}</span>
+      <Star aria-hidden className="mt-px size-3 shrink-0 fill-current text-[var(--paper-accent)]" />
+      <span className={`font-semibold ${wrap ? "[overflow-wrap:break-word] min-w-0" : "truncate"}`}>
+        {ev.title}
+      </span>
     </span>
   );
 }

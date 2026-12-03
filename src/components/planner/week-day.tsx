@@ -111,7 +111,7 @@ export function WeekView({ date, byDate }: { date: string; byDate: Map<string, P
                 {events.has(d) && (
                   <div className="flex flex-col gap-1 px-2 pt-2 text-[11px]">
                     {events.get(d)!.map((ev) => (
-                      <EventTag key={ev.id} ev={ev} className="py-0.5" />
+                      <EventTag key={ev.id} ev={ev} wrap />
                     ))}
                   </div>
                 )}

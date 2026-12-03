@@ -167,11 +167,7 @@ export function MonthView({ date, byDate }: { date: string; byDate: Map<string, 
                     </span>
                     <span className="hidden sm:block">
                       {evs.slice(0, 3).map((ev) => (
-                        <EventTag
-                          key={ev.id}
-                          ev={ev}
-                          className="mt-0.5 text-[10.5px] leading-tight"
-                        />
+                        <EventTag key={ev.id} ev={ev} className="mt-0.5" />
                       ))}
                       {items.slice(0, room).map((it) => (
                         <span
