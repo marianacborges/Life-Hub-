@@ -229,7 +229,7 @@ export function MonthProgress() {
   const r = monthStars({ habits, entries: expandItems(items, first, todayISO()) }, now);
   const month = now.toLocaleDateString("pt-BR", { month: "long" });
   return (
-    <section aria-label="Progresso do mês" className="panel mt-4 rounded-[1.75rem] p-7">
+    <section aria-label="Progresso do mês" className="panel rounded-[1.75rem] p-7">
       <div className="flex flex-wrap items-baseline justify-between gap-3">
         <p className="text-[11px] tracking-[0.2em] text-gold uppercase">Progresso do mês</p>
         <p className="text-sm text-muted-foreground">

@@ -113,38 +113,38 @@ function Painel() {
         <TodayAgenda />
         <WeekRecap />
       </div>
-      <MonthProgress />
 
-      {/* Bloco 3 — Contagens regressivas */}
-      <div className="mt-4 grid gap-4 lg:grid-cols-[1.15fr_1fr]">
-        <section className="panel halo rounded-[1.75rem] p-7">
-          <p className="text-[11px] tracking-[0.2em] text-gold uppercase">
-            Contagem regressiva
-          </p>
-          <p className="font-display mt-2 text-6xl leading-none font-semibold text-gold sm:text-7xl">
-            {left}
-            <span className="ml-2 text-xl font-normal text-muted-foreground">
-              {left === 1 ? "dia" : "dias"}
-            </span>
-          </p>
-          <p className="mt-3 text-sm text-muted-foreground">
-            {stats.beforeStart ? `para começar em ${formatDateBR(period.start_date)}.` : `até ${formatDateBR(period.end_date)}.`}{" "}
-            Sua jornada: <span className="text-foreground">{yearDone.toFixed(0)}%</span>.
-          </p>
+      {/* Bloco 3 — Contagem regressiva (largura toda), progresso do mês e contagens */}
+      <section className="panel halo mt-4 rounded-[1.75rem] p-7">
+        <p className="text-[11px] tracking-[0.2em] text-gold uppercase">
+          Contagem regressiva
+        </p>
+        <p className="font-display mt-2 text-6xl leading-none font-semibold text-gold sm:text-7xl">
+          {left}
+          <span className="ml-2 text-xl font-normal text-muted-foreground">
+            {left === 1 ? "dia" : "dias"}
+          </span>
+        </p>
+        <p className="mt-3 text-sm text-muted-foreground">
+          {stats.beforeStart ? `para começar em ${formatDateBR(period.start_date)}.` : `até ${formatDateBR(period.end_date)}.`}{" "}
+          Sua jornada: <span className="text-foreground">{yearDone.toFixed(0)}%</span>.
+        </p>
+        <div
+          className="mt-5 h-2 w-full overflow-hidden rounded-full bg-muted"
+          role="progressbar"
+          aria-valuenow={Math.round(yearDone)}
+          aria-valuemin={0}
+          aria-valuemax={100}
+          aria-label="Progresso do período"
+        >
           <div
-            className="mt-5 h-2 w-full overflow-hidden rounded-full bg-muted"
-            role="progressbar"
-            aria-valuenow={Math.round(yearDone)}
-            aria-valuemin={0}
-            aria-valuemax={100}
-            aria-label="Progresso do período"
-          >
-            <div
-              className="h-full rounded-full bg-gold transition-[width] duration-700"
-              style={{ width: `${yearDone}%` }}
-            />
-          </div>
-        </section>
+            className="h-full rounded-full bg-gold transition-[width] duration-700"
+            style={{ width: `${yearDone}%` }}
+          />
+        </div>
+      </section>
+      <div className="mt-4 grid gap-4 lg:grid-cols-[1.15fr_1fr]">
+        <MonthProgress />
 
         <section className="panel rounded-[1.75rem] p-7">
           <div className="flex items-center justify-between">
