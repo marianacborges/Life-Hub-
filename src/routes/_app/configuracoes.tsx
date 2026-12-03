@@ -9,7 +9,7 @@ import { Label } from "@/components/ui/label";
 import { COOL_COLORS, type StoredArea } from "@/lib/areas";
 import { brandingQueryOptions, settingsQueryOptions } from "@/lib/queries";
 import { areaUsage, removeArea, saveArea, saveJourneyPeriod } from "@/lib/mutations";
-import { appearanceQueryOptions, saveAppearance, THEMES, FONTS, type FontName } from "@/lib/preferences";
+import { appearanceQueryOptions, saveAppearance, THEMES } from "@/lib/preferences";
 import { queryClient } from "@/lib/query-client";
 import { Switch } from "@/components/ui/switch";
 import { exportBackup, importBackup, newId, readData, writeData } from "@/lib/store";
@@ -158,10 +158,7 @@ function AppearanceSettings() {
  const names = { noite: "Noite Estrelada", pink: "Pink Y2K", menta: "Matcha & Menta", azul: "Azul Meia-Noite" };
  return <section className="mt-5 rounded-lg border border-border bg-card/70 p-5 sm:p-6"><h2 className="font-display text-xl">Aparência & sons</h2>
  <fieldset className="mt-5"><legend className="mb-3 text-sm">Tema</legend><div className="grid grid-cols-2 gap-2">{THEMES.map(theme=><Button key={theme} variant={data.theme===theme?"secondary":"outline"} aria-pressed={data.theme===theme} onClick={()=>void saveAppearance({theme})} className="h-auto min-h-12 justify-start whitespace-normal text-left"><span data-theme={theme} className="theme-swatch size-5 shrink-0 rounded-full" />{names[theme]}</Button>)}</div></fieldset>
- <fieldset className="mt-5"><legend className="mb-3 text-sm">Cor de destaque</legend><div className="flex flex-wrap gap-2">{(["tema","lavanda","rosa","menta","ciano","dourado"] as const).map(accent=><Button key={accent} variant="ghost" size="icon" title={accent} aria-label={`Cor ${accent}`} aria-pressed={data.accent===accent} onClick={()=>void saveAppearance({accent})}><span data-color={accent} className={`accent-swatch size-7 rounded-full ${data.accent===accent?'ring-2 ring-ring ring-offset-2 ring-offset-background':''}`} /></Button>)}</div></fieldset>
  <div className="mt-5 space-y-2"><Label htmlFor="background-style">Fundo</Label><select id="background-style" className="h-10 w-full rounded-md border border-input bg-background px-3 text-sm" value={data.background} onChange={e=>void saveAppearance({background:e.target.value as typeof data.background})}><option value="estrelado">Céu estrelado</option><option value="damasco">Damasco retrô</option><option value="liso">Liso</option></select></div>
-  <div className="mt-5 grid gap-4 sm:grid-cols-2">{([["titleFont","Fonte dos títulos e destaques"],["bodyFont","Fonte dos textos"]] as const).map(([key,label])=><div key={key} className="space-y-2"><Label htmlFor={`font-${key}`}>{label}</Label><select id={`font-${key}`} className="h-10 w-full rounded-md border border-input bg-background px-3 text-sm" value={data[key]} onChange={e=>void saveAppearance({[key]:e.target.value as FontName})}>{(Object.keys(FONTS) as FontName[]).map(f=><option key={f} value={f} style={{fontFamily:FONTS[f].stack}}>{FONTS[f].label}</option>)}</select><p className="text-sm text-muted-foreground" style={{fontFamily:FONTS[data[key]].stack}}>Girls do it better ✦ 123</p></div>)}</div>
-  <Button variant="ghost" className="mt-2" onClick={()=>void saveAppearance({titleFont:"sistema",bodyFont:"sistema"})}>Voltar fontes ao padrão</Button>
   <div className="mt-5 flex items-center justify-between gap-3"><Label htmlFor="retro-sounds">Sons retrô</Label><Switch id="retro-sounds" checked={data.sound} onCheckedChange={sound=>void saveAppearance({sound})} /></div></section>;
 }
 function ProfileSettings() {

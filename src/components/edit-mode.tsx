@@ -5,7 +5,7 @@ import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { Slider } from "@/components/ui/slider";
-import { appearanceQueryOptions, FONTS, saveAppearance, THEMES, type FontName } from "@/lib/preferences";
+import { appearanceQueryOptions, saveAppearance, THEMES } from "@/lib/preferences";
 import { DEFAULT_CUSTOMIZATION, imageToDataUrl, saveCustomization, setEditMode, useCustomization, useEditMode } from "@/lib/customize";
 
 /** Applies size, card corners and background chosen in edit mode. */
@@ -50,9 +50,6 @@ export function EditToolbar() {
     <aside aria-label="Modo de edição" className="panel fixed right-4 bottom-4 z-50 max-h-[80svh] w-[min(22rem,calc(100vw-2rem))] overflow-y-auto rounded-2xl p-4 shadow-xl">
       <div className="flex items-center justify-between"><h2 className="font-display text-base">✦ Modo de edição</h2><Button size="icon" variant="ghost" aria-label="Fechar" onClick={() => setEditMode(false)}><X className="size-4" /></Button></div>
       <p className="mt-1 text-xs text-muted-foreground">Clique nos títulos e nas abas do menu para mudar nomes e ícones.</p>
-      <div className="mt-4 grid grid-cols-2 gap-3">
-        {([["titleFont", "Fonte dos títulos"], ["bodyFont", "Fonte dos textos"]] as const).map(([k, l]) => <div key={k} className="space-y-1"><Label htmlFor={`em-${k}`} className="text-xs">{l}</Label><select id={`em-${k}`} className={sel} value={a[k]} onChange={(e) => void saveAppearance({ [k]: e.target.value as FontName })}>{(Object.keys(FONTS) as FontName[]).map((f) => <option key={f} value={f}>{FONTS[f].label}</option>)}</select></div>)}
-      </div>
       <div className="mt-4 space-y-2"><Label className="text-xs">Tamanho das letras · {Math.round(c.fontScale * 100)}%</Label><Slider min={85} max={130} step={5} value={[c.fontScale * 100]} onValueChange={([v]) => void saveCustomization((x) => { x.fontScale = (v ?? 100) / 100; })} /></div>
       <div className="mt-4 space-y-2"><Label className="text-xs">Arredondamento dos cartões · {c.radius}px</Label><Slider min={0} max={32} step={2} value={[c.radius]} onValueChange={([v]) => void saveCustomization((x) => { x.radius = v ?? 14; })} /></div>
       <div className="mt-4 space-y-1"><Label htmlFor="em-theme" className="text-xs">Tema de cores</Label><select id="em-theme" className={sel} value={a.theme} onChange={(e) => void saveAppearance({ theme: e.target.value as typeof a.theme })}>{THEMES.map((t) => <option key={t} value={t}>{{ noite: "Noite Estrelada", pink: "Pink Y2K", menta: "Matcha & Menta", azul: "Azul Meia-Noite" }[t]}</option>)}</select></div>
