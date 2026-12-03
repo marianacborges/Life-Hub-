@@ -188,7 +188,7 @@ function HabitTracker({ year, month }: { year: number; month: number }) {
   const days = daysInMonth(year, month);
   const today = todayISO();
   return (
-    <Paper lined tape="mint" label="Rastreador de hábitos">
+    <Paper arrows={false} label="Rastreador de hábitos">
       <h3 className="paper-title text-lg">Rastreador de hábitos</h3>
       {habits.length === 0 ? (
         <p className="paper-muted mt-2 text-sm">

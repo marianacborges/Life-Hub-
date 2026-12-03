@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { ChevronLeft, ChevronRight } from "lucide-react";
+import { PlannerNavContext } from "@/components/planner/parts";
 import { MonthView, YearView } from "@/components/planner/year-month";
 import { DayView, WeekView } from "@/components/planner/week-day";
 import { habitsQueryOptions, settingsQueryOptions } from "@/lib/queries";
@@ -131,14 +132,16 @@ function PlannerPage() {
         </div>
       </div>
 
-      <div className="flex min-w-0 gap-0">
-        <div className="min-w-0 flex-1">
-          {view === "ano" && <YearView date={date} byDate={byDate} />}
-          {view === "mes" && <MonthView date={date} byDate={byDate} />}
-          {view === "semana" && <WeekView date={date} byDate={byDate} />}
-          {view === "dia" && <DayView key={date} date={date} byDate={byDate} />}
+      <PlannerNavContext.Provider value={{ view, date }}>
+        <div className="flex min-w-0 gap-0">
+          <div className="min-w-0 flex-1">
+            {view === "ano" && <YearView date={date} byDate={byDate} />}
+            {view === "mes" && <MonthView date={date} byDate={byDate} />}
+            {view === "semana" && <WeekView date={date} byDate={byDate} />}
+            {view === "dia" && <DayView key={date} date={date} byDate={byDate} />}
+          </div>
         </div>
-      </div>
+      </PlannerNavContext.Provider>
     </div>
   );
 }

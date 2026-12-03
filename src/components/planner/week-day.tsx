@@ -32,7 +32,7 @@ export function WeekView({ date, byDate }: { date: string; byDate: Map<string, P
   const { data: habits = [] } = useQuery(habitsQueryOptions());
 
   return (
-    <Paper lined sticker="moon" label={`Semana ${weekNumber(date)}`}>
+    <Paper sticker="moon" label={`Semana ${weekNumber(date)}`}>
       <h2 className="paper-title text-3xl">
         Semana {weekNumber(date)}{" "}
         <small className="paper-muted text-base font-normal">

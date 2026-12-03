@@ -1,9 +1,10 @@
-import { useState, type CSSProperties, type ReactNode } from "react";
-import { Check } from "lucide-react";
+import { createContext, useContext, useState, type CSSProperties, type ReactNode } from "react";
+import { Link } from "@tanstack/react-router";
+import { Check, ChevronLeft, ChevronRight, Copy, Minus, X } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { useAreas } from "@/lib/queries";
-import { savePlannerItem, type PlannerItem, type PlannerView } from "@/lib/planner";
+import { savePlannerItem, shift, type PlannerItem, type PlannerView } from "@/lib/planner";
 
 /** Estilo com a cor da área (ou a cor padrão do papel, sem área). */
 export function useAreaStyle() {
@@ -14,29 +15,71 @@ export function useAreaStyle() {
   };
 }
 
+/** Visão e data atuais, para as setinhas da barra de baixo da janela. */
+export const PlannerNavContext = createContext<{ view: PlannerView; date: string } | null>(null);
+
+/**
+ * Janelinha retrô rosa (barra de título com ✕ ❐ − e barra de rolagem embaixo).
+ * As setinhas da barra de baixo levam ao anterior/próximo da visão atual.
+ */
 export function Paper({
   children,
-  lined = false,
-  tape = "pink",
   sticker,
   className = "",
   label,
+  arrows = true,
 }: {
   children: ReactNode;
-  lined?: boolean;
-  tape?: "pink" | "mint";
   sticker?: StickerKind;
   className?: string;
   label?: string;
+  arrows?: boolean;
 }) {
+  const nav = useContext(PlannerNavContext);
+  const arrow = "grid h-full w-8 place-items-center text-[var(--win-line)]";
   return (
-    <section
-      aria-label={label}
-      className={`planner-paper ${lined ? "paper-lined" : "paper-dotted"} ${className}`}
-    >
-      <span aria-hidden className={`washi ${tape === "pink" ? "washi-pink" : "washi-mint"}`} />
-      {sticker && <Sticker kind={sticker} />}
-      {children}
+    <section aria-label={label} className={`planner-paper ${className}`}>
+      <div aria-hidden className="win-bar">
+        <X className="size-4" strokeWidth={2.25} />
+        <Copy className="size-3.5" strokeWidth={2.25} />
+        <Minus className="size-4" strokeWidth={2.25} />
+      </div>
+      <div className="win-body">
+        {sticker && <Sticker kind={sticker} />}
+        {children}
+      </div>
+      <div className="win-foot">
+        {arrows && nav ? (
+          <Link
+            to="/planner"
+            search={{ v: nav.view, d: shift(nav.view, nav.date, -1) }}
+            aria-label="Anterior"
+            className={arrow}
+          >
+            <ChevronLeft className="size-5" strokeWidth={1.75} />
+          </Link>
+        ) : (
+          <span aria-hidden className={arrow}>
+            <ChevronLeft className="size-5" strokeWidth={1.75} />
+          </span>
+        )}
+        <span aria-hidden className="win-thumb" />
+        <span className="flex-1" />
+        {arrows && nav ? (
+          <Link
+            to="/planner"
+            search={{ v: nav.view, d: shift(nav.view, nav.date, 1) }}
+            aria-label="Próximo"
+            className={arrow}
+          >
+            <ChevronRight className="size-5" strokeWidth={1.75} />
+          </Link>
+        ) : (
+          <span aria-hidden className={arrow}>
+            <ChevronRight className="size-5" strokeWidth={1.75} />
+          </span>
+        )}
+      </div>
     </section>
   );
 }
