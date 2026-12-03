@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { badges, greeting, levelFor, longestStreak, totalXp, weekSummary } from "@/lib/motivation";
+import { badges, greeting, levelFor, longestStreak, totalXp, weekRecap, weekSummary } from "@/lib/motivation";
 
 describe("motivação", () => {
   it("saudação por horário", () => {
@@ -25,5 +25,19 @@ describe("motivação", () => {
   it("resumo semanal", () => {
     const now = new Date(2026, 0, 10, 12);
     expect(weekSummary(["2026-01-10", "2026-01-04", "2026-01-03"], [new Date(2026, 0, 9).toISOString(), null], now)).toEqual({ habits: 2, steps: 1 });
+  });
+});
+
+describe("resumo da semana do Painel", () => {
+  it("conta só os últimos 7 dias", () => {
+    const now = new Date(2026, 11, 3, 10);
+    const r = weekRecap({
+      logs: [{ habit_id: "a", day: "2026-12-01" }, { habit_id: "a", day: "2026-12-02" }, { habit_id: "a", day: "2026-12-03" }, { habit_id: "b", day: "2026-11-20" }],
+      steps: [{ done: true, done_at: "2026-12-02T12:00:00" }, { done: true, done_at: "2026-11-01T12:00:00" }, { done: false, done_at: null }],
+      plannerItems: [{ date: "2026-12-03", done: true }, { date: "2026-12-04", done: false }, { date: "2026-11-30", done: false }],
+    }, now);
+    expect(r).toMatchObject({ habits: 3, steps: 1, tasksDone: 1, tasksTotal: 2, bestStreak: 3 });
+    expect(r.perDay).toHaveLength(7);
+    expect(r.perDay.at(-1)).toEqual({ day: "2026-12-03", count: 1 });
   });
 });

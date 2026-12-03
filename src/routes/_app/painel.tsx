@@ -16,7 +16,7 @@ import {
 import { areaColor } from "@/lib/areas";
 import { formatDateBR, periodStats } from "@/lib/dates";
 import { defaultPeriod } from "@/lib/store";
-import { phraseOfToday } from "@/lib/phrases";
+import { InspirationBoard, TodayAgenda, WeekRecap } from "@/components/dashboard-blocks";
 import { removeHabitLog, toggleHabitLog } from "@/lib/mutations";
 import { todayISO } from "@/lib/dates";
 import { greeting } from "@/lib/motivation";
@@ -105,26 +105,12 @@ function Painel() {
         </div>
       </header>
 
-      {/* Bloco 2 — Frase do dia */}
-      <section
-        aria-label="Frase de hoje"
-        className="panel mt-6 flex items-start gap-4 rounded-[1.5rem] px-6 py-5"
-      >
-        <span
-          aria-hidden
-          className="font-display text-5xl leading-[0.7] text-gold/70 select-none"
-        >
-          {"\u201C"}
-        </span>
-        <div className="min-w-0">
-          <p className="text-[11px] tracking-[0.2em] text-gold uppercase">
-            Frase de hoje
-          </p>
-          <p className="font-sans mt-1.5 text-[15px] leading-loose text-foreground/90">
-            {phraseOfToday()}
-          </p>
-        </div>
-      </section>
+      {/* Bloco 2 — Agenda de hoje, resumo da semana e mural */}
+      <div className="mt-6 grid gap-4 lg:grid-cols-[1.15fr_1fr]">
+        <TodayAgenda />
+        <WeekRecap />
+      </div>
+      <InspirationBoard />
 
       {/* Bloco 3 — Contagens regressivas */}
       <div className="mt-4 grid gap-4 lg:grid-cols-[1.15fr_1fr]">

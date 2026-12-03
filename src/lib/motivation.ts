@@ -65,3 +65,28 @@ export function weekSummary(habitDays: string[], stepDoneAt: (string | null)[], 
     steps: stepDoneAt.filter((d): d is string => !!d).map((d) => toISODate(new Date(d))).filter(inRange).length,
   };
 }
+
+/** Resumo dos últimos 7 dias (com hoje) para o Painel. */
+export interface WeekRecapInput {
+  logs: { habit_id: string; day: string }[];
+  steps: { done: boolean; done_at: string | null }[];
+  plannerItems: { date: string; done: boolean }[];
+}
+export function weekRecap(d: WeekRecapInput, now = new Date()) {
+  const base = weekSummary(d.logs.map((l) => l.day), d.steps.filter((s) => s.done).map((s) => s.done_at), now);
+  const from = toISODate(new Date(now.getFullYear(), now.getMonth(), now.getDate() - 6));
+  const to = toISODate(now);
+  const planned = d.plannerItems.filter((i) => i.date >= from && i.date <= to);
+  const byHabit = new Map<string, string[]>();
+  d.logs.forEach((l) => byHabit.set(l.habit_id, [...(byHabit.get(l.habit_id) ?? []), l.day]));
+  const days = Array.from({ length: 7 }, (_, i) => toISODate(new Date(now.getFullYear(), now.getMonth(), now.getDate() - 6 + i)));
+  return {
+    habits: base.habits,
+    steps: base.steps,
+    tasksDone: planned.filter((i) => i.done).length,
+    tasksTotal: planned.length,
+    bestStreak: Math.max(0, ...[...byHabit.values()].map((ds) => longestStreak(ds.filter((x) => x >= from && x <= to)))),
+    /** hábitos feitos por dia da semana, para o mini gráfico */
+    perDay: days.map((day) => ({ day, count: d.logs.filter((l) => l.day === day).length })),
+  };
+}
