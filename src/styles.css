@@ -471,6 +471,8 @@ button[data-slot="button"] { --type-soft-edge: var(--background); }
 .deco-left { left: -.6rem; transform: rotate(-10deg); }
 .deco-right { right: -.6rem; transform: rotate(9deg); }
 .deco-washi { position: absolute; z-index: 2; top: -.6rem; left: 50%; width: 7.5rem; height: auto; transform: translateX(-50%) rotate(-3deg); pointer-events: none; opacity: .95; }
+.week-line { border-color: color-mix(in srgb, var(--paper-accent) 45%, var(--paper-rule)); }
+.week-ruled { background-image: repeating-linear-gradient(to bottom, transparent 0 1.7rem, color-mix(in srgb, var(--paper-rule) 70%, transparent) 1.7rem calc(1.7rem + 1px)); background-attachment: local; }
 .paper-cell { background: var(--paper-cell); border-color: var(--paper-rule); }
 .paper-today { background: var(--paper-today); color: #fff; }
 /* item com a cor da área: --area vem do token da área */

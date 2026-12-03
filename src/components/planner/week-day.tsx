@@ -19,6 +19,12 @@ import {
   togglePlannerItem,
   weekDays,
   weekNumber,
+  weekNoteId,
+  startOfWeek,
+  weekGoalsQueryOptions,
+  addWeekGoal,
+  toggleWeekGoal,
+  deleteWeekGoal,
   type PlannerEntry,
 } from "@/lib/planner";
 import { ItemForm, Paper, PaperCheck, useAreaStyle } from "./parts";
@@ -28,135 +34,249 @@ const dayMonth = (d: string) =>
 
 /* ------------------------------ Semanal ------------------------------ */
 
+/** Semana em colunas altas (domingo a sábado), com notas e metas da semana ao lado. */
 export function WeekView({ date, byDate }: { date: string; byDate: Map<string, PlannerEntry[]> }) {
   const days = weekDays(date);
   const [over, setOver] = useState<string | null>(null);
   const today = todayISO();
   const areaStyle = useAreaStyle();
   const { data: habits = [] } = useQuery(habitsQueryOptions());
+  const months = new Set(days.map((d) => parseISO(d).getMonth()));
+  const year = parseISO(days[3]!).getFullYear();
 
   return (
     <Paper part="semana" label={`Semana ${weekNumber(date)}`}>
-      <h2 className="paper-title text-3xl">
-        Semana {weekNumber(date)}{" "}
-        <small className="paper-muted text-base font-normal">
-          {dayMonth(days[0]!)} — {dayMonth(days[6]!)}
-        </small>
-      </h2>
-      <div className="mt-4 grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-7">
-        {days.map((d, i) => {
-          const items = byDate.get(d) ?? [];
-          return (
-            <article
-              key={d}
-              aria-label={`${WEEKDAYS_LONG[i]}, ${parseISO(d).getDate()}`}
-              onDragOver={(e) => {
-                e.preventDefault();
-                setOver(d);
-              }}
-              onDragLeave={() => setOver((o) => (o === d ? null : o))}
-              onDrop={(e) => {
-                e.preventDefault();
-                setOver(null);
-                const id = e.dataTransfer.getData("text/plain");
-                if (id && !id.endsWith(`@${d}`)) void movePlannerEntry(id, d);
-              }}
-              className={`paper-cell flex min-h-40 flex-col rounded-xl border p-2.5 ${d === today ? "bg-white outline-2 outline-[var(--paper-accent)]" : ""} ${over === d ? "ring-2 ring-[var(--paper-accent)]" : ""}`}
+      <div className="flex flex-wrap items-end justify-between gap-4">
+        <h2 className="paper-title text-4xl sm:text-5xl">
+          Semana {weekNumber(date)}{" "}
+          <small className="paper-muted block text-base font-normal sm:inline">
+            {dayMonth(days[0]!)} — {dayMonth(days[6]!)}
+          </small>
+        </h2>
+        <nav
+          aria-label="Meses"
+          className="week-line grid grid-cols-6 border-t border-l text-center text-[11px] font-semibold uppercase"
+        >
+          {MONTHS.map((m, k) => (
+            <Link
+              key={m}
+              to="/planner"
+              search={{ v: "mes", d: `${year}-${String(k + 1).padStart(2, "0")}-01` }}
+              aria-label={m}
+              className={`week-line border-r border-b px-2.5 py-1 sm:px-3.5 ${months.has(k) ? "bg-[var(--paper-accent)] text-white" : "text-[var(--paper-accent)] hover:bg-white"}`}
             >
-              <Link
-                to="/planner"
-                search={{ v: "dia", d }}
-                className="flex items-baseline justify-between border-b-2 border-dashed border-[var(--paper-rule)] pb-1.5 hover:opacity-80"
-                aria-label={`Abrir ${WEEKDAYS_LONG[i]}, ${parseISO(d).getDate()}`}
+              {m.slice(0, 3)}
+            </Link>
+          ))}
+        </nav>
+      </div>
+
+      <div className="mt-5 grid gap-4 xl:grid-cols-[minmax(0,1fr)_13.5rem]">
+        <div className="week-line grid grid-cols-1 border-t border-l sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-7">
+          {days.map((d, i) => {
+            const items = byDate.get(d) ?? [];
+            const isToday = d === today;
+            return (
+              <article
+                key={d}
+                aria-label={`${WEEKDAYS_LONG[i]}, ${parseISO(d).getDate()}`}
+                onDragOver={(e) => {
+                  e.preventDefault();
+                  setOver(d);
+                }}
+                onDragLeave={() => setOver((o) => (o === d ? null : o))}
+                onDrop={(e) => {
+                  e.preventDefault();
+                  setOver(null);
+                  const id = e.dataTransfer.getData("text/plain");
+                  if (id && !id.endsWith(`@${d}`)) void movePlannerEntry(id, d);
+                }}
+                className={`week-line flex min-h-36 min-w-0 flex-col border-r border-b sm:min-h-52 xl:min-h-[34rem] ${isToday ? "bg-white" : ""} ${over === d ? "ring-2 ring-[var(--paper-accent)] ring-inset" : ""}`}
               >
-                <span className="paper-muted text-xs font-bold uppercase">{WEEKDAYS_SHORT[i]}</span>
-                <b
-                  className={`paper-title text-2xl ${d === today ? "!text-[var(--paper-accent)]" : ""}`}
+                <Link
+                  to="/planner"
+                  search={{ v: "dia", d }}
+                  className={`week-line flex items-center justify-center gap-2 border-b px-1 py-2 hover:opacity-80 xl:flex-col xl:gap-0.5 ${isToday ? "bg-[var(--paper-accent)] text-white" : "text-[var(--paper-accent)]"}`}
+                  aria-label={`Abrir ${WEEKDAYS_LONG[i]}, ${parseISO(d).getDate()}`}
                 >
-                  {parseISO(d).getDate()}
-                </b>
-              </Link>
-              <ul className="mt-2 flex flex-1 flex-col gap-1.5">
-                {items.map((it) => (
-                  <li
-                    key={it.id}
-                    draggable
-                    onDragStart={(e) => {
-                      e.dataTransfer.setData("text/plain", it.id);
-                      e.dataTransfer.effectAllowed = "move";
-                    }}
-                    title="Arraste para outro dia"
-                    className="group flex cursor-grab items-start gap-1.5 text-xs leading-snug active:cursor-grabbing"
-                  >
-                    <PaperCheck
-                      checked={it.done}
-                      label={it.title}
-                      onToggle={() => void togglePlannerItem(it.id)}
-                    />
-                    <span
-                      className={`min-w-0 flex-1 break-words ${it.done ? "paper-muted line-through" : ""}`}
+                  <span className="text-[11px] font-semibold tracking-wide uppercase">
+                    {WEEKDAYS_LONG[i]!.replace("-feira", "")}
+                  </span>
+                  <b className="font-[family-name:var(--font-paper)] text-xl leading-none">
+                    {parseISO(d).getDate()}
+                  </b>
+                </Link>
+                <ul className="flex flex-col gap-1.5 p-2">
+                  {items.map((it) => (
+                    <li
+                      key={it.id}
+                      draggable
+                      onDragStart={(e) => {
+                        e.dataTransfer.setData("text/plain", it.id);
+                        e.dataTransfer.effectAllowed = "move";
+                      }}
+                      title="Arraste para outro dia"
+                      className="group flex cursor-grab items-start gap-1.5 text-xs leading-snug active:cursor-grabbing"
                     >
-                      {it.time && <b className="font-bold">{it.time} </b>}
-                      {it.title}
-                      {it.recurring && (
-                        <Repeat aria-label="Repete" className="paper-muted ml-1 inline size-3" />
-                      )}
-                    </span>
-                    {!it.done && (
-                      <button
-                        type="button"
-                        aria-label={`Adiar ${it.title} para o dia seguinte`}
-                        title="Adiar para o dia seguinte"
-                        onClick={() => void postponePlannerEntry(it)}
-                        className="paper-muted shrink-0 opacity-50 group-hover:opacity-100 hover:text-[var(--paper-accent)]"
+                      <PaperCheck
+                        checked={it.done}
+                        label={it.title}
+                        onToggle={() => void togglePlannerItem(it.id)}
+                      />
+                      <span
+                        className={`min-w-0 flex-1 [overflow-wrap:break-word] ${it.done ? "paper-muted line-through" : ""}`}
                       >
-                        <ArrowRight className="size-3.5" />
-                      </button>
-                    )}
-                    {it.area && (
-                      <i
-                        className="area-dot mt-1 size-2 shrink-0 rounded-full"
-                        style={areaStyle(it.area)}
-                      />
-                    )}
-                  </li>
-                ))}
-              </ul>
-              <ItemForm date={d} compact />
-              {habits.length > 0 && (
-                <div
-                  className="mt-2 flex flex-wrap justify-center gap-1 border-t border-dashed border-[var(--paper-rule)] pt-2"
-                  aria-label="Hábitos do dia"
-                >
-                  {habits.map((h) => {
-                    const on = h.logs.includes(d);
-                    return (
-                      <button
-                        key={h.id}
-                        type="button"
-                        disabled={d > today}
-                        aria-pressed={on}
-                        aria-label={`${h.name}, ${WEEKDAYS_LONG[i]}`}
-                        title={h.name}
-                        onClick={() =>
-                          void (on ? removeHabitLog(h.id, d) : toggleHabitLog(h.id, d))
-                        }
-                        style={areaStyle(h.area)}
-                        className={`size-3 rounded-full border-[1.5px] border-[var(--area,var(--paper-accent))] disabled:opacity-30 ${on ? "area-dot" : ""}`}
-                      />
-                    );
-                  })}
+                        {it.time && <b className="font-bold">{it.time} </b>}
+                        {it.title}
+                        {it.recurring && (
+                          <Repeat aria-label="Repete" className="paper-muted ml-1 inline size-3" />
+                        )}
+                      </span>
+                      {!it.done && (
+                        <button
+                          type="button"
+                          aria-label={`Adiar ${it.title} para o dia seguinte`}
+                          title="Adiar para o dia seguinte"
+                          onClick={() => void postponePlannerEntry(it)}
+                          className="paper-muted shrink-0 opacity-50 group-hover:opacity-100 hover:text-[var(--paper-accent)] xl:hidden xl:group-hover:block"
+                        >
+                          <ArrowRight className="size-3.5" />
+                        </button>
+                      )}
+                      {it.area && (
+                        <i
+                          className="area-dot mt-1 size-2 shrink-0 rounded-full"
+                          style={areaStyle(it.area)}
+                        />
+                      )}
+                    </li>
+                  ))}
+                </ul>
+                <div className="week-ruled flex-1 px-2">
+                  <ItemForm date={d} compact />
                 </div>
-              )}
-            </article>
-          );
-        })}
+                {habits.length > 0 && (
+                  <div
+                    className="week-line flex flex-wrap justify-center gap-1 border-t border-dashed p-2"
+                    aria-label="Hábitos do dia"
+                  >
+                    {habits.map((h) => {
+                      const on = h.logs.includes(d);
+                      return (
+                        <button
+                          key={h.id}
+                          type="button"
+                          disabled={d > today}
+                          aria-pressed={on}
+                          aria-label={`${h.name}, ${WEEKDAYS_LONG[i]}`}
+                          title={h.name}
+                          onClick={() =>
+                            void (on ? removeHabitLog(h.id, d) : toggleHabitLog(h.id, d))
+                          }
+                          style={areaStyle(h.area)}
+                          className={`size-3 rounded-full border-[1.5px] border-[var(--area,var(--paper-accent))] disabled:opacity-30 ${on ? "area-dot" : ""}`}
+                        />
+                      );
+                    })}
+                  </div>
+                )}
+              </article>
+            );
+          })}
+        </div>
+
+        <aside className="week-line grid border sm:grid-cols-2 xl:grid-cols-1 xl:grid-rows-2">
+          <WeekNote date={date} />
+          <WeekGoals date={date} />
+        </aside>
       </div>
       <p className="paper-muted mt-3 text-xs italic">
         Arraste um item para outro dia ou use a setinha para adiar. As bolinhas embaixo de cada dia
         são os hábitos (cheia = feito). Toque no dia para abrir a página diária.
       </p>
     </Paper>
+  );
+}
+
+function WeekNote({ date }: { date: string }) {
+  const id = weekNoteId(date);
+  const { data: notes = [] } = useQuery(plannerNotesQueryOptions());
+  const saved = notes.find((n) => n.id === id)?.text ?? "";
+  const [text, setText] = useState(saved);
+  useEffect(() => setText(saved), [saved, id]);
+  return (
+    <section className="week-line flex min-h-56 flex-col border-b p-3 sm:border-r sm:border-b-0 xl:border-r-0 xl:border-b">
+      <label htmlFor={`nota-${id}`} className="paper-label">
+        Notas
+      </label>
+      <textarea
+        id={`nota-${id}`}
+        value={text}
+        onChange={(e) => setText(e.target.value)}
+        onBlur={() => {
+          if (text.trim() !== saved) void savePlannerNote(id, text);
+        }}
+        maxLength={2000}
+        placeholder="Anotações da semana…"
+        className="week-ruled mt-2 w-full flex-1 resize-none !border-0 !bg-transparent text-sm leading-7 outline-none"
+      />
+    </section>
+  );
+}
+
+function WeekGoals({ date }: { date: string }) {
+  const week = startOfWeek(date);
+  const { data = [] } = useQuery(weekGoalsQueryOptions());
+  const goals = data.filter((g) => g.week === week);
+  const [title, setTitle] = useState("");
+  return (
+    <section className="flex min-h-56 flex-col p-3" aria-label="Metas da semana">
+      <h3 className="paper-label">Metas da semana</h3>
+      <ul className="mt-2 flex flex-col">
+        {goals.map((g) => (
+          <li
+            key={g.id}
+            className="group week-line flex items-start gap-2 border-b border-dashed py-1.5 text-sm"
+          >
+            <PaperCheck
+              checked={g.done}
+              label={g.title}
+              onToggle={() => void toggleWeekGoal(g.id)}
+            />
+            <span
+              className={`min-w-0 flex-1 break-words ${g.done ? "paper-muted line-through" : ""}`}
+            >
+              {g.title}
+            </span>
+            <button
+              type="button"
+              aria-label={`Apagar ${g.title}`}
+              onClick={() => void deleteWeekGoal(g.id)}
+              className="paper-muted opacity-40 group-hover:opacity-100 hover:text-red-700"
+            >
+              <Trash2 className="size-3.5" />
+            </button>
+          </li>
+        ))}
+      </ul>
+      <form
+        className="week-ruled mt-1 flex-1"
+        onSubmit={(e) => {
+          e.preventDefault();
+          if (!title.trim()) return;
+          void addWeekGoal(week, title).then(() => setTitle(""));
+        }}
+      >
+        <input
+          value={title}
+          onChange={(e) => setTitle(e.target.value)}
+          maxLength={140}
+          placeholder="+ nova meta da semana"
+          aria-label="Nova meta da semana"
+          className="h-7 w-full !border-0 !bg-transparent text-sm outline-none"
+        />
+      </form>
+    </section>
   );
 }
 

@@ -282,3 +282,24 @@ describe("desejos", () => {
     await expect(addWish({ title: "  ", category: "livros" })).rejects.toThrow();
   });
 });
+
+describe("semana", () => {
+  it("metas da semana ficam presas ao domingo da semana", async () => {
+    const { addWeekGoal, toggleWeekGoal, deleteWeekGoal, weekNoteId } =
+      await import("@/lib/planner");
+    const id = await addWeekGoal("2026-12-03", " Fechar orçamento ");
+    expect(readData().planner_week_goals?.[0]).toMatchObject({
+      week: "2026-11-29",
+      title: "Fechar orçamento",
+      done: false,
+    });
+    await toggleWeekGoal(id);
+    expect(readData().planner_week_goals?.[0]?.done).toBe(true);
+    await deleteWeekGoal(id);
+    expect(readData().planner_week_goals).toHaveLength(0);
+    await expect(addWeekGoal("2026-12-03", "  ")).rejects.toThrow();
+    expect(weekNoteId("2026-12-05")).toBe("semana-2026-11-29");
+    await savePlannerNote(weekNoteId("2026-12-03"), "Semana corrida");
+    expect(readData().planner_notes?.[0]?.id).toBe("semana-2026-11-29");
+  });
+});

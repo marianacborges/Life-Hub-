@@ -129,6 +129,14 @@ function PlannerPage() {
           </Link>
           <Link
             to="/planner"
+            search={{ v: "semana", d: todayISO() }}
+            aria-current={view === "semana" ? "page" : undefined}
+            className={`h-9 rounded-xl border px-3 text-sm leading-9 ${view === "semana" ? "border-primary bg-primary text-primary-foreground" : "border-border bg-background/40 hover:bg-accent"}`}
+          >
+            Semana
+          </Link>
+          <Link
+            to="/planner"
             search={{ v: view, d: todayISO() }}
             className="h-9 rounded-xl border border-border bg-background/40 px-3 text-sm leading-9 hover:bg-accent"
           >

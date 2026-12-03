@@ -74,7 +74,7 @@ export const DEFAULT_PLANNER_SETTINGS: PlannerSettings = {
 
 /** Nota do dia; o id é a própria data, para a sincronização juntar dia a dia. */
 export interface PlannerNote {
-  id: string; // AAAA-MM-DD
+  id: string; // AAAA-MM-DD (nota do dia) ou semana-AAAA-MM-DD (nota da semana, pelo domingo)
   text: string;
   updated_at: string;
 }
@@ -394,7 +394,7 @@ export function moveEntry(d: StoredData, id: string, to: string): void {
 }
 
 export function writeNote(d: StoredData, date: string, text: string): void {
-  if (!isISODate(date)) throw new Error("Data inválida.");
+  if (!isISODate(date.replace(/^semana-/, ""))) throw new Error("Data inválida.");
   d.planner_notes ??= [];
   const t = text.trim();
   const existing = d.planner_notes.find((n) => n.id === date);
@@ -473,3 +473,49 @@ export const savePlannerNote = (date: string, text: string) =>
   run("planner-notes", (d) => writeNote(d, date, text));
 
 export const todayISO = () => toISODate(new Date());
+
+/* --------------------------- metas da semana --------------------------- */
+
+export interface WeekGoal {
+  id: string;
+  week: string; // domingo da semana, AAAA-MM-DD
+  title: string;
+  done: boolean;
+  created_at: string;
+}
+
+export const weekNoteId = (date: string) => `semana-${startOfWeek(date)}`;
+
+export function weekGoalsQueryOptions() {
+  return queryOptions({
+    queryKey: ["planner-week-goals"],
+    queryFn: async () => readData().planner_week_goals ?? [],
+  });
+}
+
+export const addWeekGoal = (date: string, title: string) =>
+  run("planner-week-goals", (d) => {
+    const t = title.trim().slice(0, 140);
+    if (!t) throw new Error("Escreva a meta da semana.");
+    d.planner_week_goals ??= [];
+    const id = newId();
+    d.planner_week_goals.push({
+      id,
+      week: startOfWeek(date),
+      title: t,
+      done: false,
+      created_at: nowISO(),
+    });
+    return id;
+  });
+
+export const toggleWeekGoal = (id: string) =>
+  run("planner-week-goals", (d) => {
+    const g = d.planner_week_goals?.find((x) => x.id === id);
+    if (g) g.done = !g.done;
+  });
+
+export const deleteWeekGoal = (id: string) =>
+  run("planner-week-goals", (d) => {
+    d.planner_week_goals = (d.planner_week_goals ?? []).filter((x) => x.id !== id);
+  });

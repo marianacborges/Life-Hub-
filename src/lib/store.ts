@@ -67,6 +67,7 @@ export interface StoredData {
   /** Planner: compromissos/tarefas por dia e nota do dia. */
   planner_items?: import("./planner").PlannerItem[];
   planner_notes?: import("./planner").PlannerNote[];
+  planner_week_goals?: import("./planner").WeekGoal[];
   planner_settings?: Partial<import("./planner").PlannerSettings>;
   /** Lista de desejos (aba Metas). */
   wishes?: import("./wishes").Wish[];
