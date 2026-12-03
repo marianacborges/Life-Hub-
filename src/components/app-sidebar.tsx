@@ -6,6 +6,14 @@ import { queryClient } from "@/lib/query-client";
 import { ArrowDown, ArrowUp, ArrowUpRight, Eye, EyeOff, RotateCcw } from "lucide-react";
 import { arrangeTabs, imageToDataUrl, moveTab, saveCustomization, useCustomization, useEditMode } from "@/lib/customize";
 import tabIcon from "@/assets/tab-icon.png";
+import iconCastelo from "@/assets/tab-icons/castelo.png";
+import iconComputador from "@/assets/tab-icons/computador.png";
+import iconEstrela from "@/assets/tab-icons/estrela.png";
+import iconFlores from "@/assets/tab-icons/flores.png";
+import iconAbelha from "@/assets/tab-icons/abelha.png";
+import iconSapo from "@/assets/tab-icons/sapo.png";
+import iconAguaViva from "@/assets/tab-icons/agua-viva.png";
+import iconCogumelo from "@/assets/tab-icons/cogumelo.png";
 import { useQuery } from "@tanstack/react-query";
 
 import {
@@ -25,6 +33,19 @@ import { areaColor } from "@/lib/areas";
 import { formatDateBR, periodStats } from "@/lib/dates";
 import { brandingQueryOptions, profileQueryOptions, settingsQueryOptions, useAreas } from "@/lib/queries";
 import { defaultPeriod } from "@/lib/store";
+
+/** Ícone padrão de cada aba (pixel art). Um ícone escolhido no modo de edição tem prioridade. */
+const TAB_ICONS: Record<string, string> = {
+  "/planner": iconCastelo,
+  "/painel": iconComputador,
+  "/configuracoes": iconEstrela,
+  "/habitos": iconFlores,
+  "/treinos": iconAbelha,
+  "/metas": iconSapo,
+  "/contagens": iconAguaViva,
+  "/vitorias": iconCogumelo,
+};
+const iconFor = (url: string, custom: string | null) => custom ?? TAB_ICONS[url] ?? tabIcon;
 
 type NavUrl = "/planner" | "/painel" | "/habitos" | "/treinos" | "/metas" | "/contagens" | "/vitorias" | "/configuracoes";
 const NAV_GROUPS: { label: string; items: { title: string; url: NavUrl }[] }[] = [
@@ -137,7 +158,7 @@ export function AppSidebar() {
                     <SidebarMenuItem key={item.url}>
                       <SidebarMenuButton asChild isActive={pathname === item.url || pathname.startsWith(item.url + "/")}>
                         <Link to={item.url} className="flex items-center gap-2.5">
-                          <img src={item.icon ?? tabIcon} alt="" aria-hidden className="size-4 shrink-0 object-contain" />
+                          <img src={iconFor(item.url, item.icon)} alt="" aria-hidden className="size-6 shrink-0 object-contain" />
                           {!collapsed && <span>{item.label}</span>}
                         </Link>
                       </SidebarMenuButton>
@@ -203,7 +224,7 @@ function TabEditor({ item, all }: { item: { url: string; title: string; label: s
   const btn = "grid size-6 shrink-0 place-items-center rounded hover:bg-sidebar-accent";
   return (
     <div className={`flex items-center gap-1 rounded-md border border-dashed border-primary/60 p-1 ${item.hidden ? "opacity-50" : ""}`}>
-      <button type="button" title="Trocar ícone" className={btn} onClick={() => ref.current?.click()}>{item.icon ? <img src={item.icon} alt="" className="size-4 object-contain" /> : <img src={tabIcon} alt="" className="size-4 object-contain" />}</button>
+      <button type="button" title="Trocar ícone" className={btn} onClick={() => ref.current?.click()}><img src={iconFor(item.url, item.icon)} alt="" className="size-5 object-contain" /></button>
       <input ref={ref} type="file" accept="image/*" className="hidden" onChange={async (e) => { const f = e.target.files?.[0]; e.target.value = ""; if (f) { const url = await imageToDataUrl(f, 64); set((t) => { t.icon = url; }); } }} />
       <input aria-label={`Nome da aba ${item.title}`} value={label} maxLength={30} onChange={(e) => setLabel(e.target.value)} onBlur={() => set((t) => { if (label.trim() === item.title || !label.trim()) delete t.label; else t.label = label.trim(); })} className="min-w-0 flex-1 rounded bg-background/50 px-1 text-sm" />
       {item.icon && <button type="button" title="Ícone padrão" className={btn} onClick={() => set((t) => { t.icon = null; })}><RotateCcw className="size-3.5" /></button>}
