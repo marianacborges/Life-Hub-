@@ -370,7 +370,6 @@ function SpecialEditions() {
       <div className="mt-4 flex items-center justify-between gap-3">
         <div>
           <Label htmlFor="edicao-natal">Edição de Natal</Label>
-          <p className="mt-0.5 text-xs text-muted-foreground">Neve caindo, luzinhas, gorrinho no logo, enfeites no planner, contagem para o Natal e cores natalinas. Ao desligar, tudo volta como estava, inclusive o seu tema.</p>
         </div>
         <Switch id="edicao-natal" checked={!!data.natal} onCheckedChange={(natal) => void saveAppearance({ natal })} />
       </div>
