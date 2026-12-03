@@ -11,7 +11,23 @@ type Json = unknown;
 type Rec = Record<string, Json>;
 
 const isObj = (v: Json): v is Rec => typeof v === "object" && v !== null && !Array.isArray(v);
-const eq = (a: Json, b: Json) => JSON.stringify(a) === JSON.stringify(b);
+/**
+ * Texto do valor com as chaves dos objetos em ordem alfabética. O banco (jsonb) devolve os campos
+ * em outra ordem; comparar sem isso faria dados iguais parecerem diferentes.
+ */
+export function stableStringify(v: Json): string {
+  if (Array.isArray(v))
+    return `[${v.map((x) => stableStringify(x === undefined ? null : x)).join(",")}]`;
+  if (isObj(v))
+    return `{${Object.keys(v)
+      .filter((k) => v[k] !== undefined)
+      .sort()
+      .map((k) => `${JSON.stringify(k)}:${stableStringify(v[k])}`)
+      .join(",")}}`;
+  return JSON.stringify(v) ?? "null";
+}
+export const sameData = (a: Json, b: Json) => stableStringify(a) === stableStringify(b);
+const eq = sameData;
 
 function itemKey(item: Json): string {
   if (isObj(item)) {
@@ -19,7 +35,7 @@ function itemKey(item: Json): string {
     if (typeof item["habit_id"] === "string" && typeof item["day"] === "string")
       return `log:${item["habit_id"]}|${item["day"]}`;
   }
-  return `json:${JSON.stringify(item)}`;
+  return `json:${stableStringify(item)}`;
 }
 
 function isItemList(v: Json): v is Json[] {

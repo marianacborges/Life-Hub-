@@ -29,6 +29,7 @@ import {
   type PlannerEntry,
 } from "@/lib/planner";
 import { ItemForm, Paper, PaperCheck, useAreaStyle } from "./parts";
+import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { DayEvents, EventTag, useEventsByDate } from "./events";
 
 const dayMonth = (d: string) =>
@@ -39,6 +40,7 @@ const dayMonth = (d: string) =>
 /** Semana em colunas altas (domingo a sábado), com notas e metas da semana ao lado. */
 export function WeekView({ date, byDate }: { date: string; byDate: Map<string, PlannerEntry[]> }) {
   const days = weekDays(date);
+  const [editing, setEditing] = useState<PlannerEntry | null>(null);
   const [over, setOver] = useState<string | null>(null);
   const today = todayISO();
   const areaStyle = useAreaStyle();
@@ -133,15 +135,19 @@ export function WeekView({ date, byDate }: { date: string; byDate: Map<string, P
                         label={it.title}
                         onToggle={() => void togglePlannerItem(it.id)}
                       />
-                      <span
-                        className={`min-w-0 flex-1 [overflow-wrap:break-word] ${it.done ? "paper-muted line-through" : ""}`}
+                      <button
+                        type="button"
+                        onClick={() => setEditing(it)}
+                        aria-label={`Editar ${it.title}`}
+                        title="Toque para editar"
+                        className={`min-w-0 flex-1 cursor-pointer text-left [overflow-wrap:break-word] hover:underline ${it.done ? "paper-muted line-through" : ""}`}
                       >
                         {it.time && <b className="font-bold">{it.time} </b>}
                         {it.title}
                         {it.recurring && (
                           <Repeat aria-label="Repete" className="paper-muted ml-1 inline size-3" />
                         )}
-                      </span>
+                      </button>
                       {!it.done && (
                         <button
                           type="button"
@@ -200,11 +206,88 @@ export function WeekView({ date, byDate }: { date: string; byDate: Map<string, P
           <WeekGoals date={date} />
         </aside>
       </div>
+      <Dialog open={!!editing} onOpenChange={(o) => !o && setEditing(null)}>
+        <DialogContent
+          className="paper-dialog max-h-[92svh] overflow-y-auto p-5 sm:max-w-xl"
+          onOpenAutoFocus={(e) => e.preventDefault()}
+        >
+          <DialogTitle className="paper-title text-xl">Editar</DialogTitle>
+          <DialogDescription className="sr-only">
+            Mude o título, horário, área, dia, aviso ou repetição deste item.
+          </DialogDescription>
+          {editing && (
+            <>
+              <ItemForm
+                key={editing.id}
+                date={editing.date}
+                item={editing}
+                onDone={() => setEditing(null)}
+              />
+              <DeleteEntry
+                key={`x-${editing.id}`}
+                entry={editing}
+                onDone={() => setEditing(null)}
+              />
+            </>
+          )}
+        </DialogContent>
+      </Dialog>
       <p className="paper-muted mt-3 text-xs italic">
-        Arraste um item para outro dia ou use a setinha para adiar. As bolinhas embaixo de cada dia
-        são os hábitos (cheia = feito). Toque no dia para abrir a página diária.
+        Toque num item para editar. Arraste um item para outro dia ou use a setinha para adiar. As
+        bolinhas embaixo de cada dia são os hábitos (cheia = feito). Toque no dia para abrir a
+        página diária.
       </p>
     </Paper>
+  );
+}
+
+/** Botão de excluir da janela de edição; num item que repete, pergunta se é só aquele dia. */
+function DeleteEntry({ entry, onDone }: { entry: PlannerEntry; onDone: () => void }) {
+  const [asking, setAsking] = useState(false);
+  const btn = "rounded-md border px-2.5 py-1 text-xs";
+  async function remove(only: boolean) {
+    await (only ? deletePlannerOccurrence(entry.id) : deletePlannerItem(entry.id));
+    onDone();
+  }
+  if (!asking)
+    return (
+      <button
+        type="button"
+        onClick={() => setAsking(true)}
+        className="mt-1 inline-flex items-center gap-1.5 self-start text-sm text-red-700 hover:underline"
+      >
+        <Trash2 className="size-4" /> Excluir tarefa
+      </button>
+    );
+  return (
+    <div
+      role="alertdialog"
+      aria-label={`Excluir ${entry.title}`}
+      className="mt-1 flex flex-wrap items-center gap-2 rounded-lg border border-dashed border-red-700/40 px-3 py-2 text-sm"
+    >
+      <span className="mr-auto">Excluir "{entry.title}"?</span>
+      {entry.recurring ? (
+        <>
+          <button type="button" className={btn} onClick={() => void remove(true)}>
+            Só neste dia
+          </button>
+          <button
+            type="button"
+            className={`${btn} text-red-700`}
+            onClick={() => void remove(false)}
+          >
+            Toda a repetição
+          </button>
+        </>
+      ) : (
+        <button type="button" className={`${btn} text-red-700`} onClick={() => void remove(false)}>
+          Excluir
+        </button>
+      )}
+      <button type="button" className="px-1 text-xs" onClick={() => setAsking(false)}>
+        Cancelar
+      </button>
+    </div>
   );
 }
 

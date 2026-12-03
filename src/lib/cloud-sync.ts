@@ -1,7 +1,7 @@
 import { useSyncExternalStore } from "react";
 import { createClient, type RealtimeChannel, type SupabaseClient } from "@supabase/supabase-js";
 import { DATA_CHANGED_EVENT, localRevision, readData, replaceData, type StoredData } from "./store";
-import { mergeData } from "./sync-merge";
+import { mergeData, sameData } from "./sync-merge";
 import { queryClient } from "./query-client";
 
 /**
@@ -118,7 +118,7 @@ let userId: string | null = null;
 
 /* ------------------------------ sincronizar ------------------------------ */
 
-const same = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b);
+const same = sameData;
 let running: Promise<void> | null = null;
 let again = false;
 

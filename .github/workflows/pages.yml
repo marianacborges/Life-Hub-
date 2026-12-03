@@ -1,10 +1,11 @@
 # Publica o app no GitHub Pages a cada push na branch main.
 # Se existir a branch "teste", ela vira uma prévia em <site>/teste/ (o site normal continua sendo a main).
+# Para atualizar só a prévia: Actions > Publicar no GitHub Pages > Run workflow (na main).
 name: Publicar no GitHub Pages
 
 on:
   push:
-    branches: [main, teste]
+    branches: [main]
   workflow_dispatch:
 
 permissions:
