@@ -37,6 +37,8 @@ import {
   type RepeatFreq,
 } from "@/lib/planner";
 import { useQuery } from "@tanstack/react-query";
+import { PixelHolly } from "@/components/christmas/pixel-art";
+import { useChristmas } from "@/components/christmas/christmas";
 
 /** Estilo com a cor da área (ou a cor padrão do papel, sem área). */
 export function useAreaStyle() {
@@ -90,6 +92,7 @@ export function Paper({
   arrows?: boolean;
 }) {
   const nav = useContext(PlannerNavContext);
+  const natal = useChristmas();
   const arrow = "grid h-full w-8 place-items-center text-[var(--win-line)]";
   return (
     <section aria-label={label} className={`planner-paper ${className}`}>
@@ -98,6 +101,7 @@ export function Paper({
         <X className="size-4" strokeWidth={2.25} />
         <Copy className="size-3.5" strokeWidth={2.25} />
         <Minus className="size-4" strokeWidth={2.25} />
+        {natal && <PixelHolly className="ml-auto mr-10 w-7" />}
       </div>
       <div className="win-body">{children}</div>
       <div className="win-foot">

@@ -17,6 +17,7 @@ import { areaColor } from "@/lib/areas";
 import { formatDateBR, periodStats } from "@/lib/dates";
 import { defaultPeriod } from "@/lib/store";
 import { TodayAgenda, WeekRecap } from "@/components/dashboard-blocks";
+import { ChristmasCard, useChristmas } from "@/components/christmas/christmas";
 import { removeHabitLog, toggleHabitLog } from "@/lib/mutations";
 import { todayISO } from "@/lib/dates";
 import { greeting } from "@/lib/motivation";
@@ -104,6 +105,8 @@ function Painel() {
           </Link>
         </div>
       </header>
+
+      <ChristmasPanel />
 
       {/* Bloco 2 — Agenda de hoje e resumo da semana */}
       <div className="mt-6 grid gap-4 lg:grid-cols-[1.15fr_1fr]">
@@ -368,4 +371,8 @@ async function toggleHabit(habitId: string, currentlyDone: boolean) {
   const day = todayISO();
   if (currentlyDone) await removeHabitLog(habitId, day);
   else await toggleHabitLog(habitId, day);
+}
+
+function ChristmasPanel() {
+  return useChristmas() ? <ChristmasCard /> : null;
 }

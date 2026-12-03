@@ -7,6 +7,8 @@ import { ArrowDown, ArrowUp, ArrowUpRight, Eye, EyeOff, RotateCcw } from "lucide
 import { arrangeTabs, imageToDataUrl, moveTab, saveCustomization, useCustomization, useEditMode } from "@/lib/customize";
 import tabIcon from "@/assets/tab-icon.png";
 import logoFlores from "@/assets/logo-flores.png";
+import { SantaHat } from "@/components/christmas/pixel-art";
+import { useChristmas } from "@/components/christmas/christmas";
 import iconCastelo from "@/assets/tab-icons/castelo.png";
 import iconComputador from "@/assets/tab-icons/computador.png";
 import iconEstrela from "@/assets/tab-icons/estrela.png";
@@ -65,6 +67,7 @@ export function AppSidebar() {
   const { data: profile } = useQuery(profileQueryOptions());
   const navigate = useNavigate();
   const { data: brand } = useQuery(brandingQueryOptions());
+  const natal = useChristmas();
   const [editing, setEditing] = useState(false);
   const [draft, setDraft] = useState("");
   const fileRef = useRef<HTMLInputElement>(null);
@@ -103,7 +106,7 @@ export function AppSidebar() {
   return (
     <Sidebar collapsible="icon">
       <SidebarHeader className="gap-2 py-5">
-        <div className="flex items-center gap-3 px-1">
+        <div className="relative flex items-center gap-3 px-1">
           <button
             type="button"
             onClick={() => fileRef.current?.click()}
@@ -113,6 +116,7 @@ export function AppSidebar() {
             {/* Logo padrão: a pintura de flores (a imagem escolhida pela pessoa tem prioridade). */}
             <img src={brand?.logo ?? logoFlores} alt={brand?.logo ? "Sua imagem" : "Logo do Life Hub"} className="size-full object-cover" />
           </button>
+          {natal && <SantaHat className="pointer-events-none absolute -top-1.5 -left-2 z-10 w-7 -rotate-[24deg]" />}
           <input ref={fileRef} type="file" accept="image/*" className="hidden" onChange={(e) => { pickLogo(e.target.files?.[0]); e.target.value = ""; }} />
           {!collapsed && (
             <div className="min-w-0 flex-1">

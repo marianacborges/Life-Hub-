@@ -18,6 +18,7 @@ import { AREA_ICONS } from "@/lib/area-icons";
 import { ALERT_OPTIONS, plannerSettingsQueryOptions, savePlannerSettings } from "@/lib/planner";
 import { notificationsSupported } from "@/components/planner-alerts";
 import { EditModeToggle } from "@/components/edit-mode";
+import { PixelTree } from "@/components/christmas/pixel-art";
 import { saveWorkoutSettings, workoutSettingsQueryOptions, type WorkoutSettings } from "@/lib/workouts";
 import { connectDrive, disconnectDrive, GOOGLE_CLIENT_ID, loadGoogle, syncNow, useSyncState } from "@/lib/drive-sync";
 import { canVibrate, restFinishedAlert, unlockAudio } from "@/lib/workout-alerts";
@@ -85,6 +86,7 @@ function SettingsPage() {
         <div className="mt-4"><EditModeToggle /></div>
       </section>
       <ProfileSettings />
+      <SpecialEditions />
       <PlannerSettingsSection />
       <WorkoutSettingsSection />
       <SyncSettings />
@@ -328,6 +330,23 @@ function PlannerSettingsSection() {
         <p className="text-xs text-muted-foreground">Cada compromisso pode ter o próprio aviso. Tarefas sem horário avisam contando 9h.</p>
       </div>
       {data.alerts_enabled && perm === "granted" && <Button type="button" variant="outline" className="mt-4" onClick={() => void test()}><BellRing className="size-4" /> Testar aviso</Button>}
+    </section>
+  );
+}
+
+function SpecialEditions() {
+  const { data } = useQuery(appearanceQueryOptions());
+  if (!data) return null;
+  return (
+    <section id="edicoes-especiais" className="mt-5 scroll-mt-20 rounded-lg border border-border bg-card/70 p-5 sm:p-6">
+      <h2 className="font-display flex items-center gap-2 text-xl font-medium"><PixelTree className="size-6" /> Edições especiais</h2>
+      <div className="mt-4 flex items-center justify-between gap-3">
+        <div>
+          <Label htmlFor="edicao-natal">Edição de Natal</Label>
+          <p className="mt-0.5 text-xs text-muted-foreground">Neve caindo, luzinhas, gorrinho no logo, enfeites no planner, contagem para o Natal e cores natalinas. Ao desligar, tudo volta como estava, inclusive o seu tema.</p>
+        </div>
+        <Switch id="edicao-natal" checked={!!data.natal} onCheckedChange={(natal) => void saveAppearance({ natal })} />
+      </div>
     </section>
   );
 }

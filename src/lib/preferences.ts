@@ -17,8 +17,8 @@ export const FONTS = {
   pacifico: { label: 'Pacifico (manuscrita)', stack: '"Pacifico", cursive' },
 } as const;
 export type FontName = keyof typeof FONTS;
-export interface Appearance { theme: ThemeName; accent: 'tema' | 'lavanda' | 'rosa' | 'menta' | 'ciano' | 'dourado'; background: 'estrelado' | 'damasco' | 'liso'; sound: boolean; titleFont: FontName; bodyFont: FontName; /** já passou pela troca de fonte padrão */ fontsV2?: boolean }
-export const DEFAULT_APPEARANCE: Appearance = { theme: 'noite', accent: 'tema', background: 'estrelado', sound: false, titleFont: 'fredoka', bodyFont: 'fredoka' };
+export interface Appearance { theme: ThemeName; accent: 'tema' | 'lavanda' | 'rosa' | 'menta' | 'ciano' | 'dourado'; background: 'estrelado' | 'damasco' | 'liso'; sound: boolean; titleFont: FontName; bodyFont: FontName; /** já passou pela troca de fonte padrão */ fontsV2?: boolean; /** Edição especial de Natal (liga/desliga manual) */ natal?: boolean }
+export const DEFAULT_APPEARANCE: Appearance = { theme: 'noite', accent: 'tema', background: 'estrelado', sound: false, titleFont: 'fredoka', bodyFont: 'fredoka', natal: false };
 /** A Fredoka virou a fonte padrão; quem ainda estava no antigo padrão (sistema nas duas) passa para ela. */
 export function withDefaults(saved: Partial<Appearance> | undefined): Appearance {
   const a = { ...DEFAULT_APPEARANCE, ...saved };
