@@ -78,8 +78,14 @@
   /* Countdown / highlight gold. */
   --color-gold: var(--gold);
 
-  --font-display: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  /* Fontes escolhidas em Aparência (definidas pelo AppearanceProvider em --user-font-*). */
+  --font-display: var(--user-font-display);
+  --font-sans: var(--user-font-sans);
+}
+
+:root {
+  --user-font-display: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --user-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
 
 :root {
@@ -347,7 +353,7 @@ button[data-slot="button"] { --type-soft-edge: var(--background); }
   --win-bar: #ecd0ec;
   --win-foot: #ffffff;
   --win-thumb: #ba71a2;
-  --font-paper: "Lora", Georgia, "Times New Roman", serif;
+  --font-paper: var(--font-display);
 }
 .planner-paper {
   --type-soft-edge: var(--paper);

@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { DEFAULT_APPEARANCE, saveAppearance } from '@/lib/preferences';
+import { DEFAULT_APPEARANCE, saveAppearance, withDefaults } from '@/lib/preferences';
 import { readData, writeData } from '@/lib/store';
 import { addStep, createGoal, createHabit, removeHabitLog, setGoalStatus, toggleHabitLog, toggleStep } from '@/lib/mutations';
 import { celebrate, playChime } from '@/lib/celebrations';
@@ -12,8 +12,14 @@ it('keeps progress when saving appearance and falls back for older accounts', as
  writeData(d => { d.display_name = 'Mariana'; });
  expect(DEFAULT_APPEARANCE.sound).toBe(false);
  await saveAppearance({ theme: 'menta' });
- expect(readData().appearance).toEqual({ ...DEFAULT_APPEARANCE, theme: 'menta' });
+ expect(readData().appearance).toEqual({ ...DEFAULT_APPEARANCE, theme: 'menta', fontsV2: true });
  expect(readData().display_name).toBe('Mariana');
+});
+it('moves the old default font (system) to Fredoka once, keeping other choices', () => {
+ expect(withDefaults(undefined).titleFont).toBe('fredoka');
+ expect(withDefaults({ titleFont: 'sistema', bodyFont: 'sistema' })).toMatchObject({ titleFont: 'fredoka', bodyFont: 'fredoka' });
+ expect(withDefaults({ titleFont: 'pixel', bodyFont: 'sistema' })).toMatchObject({ titleFont: 'pixel', bodyFont: 'sistema' });
+ expect(withDefaults({ titleFont: 'sistema', bodyFont: 'sistema', fontsV2: true })).toMatchObject({ titleFont: 'sistema', bodyFont: 'sistema' });
 });
 describe('positive completion effects', () => {
  it('celebrates the final step once, not again when confirming completion', async () => {

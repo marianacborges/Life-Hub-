@@ -4,6 +4,7 @@ import { queryClient } from './query-client';
 export const THEMES = ['noite', 'pink', 'menta', 'azul'] as const;
 export type ThemeName = typeof THEMES[number];
 export const FONTS = {
+  fredoka: { label: 'Fredoka (fofa e redonda)', stack: '"Fredoka", system-ui, sans-serif' },
   sistema: { label: 'Padrão do sistema', stack: 'system-ui, -apple-system, "Segoe UI", Roboto, sans-serif' },
   nunito: { label: 'Nunito (arredondada)', stack: '"Nunito", system-ui, sans-serif' },
   quicksand: { label: 'Quicksand (leve)', stack: '"Quicksand", system-ui, sans-serif' },
@@ -15,10 +16,16 @@ export const FONTS = {
   pacifico: { label: 'Pacifico (manuscrita)', stack: '"Pacifico", cursive' },
 } as const;
 export type FontName = keyof typeof FONTS;
-export interface Appearance { theme: ThemeName; accent: 'tema' | 'lavanda' | 'rosa' | 'menta' | 'ciano' | 'dourado'; background: 'estrelado' | 'damasco' | 'liso'; sound: boolean; titleFont: FontName; bodyFont: FontName }
-export const DEFAULT_APPEARANCE: Appearance = { theme: 'noite', accent: 'tema', background: 'estrelado', sound: false, titleFont: 'sistema', bodyFont: 'sistema' };
-export function appearanceQueryOptions() { return queryOptions({ queryKey: ['appearance'], queryFn: async (): Promise<Appearance> => ({ ...DEFAULT_APPEARANCE, ...readData().appearance }) }); }
+export interface Appearance { theme: ThemeName; accent: 'tema' | 'lavanda' | 'rosa' | 'menta' | 'ciano' | 'dourado'; background: 'estrelado' | 'damasco' | 'liso'; sound: boolean; titleFont: FontName; bodyFont: FontName; /** já passou pela troca de fonte padrão */ fontsV2?: boolean }
+export const DEFAULT_APPEARANCE: Appearance = { theme: 'noite', accent: 'tema', background: 'estrelado', sound: false, titleFont: 'fredoka', bodyFont: 'fredoka' };
+/** A Fredoka virou a fonte padrão; quem ainda estava no antigo padrão (sistema nas duas) passa para ela. */
+export function withDefaults(saved: Partial<Appearance> | undefined): Appearance {
+  const a = { ...DEFAULT_APPEARANCE, ...saved };
+  if (saved && !saved.fontsV2 && saved.titleFont === 'sistema' && saved.bodyFont === 'sistema') { a.titleFont = 'fredoka'; a.bodyFont = 'fredoka'; }
+  return a;
+}
+export function appearanceQueryOptions() { return queryOptions({ queryKey: ['appearance'], queryFn: async (): Promise<Appearance> => withDefaults(readData().appearance) }); }
 export async function saveAppearance(patch: Partial<Appearance>) {
- writeData(d => { d.appearance = { ...DEFAULT_APPEARANCE, ...d.appearance, ...patch }; });
+ writeData(d => { d.appearance = { ...withDefaults(d.appearance), ...patch, fontsV2: true }; });
  await queryClient.invalidateQueries({ queryKey: ['appearance'] });
 }

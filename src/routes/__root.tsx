@@ -108,7 +108,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "manifest", href: import.meta.env.BASE_URL + "manifest.webmanifest" },
       { rel: "apple-touch-icon", href: import.meta.env.BASE_URL + "icons/apple-touch-icon.png" },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
-      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Nunito:wght@400;600&family=Quicksand:wght@400;600&family=Lora:wght@400;600&family=Playfair+Display:wght@400;600&family=Pixelify+Sans:wght@400;600&family=VT323&family=Pacifico&family=Space+Grotesk:wght@400;600&display=swap" },
+      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600&family=Quicksand:wght@400;600&family=Lora:wght@400;600&family=Playfair+Display:wght@400;600&family=Pixelify+Sans:wght@400;600&family=VT323&family=Pacifico&family=Space+Grotesk:wght@400;600&display=swap" },
     ],
   }),
   shellComponent: RootShell,
