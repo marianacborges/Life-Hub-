@@ -5,7 +5,7 @@ import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { Slider } from "@/components/ui/slider";
-import { appearanceQueryOptions, saveAppearance, THEMES } from "@/lib/preferences";
+import { appearanceQueryOptions, saveAppearance, THEME_LABELS, THEMES } from "@/lib/preferences";
 import { DEFAULT_CUSTOMIZATION, imageToDataUrl, saveCustomization, setEditMode, useCustomization, useEditMode } from "@/lib/customize";
 
 /** Applies size, card corners and background chosen in edit mode. */
@@ -52,7 +52,7 @@ export function EditToolbar() {
       <p className="mt-1 text-xs text-muted-foreground">Clique nos títulos e nas abas do menu para mudar nomes e ícones.</p>
       <div className="mt-4 space-y-2"><Label className="text-xs">Tamanho das letras · {Math.round(c.fontScale * 100)}%</Label><Slider min={85} max={130} step={5} value={[c.fontScale * 100]} onValueChange={([v]) => void saveCustomization((x) => { x.fontScale = (v ?? 100) / 100; })} /></div>
       <div className="mt-4 space-y-2"><Label className="text-xs">Arredondamento dos cartões · {c.radius}px</Label><Slider min={0} max={32} step={2} value={[c.radius]} onValueChange={([v]) => void saveCustomization((x) => { x.radius = v ?? 14; })} /></div>
-      <div className="mt-4 space-y-1"><Label htmlFor="em-theme" className="text-xs">Tema de cores</Label><select id="em-theme" className={sel} value={a.theme} onChange={(e) => void saveAppearance({ theme: e.target.value as typeof a.theme })}>{THEMES.map((t) => <option key={t} value={t}>{{ noite: "Noite Estrelada", pink: "Pink Y2K", menta: "Matcha & Menta", azul: "Azul Meia-Noite" }[t]}</option>)}</select></div>
+      <div className="mt-4 space-y-1"><Label htmlFor="em-theme" className="text-xs">Tema de cores</Label><select id="em-theme" className={sel} value={a.theme} onChange={(e) => void saveAppearance({ theme: e.target.value as typeof a.theme })}>{THEMES.map((t) => <option key={t} value={t}>{THEME_LABELS[t]}</option>)}</select></div>
       <div className="mt-4 flex items-center gap-3"><Label htmlFor="em-bgcolor" className="text-xs">Cor do fundo</Label><input id="em-bgcolor" type="color" value={c.bgColor ?? "#05050a"} onChange={(e) => void saveCustomization((x) => { x.bgColor = e.target.value; })} className="h-8 w-12 rounded border border-input bg-transparent" />{c.bgColor && <Button size="sm" variant="ghost" onClick={() => void saveCustomization((x) => { x.bgColor = null; })}>Padrão</Button>}</div>
       <div className="mt-4 space-y-1"><Label htmlFor="em-bgstyle" className="text-xs">Estilo do fundo</Label><select id="em-bgstyle" className={sel} value={a.background} onChange={(e) => void saveAppearance({ background: e.target.value as typeof a.background })}><option value="estrelado">Céu estrelado</option><option value="damasco">Damasco retrô</option><option value="liso">Liso</option></select></div>
       <div className="mt-3 flex flex-wrap gap-2">

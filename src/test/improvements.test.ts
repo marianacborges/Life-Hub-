@@ -11,9 +11,13 @@ beforeEach(() => { localStorage.clear(); queryClient.clear(); vi.clearAllMocks()
 it('keeps progress when saving appearance and falls back for older accounts', async () => {
  writeData(d => { d.display_name = 'Mariana'; });
  expect(DEFAULT_APPEARANCE.sound).toBe(false);
- await saveAppearance({ theme: 'menta' });
- expect(readData().appearance).toEqual({ ...DEFAULT_APPEARANCE, theme: 'menta', fontsV2: true });
+ await saveAppearance({ theme: 'floresta' });
+ expect(readData().appearance).toEqual({ ...DEFAULT_APPEARANCE, theme: 'floresta', fontsV2: true });
  expect(readData().display_name).toBe('Mariana');
+});
+it('sends removed themes back to the default theme', () => {
+ expect(withDefaults({ theme: 'pink' as never }).theme).toBe('noite');
+ expect(withDefaults({ theme: 'vinho' }).theme).toBe('vinho');
 });
 it('moves the old default font (system) to Fredoka once, keeping other choices', () => {
  expect(withDefaults(undefined).titleFont).toBe('fredoka');

@@ -9,7 +9,7 @@ import { Label } from "@/components/ui/label";
 import { COOL_COLORS, type StoredArea } from "@/lib/areas";
 import { brandingQueryOptions, settingsQueryOptions } from "@/lib/queries";
 import { areaUsage, removeArea, saveArea, saveJourneyPeriod } from "@/lib/mutations";
-import { appearanceQueryOptions, saveAppearance, THEMES } from "@/lib/preferences";
+import { appearanceQueryOptions, saveAppearance, THEME_LABELS, THEMES } from "@/lib/preferences";
 import { queryClient } from "@/lib/query-client";
 import { Switch } from "@/components/ui/switch";
 import { exportBackup, importBackup, newId, readData, writeData } from "@/lib/store";
@@ -155,7 +155,7 @@ function AreaEditor({ area, all = [], isNew = false, onDone }: { area: StoredAre
 function AppearanceSettings() {
  const { data } = useQuery(appearanceQueryOptions());
  if (!data) return null;
- const names = { noite: "Noite Estrelada", pink: "Pink Y2K", menta: "Matcha & Menta", azul: "Azul Meia-Noite" };
+ const names = THEME_LABELS;
  return <section className="mt-5 rounded-lg border border-border bg-card/70 p-5 sm:p-6"><h2 className="font-display text-xl">Aparência & sons</h2>
  <fieldset className="mt-5"><legend className="mb-3 text-sm">Tema</legend><div className="grid grid-cols-2 gap-2">{THEMES.map(theme=><Button key={theme} variant={data.theme===theme?"secondary":"outline"} aria-pressed={data.theme===theme} onClick={()=>void saveAppearance({theme})} className="h-auto min-h-12 justify-start whitespace-normal text-left"><span data-theme={theme} className="theme-swatch size-5 shrink-0 rounded-full" />{names[theme]}</Button>)}</div></fieldset>
  <div className="mt-5 space-y-2"><Label htmlFor="background-style">Fundo</Label><select id="background-style" className="h-10 w-full rounded-md border border-input bg-background px-3 text-sm" value={data.background} onChange={e=>void saveAppearance({background:e.target.value as typeof data.background})}><option value="estrelado">Céu estrelado</option><option value="damasco">Damasco retrô</option><option value="liso">Liso</option></select></div>

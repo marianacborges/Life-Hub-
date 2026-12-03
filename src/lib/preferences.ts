@@ -1,7 +1,8 @@
 import { queryOptions } from '@tanstack/react-query';
 import { readData, writeData } from './store';
 import { queryClient } from './query-client';
-export const THEMES = ['noite', 'pink', 'menta', 'azul'] as const;
+export const THEMES = ['noite', 'rosas', 'entardecer', 'vinho', 'algodao', 'noiteazul', 'floresta'] as const;
+export const THEME_LABELS: Record<ThemeName, string> = { noite: 'Ameixa', rosas: 'Jardim de Rosas', entardecer: 'Entardecer', vinho: 'Vinho & Céu', algodao: 'Algodão Doce', noiteazul: 'Noite Azul', floresta: 'Floresta' };
 export type ThemeName = typeof THEMES[number];
 export const FONTS = {
   fredoka: { label: 'Fredoka (fofa e redonda)', stack: '"Fredoka", system-ui, sans-serif' },
@@ -21,6 +22,8 @@ export const DEFAULT_APPEARANCE: Appearance = { theme: 'noite', accent: 'tema', 
 /** A Fredoka virou a fonte padrão; quem ainda estava no antigo padrão (sistema nas duas) passa para ela. */
 export function withDefaults(saved: Partial<Appearance> | undefined): Appearance {
   const a = { ...DEFAULT_APPEARANCE, ...saved };
+  // Temas que saíram (Pink, Matcha, Azul) voltam para o padrão.
+  if (!(THEMES as readonly string[]).includes(a.theme)) a.theme = 'noite';
   if (saved && !saved.fontsV2 && saved.titleFont === 'sistema' && saved.bodyFont === 'sistema') { a.titleFont = 'fredoka'; a.bodyFont = 'fredoka'; }
   return a;
 }

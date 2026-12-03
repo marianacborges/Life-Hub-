@@ -290,23 +290,114 @@
  --accent-lavanda: oklch(0.74 0.15 300);
  --accent-dourado: oklch(0.84 0.14 86);
 }
-.dark[data-theme="pink"] { --background: oklch(0.17 0.025 340); --card: oklch(0.24 0.04 340); --primary: var(--accent-rosa); --sidebar: oklch(0.20 0.03 340); --secondary: oklch(0.30 0.04 340); --accent: oklch(0.34 0.06 340); }
-.dark[data-theme="menta"] { --background: oklch(0.18 0.027 170); --card: oklch(0.25 0.035 170); --primary: var(--accent-menta); --sidebar: oklch(0.21 0.03 170); --secondary: oklch(0.31 0.035 170); --accent: oklch(0.34 0.05 170); }
-.dark[data-theme="azul"] { --background: oklch(0.18 0.036 250); --card: oklch(0.25 0.04 250); --primary: var(--accent-ciano); --sidebar: oklch(0.21 0.035 250); --secondary: oklch(0.31 0.04 250); --accent: oklch(0.34 0.05 250); }
-.dark[data-accent="lavanda"] { --primary: var(--accent-lavanda); }
-.dark[data-accent="rosa"] { --primary: var(--accent-rosa); }
-.dark[data-accent="menta"] { --primary: var(--accent-menta); }
-.dark[data-accent="ciano"] { --primary: var(--accent-ciano); }
-.dark[data-accent="dourado"] { --primary: var(--accent-dourado); }
-.dark[data-theme] { --ring: var(--primary); --sidebar-primary: var(--primary); --sidebar-ring: var(--primary); }
+/* Temas (um por paleta). O padrão ("noite" = Ameixa) fica em .dark. */
+.dark[data-theme="rosas"] {
+  color-scheme: light;
+  --background: #f2efe8; --foreground: #4f090b;
+  --card: #fbf9f5; --card-foreground: #4f090b; --popover: #fbf9f5; --popover-foreground: #4f090b;
+  --primary: #e38794; --primary-foreground: #4f090b;
+  --secondary: #e7e9d6; --secondary-foreground: #4f090b;
+  --muted: #e7e9d6; --muted-foreground: #7a5a54;
+  --accent: #9dac70; --accent-foreground: #2f3a14;
+  --border: rgb(0 0 0 / 12%); --input: rgb(0 0 0 / 18%); --ring: #e38794;
+  --sidebar: #ebe6db; --sidebar-foreground: #4f090b; --sidebar-primary: #e38794; --sidebar-primary-foreground: #4f090b;
+  --sidebar-accent: #fbf9f5; --sidebar-accent-foreground: #4f090b; --sidebar-border: rgb(0 0 0 / 12%); --sidebar-ring: #e38794;
+  --gold: #9dac70; --type-soft-edge: #f2efe8;
+  --paper: #fbf7f1; --paper-ink: #4f090b; --paper-title: #4f090b; --paper-muted: #8a6b66; --paper-rule: #ecd7d6;
+  --paper-accent: #4f090b; --paper-today: #4f090b; --paper-today-cell: #f6e1e3;
+  --win-line: #4f090b; --win-bar: #e38794; --win-foot: #ffffff; --win-thumb: #9dac70;
+}
+.dark[data-theme="entardecer"] {
+  color-scheme: light;
+  --background: #dae8f8; --foreground: #3a1a35;
+  --card: #f1f6fd; --card-foreground: #3a1a35; --popover: #f1f6fd; --popover-foreground: #3a1a35;
+  --primary: #a974a0; --primary-foreground: #ffffff;
+  --secondary: #e6e4f5; --secondary-foreground: #3a1a35;
+  --muted: #e6e4f5; --muted-foreground: #5f5578;
+  --accent: #9792cc; --accent-foreground: #1f1c45;
+  --border: rgb(0 0 0 / 12%); --input: rgb(0 0 0 / 18%); --ring: #a974a0;
+  --sidebar: #cddff4; --sidebar-foreground: #3a1a35; --sidebar-primary: #a974a0; --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #f1f6fd; --sidebar-accent-foreground: #3a1a35; --sidebar-border: rgb(0 0 0 / 12%); --sidebar-ring: #a974a0;
+  --gold: #852737; --type-soft-edge: #dae8f8;
+  --paper: #f5f9fe; --paper-ink: #3a1a35; --paper-title: #3a1a35; --paper-muted: #6c6488; --paper-rule: #d5d3ee;
+  --paper-accent: #852737; --paper-today: #852737; --paper-today-cell: #ede5f2;
+  --win-line: #3a1a35; --win-bar: #9792cc; --win-foot: #ffffff; --win-thumb: #e1c79f;
+}
+.dark[data-theme="vinho"] {
+  color-scheme: dark;
+  --background: #57021f; --foreground: #dae8f8;
+  --card: #6b1031; --card-foreground: #dae8f8; --popover: #6b1031; --popover-foreground: #dae8f8;
+  --primary: #dae8f8; --primary-foreground: #57021f;
+  --secondary: #6472a3; --secondary-foreground: #dae8f8;
+  --muted: #6472a3; --muted-foreground: #b9c4e0;
+  --accent: #6472a3; --accent-foreground: #ffffff;
+  --border: rgb(255 255 255 / 16%); --input: rgb(255 255 255 / 24%); --ring: #dae8f8;
+  --sidebar: #46011a; --sidebar-foreground: #dae8f8; --sidebar-primary: #dae8f8; --sidebar-primary-foreground: #57021f;
+  --sidebar-accent: #6b1031; --sidebar-accent-foreground: #dae8f8; --sidebar-border: rgb(255 255 255 / 16%); --sidebar-ring: #dae8f8;
+  --gold: #dae8f8; --type-soft-edge: #57021f;
+  --paper: #eef4fc; --paper-ink: #57021f; --paper-title: #57021f; --paper-muted: #5d6894; --paper-rule: #cfdaee;
+  --paper-accent: #57021f; --paper-today: #57021f; --paper-today-cell: #dde6f5;
+  --win-line: #57021f; --win-bar: #6472a3; --win-foot: #ffffff; --win-thumb: #dae8f8;
+}
+.dark[data-theme="algodao"] {
+  color-scheme: dark;
+  --background: #26395a; --foreground: #fcefd0;
+  --card: #30476d; --card-foreground: #fcefd0; --popover: #30476d; --popover-foreground: #fcefd0;
+  --primary: #f19cac; --primary-foreground: #26395a;
+  --secondary: #3b5580; --secondary-foreground: #fcefd0;
+  --muted: #3b5580; --muted-foreground: #9fcfe2;
+  --accent: #e54e5f; --accent-foreground: #fcefd0;
+  --border: rgb(255 255 255 / 16%); --input: rgb(255 255 255 / 24%); --ring: #f19cac;
+  --sidebar: #1f2f4b; --sidebar-foreground: #fcefd0; --sidebar-primary: #f19cac; --sidebar-primary-foreground: #26395a;
+  --sidebar-accent: #30476d; --sidebar-accent-foreground: #fcefd0; --sidebar-border: rgb(255 255 255 / 16%); --sidebar-ring: #f19cac;
+  --gold: #fcefd0; --type-soft-edge: #26395a;
+  --paper: #fdf6e4; --paper-ink: #26395a; --paper-title: #26395a; --paper-muted: #5c7290; --paper-rule: #f3d7cf;
+  --paper-accent: #e54e5f; --paper-today: #26395a; --paper-today-cell: #fbe3e6;
+  --win-line: #26395a; --win-bar: #9fcfe2; --win-foot: #ffffff; --win-thumb: #f19cac;
+}
+.dark[data-theme="noiteazul"] {
+  color-scheme: dark;
+  --background: #102c54; --foreground: #eef1f8;
+  --card: #1c3a66; --card-foreground: #eef1f8; --popover: #1c3a66; --popover-foreground: #eef1f8;
+  --primary: #ceb5d3; --primary-foreground: #102c54;
+  --secondary: #51698d; --secondary-foreground: #eef1f8;
+  --muted: #51698d; --muted-foreground: #7da0c0;
+  --accent: #4f7ab1; --accent-foreground: #ffffff;
+  --border: rgb(255 255 255 / 16%); --input: rgb(255 255 255 / 24%); --ring: #ceb5d3;
+  --sidebar: #0c2342; --sidebar-foreground: #eef1f8; --sidebar-primary: #ceb5d3; --sidebar-primary-foreground: #102c54;
+  --sidebar-accent: #1c3a66; --sidebar-accent-foreground: #eef1f8; --sidebar-border: rgb(255 255 255 / 16%); --sidebar-ring: #ceb5d3;
+  --gold: #ceb5d3; --type-soft-edge: #102c54;
+  --paper: #f1f4fa; --paper-ink: #102c54; --paper-title: #102c54; --paper-muted: #51698d; --paper-rule: #d3dceb;
+  --paper-accent: #4f7ab1; --paper-today: #102c54; --paper-today-cell: #e7e0ef;
+  --win-line: #102c54; --win-bar: #ceb5d3; --win-foot: #ffffff; --win-thumb: #7da0c0;
+}
+.dark[data-theme="floresta"] {
+  color-scheme: dark;
+  --background: #0f442a; --foreground: #fcf9e8;
+  --card: #175334; --card-foreground: #fcf9e8; --popover: #175334; --popover-foreground: #fcf9e8;
+  --primary: #f6e3c0; --primary-foreground: #592809;
+  --secondary: #1e5e3d; --secondary-foreground: #fcf9e8;
+  --muted: #1e5e3d; --muted-foreground: #cbd9bf;
+  --accent: #8e0702; --accent-foreground: #fcf9e8;
+  --border: rgb(255 255 255 / 16%); --input: rgb(255 255 255 / 24%); --ring: #f6e3c0;
+  --sidebar: #0b3621; --sidebar-foreground: #fcf9e8; --sidebar-primary: #f6e3c0; --sidebar-primary-foreground: #592809;
+  --sidebar-accent: #175334; --sidebar-accent-foreground: #fcf9e8; --sidebar-border: rgb(255 255 255 / 16%); --sidebar-ring: #f6e3c0;
+  --gold: #f6e3c0; --type-soft-edge: #0f442a;
+  --paper: #fcf9e8; --paper-ink: #592809; --paper-title: #592809; --paper-muted: #7b6248; --paper-rule: #eadbbb;
+  --paper-accent: #8e0702; --paper-today: #8e0702; --paper-today-cell: #f6e3c0;
+  --win-line: #592809; --win-bar: #f6e3c0; --win-foot: #ffffff; --win-thumb: #8e0702;
+}
 [data-background="damasco"] .sky-field { background-image: linear-gradient(color-mix(in oklab,var(--background) 78%, transparent),color-mix(in oklab,var(--background) 78%, transparent)),url('./assets/bg-damask.png'); background-size: cover; }
 [data-background="liso"] .sky-field { background-image: none; }
 .theme-swatch { background: var(--primary); }
 .victory-gallery-ticket { color: var(--ticket-ink); --type-soft-edge: var(--ticket-wash); clip-path: polygon(0 2%, 5% 0, 10% 2%, 15% 0, 20% 2%, 25% 0, 30% 2%, 35% 0, 40% 2%, 45% 0, 50% 2%, 55% 0, 60% 2%, 65% 0, 70% 2%, 75% 0, 80% 2%, 85% 0, 90% 2%, 95% 0, 100% 2%, 100% 98%, 95% 100%, 90% 98%, 85% 100%, 80% 98%, 75% 100%, 70% 98%, 65% 100%, 60% 98%, 55% 100%, 50% 98%, 45% 100%, 40% 98%, 35% 100%, 30% 98%, 25% 100%, 20% 98%, 15% 100%, 10% 98%, 5% 100%, 0 98%); }
-.theme-swatch[data-theme="noite"] { background: #ba71a2; }
-.theme-swatch[data-theme="pink"] { background: var(--accent-rosa); }
-.theme-swatch[data-theme="menta"] { background: var(--accent-menta); }
-.theme-swatch[data-theme="azul"] { background: var(--accent-ciano); }
+.theme-swatch[data-theme="noite"] { background: linear-gradient(135deg, #461d3a 0 50%, #ba71a2 50% 100%); }
+.theme-swatch[data-theme="rosas"] { background: linear-gradient(135deg, #f2efe8 0 50%, #e38794 50% 100%); }
+.theme-swatch[data-theme="entardecer"] { background: linear-gradient(135deg, #dae8f8 0 50%, #a974a0 50% 100%); }
+.theme-swatch[data-theme="vinho"] { background: linear-gradient(135deg, #57021f 0 50%, #dae8f8 50% 100%); }
+.theme-swatch[data-theme="algodao"] { background: linear-gradient(135deg, #26395a 0 50%, #f19cac 50% 100%); }
+.theme-swatch[data-theme="noiteazul"] { background: linear-gradient(135deg, #102c54 0 50%, #ceb5d3 50% 100%); }
+.theme-swatch[data-theme="floresta"] { background: linear-gradient(135deg, #0f442a 0 50%, #f6e3c0 50% 100%); }
 .accent-swatch[data-color="tema"] { background: var(--primary); }
 .accent-swatch[data-color="lavanda"] { background: var(--accent-lavanda); }
 .accent-swatch[data-color="rosa"] { background: var(--accent-rosa); }
@@ -393,3 +484,5 @@ button[data-slot="button"] { --type-soft-edge: var(--background); }
 /* O app deixa todo texto com peso normal; nas folhas do planner o negrito volta. */
 .planner-paper b, .planner-paper strong, .planner-paper .font-bold { font-weight: 700; }
 .planner-paper .font-semibold, .planner-paper th { font-weight: 600; }
+/* Temas claros: sem o contorno suave das letras (feito para fundo escuro, aqui deixa o texto lavado). */
+.dark[data-theme="rosas"] body *, .dark[data-theme="entardecer"] body * { -webkit-text-stroke-width: 0; }
