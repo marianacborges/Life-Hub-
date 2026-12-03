@@ -373,16 +373,16 @@
 }
 .dark[data-theme="floresta"] {
   color-scheme: dark;
-  --background: #0f442a; --foreground: #fcf9e8;
-  --card: #175334; --card-foreground: #fcf9e8; --popover: #175334; --popover-foreground: #fcf9e8;
+  --background: #061c11; --foreground: #fcf9e8;
+  --card: #0c281a; --card-foreground: #fcf9e8; --popover: #0c281a; --popover-foreground: #fcf9e8;
   --primary: #f6e3c0; --primary-foreground: #592809;
-  --secondary: #1e5e3d; --secondary-foreground: #fcf9e8;
-  --muted: #1e5e3d; --muted-foreground: #cbd9bf;
+  --secondary: #113222; --secondary-foreground: #fcf9e8;
+  --muted: #113222; --muted-foreground: #cbd9bf;
   --accent: #8e0702; --accent-foreground: #fcf9e8;
   --border: rgb(255 255 255 / 16%); --input: rgb(255 255 255 / 24%); --ring: #f6e3c0;
-  --sidebar: #0b3621; --sidebar-foreground: #fcf9e8; --sidebar-primary: #f6e3c0; --sidebar-primary-foreground: #592809;
-  --sidebar-accent: #175334; --sidebar-accent-foreground: #fcf9e8; --sidebar-border: rgb(255 255 255 / 16%); --sidebar-ring: #f6e3c0;
-  --gold: #f6e3c0; --type-soft-edge: #0f442a;
+  --sidebar: #04140b; --sidebar-foreground: #fcf9e8; --sidebar-primary: #f6e3c0; --sidebar-primary-foreground: #592809;
+  --sidebar-accent: #0c281a; --sidebar-accent-foreground: #fcf9e8; --sidebar-border: rgb(255 255 255 / 16%); --sidebar-ring: #f6e3c0;
+  --gold: #f6e3c0; --type-soft-edge: #061c11;
   --paper: #fcf9e8; --paper-ink: #592809; --paper-title: #592809; --paper-muted: #7b6248; --paper-rule: #eadbbb;
   --paper-accent: #8e0702; --paper-today: #8e0702; --paper-today-cell: #f6e3c0;
   --win-line: #592809; --win-bar: #f6e3c0; --win-foot: #ffffff; --win-thumb: #8e0702;
@@ -397,7 +397,7 @@
 .theme-swatch[data-theme="vinho"] { background: linear-gradient(135deg, #57021f 0 50%, #dae8f8 50% 100%); }
 .theme-swatch[data-theme="algodao"] { background: linear-gradient(135deg, #26395a 0 50%, #f19cac 50% 100%); }
 .theme-swatch[data-theme="noiteazul"] { background: linear-gradient(135deg, #102c54 0 50%, #ceb5d3 50% 100%); }
-.theme-swatch[data-theme="floresta"] { background: linear-gradient(135deg, #0f442a 0 50%, #f6e3c0 50% 100%); }
+.theme-swatch[data-theme="floresta"] { background: linear-gradient(135deg, #061c11 0 50%, #f6e3c0 50% 100%); }
 .accent-swatch[data-color="tema"] { background: var(--primary); }
 .accent-swatch[data-color="lavanda"] { background: var(--accent-lavanda); }
 .accent-swatch[data-color="rosa"] { background: var(--accent-rosa); }
