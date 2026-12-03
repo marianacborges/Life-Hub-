@@ -12,7 +12,7 @@ export const COOL_COLORS = [
 ] as const;
 
 export type ColorToken = (typeof COOL_COLORS)[number]["token"];
-export interface StoredArea { id: string; label: string; token: ColorToken }
+export interface StoredArea { id: string; label: string; token: ColorToken; /** Ícone em pixel art (src/lib/area-icons.ts); sem ícone, mostra a bolinha da cor. */ image?: string | null | undefined }
 export function areaColor(areas: Pick<Area, "id" | "token">[], id: string): string {
   return COOL_COLORS.find((c) => c.token === areas.find((a) => a.id === id)?.token)?.className ?? "bg-carreira";
 }

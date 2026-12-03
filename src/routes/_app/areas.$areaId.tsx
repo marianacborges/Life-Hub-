@@ -8,6 +8,7 @@ import { ChartContainer, ChartTooltip, ChartTooltipContent } from "@/components/
 import { goalsQueryOptions, habitsQueryOptions, settingsQueryOptions, goalProgress } from "@/lib/queries";
 import { areaProgress } from "@/lib/area-progress";
 import { areaColor } from "@/lib/areas";
+import { areaIconSrc } from "@/lib/area-icons";
 import { formatDateBR } from "@/lib/dates";
 import tabIcon from "@/assets/tab-icon.png";
 
@@ -55,7 +56,7 @@ function AreaPage() {
         <img src={tabIcon} alt="" className="size-12 shrink-0 object-contain" />
         <div className="min-w-0">
           <p className="mb-1 text-sm text-muted-foreground">Área da vida</p>
-          <h1 className="flex items-center gap-3 font-display text-3xl sm:text-4xl"><span className={`size-3 shrink-0 rounded-full ${color}`} aria-hidden />{area.label}</h1>
+          <h1 className="flex items-center gap-3 font-display text-3xl sm:text-4xl">{areaIconSrc(area.image) ? <img src={areaIconSrc(area.image)!} alt="" aria-hidden className="size-10 shrink-0 object-contain" /> : <span className={`size-3 shrink-0 rounded-full ${color}`} aria-hidden />}{area.label}</h1>
         </div>
       </header>
 

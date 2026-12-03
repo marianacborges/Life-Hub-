@@ -1,7 +1,7 @@
 import { queryOptions, useQuery } from "@tanstack/react-query";
 import { readData } from "./store";
 import type { AreaId } from "./areas";
-import { AREAS } from "./areas";
+import { AREAS, type StoredArea } from "./areas";
 
 export function settingsQueryOptions() {
   return queryOptions({ queryKey: ["settings"], queryFn: async () => {
@@ -12,7 +12,7 @@ export function settingsQueryOptions() {
 
 export function useAreas() {
   const { data } = useQuery(settingsQueryOptions());
-  return (data?.areas ?? AREAS).map((a) => ({ ...a, icon: AREAS.find((base) => base.id === a.id)?.icon ?? AREAS[3]?.icon }));
+  return ((data?.areas ?? AREAS) as StoredArea[]).map((a) => ({ ...a, image: a.image ?? null, icon: AREAS.find((base) => base.id === a.id)?.icon ?? AREAS[3]?.icon }));
 }
 import { currentStreak, toISODate } from "./dates";
 

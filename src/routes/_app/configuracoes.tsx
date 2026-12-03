@@ -14,6 +14,7 @@ import { queryClient } from "@/lib/query-client";
 import { Switch } from "@/components/ui/switch";
 import { exportBackup, importBackup, newId, readData, writeData } from "@/lib/store";
 import { formatDateBR } from "@/lib/dates";
+import { AREA_ICONS } from "@/lib/area-icons";
 import { EditModeToggle } from "@/components/edit-mode";
 import { saveWorkoutSettings, workoutSettingsQueryOptions, type WorkoutSettings } from "@/lib/workouts";
 import { connectDrive, disconnectDrive, GOOGLE_CLIENT_ID, loadGoogle, syncNow, useSyncState } from "@/lib/drive-sync";
@@ -71,7 +72,7 @@ function SettingsPage() {
           <Button variant="outline" onClick={() => setAdding(true)} disabled={adding}><Plus className="size-4" /> Nova área</Button>
         </div>
         <div className="mt-5 grid gap-4 sm:grid-cols-2">
-          {data.areas.map((area) => <AreaEditor key={`${area.id}:${area.label}:${area.token}`} area={area} all={data.areas} />)}
+          {data.areas.map((area) => <AreaEditor key={`${area.id}:${area.label}:${area.token}:${area.image ?? ""}`} area={area} all={data.areas} />)}
           {adding && <AreaEditor area={{ id: "", label: "", token: "ciano" }} isNew onDone={() => setAdding(false)} />}
         </div>
       </section>
@@ -92,6 +93,7 @@ function SettingsPage() {
 function AreaEditor({ area, all = [], isNew = false, onDone }: { area: StoredArea; all?: StoredArea[]; isNew?: boolean; onDone?: () => void }) {
   const [label, setLabel] = useState(area.label);
   const [token, setToken] = useState(area.token);
+  const [image, setImage] = useState<string | null>(area.image ?? null);
   const [busy, setBusy] = useState(false);
   const [removing, setRemoving] = useState<{ goals: number; habits: number } | null>(null);
   const others = all.filter((a) => a.id !== area.id);
@@ -113,7 +115,7 @@ function AreaEditor({ area, all = [], isNew = false, onDone }: { area: StoredAre
       e.preventDefault();
       setBusy(true);
       try {
-        await saveArea({ id: area.id || newId(), label, token });
+        await saveArea({ id: area.id || newId(), label, token, image });
         toast.success(isNew ? "Área adicionada." : "Área atualizada.");
         onDone?.();
       } catch (err) { toast.error(err instanceof Error ? err.message : "Não foi possível salvar."); }
@@ -124,6 +126,10 @@ function AreaEditor({ area, all = [], isNew = false, onDone }: { area: StoredAre
         {COOL_COLORS.map((color) => <Button key={color.token} type="button" variant="ghost" size="icon" aria-label={color.label} title={color.label} aria-pressed={token === color.token} onClick={() => setToken(color.token)} className="size-9 rounded-full p-1">
           <span className={`flex size-7 items-center justify-center rounded-full ${color.className} ${token === color.token ? "ring-2 ring-ring ring-offset-2 ring-offset-background" : ""}`}>{token === color.token && <Check className="size-4 text-background" />}</span>
         </Button>)}
+      </div></fieldset>
+      <fieldset><legend className="mb-2 text-sm font-medium">Ícone</legend><div className="flex flex-wrap gap-1.5">
+        <Button type="button" variant="ghost" aria-label="Sem ícone (só a cor)" title="Sem ícone (só a cor)" aria-pressed={image === null} onClick={() => setImage(null)} className={`size-11 rounded-xl p-1 ${image === null ? "ring-2 ring-ring" : ""}`}><span className={`size-3 rounded-full ${COOL_COLORS.find((c) => c.token === token)?.className ?? ""}`} /></Button>
+        {AREA_ICONS.map((ic) => <Button key={ic.id} type="button" variant="ghost" aria-label={ic.label} title={ic.label} aria-pressed={image === ic.id} onClick={() => setImage(ic.id)} className={`size-11 rounded-xl p-1 ${image === ic.id ? "ring-2 ring-ring bg-accent" : ""}`}><img src={ic.src} alt="" className="size-8 object-contain" /></Button>)}
       </div></fieldset>
       <div className="flex flex-wrap gap-2"><Button variant="secondary" type="submit" disabled={busy || !label.trim()}><Save className="size-4" />{busy ? "Salvando…" : isNew ? "Adicionar área" : "Salvar área"}</Button>{isNew && <Button variant="ghost" type="button" onClick={onDone}>Cancelar</Button>}{!isNew && others.length > 0 && !removing && <Button type="button" variant="ghost" onClick={askRemove}><Trash2 className="size-4" /> Remover área</Button>}</div>
       {removing && (

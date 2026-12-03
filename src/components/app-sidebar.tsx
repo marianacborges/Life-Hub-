@@ -30,6 +30,7 @@ import {
   useSidebar,
 } from "@/components/ui/sidebar";
 import { areaColor } from "@/lib/areas";
+import { areaIconSrc } from "@/lib/area-icons";
 import { formatDateBR, periodStats } from "@/lib/dates";
 import { brandingQueryOptions, profileQueryOptions, settingsQueryOptions, useAreas } from "@/lib/queries";
 import { defaultPeriod } from "@/lib/store";
@@ -182,10 +183,11 @@ export function AppSidebar() {
                       params={{ areaId: area.id }}
                       className="flex items-center gap-2.5"
                     >
-                      <span
-                        className={`size-2.5 shrink-0 rounded-full ${areaColor(areas, area.id)}`}
-                        aria-hidden
-                      />
+                      {areaIconSrc(area.image) ? (
+                        <img src={areaIconSrc(area.image)!} alt="" aria-hidden className="size-6 shrink-0 object-contain" />
+                      ) : (
+                        <span className={`mx-[7px] size-2.5 shrink-0 rounded-full ${areaColor(areas, area.id)}`} aria-hidden />
+                      )}
                       {!collapsed && <span className="truncate">{area.label}</span>}
                     </Link>
                   </SidebarMenuButton>
