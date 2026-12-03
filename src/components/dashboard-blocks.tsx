@@ -6,7 +6,7 @@ import { calendarEventsQueryOptions, eventsByDate } from "@/lib/calendar-events"
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { monthStars, weekRecap } from "@/lib/motivation";
+import { monthStars, suggestDay, weekRecap, type DaySuggestion } from "@/lib/motivation";
 import { goalsQueryOptions, habitsQueryOptions, useAreas } from "@/lib/queries";
 import {
   plannerItemsQueryOptions,
@@ -29,6 +29,7 @@ export function TodayAgenda() {
   const events = eventsByDate(stored, today, today).get(today) ?? [];
   const [title, setTitle] = useState("");
   const [time, setTime] = useState("");
+  const [suggesting, setSuggesting] = useState(false);
   const color = (id: string | null) => {
     const token = areas.find((a) => a.id === id)?.token;
     return token ? `var(--${token})` : "var(--primary)";
@@ -52,6 +53,15 @@ export function TodayAgenda() {
         <h2 className="font-display flex items-center gap-2 text-lg">
           <CalendarDays className="size-5 text-primary" /> Agenda de hoje
         </h2>
+        <span className="flex-1" />
+        <button
+          type="button"
+          onClick={() => setSuggesting((v) => !v)}
+          aria-expanded={suggesting}
+          className="text-xs text-primary hover:underline"
+        >
+          Sugerir do dia
+        </button>
         <Link
           to="/planner"
           search={{ v: "dia", d: today }}
@@ -63,6 +73,7 @@ export function TodayAgenda() {
       <p className="mt-0.5 text-xs text-muted-foreground">
         {list.length === 0 ? "Nada marcado para hoje." : `${done} de ${list.length} feitos`}
       </p>
+      {suggesting && <DaySuggestions agenda={list} onClose={() => setSuggesting(false)} />}
       {events.length > 0 && (
         <ul className="mt-3 flex flex-wrap gap-1.5" aria-label="Datas de hoje">
           {events.map((ev) => (
@@ -247,5 +258,100 @@ export function MonthProgress() {
         Dia estrela: quando você conclui todos os hábitos e todas as tarefas do dia.
       </p>
     </section>
+  );
+}
+
+/* --------------------------- Sugerir do dia --------------------------- */
+
+/** Sugestões para o dia. Nada é salvo até tocar em "Adicionar à agenda". */
+function DaySuggestions({
+  agenda,
+  onClose,
+}: {
+  agenda: { id: string; title: string; time: string | null; done: boolean }[];
+  onClose: () => void;
+}) {
+  const { data: goals = [] } = useQuery(goalsQueryOptions());
+  const { data: habits = [] } = useQuery(habitsQueryOptions());
+  const [list] = useState<DaySuggestion[]>(() => suggestDay({ agenda, goals, habits }));
+  const [picked, setPicked] = useState<Set<string>>(
+    () => new Set(list.filter((s) => !s.inAgenda).map((s) => s.key)),
+  );
+  const toAdd = list.filter((s) => !s.inAgenda && picked.has(s.key));
+
+  async function confirm() {
+    try {
+      for (const s of toAdd)
+        await savePlannerItem({
+          date: todayISO(),
+          title: s.title,
+          time: null,
+          notes: "",
+          area: null,
+        });
+      toast.success(
+        toAdd.length === 1
+          ? "1 item adicionado à agenda."
+          : `${toAdd.length} itens adicionados à agenda.`,
+      );
+      onClose();
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : "Não foi possível adicionar.");
+    }
+  }
+
+  return (
+    <div
+      role="region"
+      aria-label="Sugestões do dia"
+      className="mt-3 rounded-2xl border border-dashed border-primary/50 p-3"
+    >
+      <p className="text-xs text-muted-foreground">
+        {list.length === 0
+          ? "Nada para sugerir agora: hábitos feitos e metas sem etapas em aberto."
+          : "Sugestões para hoje. Nada é salvo até você confirmar."}
+      </p>
+      <ul className="mt-2 space-y-1.5">
+        {list.map((s) => (
+          <li key={s.key} className="flex items-center gap-2.5 text-sm">
+            {s.inAgenda ? (
+              <span className="grid size-5 shrink-0 place-items-center text-muted-foreground">
+                <CalendarDays className="size-3.5" />
+              </span>
+            ) : (
+              <button
+                type="button"
+                role="checkbox"
+                aria-checked={picked.has(s.key)}
+                aria-label={s.title}
+                onClick={() =>
+                  setPicked((p) => {
+                    const n = new Set(p);
+                    if (n.has(s.key)) n.delete(s.key);
+                    else n.add(s.key);
+                    return n;
+                  })
+                }
+                className={`grid size-5 shrink-0 place-items-center rounded-md border ${picked.has(s.key) ? "border-transparent bg-primary text-primary-foreground" : "border-input"}`}
+              >
+                {picked.has(s.key) && <Check className="size-3.5" />}
+              </button>
+            )}
+            <span className="min-w-0 flex-1 truncate">{s.title}</span>
+            <span className="shrink-0 text-xs text-muted-foreground">
+              {s.inAgenda ? "já na agenda" : s.detail}
+            </span>
+          </li>
+        ))}
+      </ul>
+      <div className="mt-3 flex flex-wrap gap-2">
+        <Button size="sm" onClick={() => void confirm()} disabled={toAdd.length === 0}>
+          Adicionar à agenda{toAdd.length ? ` (${toAdd.length})` : ""}
+        </Button>
+        <Button size="sm" variant="ghost" onClick={onClose}>
+          Cancelar
+        </Button>
+      </div>
+    </div>
   );
 }
