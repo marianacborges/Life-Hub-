@@ -67,8 +67,6 @@ export interface StoredData {
   /** Planner: compromissos/tarefas por dia e nota do dia. */
   planner_items?: import("./planner").PlannerItem[];
   planner_notes?: import("./planner").PlannerNote[];
-  /** Mural de inspiração do Painel (imagens reduzidas, em data URL). */
-  mural?: { id: string; src: string; created_at: string }[];
 }
 
 const KEY = "constelacao:v1";

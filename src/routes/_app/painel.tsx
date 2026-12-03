@@ -16,7 +16,7 @@ import {
 import { areaColor } from "@/lib/areas";
 import { formatDateBR, periodStats } from "@/lib/dates";
 import { defaultPeriod } from "@/lib/store";
-import { InspirationBoard, TodayAgenda, WeekRecap } from "@/components/dashboard-blocks";
+import { TodayAgenda, WeekRecap } from "@/components/dashboard-blocks";
 import { removeHabitLog, toggleHabitLog } from "@/lib/mutations";
 import { todayISO } from "@/lib/dates";
 import { greeting } from "@/lib/motivation";
@@ -105,12 +105,11 @@ function Painel() {
         </div>
       </header>
 
-      {/* Bloco 2 — Agenda de hoje, resumo da semana e mural */}
+      {/* Bloco 2 — Agenda de hoje e resumo da semana */}
       <div className="mt-6 grid gap-4 lg:grid-cols-[1.15fr_1fr]">
         <TodayAgenda />
         <WeekRecap />
       </div>
-      <InspirationBoard />
 
       {/* Bloco 3 — Contagens regressivas */}
       <div className="mt-4 grid gap-4 lg:grid-cols-[1.15fr_1fr]">

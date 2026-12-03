@@ -1,11 +1,10 @@
-import { useRef, useState } from "react";
+import { useState } from "react";
 import { Link } from "@tanstack/react-router";
-import { queryOptions, useQuery } from "@tanstack/react-query";
-import { CalendarDays, Check, ImagePlus, Plus, Sparkles, X } from "lucide-react";
+import { useQuery } from "@tanstack/react-query";
+import { CalendarDays, Check, Plus, Sparkles } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { imageToDataUrl } from "@/lib/customize";
 import { weekRecap } from "@/lib/motivation";
 import { goalsQueryOptions, habitsQueryOptions, useAreas } from "@/lib/queries";
 import {
@@ -15,8 +14,6 @@ import {
   todayISO,
   togglePlannerItem,
 } from "@/lib/planner";
-import { queryClient } from "@/lib/query-client";
-import { newId, nowISO, readData, writeData } from "@/lib/store";
 
 /* --------------------------- Agenda de hoje --------------------------- */
 
@@ -178,109 +175,6 @@ export function WeekRecap() {
           </div>
         ))}
       </div>
-    </section>
-  );
-}
-
-/* --------------------------- Mural de inspiração --------------------------- */
-
-const MAX_IMAGES = 8;
-export function muralQueryOptions() {
-  return queryOptions({ queryKey: ["mural"], queryFn: async () => readData().mural ?? [] });
-}
-
-export function InspirationBoard() {
-  const { data: images = [] } = useQuery(muralQueryOptions());
-  const ref = useRef<HTMLInputElement>(null);
-  const [busy, setBusy] = useState(false);
-
-  async function add(files: FileList | null) {
-    if (!files?.length) return;
-    const room = MAX_IMAGES - images.length;
-    if (room <= 0)
-      return void toast.error(
-        `O mural guarda até ${MAX_IMAGES} imagens. Tire uma para colocar outra.`,
-      );
-    setBusy(true);
-    try {
-      const picked = [...files].filter((f) => f.type.startsWith("image/")).slice(0, room);
-      // Reduzidas para não pesar no backup nem na sincronização.
-      const srcs = await Promise.all(picked.map((f) => imageToDataUrl(f, 640, "image/jpeg")));
-      writeData((d) => {
-        d.mural = [
-          ...(d.mural ?? []),
-          ...srcs.map((src) => ({ id: newId(), src, created_at: nowISO() })),
-        ];
-      });
-      await queryClient.invalidateQueries({ queryKey: ["mural"] });
-      if (files.length > room) toast(`Só cabiam mais ${room}; o mural guarda até ${MAX_IMAGES}.`);
-    } catch {
-      toast.error("Não consegui usar essa imagem.");
-    } finally {
-      setBusy(false);
-    }
-  }
-
-  async function remove(id: string) {
-    writeData((d) => {
-      d.mural = (d.mural ?? []).filter((m) => m.id !== id);
-    });
-    await queryClient.invalidateQueries({ queryKey: ["mural"] });
-  }
-
-  return (
-    <section aria-label="Mural de inspiração" className="panel mt-4 rounded-[1.75rem] p-6">
-      <div className="flex items-center justify-between gap-3">
-        <h2 className="font-display text-lg">Mural de inspiração</h2>
-        {images.length > 0 && images.length < MAX_IMAGES && (
-          <Button size="sm" variant="outline" disabled={busy} onClick={() => ref.current?.click()}>
-            <ImagePlus className="size-4" /> Adicionar
-          </Button>
-        )}
-      </div>
-      <input
-        ref={ref}
-        type="file"
-        accept="image/*"
-        multiple
-        className="hidden"
-        onChange={(e) => {
-          void add(e.target.files);
-          e.target.value = "";
-        }}
-      />
-      {images.length === 0 ? (
-        <button
-          type="button"
-          disabled={busy}
-          onClick={() => ref.current?.click()}
-          className="mt-3 flex w-full flex-col items-center gap-2 rounded-2xl border border-dashed border-border px-4 py-8 text-sm text-muted-foreground hover:bg-accent/40"
-        >
-          <ImagePlus className="size-6" />
-          Coloque fotos e imagens que te inspiram (lugares, sonhos, metas). Até {MAX_IMAGES}.
-        </button>
-      ) : (
-        <ul className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-4">
-          {images.map((m) => (
-            <li
-              key={m.id}
-              className="group relative aspect-[4/3] overflow-hidden rounded-2xl border border-border"
-            >
-              <img src={m.src} alt="Imagem do mural" className="size-full object-cover" />
-              <button
-                type="button"
-                aria-label="Tirar do mural"
-                onClick={() => {
-                  if (window.confirm("Tirar esta imagem do mural?")) void remove(m.id);
-                }}
-                className="absolute top-1.5 right-1.5 grid size-7 place-items-center rounded-full bg-background/80 text-foreground opacity-80 hover:opacity-100"
-              >
-                <X className="size-4" />
-              </button>
-            </li>
-          ))}
-        </ul>
-      )}
     </section>
   );
 }
