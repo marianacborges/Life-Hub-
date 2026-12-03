@@ -26,64 +26,24 @@ export function useAreaStyle() {
   };
 }
 
-const STICKERS = [
-  stkBorboleta,
-  stkBrilhos,
-  stkEstrela,
-  stkJesus,
-  stkLivros,
-  stkLua,
-  stkPeixe,
-  stkSapo,
-  stkSaturno,
-  stkTotoro,
-];
+export type PlannerPart = "ano" | "mes" | "habitos" | "semana" | "dia";
 
-/** Número pseudoaleatório fixo para cada página (a mesma página sempre tem a mesma decoração). */
-function seeded(seed: string) {
-  let h = 2166136261;
-  for (let i = 0; i < seed.length; i++) h = Math.imul(h ^ seed.charCodeAt(i), 16777619);
-  return () => {
-    h = Math.imul(h ^ (h >>> 15), 2246822507);
-    h = Math.imul(h ^ (h >>> 13), 3266489909);
-    return ((h ^= h >>> 16) >>> 0) / 4294967296;
-  };
-}
+/** Cada adesivo aparece uma vez só, nos cantos de cima de uma parte do planner (sorteado uma vez). */
+const DECOR: Record<PlannerPart, { left: string; right: string; washi?: boolean }> = {
+  ano: { left: stkTotoro, right: stkEstrela },
+  mes: { left: stkJesus, right: stkSapo, washi: true },
+  habitos: { left: stkBorboleta, right: stkLua },
+  semana: { left: stkBrilhos, right: stkLivros },
+  dia: { left: stkPeixe, right: stkSaturno },
+};
 
-/** Adesivos e fita washi sorteados para a janela, só nas áreas livres (barras e canto). */
-function Decorations({ seed }: { seed: string }) {
-  const rnd = seeded(seed);
-  const pool = [...STICKERS];
-  const take = () => pool.splice(Math.floor(rnd() * pool.length), 1)[0]!;
-  const tilt = (max: number) => `rotate(${(rnd() * 2 - 1) * max}deg)`;
-  const big = take();
-  const bar = take();
-  const foot = take();
-  const washiLeft = rnd() * 38; // começa sempre depois dos botões ✕ ❐ −
+function Decorations({ part }: { part: PlannerPart }) {
+  const d = DECOR[part];
   return (
     <>
-      <img
-        src={washiEstrelas}
-        alt=""
-        aria-hidden
-        className="deco-washi"
-        style={{ left: `calc(5.5rem + ${washiLeft}%)`, transform: tilt(5) }}
-      />
-      <img src={bar} alt="" aria-hidden className="deco deco-bar" style={{ transform: tilt(10) }} />
-      <img
-        src={big}
-        alt=""
-        aria-hidden
-        className="deco deco-corner"
-        style={{ transform: tilt(14) }}
-      />
-      <img
-        src={foot}
-        alt=""
-        aria-hidden
-        className="deco deco-foot"
-        style={{ left: `${55 + rnd() * 20}%`, transform: tilt(12) }}
-      />
+      {d.washi && <img src={washiEstrelas} alt="" aria-hidden className="deco-washi" />}
+      <img src={d.left} alt="" aria-hidden className="deco deco-left" />
+      <img src={d.right} alt="" aria-hidden className="deco deco-right" />
     </>
   );
 }
@@ -97,11 +57,13 @@ export const PlannerNavContext = createContext<{ view: PlannerView; date: string
  */
 export function Paper({
   children,
+  part,
   className = "",
   label,
   arrows = true,
 }: {
   children: ReactNode;
+  part: PlannerPart;
   className?: string;
   label?: string;
   arrows?: boolean;
@@ -110,7 +72,7 @@ export function Paper({
   const arrow = "grid h-full w-8 place-items-center text-[var(--win-line)]";
   return (
     <section aria-label={label} className={`planner-paper ${className}`}>
-      <Decorations seed={`${label ?? ""}|${nav?.date.slice(0, 7) ?? ""}`} />
+      <Decorations part={part} />
       <div aria-hidden className="win-bar">
         <X className="size-4" strokeWidth={2.25} />
         <Copy className="size-3.5" strokeWidth={2.25} />
