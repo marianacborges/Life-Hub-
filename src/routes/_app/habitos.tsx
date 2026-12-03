@@ -193,12 +193,6 @@ function Checklists() {
       <h2 id="listas" className="font-display text-2xl font-semibold">
         Listas
       </h2>
-      <p className="mt-1 text-sm text-muted-foreground">
-        <strong className="font-medium text-foreground">Checklist diário</strong> desmarca sozinho a
-        cada dia (ex.: rotina da manhã).{" "}
-        <strong className="font-medium text-foreground">Reset</strong> fica marcado até você
-        recomeçar (ex.: faxina de domingo).
-      </p>
 
       <form onSubmit={create} className="panel mt-4 flex flex-wrap gap-2 rounded-2xl p-4">
         <Input
