@@ -25,6 +25,7 @@ import {
   type ChecklistKind,
   type StoredChecklist,
 } from "@/lib/checklists";
+import { ChristmasTitleSticker } from "@/components/christmas/christmas";
 
 export const Route = createFileRoute("/_app/habitos")({
   head: () => ({
@@ -77,7 +78,7 @@ function Habitos() {
 
   return (
     <div className="mx-auto w-full max-w-3xl pt-8">
-      <h1 className="font-display text-3xl font-semibold">Hábitos de hoje</h1>
+      <h1 className="font-display text-3xl font-semibold">Hábitos de hoje <ChristmasTitleSticker page="habitos" /></h1>
       <form onSubmit={add} className="panel mt-6 flex flex-wrap gap-2 rounded-2xl p-4">
         <Input
           value={name}

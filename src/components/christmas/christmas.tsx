@@ -1,78 +1,11 @@
-import { useEffect, useRef } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { appearanceQueryOptions } from "@/lib/preferences";
-import { NATAL_CARD } from "./stickers";
+import { PixelTree } from "./pixel-art";
+import { NATAL_PAGE } from "./stickers";
 
 export function useChristmas(): boolean {
   const { data } = useQuery(appearanceQueryOptions());
   return !!data?.natal;
-}
-
-/** Neve em pixel art caindo por cima do fundo (não pega cliques; parada para quem prefere menos movimento). */
-export function Snowfall() {
-  const ref = useRef<HTMLCanvasElement>(null);
-  useEffect(() => {
-    const canvas = ref.current;
-    const ctx = canvas?.getContext("2d");
-    if (!canvas || !ctx) return;
-    const still = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
-    let w = 0,
-      h = 0,
-      raf = 0;
-    type Flake = { x: number; y: number; s: number; v: number; drift: number; phase: number };
-    let flakes: Flake[] = [];
-    const resize = () => {
-      w = canvas.width = window.innerWidth;
-      h = canvas.height = window.innerHeight;
-      const n = Math.round(Math.min(110, (w * h) / 14000));
-      flakes = Array.from({ length: n }, () => ({
-        x: Math.random() * w,
-        y: Math.random() * h,
-        s: [2, 3, 4][Math.floor(Math.random() * 3)]!,
-        v: 0.25 + Math.random() * 0.6,
-        drift: 0.3 + Math.random() * 0.6,
-        phase: Math.random() * 6.28,
-      }));
-    };
-    const draw = (t: number) => {
-      ctx.clearRect(0, 0, w, h);
-      for (const f of flakes) {
-        if (!still) {
-          f.y += f.v;
-          f.x += Math.sin(t / 1400 + f.phase) * f.drift * 0.4;
-          if (f.y > h + 6) {
-            f.y = -6;
-            f.x = Math.random() * w;
-          }
-        }
-        ctx.fillStyle = `rgba(255,255,255,${0.45 + f.s * 0.1})`;
-        const x = Math.round(f.x),
-          y = Math.round(f.y);
-        ctx.fillRect(x, y, f.s, f.s);
-        if (f.s === 4) {
-          ctx.fillRect(x - 2, y + 1, 2, 2);
-          ctx.fillRect(x + 4, y + 1, 2, 2);
-          ctx.fillRect(x + 1, y - 2, 2, 2);
-          ctx.fillRect(x + 1, y + 4, 2, 2);
-        }
-      }
-      if (!still) raf = requestAnimationFrame(draw);
-    };
-    resize();
-    draw(0);
-    window.addEventListener("resize", resize);
-    const onVis = () => {
-      cancelAnimationFrame(raf);
-      if (!still && document.visibilityState === "visible") raf = requestAnimationFrame(draw);
-    };
-    document.addEventListener("visibilitychange", onVis);
-    return () => {
-      cancelAnimationFrame(raf);
-      window.removeEventListener("resize", resize);
-      document.removeEventListener("visibilitychange", onVis);
-    };
-  }, []);
-  return <canvas ref={ref} aria-hidden className="pointer-events-none fixed inset-0 z-[5]" />;
 }
 
 /** Varal de luzinhas piscando no topo. */
@@ -126,15 +59,9 @@ export function ChristmasCard() {
   return (
     <section
       aria-label="Contagem de Natal"
-      className="panel xmas-card relative mt-8 flex items-center gap-5 rounded-[1.75rem] px-6 py-5"
+      className="panel xmas-card mt-6 flex items-center gap-5 rounded-[1.75rem] px-6 py-5"
     >
-      <img src={NATAL_CARD.left} alt="" aria-hidden className="xmas-sticker -top-6 -left-3 -rotate-12" />
-      <img src={NATAL_CARD.right} alt="" aria-hidden className="xmas-sticker -top-6 -right-3 rotate-6" />
-      <img
-        src={NATAL_CARD.title}
-        alt="Merry Christmas"
-        className="w-28 shrink-0 drop-shadow-md sm:w-36"
-      />
+      <PixelTree className="size-16 shrink-0" label="Árvore de Natal" />
       <div className="min-w-0">
         <p className="text-[11px] tracking-[0.2em] text-gold uppercase">Edição de Natal</p>
         <p className="font-display mt-1 text-2xl">{c.title}</p>
@@ -149,4 +76,11 @@ export function ChristmasCard() {
       )}
     </section>
   );
+}
+
+/** Adesivo de Natal ao lado do título de uma página (só com a edição ligada). */
+export function ChristmasTitleSticker({ page }: { page: keyof typeof NATAL_PAGE }) {
+  const natal = useChristmas();
+  if (!natal) return null;
+  return <img src={NATAL_PAGE[page]} alt="" aria-hidden className="xmas-title-sticker" />;
 }

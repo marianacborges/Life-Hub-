@@ -8,6 +8,7 @@ import { formatDateBR } from '@/lib/dates';
 import { areaColor } from '@/lib/areas';
 import foil from '@/assets/ticket-foil.jpg';
 import laptop from '@/assets/login-computer.png';
+import { ChristmasTitleSticker } from "@/components/christmas/christmas";
 
 export const Route = createFileRoute('/_app/vitorias')({
  head: () => ({ meta: [
@@ -27,7 +28,7 @@ function VictoriesPage() {
  const areas = useAreas();
  const victories = completedGoals(goals);
  return <div className="mx-auto max-w-5xl py-8">
-  <div className="flex flex-wrap items-center justify-between gap-4"><h1 className="font-display text-3xl">Vitórias</h1><span className="flex items-center gap-2 text-gold"><Trophy className="size-5" />{victories.length} {victories.length===1?'conquista':'conquistas'}</span></div>
+  <div className="flex flex-wrap items-center justify-between gap-4"><h1 className="font-display text-3xl">Vitórias <ChristmasTitleSticker page="vitorias" /></h1><span className="flex items-center gap-2 text-gold"><Trophy className="size-5" />{victories.length} {victories.length===1?'conquista':'conquistas'}</span></div>
   {victories.length===0 ? <div className="py-16 text-center"><Trophy className="mx-auto size-12 text-gold" /><h2 className="mt-5 text-xl">Suas próximas vitórias</h2><Button asChild variant="outline" className="mt-6"><Link to="/metas">Minhas metas</Link></Button></div> : <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
    {victories.map(goal=><article key={goal.id} className="min-w-0">
     <div className="victory-gallery-ticket relative flex aspect-[9/13] flex-col items-center overflow-hidden px-6 py-8 text-center">

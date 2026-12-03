@@ -24,5 +24,5 @@ export const NATAL_DECOR: Record<
   dia: { left: biscoito, right: estrelaVermelha },
 };
 
-/** Adesivos do cartão de Natal do Painel. */
-export const NATAL_CARD = { title: merryChristmas, left: joy, right: cartinha };
+/** Adesivos ao lado do título de algumas páginas. */
+export const NATAL_PAGE = { habitos: joy, metas: cartinha, vitorias: merryChristmas };
