@@ -6,6 +6,7 @@ import { queryClient } from "@/lib/query-client";
 import { ArrowDown, ArrowUp, ArrowUpRight, Eye, EyeOff, RotateCcw } from "lucide-react";
 import { arrangeTabs, imageToDataUrl, moveTab, saveCustomization, useCustomization, useEditMode } from "@/lib/customize";
 import tabIcon from "@/assets/tab-icon.png";
+import logoFlores from "@/assets/logo-flores.png";
 import iconCastelo from "@/assets/tab-icons/castelo.png";
 import iconComputador from "@/assets/tab-icons/computador.png";
 import iconEstrela from "@/assets/tab-icons/estrela.png";
@@ -109,11 +110,8 @@ export function AppSidebar() {
             title="Trocar imagem"
             className="halo grid size-9 shrink-0 place-items-center overflow-hidden rounded-xl bg-primary/15 text-primary"
           >
-            {brand?.logo ? (
-              <img src={brand.logo} alt="Sua imagem" className="size-full object-cover" />
-            ) : (
-              <span className="block size-2.5 rounded-full bg-primary" />
-            )}
+            {/* Logo padrão: a pintura de flores (a imagem escolhida pela pessoa tem prioridade). */}
+            <img src={brand?.logo ?? logoFlores} alt={brand?.logo ? "Sua imagem" : "Logo do Life Hub"} className="size-full object-cover" />
           </button>
           <input ref={fileRef} type="file" accept="image/*" className="hidden" onChange={(e) => { pickLogo(e.target.files?.[0]); e.target.value = ""; }} />
           {!collapsed && (
