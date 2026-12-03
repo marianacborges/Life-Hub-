@@ -2,6 +2,17 @@ import { createContext, useContext, useState, type CSSProperties, type ReactNode
 import { Link } from "@tanstack/react-router";
 import { Check, ChevronLeft, ChevronRight, Copy, Minus, X } from "lucide-react";
 import { toast } from "sonner";
+import stkBorboleta from "@/assets/planner-stickers/borboleta.png";
+import stkBrilhos from "@/assets/planner-stickers/brilhos.png";
+import stkEstrela from "@/assets/planner-stickers/estrela.png";
+import stkJesus from "@/assets/planner-stickers/jesus.png";
+import stkLivros from "@/assets/planner-stickers/livros.png";
+import stkLua from "@/assets/planner-stickers/lua.png";
+import stkPeixe from "@/assets/planner-stickers/peixe.png";
+import stkSapo from "@/assets/planner-stickers/sapo.png";
+import stkSaturno from "@/assets/planner-stickers/saturno.png";
+import stkTotoro from "@/assets/planner-stickers/totoro.png";
+import washiEstrelas from "@/assets/planner-stickers/washi-estrelas.png";
 import { Button } from "@/components/ui/button";
 import { useAreas } from "@/lib/queries";
 import { savePlannerItem, shift, type PlannerItem, type PlannerView } from "@/lib/planner";
@@ -15,6 +26,68 @@ export function useAreaStyle() {
   };
 }
 
+const STICKERS = [
+  stkBorboleta,
+  stkBrilhos,
+  stkEstrela,
+  stkJesus,
+  stkLivros,
+  stkLua,
+  stkPeixe,
+  stkSapo,
+  stkSaturno,
+  stkTotoro,
+];
+
+/** Número pseudoaleatório fixo para cada página (a mesma página sempre tem a mesma decoração). */
+function seeded(seed: string) {
+  let h = 2166136261;
+  for (let i = 0; i < seed.length; i++) h = Math.imul(h ^ seed.charCodeAt(i), 16777619);
+  return () => {
+    h = Math.imul(h ^ (h >>> 15), 2246822507);
+    h = Math.imul(h ^ (h >>> 13), 3266489909);
+    return ((h ^= h >>> 16) >>> 0) / 4294967296;
+  };
+}
+
+/** Adesivos e fita washi sorteados para a janela, só nas áreas livres (barras e canto). */
+function Decorations({ seed }: { seed: string }) {
+  const rnd = seeded(seed);
+  const pool = [...STICKERS];
+  const take = () => pool.splice(Math.floor(rnd() * pool.length), 1)[0]!;
+  const tilt = (max: number) => `rotate(${(rnd() * 2 - 1) * max}deg)`;
+  const big = take();
+  const bar = take();
+  const foot = take();
+  const washiLeft = rnd() * 38; // começa sempre depois dos botões ✕ ❐ −
+  return (
+    <>
+      <img
+        src={washiEstrelas}
+        alt=""
+        aria-hidden
+        className="deco-washi"
+        style={{ left: `calc(5.5rem + ${washiLeft}%)`, transform: tilt(5) }}
+      />
+      <img src={bar} alt="" aria-hidden className="deco deco-bar" style={{ transform: tilt(10) }} />
+      <img
+        src={big}
+        alt=""
+        aria-hidden
+        className="deco deco-corner"
+        style={{ transform: tilt(14) }}
+      />
+      <img
+        src={foot}
+        alt=""
+        aria-hidden
+        className="deco deco-foot"
+        style={{ left: `${55 + rnd() * 20}%`, transform: tilt(12) }}
+      />
+    </>
+  );
+}
+
 /** Visão e data atuais, para as setinhas da barra de baixo da janela. */
 export const PlannerNavContext = createContext<{ view: PlannerView; date: string } | null>(null);
 
@@ -24,13 +97,11 @@ export const PlannerNavContext = createContext<{ view: PlannerView; date: string
  */
 export function Paper({
   children,
-  sticker,
   className = "",
   label,
   arrows = true,
 }: {
   children: ReactNode;
-  sticker?: StickerKind;
   className?: string;
   label?: string;
   arrows?: boolean;
@@ -39,15 +110,13 @@ export function Paper({
   const arrow = "grid h-full w-8 place-items-center text-[var(--win-line)]";
   return (
     <section aria-label={label} className={`planner-paper ${className}`}>
+      <Decorations seed={`${label ?? ""}|${nav?.date.slice(0, 7) ?? ""}`} />
       <div aria-hidden className="win-bar">
         <X className="size-4" strokeWidth={2.25} />
         <Copy className="size-3.5" strokeWidth={2.25} />
         <Minus className="size-4" strokeWidth={2.25} />
       </div>
-      <div className="win-body">
-        {sticker && <Sticker kind={sticker} />}
-        {children}
-      </div>
+      <div className="win-body">{children}</div>
       <div className="win-foot">
         {arrows && nav ? (
           <Link
@@ -81,41 +150,6 @@ export function Paper({
         )}
       </div>
     </section>
-  );
-}
-
-export type StickerKind = "star" | "heart" | "moon";
-export function Sticker({ kind }: { kind: StickerKind }) {
-  const path = {
-    star: (
-      <path
-        d="M20 3l4.6 10.6L36 15l-8.6 7.6L30 34l-10-5.8L10 34l2.6-11.4L4 15l11.4-1.4z"
-        fill="#f6c94c"
-        stroke="#7a5a12"
-        strokeWidth="1.5"
-      />
-    ),
-    heart: (
-      <path
-        d="M20 35S5 25 5 14a8 8 0 0 1 15-4 8 8 0 0 1 15 4c0 11-15 21-15 21z"
-        fill="#f49ac1"
-        stroke="#8a2f5b"
-        strokeWidth="1.5"
-      />
-    ),
-    moon: (
-      <path
-        d="M27 5a15 15 0 1 0 8 23A13 13 0 0 1 27 5z"
-        fill="#c9b6ff"
-        stroke="#5b3fa8"
-        strokeWidth="1.5"
-      />
-    ),
-  }[kind];
-  return (
-    <svg aria-hidden className="sticker" viewBox="0 0 40 40">
-      {path}
-    </svg>
   );
 }
 

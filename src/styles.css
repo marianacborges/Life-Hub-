@@ -355,18 +355,23 @@ button[data-slot="button"] { --type-soft-edge: var(--background); }
   color: var(--paper-ink);
   border: 2px solid var(--win-line);
   border-radius: 16px;
-  overflow: hidden;
   box-shadow: 0 18px 40px rgb(0 0 0 / 40%);
 }
-.win-bar { display: flex; align-items: center; gap: .65rem; height: 2.4rem; padding: 0 .9rem; background: var(--win-bar); border-bottom: 2px solid var(--win-line); color: var(--win-line); }
+.win-bar { border-radius: 14px 14px 0 0; display: flex; align-items: center; gap: .65rem; height: 2.4rem; padding: 0 .9rem; background: var(--win-bar); border-bottom: 2px solid var(--win-line); color: var(--win-line); }
 .win-body { position: relative; flex: 1; min-width: 0; padding: 1.25rem 1rem 1.25rem; }
 @media (min-width: 640px) { .win-body { padding: 1.5rem 1.75rem 1.5rem; } }
-.win-foot { display: flex; align-items: center; height: 2.4rem; padding: 0 .35rem; background: var(--win-foot); border-top: 2px solid var(--win-line); }
+.win-foot { position: relative; border-radius: 0 0 14px 14px; display: flex; align-items: center; height: 2.4rem; padding: 0 .35rem; background: var(--win-foot); border-top: 2px solid var(--win-line); }
 .win-thumb { height: 1.15rem; width: 34%; max-width: 12rem; margin-left: .15rem; border: 2px solid var(--win-line); border-radius: 999px; background: var(--win-thumb); }
 .paper-title { font-family: var(--font-paper); color: var(--paper-title); font-weight: 700 !important; line-height: 1.1; }
 .paper-muted { color: var(--paper-muted); }
 .paper-label { color: var(--paper-accent); font-size: .75rem; text-transform: uppercase; letter-spacing: .1em; font-weight: 600 !important; }
-.sticker { position: absolute; right: 1.5rem; top: 1rem; width: 2.5rem; height: 2.5rem; filter: drop-shadow(0 2px 2px rgb(0 0 0 / 20%)); pointer-events: none; }
+/* decoração sorteada: só nas barras e no canto, sem cobrir o conteúdo */
+.deco { position: absolute; z-index: 2; pointer-events: none; object-fit: contain; filter: drop-shadow(0 1px 1px rgb(0 0 0 / 18%)); }
+.deco-bar { right: .7rem; top: .2rem; width: 2rem; height: 2rem; }
+.deco-corner { right: 1rem; top: 2.9rem; width: 2.8rem; height: 2.8rem; }
+@media (min-width: 640px) { .deco-corner { right: 1.5rem; top: 3rem; width: 3.5rem; height: 3.5rem; } }
+.deco-foot { bottom: .25rem; width: 1.9rem; height: 1.9rem; }
+.deco-washi { position: absolute; z-index: 3; top: -.55rem; width: 7.5rem; height: auto; pointer-events: none; opacity: .95; }
 .paper-cell { background: var(--paper-cell); border-color: var(--paper-rule); }
 .paper-today { background: var(--paper-today); color: #fff; }
 /* item com a cor da área: --area vem do token da área */
