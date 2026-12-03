@@ -1,9 +1,10 @@
 # Publica o app no GitHub Pages a cada push na branch main.
+# Se existir a branch "teste", ela vira uma prévia em <site>/teste/ (o site normal continua sendo a main).
 name: Publicar no GitHub Pages
 
 on:
   push:
-    branches: [main]
+    branches: [main, teste]
   workflow_dispatch:
 
 permissions:
@@ -23,6 +24,8 @@ jobs:
       PAGES_BASE_PATH: /${{ github.event.repository.name }}/
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
       - uses: oven-sh/setup-bun@v2
       - run: bun install --frozen-lockfile
       - run: bun run test
@@ -35,6 +38,26 @@ jobs:
         run: |
           node -e "const fs=require('fs');fs.writeFileSync('precache.json',JSON.stringify(fs.readdirSync('assets').map(f=>'assets/'+f)))"
           echo "// versão: ${{ github.sha }}" >> sw.js
+      # Prévia da branch "teste" em <site>/teste/ (só se a branch existir).
+      - name: Montar a prévia de teste
+        run: |
+          if git ls-remote --exit-code --heads origin teste >/dev/null; then
+            git fetch --depth=1 origin teste
+            git worktree add ../teste FETCH_HEAD
+            cd ../teste
+            bun install --frozen-lockfile
+            bun run test
+            PAGES_BASE_PATH="${PAGES_BASE_PATH}teste/" bun run build
+            cp .output/public/index.html .output/public/404.html
+            cd .output/public
+            node -e "const fs=require('fs');fs.writeFileSync('precache.json',JSON.stringify(fs.readdirSync('assets').map(f=>'assets/'+f)))"
+            echo "// versão de teste: $(git -C ../.. rev-parse HEAD)" >> sw.js
+            cp -r . "$GITHUB_WORKSPACE/.output/public/teste"
+            cd "$GITHUB_WORKSPACE"
+            node scripts/pages-teste.mjs .output/public "$PAGES_BASE_PATH"
+          else
+            echo "Sem branch teste: publica só a main."
+          fi
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
