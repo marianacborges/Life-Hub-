@@ -63,7 +63,6 @@ export function ChristmasCard() {
     >
       <PixelTree className="size-16 shrink-0" label="Árvore de Natal" />
       <div className="min-w-0">
-        <p className="text-[11px] tracking-[0.2em] text-gold uppercase">Edição de Natal</p>
         <p className="font-display mt-1 text-2xl">{c.title}</p>
         <p className="mt-1 text-sm text-muted-foreground">
           {c.kind === "natal"
