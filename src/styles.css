@@ -526,3 +526,80 @@ button[data-slot="button"] { --type-soft-edge: var(--background); }
 @keyframes xmas-blink { from { opacity: 1; } to { opacity: .35; box-shadow: none; } }
 .xmas-title-sticker { display: inline-block; height: 3.25rem; width: auto; max-width: 7rem; object-fit: contain; vertical-align: middle; margin-left: .6rem; transform: rotate(-6deg); filter: drop-shadow(0 2px 2px rgb(0 0 0 / 30%)); }
 .xmas-card { background-image: linear-gradient(120deg, color-mix(in srgb, var(--primary) 22%, transparent), transparent 60%); }
+
+/* ============================== Leituras ==============================
+   Tracker de livros: papel creme do planner (claro) ou cartão do tema (escuro).
+   Todas as cores da aba passam por estas variáveis --rp-*. */
+.reading-paper {
+  --rp-bg: var(--paper);
+  --rp-card: color-mix(in srgb, #ffffff 62%, var(--paper));
+  --rp-ink: var(--paper-ink);
+  --rp-muted: color-mix(in srgb, var(--paper-muted) 78%, var(--paper-ink));
+  --rp-line: var(--paper-rule);
+  --rp-accent: var(--paper-today);
+  --rp-accent-ink: #ffffff;
+  --rp-btn: var(--paper-today);
+  --rp-btn-ink: #ffffff;
+  --rp-soft: color-mix(in srgb, var(--paper-today) 12%, var(--paper));
+  --rp-star: #b8860b;
+  --type-soft-edge: var(--paper);
+  background: var(--rp-bg);
+  color: var(--rp-ink);
+  font-family: "Nunito", ui-sans-serif, system-ui, sans-serif;
+  border-radius: 1.5rem;
+  box-shadow: 0 14px 36px rgb(0 0 0 / 22%);
+}
+.reading-paper.reading-dark {
+  --rp-bg: var(--card);
+  --rp-card: color-mix(in srgb, var(--background) 70%, var(--card));
+  --rp-ink: var(--foreground);
+  --rp-muted: color-mix(in srgb, var(--muted-foreground) 72%, var(--foreground));
+  --rp-line: color-mix(in srgb, var(--foreground) 18%, transparent);
+  --rp-accent: color-mix(in srgb, var(--primary) 65%, var(--foreground));
+  --rp-accent-ink: var(--primary-foreground);
+  --rp-btn: var(--foreground);
+  --rp-btn-ink: var(--card);
+  --rp-soft: color-mix(in srgb, var(--primary) 18%, var(--card));
+  --rp-star: #f2c14e;
+  --type-soft-edge: var(--card);
+}
+.reading-paper :where(p,span,a,label,button,input,textarea,select,legend,li,h1,h2,h3,h4,h5,h6,strong,b,td,th,.font-display) { -webkit-text-stroke-width: 0; }
+.reading-paper h1, .reading-paper h2, .reading-paper h3, .rp-title { font-family: var(--font-paper); color: var(--rp-ink); }
+.rp-muted { color: var(--rp-muted); }
+.rp-card { background: var(--rp-card); border: 1px solid var(--rp-line); border-radius: 1.1rem; box-shadow: 0 2px 10px rgb(0 0 0 / 6%); }
+.rp-accent { color: var(--rp-accent); }
+.rp-star { color: var(--rp-star); }
+.reading-paper input, .reading-paper select, .reading-paper textarea, .rp-dialog input, .rp-dialog select, .rp-dialog textarea {
+  background: color-mix(in srgb, #ffffff 80%, var(--rp-bg));
+  color: var(--rp-ink);
+  border: 1px solid var(--rp-line);
+  border-radius: .7rem;
+}
+.reading-dark input, .reading-dark select, .reading-dark textarea, .rp-dialog.reading-dark input, .rp-dialog.reading-dark select, .rp-dialog.reading-dark textarea { background: var(--background); }
+.reading-paper input::placeholder, .reading-paper textarea::placeholder, .rp-dialog input::placeholder, .rp-dialog textarea::placeholder { color: var(--rp-muted); }
+.rp-btn { display: inline-flex; align-items: center; gap: .4rem; border-radius: 999px; padding: .45rem 1rem; font-weight: 600; font-size: .875rem; background: var(--rp-btn); color: var(--rp-btn-ink); }
+.rp-btn:hover { filter: brightness(1.08); }
+.rp-btn-ghost { display: inline-flex; align-items: center; gap: .35rem; border-radius: 999px; padding: .4rem .85rem; font-size: .875rem; font-weight: 600; border: 1px solid var(--rp-line); color: var(--rp-ink); background: transparent; }
+.rp-btn-ghost:hover { background: var(--rp-soft); }
+.rp-tab { border-radius: 999px; padding: .45rem 1rem; font-weight: 600; font-size: .9rem; color: var(--rp-ink); }
+.rp-tab[aria-selected="true"] { background: var(--rp-btn); color: var(--rp-btn-ink); }
+.rp-tab:not([aria-selected="true"]):hover { background: var(--rp-soft); }
+.reading-paper :focus-visible, .rp-dialog :focus-visible { outline: 3px solid var(--rp-accent); outline-offset: 2px; }
+.rp-table { border-collapse: separate; border-spacing: 0; width: 100%; font-size: .875rem; }
+.rp-table th { position: sticky; top: 0; background: var(--rp-soft); text-align: left; font-weight: 700; white-space: nowrap; }
+.rp-table th, .rp-table td { padding: .55rem .65rem; border-bottom: 1px solid var(--rp-line); vertical-align: top; }
+.rp-table tbody tr:hover { background: color-mix(in srgb, var(--rp-soft) 60%, transparent); }
+.rp-bar-track { background: color-mix(in srgb, var(--rp-line) 70%, transparent); border-radius: 999px; overflow: hidden; }
+.rp-bar-fill { background: var(--rp-accent); border-radius: 999px; height: 100%; }
+.rp-dialog {
+  --rp-bg: var(--paper); --rp-card: color-mix(in srgb, #ffffff 62%, var(--paper)); --rp-ink: var(--paper-ink); --rp-muted: color-mix(in srgb, var(--paper-muted) 78%, var(--paper-ink));
+  --rp-line: var(--paper-rule); --rp-accent: var(--paper-today); --rp-accent-ink: #ffffff; --rp-btn: var(--paper-today); --rp-btn-ink: #ffffff; --rp-soft: color-mix(in srgb, var(--paper-today) 12%, var(--paper));
+  --type-soft-edge: var(--paper);
+  background: var(--rp-bg); color: var(--rp-ink); font-family: "Nunito", ui-sans-serif, system-ui, sans-serif; border: 2px solid var(--rp-line); border-radius: 1.25rem;
+}
+.rp-dialog.reading-dark {
+  --rp-bg: var(--card); --rp-card: var(--background); --rp-ink: var(--foreground); --rp-muted: color-mix(in srgb, var(--muted-foreground) 72%, var(--foreground));
+  --rp-line: color-mix(in srgb, var(--foreground) 18%, transparent); --rp-accent: color-mix(in srgb, var(--primary) 65%, var(--foreground)); --rp-accent-ink: var(--primary-foreground); --rp-btn: var(--foreground); --rp-btn-ink: var(--card);
+  --rp-soft: color-mix(in srgb, var(--primary) 18%, var(--card)); --type-soft-edge: var(--card);
+}
+.rp-dialog :where(p,span,label,button,input,textarea,select,h2,h3,legend) { -webkit-text-stroke-width: 0; }

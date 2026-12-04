@@ -17,6 +17,7 @@ import iconAbelha from "@/assets/tab-icons/abelha.png";
 import iconSapo from "@/assets/tab-icons/sapo.png";
 import iconAguaViva from "@/assets/tab-icons/agua-viva.png";
 import iconCogumelo from "@/assets/tab-icons/cogumelo.png";
+import iconLivros from "@/assets/planner-stickers/livros.png";
 import { useQuery } from "@tanstack/react-query";
 
 import {
@@ -48,12 +49,13 @@ const TAB_ICONS: Record<string, string> = {
   "/metas": iconSapo,
   "/contagens": iconAguaViva,
   "/vitorias": iconCogumelo,
+  "/leituras": iconLivros,
 };
 const iconFor = (url: string, custom: string | null) => custom ?? TAB_ICONS[url] ?? tabIcon;
 
-type NavUrl = "/planner" | "/painel" | "/habitos" | "/treinos" | "/metas" | "/contagens" | "/vitorias" | "/configuracoes";
+type NavUrl = "/planner" | "/painel" | "/habitos" | "/treinos" | "/leituras" | "/metas" | "/contagens" | "/vitorias" | "/configuracoes";
 const NAV_GROUPS: { label: string; items: { title: string; url: NavUrl }[] }[] = [
-  { label: "Dia a dia", items: [{ title: "Planner", url: "/planner" }, { title: "Painel", url: "/painel" }, { title: "Hábitos", url: "/habitos" }, { title: "Treinos", url: "/treinos" }] },
+  { label: "Dia a dia", items: [{ title: "Planner", url: "/planner" }, { title: "Painel", url: "/painel" }, { title: "Hábitos", url: "/habitos" }, { title: "Treinos", url: "/treinos" }, { title: "Leituras", url: "/leituras" }] },
   { label: "Objetivos", items: [{ title: "Metas", url: "/metas" }, { title: "Contagens", url: "/contagens" }, { title: "Vitórias", url: "/vitorias" }] },
   { label: "Ajustes", items: [{ title: "Configurações", url: "/configuracoes" }] },
 ];
