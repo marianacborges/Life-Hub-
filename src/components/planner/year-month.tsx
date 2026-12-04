@@ -176,7 +176,7 @@ export function MonthView({ date, byDate }: { date: string; byDate: Map<string, 
                       {items.slice(0, room).map((it) => (
                         <span
                           key={it.id}
-                          className={`area-chip mt-0.5 block truncate rounded px-1 text-[10.5px] leading-tight ${it.done ? "line-through opacity-60" : ""}`}
+                          className={`area-chip mt-0.5 block truncate rounded px-1 text-[11px] leading-[1.2] font-medium ${it.done ? "line-through opacity-60" : ""}`}
                           style={areaStyle(it.area)}
                         >
                           {it.time && <b className="font-bold">{it.time} </b>}

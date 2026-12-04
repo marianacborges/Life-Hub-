@@ -480,6 +480,9 @@ button[data-slot="button"] { --type-soft-edge: var(--background); }
 .paper-cell { background: var(--paper-cell); border-color: var(--paper-rule); }
 .paper-today { background: var(--paper-today); color: #fff; }
 /* item com a cor da área: --area vem do token da área */
+/* No papel claro do planner, a borda suave das letras (feita para o fundo escuro) apagava o texto. */
+.planner-paper :where(p,span,a,label,button,input,textarea,select,legend,li,h1,h2,h3,h4,h5,h6,strong,b,.font-display),
+.paper-dialog :where(p,span,a,label,button,input,textarea,select,legend,li,h1,h2,h3,h4,h5,h6,strong,b,.font-display) { -webkit-text-stroke-width: 0; }
 .area-chip { background: color-mix(in srgb, var(--area, var(--paper-accent)) 22%, white); border-left: 3px solid var(--area, var(--paper-accent)); color: var(--paper-ink); }
 .area-dot { background: var(--area, var(--paper-accent)); }
 .paper-check { border: 1.5px solid var(--paper-muted); }
