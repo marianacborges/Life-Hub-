@@ -61,15 +61,20 @@ describe("lembretes no servidor", () => {
   });
 
   it("acha os mesmos avisos, na mesma hora e com o mesmo tag do app", () => {
-    // Percorre o dia 04/12 minuto a minuto e compara com o cálculo do app.
+    // Percorre o dia 04/12 de 5 em 5 minutos (janela de 5 min: cobre todos os minutos) e compara com o app.
     const tz = "America/Sao_Paulo";
     const fromServer = new Map<string, number>();
     for (
       let t = Date.parse("2026-12-04T03:00:00Z");
       t < Date.parse("2026-12-05T03:00:00Z");
-      t += 60_000
+      t += 5 * 60_000
     )
-      for (const r of dueReminders(ITEMS, { alertsEnabled: true, tz, now: t, windowMs: 0 }))
+      for (const r of dueReminders(ITEMS, {
+        alertsEnabled: true,
+        tz,
+        now: t,
+        windowMs: 5 * 60_000 - 1,
+      }))
         fromServer.set(r.tag, r.at);
 
     const fromApp = new Map<string, number>();

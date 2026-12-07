@@ -15,11 +15,14 @@ export interface PlannerItem {
   time: string | null;
   notes: string;
   done: boolean;
-  repeat?: {
-    freq: RepeatFreq;
-    days?: number[] | undefined;
-    until?: string | null | undefined;
-  } | null | undefined;
+  repeat?:
+    | {
+        freq: RepeatFreq;
+        days?: number[] | undefined;
+        until?: string | null | undefined;
+      }
+    | null
+    | undefined;
   done_dates?: string[] | undefined;
   skip_dates?: string[] | undefined;
   alert?: number | null | undefined;
@@ -67,18 +70,38 @@ export function occursOn(it: PlannerItem, date: string): boolean {
   return false;
 }
 
+/** Formatadores de data por fuso (criar um é caro; o servidor chama milhares de vezes). */
+const formatters = new Map<string, Intl.DateTimeFormat>();
+const formatter = (tz: string, kind: "full" | "day") => {
+  const key = `${kind}|${tz}`;
+  let f = formatters.get(key);
+  if (!f) {
+    f =
+      kind === "full"
+        ? new Intl.DateTimeFormat("en-US", {
+            timeZone: tz,
+            hourCycle: "h23",
+            year: "numeric",
+            month: "2-digit",
+            day: "2-digit",
+            hour: "2-digit",
+            minute: "2-digit",
+            second: "2-digit",
+          })
+        : new Intl.DateTimeFormat("en-CA", {
+            timeZone: tz,
+            year: "numeric",
+            month: "2-digit",
+            day: "2-digit",
+          });
+    formatters.set(key, f);
+  }
+  return f;
+};
+
 /** Diferença (ms) entre a hora local do fuso e UTC naquele instante. */
 function tzOffset(epoch: number, tz: string): number {
-  const parts = new Intl.DateTimeFormat("en-US", {
-    timeZone: tz,
-    hourCycle: "h23",
-    year: "numeric",
-    month: "2-digit",
-    day: "2-digit",
-    hour: "2-digit",
-    minute: "2-digit",
-    second: "2-digit",
-  }).formatToParts(new Date(epoch));
+  const parts = formatter(tz, "full").formatToParts(new Date(epoch));
   const n = (t: string) => Number(parts.find((p) => p.type === t)?.value);
   return (
     Date.UTC(n("year"), n("month") - 1, n("day"), n("hour"), n("minute"), n("second")) -
@@ -96,12 +119,7 @@ export function zonedTime(date: string, time: string, tz: string): number {
 
 /** Data de hoje (AAAA-MM-DD) no fuso dado. */
 export function todayIn(tz: string, now: number): string {
-  return new Intl.DateTimeFormat("en-CA", {
-    timeZone: tz,
-    year: "numeric",
-    month: "2-digit",
-    day: "2-digit",
-  }).format(new Date(now));
+  return formatter(tz, "day").format(new Date(now));
 }
 
 /** Avisos cuja hora já chegou há no máximo `windowMs` (e ainda não passou da hora). */
