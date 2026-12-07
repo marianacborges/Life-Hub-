@@ -417,6 +417,11 @@ export async function signOut(): Promise<void> {
 /* ------------------------------ motor ------------------------------ */
 
 /** Liga a sincronização: login salvo, tempo real, e envio logo depois de cada alteração. */
+/** Cliente do Supabase e a conta conectada (usados pelas notificações no celular). */
+export const supabaseClient = () => sb();
+export const connectedUserId = () => userId;
+export const SUPABASE_PUBLISHABLE_KEY = SUPABASE_KEY;
+
 export function startSyncEngine(): () => void {
   const auth = sb().auth;
   const { data: sub } = auth.onAuthStateChange((event, session) => {

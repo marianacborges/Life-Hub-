@@ -22,6 +22,7 @@ import { saveCustomization, useCustomization } from "@/lib/customize";
 import { PixelTree } from "@/components/christmas/pixel-art";
 import { saveWorkoutSettings, workoutSettingsQueryOptions, type WorkoutSettings } from "@/lib/workouts";
 import { signIn, signOut, signUp, syncNow, useSyncState } from "@/lib/cloud-sync";
+import { disablePush, enablePush, pushEnabledHere, pushSupported, sendTestPush } from "@/lib/push";
 import { canVibrate, restFinishedAlert, unlockAudio } from "@/lib/workout-alerts";
 
 export const Route = createFileRoute("/_app/configuracoes")({
@@ -319,6 +320,39 @@ function SyncSettings() {
   );
 }
 
+/** Notificações no celular com o app fechado (avisos mandados pelo servidor). */
+function PushSettings({ onEnabled }: { onEnabled: () => void }) {
+  const sync = useSyncState();
+  const [on, setOn] = useState<boolean | null>(null);
+  const [busy, setBusy] = useState(false);
+  useEffect(() => { void pushEnabledHere().then(setOn).catch(() => setOn(false)); }, []);
+  const logged = sync.status !== "off" && sync.status !== "needs-login";
+  async function run(fn: () => Promise<void>) {
+    setBusy(true);
+    try { await fn(); } catch (e) { toast.error(e instanceof Error ? e.message : "Não foi possível."); } finally { setBusy(false); }
+  }
+  return (
+    <div className="mt-6 rounded-md border border-border p-4">
+      <h3 className="font-medium">Notificações no celular, mesmo com o app fechado</h3>
+      <p className="mt-1 text-xs text-muted-foreground">Os avisos dos compromissos (com <strong className="font-medium">Avisar</strong> escolhido) chegam na hora certa, como mensagem de outro app. Ative em cada aparelho que deve receber. No Android, use o Chrome ou o app instalado.</p>
+      {!pushSupported() ? (
+        <p className="mt-3 text-sm text-destructive">Este navegador não recebe notificações. No celular Android, abra o Life Hub no Chrome.</p>
+      ) : !logged ? (
+        <p className="mt-3 text-sm">Para ativar, entre na sua conta em <a href="#sincronizacao" className="text-primary underline">Sincronização</a> (é por ela que o servidor sabe dos seus avisos).</p>
+      ) : (
+        <>
+          <p role="status" className="mt-3 text-sm">{on === null ? "Verificando…" : on ? "Ativadas neste aparelho." : "Desativadas neste aparelho."}</p>
+          <div className="mt-3 flex flex-wrap gap-2">
+            {!on && <Button type="button" disabled={busy || on === null} onClick={() => void run(async () => { await enablePush(); setOn(true); onEnabled(); toast.success("Notificações ativadas neste aparelho."); })}><BellRing className="size-4" /> Ativar neste aparelho</Button>}
+            {on && <Button type="button" variant="outline" disabled={busy} onClick={() => void run(async () => { const n = await sendTestPush(); toast.success(n ? "Notificação de teste enviada. Ela chega em alguns segundos." : "Nenhum aparelho recebeu. Tente ativar de novo."); })}><BellRing className="size-4" /> Enviar notificação de teste</Button>}
+            {on && <Button type="button" variant="ghost" disabled={busy} onClick={() => void run(async () => { await disablePush(); setOn(false); toast.success("Notificações desativadas neste aparelho."); })}>Desativar neste aparelho</Button>}
+          </div>
+        </>
+      )}
+    </div>
+  );
+}
+
 function PlannerSettingsSection() {
   const { data } = useQuery(plannerSettingsQueryOptions());
   const [perm, setPerm] = useState(() => (notificationsSupported() ? Notification.permission : "denied"));
@@ -357,6 +391,7 @@ function PlannerSettingsSection() {
         <p className="text-xs text-muted-foreground">Cada compromisso pode ter o próprio aviso. Tarefas sem horário avisam contando 9h.</p>
       </div>
       {data.alerts_enabled && perm === "granted" && <Button type="button" variant="outline" className="mt-4" onClick={() => void test()}><BellRing className="size-4" /> Testar aviso</Button>}
+      <PushSettings onEnabled={() => { setPerm("granted"); void savePlannerSettings({ alerts_enabled: true }); }} />
     </section>
   );
 }

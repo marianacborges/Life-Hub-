@@ -68,6 +68,27 @@ self.addEventListener("fetch", (event) => {
 });
 
 // Tocar no aviso de um compromisso abre (ou traz para frente) o app.
+// Notificação mandada pelo servidor (avisos do planner), mesmo com o app fechado.
+// O `tag` é o mesmo do aviso do app aberto, então um substitui o outro em vez de repetir.
+self.addEventListener("push", (event) => {
+  let data = {};
+  try {
+    data = event.data ? event.data.json() : {};
+  } catch {
+    data = { body: event.data ? event.data.text() : "" };
+  }
+  const icon = new URL("icons/icon-192.png", self.registration.scope).href;
+  event.waitUntil(
+    self.registration.showNotification(data.title || "Life Hub", {
+      body: data.body || "",
+      tag: data.tag || undefined,
+      icon,
+      badge: icon,
+      data: { url: self.registration.scope },
+    }),
+  );
+});
+
 self.addEventListener("notificationclick", (event) => {
   event.notification.close();
   event.waitUntil(
