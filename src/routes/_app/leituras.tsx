@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
-import { Moon, Sun } from "lucide-react";
+import { ArrowLeft, Moon, Sun } from "lucide-react";
 import {
   bookSettingsQueryOptions,
   booksQueryOptions,
@@ -55,6 +55,12 @@ function ReadingPage() {
 
   return (
     <div className="mx-auto w-full max-w-6xl pt-8 pb-10">
+      <Link
+        to="/diario"
+        className="mb-3 inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground"
+      >
+        <ArrowLeft className="size-4" /> Diário
+      </Link>
       <div className={`reading-paper p-4 sm:p-7 ${dark ? "reading-dark" : ""}`}>
         <header className="flex flex-wrap items-center justify-between gap-3">
           <div>

@@ -55,11 +55,14 @@ const TAB_ICONS: Record<string, string> = {
   "/listas": iconGatinho,
   "/diario": iconLua,
 };
+/** Leituras abre pelo Diário, então o Diário fica marcado no menu enquanto ela está aberta. */
+const isActiveTab = (url: string, pathname: string) =>
+  pathname === url || pathname.startsWith(url + "/") || (url === "/diario" && pathname.startsWith("/leituras"));
 const iconFor = (url: string, custom: string | null) => custom ?? TAB_ICONS[url] ?? tabIcon;
 
-type NavUrl = "/planner" | "/painel" | "/habitos" | "/listas" | "/treinos" | "/diario" | "/leituras" | "/metas" | "/contagens" | "/vitorias" | "/configuracoes";
+type NavUrl = "/planner" | "/painel" | "/habitos" | "/listas" | "/treinos" | "/diario" | "/metas" | "/contagens" | "/vitorias" | "/configuracoes";
 const NAV_GROUPS: { label: string; items: { title: string; url: NavUrl }[] }[] = [
-  { label: "Dia a dia", items: [{ title: "Planner", url: "/planner" }, { title: "Painel", url: "/painel" }, { title: "Hábitos", url: "/habitos" }, { title: "Listas", url: "/listas" }, { title: "Treinos", url: "/treinos" }, { title: "Diário", url: "/diario" }, { title: "Leituras", url: "/leituras" }] },
+  { label: "Dia a dia", items: [{ title: "Planner", url: "/planner" }, { title: "Painel", url: "/painel" }, { title: "Hábitos", url: "/habitos" }, { title: "Listas", url: "/listas" }, { title: "Treinos", url: "/treinos" }, { title: "Diário", url: "/diario" }] },
   { label: "Objetivos", items: [{ title: "Metas", url: "/metas" }, { title: "Contagens", url: "/contagens" }, { title: "Vitórias", url: "/vitorias" }] },
   { label: "Ajustes", items: [{ title: "Configurações", url: "/configuracoes" }] },
 ];
@@ -165,7 +168,7 @@ export function AppSidebar() {
                     <SidebarMenuItem key={item.url}><TabEditor item={item} all={urls} /></SidebarMenuItem>
                   ) : (
                     <SidebarMenuItem key={item.url}>
-                      <SidebarMenuButton asChild isActive={pathname === item.url || pathname.startsWith(item.url + "/")}>
+                      <SidebarMenuButton asChild isActive={isActiveTab(item.url, pathname)}>
                         <Link to={item.url} className="flex items-center gap-2.5">
                           <img src={iconFor(item.url, item.icon)} alt="" aria-hidden className="size-6 shrink-0 object-contain" />
                           {!collapsed && <span>{item.label}</span>}
