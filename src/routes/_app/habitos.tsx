@@ -142,7 +142,7 @@ function Habitos() {
       >
         <img src={iconListas} alt="" className="size-8 object-contain" />
         <span className="flex-1">
-          Suas listas (diárias e de reset) agora têm uma aba própria: <b>Listas</b>.
+          Suas listas agora têm uma aba própria: <b>Listas</b>.
         </span>
         <ArrowRight className="size-4 text-muted-foreground" />
       </Link>

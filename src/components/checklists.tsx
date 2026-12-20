@@ -7,7 +7,6 @@ import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import {
-  KIND_LABEL,
   addChecklistItem,
   checklistsQueryOptions,
   createChecklist,
@@ -19,7 +18,6 @@ import {
   renameChecklist,
   restartChecklist,
   toggleChecklistItem,
-  type ChecklistKind,
   type StoredChecklist,
 } from "@/lib/checklists";
 
@@ -42,18 +40,16 @@ export function DailyChecklistsTop() {
   );
 }
 
-/** Todas as listas (diárias e de reset) com o formulário de criar; usado na aba Listas. */
+/** Todas as listas juntas, com o formulário de criar; usado na aba Listas. */
 export function Checklists() {
   const { data: lists } = useSuspenseQuery(checklistsQueryOptions());
   const [title, setTitle] = useState("");
-  const [kind, setKind] = useState<ChecklistKind>("diario");
-  const daily = lists.filter((l) => kindOf(l) === "diario");
-  const reset = lists.filter((l) => kindOf(l) !== "diario");
 
   async function create(e: React.FormEvent) {
     e.preventDefault();
     try {
-      await createChecklist(title, kind);
+      // Listas novas não têm tipo para escolher: ficam marcadas até você recomeçar.
+      await createChecklist(title, "reset");
       setTitle("");
     } catch (err) {
       fail(err);
@@ -67,69 +63,27 @@ export function Checklists() {
           value={title}
           onChange={(e) => setTitle(e.target.value)}
           maxLength={60}
-          placeholder="Nome da lista. Ex.: Rotina da manhã"
+          placeholder="Nome da lista. Ex.: Mercado"
           aria-label="Nome da nova lista"
           className="min-w-48 flex-1"
         />
-        <select
-          value={kind}
-          onChange={(e) => setKind(e.target.value as ChecklistKind)}
-          aria-label="Tipo da lista"
-          className="rounded-md border border-input bg-background px-3 text-sm"
-        >
-          <option value="diario">{KIND_LABEL.diario}</option>
-          <option value="reset">{KIND_LABEL.reset}</option>
-        </select>
         <Button type="submit" className="rounded-2xl" disabled={!title.trim()}>
           <Plus className="size-4" /> Criar lista
         </Button>
       </form>
 
-      {lists.length === 0 && (
+      {lists.length === 0 ? (
         <p className="panel mt-4 rounded-2xl p-8 text-center text-sm text-muted-foreground">
           Nenhuma lista ainda. Crie a primeira acima.
         </p>
+      ) : (
+        <div className="mt-6 grid gap-4 sm:grid-cols-2">
+          {lists.map((l) => (
+            <ChecklistCard key={l.id} list={l} />
+          ))}
+        </div>
       )}
-      <ListGroup
-        id="listas-diarias"
-        title="Diárias"
-        note="Desmarcam sozinhas a cada dia e também aparecem no topo de Hábitos."
-        lists={daily}
-      />
-      <ListGroup
-        id="listas-reset"
-        title="Reset"
-        note="Ficam marcadas até você recomeçar."
-        lists={reset}
-      />
     </>
-  );
-}
-
-function ListGroup({
-  id,
-  title,
-  note,
-  lists,
-}: {
-  id: string;
-  title: string;
-  note: string;
-  lists: StoredChecklist[];
-}) {
-  if (lists.length === 0) return null;
-  return (
-    <section aria-labelledby={id} className="mt-8">
-      <h2 id={id} className="font-display text-2xl font-semibold">
-        {title}
-      </h2>
-      <p className="mt-1 text-sm text-muted-foreground">{note}</p>
-      <div className="mt-4 grid gap-4 sm:grid-cols-2">
-        {lists.map((l) => (
-          <ChecklistCard key={l.id} list={l} />
-        ))}
-      </div>
-    </section>
   );
 }
 
@@ -183,11 +137,6 @@ export function ChecklistCard({ list }: { list: StoredChecklist }) {
             <h3 className="font-display truncate text-lg font-medium">{list.title}</h3>
           )}
           <p className="mt-0.5 text-xs text-muted-foreground">
-            <span
-              className={`mr-1.5 rounded-full px-2 py-0.5 ${kind === "diario" ? "bg-primary/15 text-primary" : "bg-muted"}`}
-            >
-              {KIND_LABEL[kind]}
-            </span>
             {done}/{list.items.length} {kind === "diario" ? "feitos hoje" : "feitos"}
           </p>
         </div>

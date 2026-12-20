@@ -8,7 +8,7 @@ export const Route = createFileRoute("/_app/listas")({
     meta: [
       { title: "Listas — Life Hub" },
       { property: "og:title", content: "Listas — Life Hub" },
-      { name: "description", content: "Suas listas diárias e de reset, num lugar só." },
+      { name: "description", content: "Todas as suas listas num lugar só." },
     ],
   }),
   loader: ({ context }) => context.queryClient.ensureQueryData(checklistsQueryOptions()),
