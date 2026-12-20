@@ -1,4 +1,3 @@
-import { Link } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { useState } from "react";
 import { Check, Pencil, Plus, RotateCcw, Star, Trash2, X } from "lucide-react";
@@ -266,16 +265,8 @@ export function FavoriteLists() {
   const favorites = lists.filter((l) => l.favorite);
   if (favorites.length === 0) return null;
   return (
-    <section aria-labelledby="listas-favoritas" className="mt-4">
-      <div className="flex items-baseline justify-between gap-3">
-        <h2 id="listas-favoritas" className="font-display text-lg font-medium">
-          Listas favoritas
-        </h2>
-        <Link to="/listas" className="text-sm text-primary hover:underline">
-          ver todas
-        </Link>
-      </div>
-      <div className="mt-3 grid gap-4 sm:grid-cols-2">
+    <section aria-label="Listas favoritas" className="mt-4">
+      <div className="grid gap-4 sm:grid-cols-2">
         {favorites.map((l) => (
           <ChecklistCard key={l.id} list={l} />
         ))}
