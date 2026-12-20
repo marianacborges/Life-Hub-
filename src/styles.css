@@ -603,3 +603,44 @@ button[data-slot="button"] { --type-soft-edge: var(--background); }
   --rp-soft: color-mix(in srgb, var(--primary) 18%, var(--card)); --type-soft-edge: var(--card);
 }
 .rp-dialog :where(p,span,label,button,input,textarea,select,h2,h3,legend) { -webkit-text-stroke-width: 0; }
+
+/* ---------- Foto do dia (Diário): calendário de papel com uma foto por dia ---------- */
+.photo-cal { position: relative; margin-top: 2.5rem; background: var(--paper); color: var(--paper-ink); border-radius: 6px; padding: 30px 22px 22px; box-shadow: 0 18px 40px rgb(0 0 0 / 0.35); }
+.photo-cal-tape { position: absolute; top: -20px; left: 50%; width: 170px; transform: translateX(-50%) rotate(-3deg); pointer-events: none; }
+.photo-cal-sticker { position: absolute; top: -30px; right: -12px; width: 76px; transform: rotate(12deg); pointer-events: none; }
+.photo-cal-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; padding: 0 4px 14px; }
+.photo-cal-num { font-family: var(--font-paper); font-size: 2.25rem; line-height: 1; color: var(--paper-title); }
+.photo-cal-month { font-family: Georgia, "Times New Roman", serif; font-size: 1.7rem; line-height: 1; color: var(--paper-title); }
+.photo-cal-month small { font-size: 0.95rem; color: var(--paper-muted); }
+.photo-cal-nav { display: grid; place-items: center; border-radius: 999px; padding: 4px; color: var(--paper-muted); }
+.photo-cal-nav:hover:not(:disabled) { background: var(--paper-today-cell); color: var(--paper-ink); }
+.photo-cal-nav:disabled { opacity: 0.3; }
+.photo-cal-wds { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); padding-bottom: 6px; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.06em; color: var(--paper-ink); }
+.photo-cal-wds span { padding-left: 4px; }
+.photo-cal-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 1px; background: var(--paper-rule); border: 1px solid var(--paper-rule); }
+.photo-cal-cell { position: relative; aspect-ratio: 1; overflow: hidden; background: var(--paper); }
+button.photo-cal-cell { cursor: pointer; transition: background-color 0.15s; }
+button.photo-cal-cell:hover:not(:disabled) { background: var(--paper-today-cell); }
+button.photo-cal-cell:focus-visible { outline: 2px solid var(--paper-accent); outline-offset: -2px; }
+button.photo-cal-cell:disabled { cursor: default; }
+button.photo-cal-cell:disabled .photo-cal-day { opacity: 0.4; }
+.photo-cal-cell.is-today { background: var(--paper-today-cell); }
+.photo-cal-cell.is-today .photo-cal-day { text-decoration: underline; text-underline-offset: 3px; }
+.photo-cal-day { position: absolute; top: 4px; right: 6px; font-size: 0.78rem; font-weight: 700; color: var(--paper-ink); }
+.photo-cal-cell.has-photo .photo-cal-day { color: #fff; text-shadow: 0 1px 3px rgb(0 0 0 / 0.75); }
+.photo-cal-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.photo-cal-loading { position: absolute; inset: 0; background: var(--paper-rule); animation: pulse 1.6s ease-in-out infinite; }
+.photo-cal-caption { position: absolute; inset: 22px 6px 6px; display: flex; align-items: center; justify-content: center; overflow: hidden; text-align: center; overflow-wrap: normal; word-break: keep-all; font-family: var(--font-paper); font-style: italic; font-size: 0.85rem; line-height: 1.1; color: var(--paper-accent); }
+.photo-cal-preview { display: grid; place-items: center; aspect-ratio: 1; overflow: hidden; border-radius: 1rem; background: var(--muted); }
+.photo-cal-preview img:not(.size-20) { width: 100%; height: 100%; object-fit: cover; }
+@media (max-width: 640px) {
+  .photo-cal { padding: 26px 10px 12px; }
+  .photo-cal-tape { width: 120px; top: -16px; }
+  .photo-cal-sticker { width: 56px; top: -24px; right: -6px; }
+  .photo-cal-num { font-size: 1.7rem; }
+  .photo-cal-month { font-size: 1.3rem; }
+  .photo-cal-wds { font-size: 0.6rem; letter-spacing: 0.02em; }
+  .photo-cal-wds span { padding-left: 2px; }
+  .photo-cal-day { font-size: 0.62rem; top: 2px; right: 3px; }
+  .photo-cal-caption { inset: 14px 1px 2px; font-size: 0.5rem; letter-spacing: -0.01em; }
+}

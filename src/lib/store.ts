@@ -73,6 +73,8 @@ export interface StoredData {
   /** Tracker de leituras: livros, lista TBR e ajustes (gêneros próprios, metas, aparência). */
   books?: import("./books").Book[];
   book_tbr?: import("./books").TbrItem[];
+  /** Foto do dia: uma entrada por dia (a foto fica no aparelho e no Storage, não aqui). */
+  day_photos?: import("./day-photos").DayPhoto[];
   book_settings?: Partial<import("./books").BookSettings>;
   /** Frase-resumo opcional no topo da aba Metas. */
   goals_summary?: string;

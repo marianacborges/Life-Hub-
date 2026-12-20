@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 
 import iconLivros from "@/assets/planner-stickers/livros.png";
+import iconCamera from "@/assets/tab-icons/camera.png";
 
 export const Route = createFileRoute("/_app/diario")({
   head: () => ({
@@ -19,6 +20,19 @@ function Diario() {
     <div className="mx-auto w-full max-w-3xl pt-8">
       <h1 className="font-display text-3xl font-semibold">Diário</h1>
       <div className="mt-6 grid gap-4 sm:grid-cols-2">
+        <Link
+          to="/diario/foto-do-dia"
+          className="panel group flex items-center gap-4 rounded-2xl p-5 transition-colors hover:bg-accent/40"
+        >
+          <img src={iconCamera} alt="" className="size-14 shrink-0 object-contain" />
+          <span className="min-w-0 flex-1">
+            <span className="font-display block text-xl font-medium">Foto do dia</span>
+            <span className="mt-0.5 block text-sm text-muted-foreground">
+              Um calendário com uma foto para cada dia do mês.
+            </span>
+          </span>
+          <ArrowRight className="size-5 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-0.5" />
+        </Link>
         <Link
           to="/leituras"
           className="panel group flex items-center gap-4 rounded-2xl p-5 transition-colors hover:bg-accent/40"
