@@ -24,7 +24,7 @@ function CountdownDetail() {
   const { data: list } = useSuspenseQuery(countdownsQueryOptions());
   const { data: goals } = useSuspenseQuery(goalsQueryOptions());
   const c = list.find((x) => x.id === countdownId);
-  if (!c) return <div className="pt-8"><p>Contagem não encontrada.</p><Link to="/contagens" className="text-primary">Voltar</Link></div>;
+  if (!c) return <div className="pt-8"><p>Contagem não encontrada.</p><Link to="/contagens" className="text-link">Voltar</Link></div>;
   const linked = goals.filter((g) => g.countdown_id === c.id);
   const others = goals.filter((g) => g.countdown_id !== c.id);
   return (

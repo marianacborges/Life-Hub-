@@ -77,7 +77,7 @@ function LogItem({ log }: { log: WorkoutLog }) {
             </p>
           </div>
           <span
-            className={`shrink-0 rounded-full px-2 py-0.5 text-xs ${log.completed ? "bg-primary/15 text-primary" : "bg-muted text-muted-foreground"}`}
+            className={`shrink-0 rounded-full px-2 py-0.5 text-xs ${log.completed ? "bg-primary/15 text-link" : "bg-muted text-muted-foreground"}`}
           >
             {log.completed ? "Completo" : "Parcial"}
           </span>

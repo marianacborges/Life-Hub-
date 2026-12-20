@@ -40,7 +40,7 @@ function GoalPage() {
   if (!goal) {
     return (
       <div className="pt-10 text-center text-muted-foreground">
-        Meta não encontrada. <Link to="/metas" className="text-primary">Voltar</Link>
+        Meta não encontrada. <Link to="/metas" className="text-link">Voltar</Link>
       </div>
     );
   }

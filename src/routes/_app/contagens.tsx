@@ -1,3 +1,4 @@
+import { CreateDialog, PageHeader } from "@/components/page-header";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { useState } from "react";
@@ -26,20 +27,24 @@ export const Route = createFileRoute("/_app/contagens")({
 
 function CountdownsPage() {
   const { data } = useSuspenseQuery(countdownsQueryOptions());
-  const [adding, setAdding] = useState(false);
   const [editing, setEditing] = useState<string | null>(null);
   const [showHidden, setShowHidden] = useState(false);
   const list = data.filter((c) => showHidden || !(c.ended && c.hidden));
   return (
     <div className="mx-auto w-full max-w-5xl pt-8">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="font-display text-3xl font-semibold">Contagens</h1>
-        <Button onClick={() => setAdding(true)} disabled={adding}><Plus className="size-4" /> Nova contagem</Button>
-      </div>
+      <PageHeader
+        tab="/contagens"
+        title="Contagens"
+        subtitle={`${data.filter((c) => !c.ended).length} em andamento`}
+        action={
+          <CreateDialog label="Nova contagem" title="Nova contagem">
+            {(close) => <CountdownForm onDone={close} />}
+          </CreateDialog>
+        }
+      />
       <p className="mt-2 text-sm text-muted-foreground">A contagem principal fica em Configurações. Aqui você cria as outras e liga metas a cada uma.</p>
       <div className="mt-4 flex items-center gap-2"><Switch id="show-hidden" checked={showHidden} onCheckedChange={setShowHidden} /><Label htmlFor="show-hidden">Mostrar encerradas escondidas</Label></div>
-      {adding && <CountdownForm onDone={() => setAdding(false)} />}
-      {list.length === 0 && !adding && <p className="panel mt-6 rounded-2xl p-8 text-center text-muted-foreground">Nenhuma contagem ainda. Crie uma para uma viagem, prova ou projeto.</p>}
+      {list.length === 0 && <p className="panel mt-6 rounded-2xl p-8 text-center text-muted-foreground">Nenhuma contagem ainda. Crie uma para uma viagem, prova ou projeto.</p>}
       <div className="mt-6 grid gap-4 sm:grid-cols-2">
         {list.map((c) => editing === c.id
           ? <CountdownForm key={c.id} initial={c} onDone={() => setEditing(null)} />
@@ -77,7 +82,7 @@ function CountdownForm({ initial, onDone }: { initial?: CountdownView; onDone: (
   const [end, setEnd] = useState(initial?.end_date ?? "");
   const [token, setToken] = useState<ColorToken>(initial?.token ?? "ciano");
   return (
-    <form aria-label={initial ? `Editar ${initial.label}` : "Nova contagem"} className="panel mt-6 grid gap-4 rounded-2xl p-5 sm:col-span-2 sm:grid-cols-2" onSubmit={async (e) => {
+    <form aria-label={initial ? `Editar ${initial.label}` : "Nova contagem"} className={initial ? "panel mt-6 grid gap-4 rounded-2xl p-5 sm:col-span-2 sm:grid-cols-2" : "grid gap-4 sm:grid-cols-2"} onSubmit={async (e) => {
       e.preventDefault();
       try { await saveCountdown({ id: initial?.id, label, start_date: start, end_date: end, token, hidden: initial?.hidden }); toast.success("Contagem salva."); onDone(); }
       catch (err) { toast.error(err instanceof Error ? err.message : "Não foi possível salvar."); }

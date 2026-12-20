@@ -1,9 +1,9 @@
 import { Link, useNavigate, useRouterState } from "@tanstack/react-router";
 import { readData, writeData } from "@/lib/store";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
 import { queryClient } from "@/lib/query-client";
-import { ArrowDown, ArrowUp, ArrowUpRight, Eye, EyeOff, RotateCcw } from "lucide-react";
+import { ArrowDown, ArrowUp, ArrowUpRight, Eye, EyeOff, MoreHorizontal, RotateCcw } from "lucide-react";
 import { arrangeTabs, imageToDataUrl, moveTab, saveCustomization, useCustomization, useEditMode } from "@/lib/customize";
 import tabIcon from "@/assets/tab-icon.png";
 import logoFlores from "@/assets/logo-flores.png";
@@ -59,6 +59,12 @@ const TAB_ICONS: Record<string, string> = {
 const isActiveTab = (url: string, pathname: string) =>
   pathname === url || pathname.startsWith(url + "/") || (url === "/diario" && pathname.startsWith("/leituras"));
 const iconFor = (url: string, custom: string | null) => custom ?? TAB_ICONS[url] ?? tabIcon;
+
+/** Ícone da aba (o escolhido na personalização ou o padrão), para os cabeçalhos das telas. */
+export function useTabIcon(url: string): string {
+  const custom = useCustomization();
+  return iconFor(url, custom.tabs[url]?.icon ?? null);
+}
 
 type NavUrl = "/planner" | "/painel" | "/habitos" | "/listas" | "/treinos" | "/diario" | "/metas" | "/contagens" | "/vitorias" | "/configuracoes";
 const NAV_GROUPS: { label: string; items: { title: string; url: NavUrl }[] }[] = [
@@ -120,7 +126,7 @@ export function AppSidebar() {
             type="button"
             onClick={() => fileRef.current?.click()}
             title="Trocar imagem"
-            className="halo grid size-9 shrink-0 place-items-center overflow-hidden rounded-xl bg-primary/15 text-primary"
+            className="halo grid size-9 shrink-0 place-items-center overflow-hidden rounded-xl bg-primary/15 text-link"
           >
             {/* Logo padrão: a pintura de flores (a imagem escolhida pela pessoa tem prioridade). */}
             <img src={brand?.logo ?? logoFlores} alt={brand?.logo ? "Sua imagem" : "Logo do Life Hub"} className="size-full object-cover" />
@@ -212,7 +218,7 @@ export function AppSidebar() {
       <SidebarFooter className="gap-3">
         {!collapsed && (
           <div className="panel rounded-2xl px-3 py-2.5">
-            <p className="text-[11px] tracking-wide text-muted-foreground uppercase">
+            <p className="text-xs tracking-wide text-muted-foreground uppercase">
               {stats.beforeStart ? "Começa em" : "Até"} {formatDateBR(stats.beforeStart ? period.start_date : period.end_date)}
             </p>
             <p className="font-display text-2xl font-semibold text-gold">
@@ -246,5 +252,60 @@ function TabEditor({ item, all }: { item: { url: string; title: string; label: s
       <button type="button" title={item.hidden ? "Mostrar" : "Esconder"} className={btn} onClick={() => set((t) => { t.hidden = !t.hidden; })}>{item.hidden ? <EyeOff className="size-3.5" /> : <Eye className="size-3.5" />}</button>
       <Link to={item.url as NavUrl} title={`Abrir ${item.label}`} aria-label={`Abrir ${item.label}`} className={btn}><ArrowUpRight className="size-3.5" /></Link>
     </div>
+  );
+}
+
+/* ------------------------- Barra de abas no celular ------------------------- */
+
+const MOBILE_TABS: NavUrl[] = ["/planner", "/painel", "/habitos", "/listas"];
+
+/**
+ * No celular, as 4 abas mais usadas ficam numa barra fixa embaixo; as outras ficam em "Mais",
+ * que abre o mesmo menu lateral. Respeita nomes, ícones e abas escondidas da personalização.
+ */
+export function MobileTabBar() {
+  const { setOpenMobile, openMobile } = useSidebar();
+  const custom = useCustomization();
+  const pathname = useRouterState({ select: (router) => router.location.pathname });
+  const all = NAV_GROUPS.flatMap((g) => g.items);
+  const tabs = arrangeTabs(all, custom).filter((t) => MOBILE_TABS.includes(t.url as NavUrl));
+  const onMain = tabs.some((t) => isActiveTab(t.url, pathname));
+
+  // Ao trocar de tela pelo menu do celular, ele fecha sozinho.
+  useEffect(() => setOpenMobile(false), [pathname, setOpenMobile]);
+
+  return (
+    <nav
+      aria-label="Abas principais"
+      className="mobile-tabbar fixed inset-x-0 bottom-0 z-30 flex border-t border-border/60 bg-background/90 px-1 pt-1.5 backdrop-blur-md md:hidden"
+    >
+      {tabs.map((t) => {
+        const active = isActiveTab(t.url, pathname);
+        return (
+          <Link
+            key={t.url}
+            to={t.url}
+            aria-current={active ? "page" : undefined}
+            className={`flex flex-1 flex-col items-center gap-0.5 rounded-xl py-1 text-xs ${active ? "font-semibold text-foreground" : "text-muted-foreground"}`}
+          >
+            <span className={`grid size-9 place-items-center rounded-xl ${active ? "bg-primary/20" : ""}`}>
+              <img src={iconFor(t.url, t.icon)} alt="" aria-hidden className="size-7 object-contain" />
+            </span>
+            <span className="max-w-full truncate px-1">{t.label}</span>
+          </Link>
+        );
+      })}
+      <button
+        type="button"
+        onClick={() => setOpenMobile(!openMobile)}
+        aria-expanded={openMobile}
+        className={`flex flex-1 flex-col items-center gap-0.5 rounded-xl py-1 text-xs ${!onMain ? "font-semibold text-foreground" : "text-muted-foreground"}`}
+      >
+        <span className={`grid size-9 place-items-center rounded-xl ${!onMain ? "bg-primary/20" : ""}`}>
+          <MoreHorizontal className="size-6" aria-hidden />
+        </span>
+        <span>Mais</span>
+      </button>
+    </nav>
   );
 }

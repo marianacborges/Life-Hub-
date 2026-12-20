@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
+import { PageHeader } from "@/components/page-header";
 
 import iconLivros from "@/assets/planner-stickers/livros.png";
 import iconCamera from "@/assets/tab-icons/camera.png";
@@ -18,7 +19,7 @@ export const Route = createFileRoute("/_app/diario")({
 function Diario() {
   return (
     <div className="mx-auto w-full max-w-3xl pt-8">
-      <h1 className="font-display text-3xl font-semibold">Diário</h1>
+      <PageHeader tab="/diario" title="Diário" subtitle="Suas fotos do dia e suas leituras." />
       <div className="mt-6 grid gap-4 sm:grid-cols-2">
         <Link
           to="/diario/foto-do-dia"

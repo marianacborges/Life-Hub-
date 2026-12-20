@@ -1,6 +1,6 @@
 import { createFileRoute, Outlet } from "@tanstack/react-router";
 import { SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
-import { AppSidebar } from "@/components/app-sidebar";
+import { AppSidebar, MobileTabBar } from "@/components/app-sidebar";
 
 import { AppearanceProvider } from "@/components/appearance-provider";
 import { VictoryTicket } from "@/components/victory-ticket";
@@ -41,9 +41,10 @@ function AppLayout() {
           </div>
           <ChristmasHeaderLights />
         </header>
-        <main className="flex-1 px-4 pb-20 sm:px-8 lg:px-12">
+        <main className="flex-1 px-4 pb-32 sm:px-8 md:pb-20 lg:px-12">
           <Outlet />
         </main>
+        <MobileTabBar />
       </div>
     </SidebarProvider>
   );

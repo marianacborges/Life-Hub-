@@ -4,6 +4,7 @@ import { Check, Pencil, Plus, RotateCcw, Star, Trash2, X } from "lucide-react";
 import { toast } from "sonner";
 
 import { Button } from "@/components/ui/button";
+import { CreateDialog, MoreMenu, PageHeader } from "@/components/page-header";
 import { Input } from "@/components/ui/input";
 import {
   addChecklistItem,
@@ -31,7 +32,7 @@ export function DailyChecklistsTop() {
   const daily = lists.filter((l) => kindOf(l) === "diario");
   if (daily.length === 0) return null;
   return (
-    <section aria-label="Checklist diário" className="mt-6 grid gap-4 sm:grid-cols-2">
+    <section aria-label="Checklist diário" className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-1">
       {daily.map((l) => (
         <ChecklistCard key={l.id} list={l} />
       ))}
@@ -42,47 +43,73 @@ export function DailyChecklistsTop() {
 /** Todas as listas juntas, com o formulário de criar; usado na aba Listas. */
 export function Checklists() {
   const { data: lists } = useSuspenseQuery(checklistsQueryOptions());
-  const [title, setTitle] = useState("");
-
-  async function create(e: React.FormEvent) {
-    e.preventDefault();
-    try {
-      // Listas novas não têm tipo para escolher: ficam marcadas até você recomeçar.
-      await createChecklist(title, "reset");
-      setTitle("");
-    } catch (err) {
-      fail(err);
-    }
-  }
+  const favorites = lists.filter((l) => l.favorite).length;
 
   return (
     <>
-      <form onSubmit={create} className="panel mt-6 flex flex-wrap gap-2 rounded-2xl p-4">
-        <Input
-          value={title}
-          onChange={(e) => setTitle(e.target.value)}
-          maxLength={60}
-          placeholder="Nome da lista. Ex.: Mercado"
-          aria-label="Nome da nova lista"
-          className="min-w-48 flex-1"
-        />
-        <Button type="submit" className="rounded-2xl" disabled={!title.trim()}>
-          <Plus className="size-4" /> Criar lista
-        </Button>
-      </form>
+      <PageHeader
+        tab="/listas"
+        title="Listas"
+        subtitle={
+          lists.length === 0
+            ? "Crie uma lista para começar."
+            : `${lists.length} ${lists.length === 1 ? "lista" : "listas"}${favorites ? ` · ${favorites} no Painel` : ""}`
+        }
+        action={
+          <CreateDialog label="Nova lista" title="Nova lista">
+            {(close) => <NewListForm onDone={close} />}
+          </CreateDialog>
+        }
+      />
 
       {lists.length === 0 ? (
-        <p className="panel mt-4 rounded-2xl p-8 text-center text-sm text-muted-foreground">
-          Nenhuma lista ainda. Crie a primeira acima.
+        <p className="panel mt-6 rounded-2xl p-8 text-center text-sm text-muted-foreground">
+          Nenhuma lista ainda. Toque em “Nova lista” para criar a primeira.
         </p>
       ) : (
-        <div className="mt-6 grid gap-4 sm:grid-cols-2">
+        <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {lists.map((l) => (
             <ChecklistCard key={l.id} list={l} />
           ))}
         </div>
       )}
     </>
+  );
+}
+
+function NewListForm({ onDone }: { onDone: () => void }) {
+  const [title, setTitle] = useState("");
+  async function create(e: React.FormEvent) {
+    e.preventDefault();
+    try {
+      // Listas novas não têm tipo para escolher: ficam marcadas até você recomeçar.
+      await createChecklist(title, "reset");
+      onDone();
+    } catch (err) {
+      fail(err);
+    }
+  }
+  return (
+    <form onSubmit={(e) => void create(e)} className="grid gap-4">
+      <label className="grid gap-1.5 text-sm">
+        Nome
+        <Input
+          autoFocus
+          value={title}
+          onChange={(e) => setTitle(e.target.value)}
+          maxLength={60}
+          placeholder="Ex.: Mercado"
+        />
+      </label>
+      <div className="flex justify-end gap-2">
+        <Button type="button" variant="ghost" onClick={onDone}>
+          Cancelar
+        </Button>
+        <Button type="submit" className="rounded-2xl" disabled={!title.trim()}>
+          Criar lista
+        </Button>
+      </div>
+    </form>
   );
 }
 
@@ -151,48 +178,40 @@ export function ChecklistCard({ list }: { list: StoredChecklist }) {
             title={list.favorite ? "Favorita: aparece no Painel" : "Favoritar (mostrar no Painel)"}
             onClick={() => void favoriteChecklist(list.id, !list.favorite)}
           >
-            <Star className={`size-4 ${list.favorite ? "fill-primary text-primary" : ""}`} />
+            <Star className={`size-4 ${list.favorite ? "fill-current text-link" : ""}`} />
           </Button>
-          {!renaming && (
-            <Button
-              size="icon"
-              variant="ghost"
-              className="size-8"
-              aria-label={`Renomear ${list.title}`}
-              title="Renomear"
-              onClick={() => {
-                setName(list.title);
-                setRenaming(true);
-              }}
-            >
-              <Pencil className="size-4" />
-            </Button>
-          )}
-          {kind === "reset" && (
-            <Button
-              size="icon"
-              variant="ghost"
-              className="size-8"
-              aria-label={`Recomeçar ${list.title}`}
-              title="Recomeçar (desmarcar tudo)"
-              disabled={done === 0}
-              onClick={() => void restartChecklist(list.id)}
-            >
-              <RotateCcw className="size-4" />
-            </Button>
-          )}
-          <Button
-            size="icon"
-            variant="ghost"
-            className="size-8"
-            aria-label={`Apagar ${list.title}`}
-            title="Apagar lista"
-            onClick={() => {
-              if (window.confirm(`Apagar a lista "${list.title}"?`)) void deleteChecklist(list.id);
-            }}
-          >
-            <Trash2 className="size-4" />
-          </Button>
+          <MoreMenu
+            label={`Mais ações da lista ${list.title}`}
+            items={[
+              {
+                label: "Renomear",
+                icon: <Pencil className="size-4" />,
+                onSelect: () => {
+                  setName(list.title);
+                  setRenaming(true);
+                },
+              },
+              ...(kind === "reset"
+                ? [
+                    {
+                      label: "Recomeçar (desmarcar tudo)",
+                      icon: <RotateCcw className="size-4" />,
+                      disabled: done === 0,
+                      onSelect: () => void restartChecklist(list.id),
+                    },
+                  ]
+                : []),
+              {
+                label: "Apagar lista",
+                icon: <Trash2 className="size-4" />,
+                danger: true,
+                onSelect: () => {
+                  if (window.confirm(`Apagar a lista "${list.title}"?`))
+                    void deleteChecklist(list.id);
+                },
+              },
+            ]}
+          />
         </div>
       </div>
 

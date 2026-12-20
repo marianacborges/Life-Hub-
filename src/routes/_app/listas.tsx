@@ -17,8 +17,7 @@ export const Route = createFileRoute("/_app/listas")({
 
 function Listas() {
   return (
-    <div className="mx-auto w-full max-w-3xl pt-8">
-      <h1 className="font-display text-3xl font-semibold">Listas</h1>
+    <div className="mx-auto w-full max-w-3xl pt-8 lg:max-w-6xl">
       <Checklists />
     </div>
   );

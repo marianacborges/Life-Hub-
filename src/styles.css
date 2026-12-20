@@ -77,6 +77,8 @@
   --color-petroleo: var(--petroleo);
   /* Countdown / highlight gold. */
   --color-gold: var(--gold);
+  /* Texto de link e destaque: mistura a cor principal com a do texto, para ficar legível (≥4,5:1) em todos os temas. */
+  --color-link: var(--link);
 
   /* Fontes escolhidas em Aparência (definidas pelo AppearanceProvider em --user-font-*). */
   --font-display: var(--user-font-display);
@@ -84,6 +86,7 @@
 }
 
 :root {
+  --link: color-mix(in oklab, var(--primary) 50%, var(--foreground));
   --user-font-display: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --user-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
@@ -143,6 +146,7 @@
   --popover-foreground: #ecd0ec;
   --primary: #ba71a2;
   --primary-foreground: #3a1530;
+  --link: color-mix(in oklab, var(--primary) 50%, var(--foreground));
   --secondary: #5e3460;
   --secondary-foreground: #ecd0ec;
   --muted: #5e3460;
@@ -302,7 +306,7 @@
   --border: rgb(0 0 0 / 12%); --input: rgb(0 0 0 / 18%); --ring: #e38794;
   --sidebar: #ebe6db; --sidebar-foreground: #4f090b; --sidebar-primary: #e38794; --sidebar-primary-foreground: #4f090b;
   --sidebar-accent: #fbf9f5; --sidebar-accent-foreground: #4f090b; --sidebar-border: rgb(0 0 0 / 12%); --sidebar-ring: #e38794;
-  --gold: #9dac70; --type-soft-edge: #f2efe8;
+  --gold: #5f6b2e; --type-soft-edge: #f2efe8;
   --paper: #fbf7f1; --paper-ink: #4f090b; --paper-title: #4f090b; --paper-muted: #8a6b66; --paper-rule: #ecd7d6;
   --paper-accent: #4f090b; --paper-today: #4f090b; --paper-today-cell: #f6e1e3;
   --win-line: #4f090b; --win-bar: #e38794; --win-foot: #ffffff; --win-thumb: #9dac70;
@@ -361,7 +365,7 @@
   --card: #1c3a66; --card-foreground: #eef1f8; --popover: #1c3a66; --popover-foreground: #eef1f8;
   --primary: #ceb5d3; --primary-foreground: #102c54;
   --secondary: #51698d; --secondary-foreground: #eef1f8;
-  --muted: #51698d; --muted-foreground: #7da0c0;
+  --muted: #51698d; --muted-foreground: #9dbad6;
   --accent: #4f7ab1; --accent-foreground: #ffffff;
   --border: rgb(255 255 255 / 16%); --input: rgb(255 255 255 / 24%); --ring: #ceb5d3;
   --sidebar: #0c2342; --sidebar-foreground: #eef1f8; --sidebar-primary: #ceb5d3; --sidebar-primary-foreground: #102c54;
@@ -644,3 +648,6 @@ button.photo-cal-cell:disabled .photo-cal-day { opacity: 0.4; }
   .photo-cal-day { font-size: 0.62rem; top: 2px; right: 3px; }
   .photo-cal-caption { inset: 14px 1px 2px; font-size: 0.5rem; letter-spacing: -0.01em; }
 }
+
+/* Barra de abas do celular: respeita a área do gesto/barra do sistema embaixo. */
+.mobile-tabbar { padding-bottom: max(0.5rem, env(safe-area-inset-bottom)); }

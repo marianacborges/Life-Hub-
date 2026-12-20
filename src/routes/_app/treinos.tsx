@@ -1,7 +1,8 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { useState } from "react";
-import { Copy, Dumbbell, History, Pencil, Play, Plus, Settings2, Trash2 } from "lucide-react";
+import { Copy, Dumbbell, History, Pencil, Play, Settings2, Trash2 } from "lucide-react";
+import { CreateDialog, MoreMenu, PageHeader } from "@/components/page-header";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -47,19 +48,8 @@ function TreinosPage() {
   const { data: workouts } = useSuspenseQuery(workoutsQueryOptions());
   const { data: session } = useSuspenseQuery(workoutSessionQueryOptions());
   const navigate = useNavigate();
-  const [name, setName] = useState("");
   const today = new Date().getDay();
-
-  async function create(e: React.FormEvent) {
-    e.preventDefault();
-    try {
-      const id = await saveWorkout({ name, weekdays: [] });
-      setName("");
-      void navigate({ to: "/treinos/$workoutId", params: { workoutId: id } });
-    } catch (err) {
-      toast.error(err instanceof Error ? err.message : "Não foi possível criar o treino.");
-    }
-  }
+  const todays = workouts.filter((w) => w.weekdays.includes(today));
 
   async function start(w: StoredWorkout) {
     if (
@@ -82,9 +72,28 @@ function TreinosPage() {
 
   return (
     <div className="mx-auto w-full max-w-5xl pt-8">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="font-display text-3xl font-semibold">Treinos</h1>
-        <div className="flex flex-wrap gap-2">
+      <PageHeader
+        tab="/treinos"
+        title="Treinos"
+        subtitle={
+          workouts.length === 0
+            ? "Crie seu primeiro treino."
+            : todays.length
+              ? `Hoje: ${todays.map((w) => w.name).join(" · ")}`
+              : `${workouts.length} ${workouts.length === 1 ? "treino" : "treinos"} · nenhum marcado para hoje`
+        }
+        action={
+          <CreateDialog
+            label="Novo treino"
+            title="Novo treino"
+            description="Depois de criar, você adiciona os exercícios e os dias da semana."
+          >
+            {(close) => <NewWorkoutForm onDone={close} />}
+          </CreateDialog>
+        }
+      />
+      <div className="mt-4 flex flex-wrap gap-2">
+        <div className="contents">
           <Button asChild variant="outline">
             <Link to="/treinos/historico">
               <History className="size-4" /> Histórico
@@ -100,7 +109,7 @@ function TreinosPage() {
 
       {session && progress && (
         <section className="panel mt-6 flex flex-wrap items-center gap-4 rounded-2xl p-5 ring-1 ring-primary/40">
-          <Dumbbell className="size-6 text-primary" />
+          <Dumbbell className="size-6 text-link" />
           <div className="min-w-0 flex-1">
             <p className="text-xs tracking-[0.18em] text-gold uppercase">Treino em andamento</p>
             <p className="font-medium">{session.workout_name}</p>
@@ -116,23 +125,9 @@ function TreinosPage() {
         </section>
       )}
 
-      <form onSubmit={create} className="panel mt-6 flex flex-wrap gap-2 rounded-2xl p-4">
-        <Input
-          value={name}
-          onChange={(e) => setName(e.target.value)}
-          maxLength={80}
-          placeholder="Nome do novo treino. Ex.: Treino C — Superiores"
-          className="min-w-48 flex-1"
-          aria-label="Nome do novo treino"
-        />
-        <Button type="submit" className="rounded-2xl" disabled={!name.trim()}>
-          <Plus className="size-4" /> Novo treino
-        </Button>
-      </form>
-
       {workouts.length === 0 && (
         <p className="panel mt-6 rounded-2xl p-8 text-center text-sm text-muted-foreground">
-          Nenhum treino ainda. Crie o primeiro acima.
+          Nenhum treino ainda. Toque em “Novo treino” para criar o primeiro.
         </p>
       )}
 
@@ -154,7 +149,7 @@ function TreinosPage() {
                   {w.name}
                 </Link>
                 {isToday && (
-                  <span className="shrink-0 rounded-full bg-primary/15 px-2 py-0.5 text-xs text-primary">
+                  <span className="shrink-0 rounded-full bg-primary/15 px-2 py-0.5 text-xs text-link">
                     Hoje
                   </span>
                 )}
@@ -186,7 +181,7 @@ function TreinosPage() {
                   <li className="text-muted-foreground">+ {w.exercises.length - 5}</li>
                 )}
               </ul>
-              <div className="mt-4 flex flex-wrap gap-2">
+              <div className="mt-4 flex flex-wrap items-center gap-2">
                 <Button size="sm" onClick={() => void start(w)} disabled={w.exercises.length === 0}>
                   <Play className="size-4" /> Iniciar
                 </Button>
@@ -195,34 +190,76 @@ function TreinosPage() {
                     <Pencil className="size-4" /> Editar
                   </Link>
                 </Button>
-                <Button
-                  size="sm"
-                  variant="ghost"
-                  onClick={() =>
-                    void duplicateWorkout(w.id).then(() => toast.success("Treino duplicado."))
-                  }
-                >
-                  <Copy className="size-4" /> Duplicar
-                </Button>
-                <Button
-                  size="sm"
-                  variant="ghost"
-                  onClick={() => {
-                    if (
-                      window.confirm(
-                        `Excluir "${w.name}"? O histórico dos treinos já feitos continua salvo.`,
-                      )
-                    )
-                      void deleteWorkout(w.id).then(() => toast.success("Treino excluído."));
-                  }}
-                >
-                  <Trash2 className="size-4" /> Excluir
-                </Button>
+                <span className="ml-auto">
+                  <MoreMenu
+                    label={`Mais ações de ${w.name}`}
+                    items={[
+                      {
+                        label: "Duplicar",
+                        icon: <Copy className="size-4" />,
+                        onSelect: () =>
+                          void duplicateWorkout(w.id).then(() =>
+                            toast.success("Treino duplicado."),
+                          ),
+                      },
+                      {
+                        label: "Excluir",
+                        icon: <Trash2 className="size-4" />,
+                        danger: true,
+                        onSelect: () => {
+                          if (
+                            window.confirm(
+                              `Excluir "${w.name}"? O histórico dos treinos já feitos continua salvo.`,
+                            )
+                          )
+                            void deleteWorkout(w.id).then(() => toast.success("Treino excluído."));
+                        },
+                      },
+                    ]}
+                  />
+                </span>
               </div>
             </article>
           );
         })}
       </div>
     </div>
+  );
+}
+
+function NewWorkoutForm({ onDone }: { onDone: () => void }) {
+  const navigate = useNavigate();
+  const [name, setName] = useState("");
+  async function create(e: React.FormEvent) {
+    e.preventDefault();
+    try {
+      const id = await saveWorkout({ name, weekdays: [] });
+      onDone();
+      void navigate({ to: "/treinos/$workoutId", params: { workoutId: id } });
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : "Não foi possível criar o treino.");
+    }
+  }
+  return (
+    <form onSubmit={(e) => void create(e)} className="grid gap-4">
+      <label className="grid gap-1.5 text-sm">
+        Nome
+        <Input
+          autoFocus
+          value={name}
+          onChange={(e) => setName(e.target.value)}
+          maxLength={80}
+          placeholder="Ex.: Treino C — Superiores"
+        />
+      </label>
+      <div className="flex justify-end gap-2">
+        <Button type="button" variant="ghost" onClick={onDone}>
+          Cancelar
+        </Button>
+        <Button type="submit" className="rounded-2xl" disabled={!name.trim()}>
+          Criar treino
+        </Button>
+      </div>
+    </form>
   );
 }

@@ -31,6 +31,7 @@ import {
 import { createGoal } from "@/lib/mutations";
 import { countdownsQueryOptions } from "@/lib/countdowns";
 import { queryClient } from "@/lib/query-client";
+import { CreateDialog, PageHeader } from "@/components/page-header";
 import { ChristmasTitleSticker } from "@/components/christmas/christmas";
 
 const searchSchema = z.object({
@@ -64,7 +65,6 @@ function Metas() {
   const areas = useAreas();
   const search = useSearch({ from: "/_app/metas" });
   const { data: goals = [] } = useQuery(goalsQueryOptions());
-  const [creating, setCreating] = useState(false);
 
   const areaFilter = areas.some((a) => a.id === search.area) ? search.area : undefined;
   const statusFilter = search.status ?? "todas";
@@ -79,28 +79,25 @@ function Metas() {
 
   return (
     <div className="mx-auto w-full max-w-5xl pt-8">
-      <div className="flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <h1 className="font-display text-3xl font-semibold sm:text-4xl">Metas <ChristmasTitleSticker page="metas" /></h1>
-          <p className="mt-1.5 text-sm text-muted-foreground">
-            {areaFilter
-              ? `Área: ${areas.find((a) => a.id === areaFilter)?.label}`
-              : "Todas as áreas"}
-            {" · "}
-            {shown.length} {shown.length === 1 ? "meta" : "metas"}
-          </p>
-          <GoalsSummary />
-        </div>
-        <Button
-          onClick={() => setCreating((v) => !v)}
-          className="rounded-2xl"
-          variant={creating ? "secondary" : "default"}
-        >
-          <Plus className="size-4" /> Nova meta
-        </Button>
+      <PageHeader
+        tab="/metas"
+        title={
+          <>
+            Metas <ChristmasTitleSticker page="metas" />
+          </>
+        }
+        subtitle={`${
+          areaFilter ? `Área: ${areas.find((a) => a.id === areaFilter)?.label}` : "Todas as áreas"
+        } · ${shown.length} ${shown.length === 1 ? "meta" : "metas"}`}
+        action={
+          <CreateDialog label="Nova meta" title="Nova meta">
+            {(close) => <NewGoalForm onDone={close} />}
+          </CreateDialog>
+        }
+      />
+      <div className="mt-2 pl-[3.5rem] sm:pl-16">
+        <GoalsSummary />
       </div>
-
-      {creating && <NewGoalForm onDone={() => setCreating(false)} />}
 
       <ul className="mt-7 space-y-3">
         {shown.map((goal) => (
@@ -159,7 +156,7 @@ function NewGoalForm({ onDone }: { onDone: () => void }) {
   return (
     <form
       onSubmit={submit}
-      className="panel mt-6 grid gap-4 rounded-[1.5rem] p-6 sm:grid-cols-2"
+      className="grid gap-4 sm:grid-cols-2"
     >
       <div className="space-y-1.5 sm:col-span-2">
         <Label htmlFor="title">Título</Label>
@@ -271,7 +268,7 @@ function GoalCard({ goal }: { goal: GoalWithSteps }) {
               className={`size-2.5 shrink-0 rounded-full ${areaColor(areas, goal.area)}`}
               aria-hidden
             />
-            <p className="font-display truncate text-lg font-medium group-hover:text-primary">
+            <p className="font-display truncate text-lg font-medium group-hover:text-link">
               {goal.title}
             </p>
           </div>

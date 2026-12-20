@@ -47,7 +47,7 @@ export function EditToolbar() {
   if (!on || !a) return null;
   const sel = "h-9 w-full rounded-md border border-input bg-background px-2 text-sm";
   return (
-    <aside aria-label="Modo de edição" className="panel fixed right-4 bottom-4 z-50 max-h-[80svh] w-[min(22rem,calc(100vw-2rem))] overflow-y-auto rounded-2xl p-4 shadow-xl">
+    <aside aria-label="Modo de edição" className="panel fixed right-4 bottom-24 z-50 md:bottom-4 max-h-[80svh] w-[min(22rem,calc(100vw-2rem))] overflow-y-auto rounded-2xl p-4 shadow-xl">
       <div className="flex items-center justify-between"><h2 className="font-display text-base">✦ Modo de edição</h2><Button size="icon" variant="ghost" aria-label="Fechar" onClick={() => setEditMode(false)}><X className="size-4" /></Button></div>
       <p className="mt-1 text-xs text-muted-foreground">Clique nos títulos e nas abas do menu para mudar nomes e ícones.</p>
       <div className="mt-4 space-y-2"><Label className="text-xs">Tamanho das letras · {Math.round(c.fontScale * 100)}%</Label><Slider min={85} max={130} step={5} value={[c.fontScale * 100]} onValueChange={([v]) => void saveCustomization((x) => { x.fontScale = (v ?? 100) / 100; })} /></div>

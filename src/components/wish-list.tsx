@@ -3,6 +3,7 @@ import { useQuery } from "@tanstack/react-query";
 import { Check, Heart, Plus, Trash2 } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
+import { CreateDialog } from "@/components/page-header";
 import { Input } from "@/components/ui/input";
 import { celebrate } from "@/lib/celebrations";
 import {
@@ -17,22 +18,8 @@ import {
 /** Lista de desejos da aba Metas: livros, filmes, lugares, compras… */
 export function WishList() {
   const { data: wishes = [] } = useQuery(wishesQueryOptions());
-  const [title, setTitle] = useState("");
-  const [note, setNote] = useState("");
-  const [category, setCategory] = useState<WishCategory>("livros");
   const [filter, setFilter] = useState<WishCategory | "todas">("todas");
   const [showDone, setShowDone] = useState(false);
-
-  async function add(e: React.FormEvent) {
-    e.preventDefault();
-    try {
-      await addWish({ title, category, note });
-      setTitle("");
-      setNote("");
-    } catch (err) {
-      toast.error(err instanceof Error ? err.message : "Não foi possível adicionar.");
-    }
-  }
 
   const visible = wishes.filter(
     (w) => (filter === "todas" || w.category === filter) && (showDone || !w.done),
@@ -44,50 +31,18 @@ export function WishList() {
 
   return (
     <section aria-labelledby="desejos" className="mt-12">
-      <h2 id="desejos" className="font-display flex items-center gap-2 text-2xl font-semibold">
-        <Heart className="size-5 text-primary" /> Desejos
-      </h2>
+      <div className="flex items-center justify-between gap-3">
+        <h2 id="desejos" className="font-display flex items-center gap-2 text-2xl font-semibold">
+          <Heart className="size-5 text-link" /> Desejos
+        </h2>
+        <CreateDialog label="Novo desejo" title="Novo desejo">
+          {(close) => <NewWishForm onDone={close} />}
+        </CreateDialog>
+      </div>
       <p className="mt-1 text-sm text-muted-foreground">
         Livros para ler, filmes, lugares para conhecer, coisas para comprar. Marque quando
         conseguir.
       </p>
-
-      <form
-        onSubmit={add}
-        className="panel mt-4 grid gap-2 rounded-2xl p-4 sm:grid-cols-[1fr_auto_auto]"
-        aria-label="Novo desejo"
-      >
-        <Input
-          value={title}
-          onChange={(e) => setTitle(e.target.value)}
-          maxLength={120}
-          placeholder="Ex.: Ler Torto Arado, conhecer Lisboa…"
-          aria-label="Desejo"
-        />
-        <select
-          value={category}
-          onChange={(e) => setCategory(e.target.value as WishCategory)}
-          aria-label="Categoria"
-          className="h-9 rounded-md border border-input bg-background px-3 text-sm"
-        >
-          {WISH_CATEGORIES.map((c) => (
-            <option key={c.id} value={c.id}>
-              {c.label}
-            </option>
-          ))}
-        </select>
-        <Button type="submit" className="rounded-2xl" disabled={!title.trim()}>
-          <Plus className="size-4" /> Adicionar
-        </Button>
-        <Input
-          value={note}
-          onChange={(e) => setNote(e.target.value)}
-          maxLength={200}
-          placeholder="Observação ou link (opcional)"
-          aria-label="Observação"
-          className="sm:col-span-3"
-        />
-      </form>
 
       <div
         className="mt-4 flex flex-wrap items-center gap-1.5"
@@ -157,7 +112,7 @@ export function WishList() {
                         href={w.note}
                         target="_blank"
                         rel="noreferrer"
-                        className="text-primary underline"
+                        className="text-link underline"
                       >
                         link
                       </a>
@@ -189,5 +144,64 @@ export function WishList() {
         )}
       </ul>
     </section>
+  );
+}
+
+function NewWishForm({ onDone }: { onDone: () => void }) {
+  const [title, setTitle] = useState("");
+  const [note, setNote] = useState("");
+  const [category, setCategory] = useState<WishCategory>("livros");
+
+  async function add(e: React.FormEvent) {
+    e.preventDefault();
+    try {
+      await addWish({ title, category, note });
+      onDone();
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : "Não foi possível adicionar.");
+    }
+  }
+
+  return (
+    <form onSubmit={(e) => void add(e)} className="grid gap-4">
+      <label className="grid gap-1.5 text-sm">
+        Desejo
+        <Input
+          autoFocus
+          value={title}
+          onChange={(e) => setTitle(e.target.value)}
+          maxLength={120}
+          placeholder="Ex.: Ler Torto Arado, conhecer Lisboa…"
+        />
+      </label>
+      <fieldset className="grid gap-2 text-sm">
+        <legend className="mb-1.5">Categoria</legend>
+        <div className="flex flex-wrap gap-2">
+          {WISH_CATEGORIES.map((c) => (
+            <button
+              key={c.id}
+              type="button"
+              aria-pressed={category === c.id}
+              onClick={() => setCategory(c.id)}
+              className={`rounded-full border px-3 py-1.5 ${category === c.id ? "border-transparent bg-primary font-semibold text-primary-foreground" : "border-input"}`}
+            >
+              {c.label}
+            </button>
+          ))}
+        </div>
+      </fieldset>
+      <label className="grid gap-1.5 text-sm">
+        Observação ou link (opcional)
+        <Input value={note} onChange={(e) => setNote(e.target.value)} maxLength={200} />
+      </label>
+      <div className="flex justify-end gap-2">
+        <Button type="button" variant="ghost" onClick={onDone}>
+          Cancelar
+        </Button>
+        <Button type="submit" className="rounded-2xl" disabled={!title.trim()}>
+          Adicionar desejo
+        </Button>
+      </div>
+    </form>
   );
 }

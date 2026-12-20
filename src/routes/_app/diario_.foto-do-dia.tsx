@@ -26,6 +26,7 @@ import {
   type DayPhoto,
 } from "@/lib/day-photos";
 import iconCamera from "@/assets/tab-icons/camera.png";
+import { PageHeader } from "@/components/page-header";
 import washi from "@/assets/planner-stickers/washi-estrelas.png";
 import borboleta from "@/assets/planner-stickers/borboleta.png";
 
@@ -84,9 +85,20 @@ function FotoDoDia() {
       >
         <ArrowLeft className="size-4" /> Diário
       </Link>
-      <h1 className="font-display mt-2 flex items-center gap-3 text-3xl font-semibold">
-        <img src={iconCamera} alt="" className="size-10 object-contain" /> Foto do dia
-      </h1>
+      <PageHeader
+        tab="/diario"
+        icon={iconCamera}
+        title="Foto do dia"
+        className="mt-2"
+        subtitle={`${count} ${count === 1 ? "foto" : "fotos"} em ${monthName(ym.y, ym.m)}`}
+        action={
+          <Button className="rounded-2xl" onClick={() => setOpen(today)}>
+            <Camera className="size-4" aria-hidden />
+            <span className="hidden sm:inline">Foto de hoje</span>
+            <span className="sm:hidden">Hoje</span>
+          </Button>
+        }
+      />
 
       <section aria-label={`Fotos de ${monthName(ym.y, ym.m)} de ${ym.y}`} className="photo-cal">
         <img src={washi} alt="" className="photo-cal-tape" />
@@ -143,9 +155,7 @@ function FotoDoDia() {
       </section>
 
       <p className="mt-4 text-center text-sm text-muted-foreground">
-        {count === 0
-          ? "Toque em um dia para tirar ou escolher a foto."
-          : `${count} ${count === 1 ? "foto" : "fotos"} em ${monthName(ym.y, ym.m)}.`}
+        Toque em um dia para tirar ou escolher a foto.
         {!connectedUserId() &&
           " Sem conta conectada, as fotos ficam só neste aparelho (entre em Configurações para levá-las aos outros)."}
       </p>

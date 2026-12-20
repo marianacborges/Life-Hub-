@@ -97,7 +97,7 @@ function AreaPage() {
           <ul className="divide-y divide-border">
             {progress.goals.map((goal) => <li key={goal.id} className="py-4 first:pt-0">
               <Link to="/metas/$goalId" params={{ goalId: goal.id }} className="group block">
-                <div className="flex items-start justify-between gap-3"><h3 className="min-w-0 break-words group-hover:text-primary">{goal.title}</h3><span className="shrink-0 text-sm">{goalProgress(goal)}%</span></div>
+                <div className="flex items-start justify-between gap-3"><h3 className="min-w-0 break-words group-hover:text-link">{goal.title}</h3><span className="shrink-0 text-sm">{goalProgress(goal)}%</span></div>
                 <ProgressBar percent={goalProgress(goal)} color={color} label={`Progresso de ${goal.title}`} />
                 <div className="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-xs text-muted-foreground"><span>{goalProgress(goal) === 100 ? "Concluída" : goal.status === "pausada" ? "Pausada" : "Em andamento"}</span><span>{goal.steps.filter((step) => step.done).length}/{goal.steps.length} etapas</span><span>{formatDateBR(goal.due_date)}</span></div>
               </Link>

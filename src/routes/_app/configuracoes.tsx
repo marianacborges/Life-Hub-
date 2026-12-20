@@ -1,7 +1,7 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link, useRouterState } from "@tanstack/react-router";
 import { useQuery, useSuspenseQuery } from "@tanstack/react-query";
 import { useEffect, useRef, useState } from "react";
-import { BellRing, CalendarRange, Check, Cloud, Download, Dumbbell, Plus, RefreshCw, Save, Trash2, Upload } from "lucide-react";
+import { ArrowLeft, BellRing, CalendarRange, ChevronRight, Check, Cloud, Download, Dumbbell, Plus, RefreshCw, Save, Trash2, Upload } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -18,6 +18,7 @@ import { AREA_ICONS } from "@/lib/area-icons";
 import { ALERT_OPTIONS, plannerSettingsQueryOptions, savePlannerSettings } from "@/lib/planner";
 import { notificationsSupported } from "@/components/planner-alerts";
 import { EditModeToggle } from "@/components/edit-mode";
+import { PageHeader } from "@/components/page-header";
 import { saveCustomization, useCustomization } from "@/lib/customize";
 import { PixelTree } from "@/components/christmas/pixel-art";
 import { saveWorkoutSettings, workoutSettingsQueryOptions, type WorkoutSettings } from "@/lib/workouts";
@@ -38,11 +39,91 @@ export const Route = createFileRoute("/_app/configuracoes")({
   component: SettingsPage,
 });
 
+const SECTIONS = [
+  { id: "jornada", label: "Minha jornada", hint: "Início e fim do período" },
+  { id: "areas", label: "Áreas", hint: "Nomes, cores e ícones" },
+  { id: "aparencia", label: "Aparência", hint: "Tema, fontes, fundo, sons e personalização" },
+  { id: "perfil", label: "Perfil", hint: "Seu nome, nome do app e frase do topo" },
+  { id: "planner", label: "Planner e avisos", hint: "Avisos e notificações no celular" },
+  { id: "treinos", label: "Treinos", hint: "Descanso entre séries e avisos" },
+  { id: "sincronizacao", label: "Conta e sincronização", hint: "Entrar e levar seus dados aos outros aparelhos" },
+  { id: "backup", label: "Backup", hint: "Baixar ou restaurar uma cópia" },
+] as const;
+type SectionId = (typeof SECTIONS)[number]["id"];
+
 function SettingsPage() {
+  // A seção aberta vem do endereço (#treinos, #sincronizacao…), assim os links de outras telas continuam funcionando.
+  const hash = useRouterState({ select: (r) => r.location.hash }).replace(/^#/, "");
+  const current = SECTIONS.find((x) => x.id === hash);
+  const shown: SectionId = current?.id ?? "jornada";
+
+  return (
+    <div className="mx-auto w-full max-w-5xl pt-8">
+      <div className={current ? "hidden md:block" : ""}>
+        <PageHeader tab="/configuracoes" title="Configurações" subtitle="Escolha uma seção para ajustar." />
+      </div>
+      <div className="md:mt-8 md:grid md:grid-cols-[15rem_minmax(0,1fr)] md:items-start md:gap-8">
+        <nav aria-label="Seções das configurações" className={`mt-6 md:sticky md:top-20 md:mt-0 ${current ? "hidden md:block" : ""}`}>
+          <ul className="grid gap-2 md:gap-1">
+            {SECTIONS.map((x) => {
+              const active = x.id === shown;
+              return (
+                <li key={x.id}>
+                  <Link
+                    to="/configuracoes"
+                    hash={x.id}
+                    aria-current={active ? "page" : undefined}
+                    className={`panel flex items-center gap-3 rounded-2xl px-4 py-3.5 md:rounded-xl md:border-transparent md:bg-transparent md:px-3 md:py-2.5 md:shadow-none ${active ? "md:!bg-accent md:font-semibold" : "md:hover:bg-accent/50"}`}
+                  >
+                    <span className="min-w-0 flex-1">
+                      <span className="block">{x.label}</span>
+                      <span className="block text-sm text-muted-foreground md:hidden">{x.hint}</span>
+                    </span>
+                    <ChevronRight className="size-4 text-muted-foreground md:hidden" aria-hidden />
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        </nav>
+        <div className={current ? "" : "hidden md:block"}>
+          <Link
+            to="/configuracoes"
+            className="inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground md:hidden"
+          >
+            <ArrowLeft className="size-4" /> Configurações
+          </Link>
+          <h2 className="font-display mt-2 text-2xl font-semibold md:hidden">{current?.label}</h2>
+          <div className="[&>section:first-child]:mt-4 md:[&>section:first-child]:mt-0">
+            {shown === "jornada" && <JourneySettings />}
+            {shown === "areas" && <AreasSettings />}
+            {shown === "aparencia" && (
+              <>
+                <AppearanceSettings />
+                <section className="mt-5 rounded-lg border border-border bg-card/70 p-5 sm:p-6">
+                  <h2 className="font-display text-xl">Personalizar telas</h2>
+                  <p className="mt-2 text-sm text-muted-foreground">Mude nomes e ícones das abas do menu, textos do painel, fontes, tamanho das letras, arredondamento e fundo. Com o modo ligado, você pode navegar pelas telas para editar; para sair, toque em Concluir ou no X do painel de edição.</p>
+                  <div className="mt-4"><EditModeToggle /></div>
+                </section>
+                <SpecialEditions />
+              </>
+            )}
+            {shown === "perfil" && <ProfileSettings />}
+            {shown === "planner" && <PlannerSettingsSection />}
+            {shown === "treinos" && <WorkoutSettingsSection />}
+            {shown === "sincronizacao" && <SyncSettings />}
+            {shown === "backup" && <BackupSettings />}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function JourneySettings() {
   const { data } = useSuspenseQuery(settingsQueryOptions());
   const [start, setStart] = useState(data.period.start_date);
   const [end, setEnd] = useState(data.period.end_date);
-  const [adding, setAdding] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
 
@@ -59,41 +140,59 @@ function SettingsPage() {
   }
 
   return (
-    <div className="mx-auto w-full max-w-4xl pt-8">
-      <h1 className="font-display text-3xl font-semibold">Configurações</h1>
-      <section className="mt-8 rounded-lg border border-border bg-card/70 p-5 sm:p-6">
-        <h2 className="font-display flex items-center gap-2 text-xl font-medium"><CalendarRange className="size-5 text-primary" /> Minha jornada</h2>
-        <p className="mt-2 text-sm text-muted-foreground">{formatDateBR(data.period.start_date)} — {formatDateBR(data.period.end_date)}</p>
-        <form onSubmit={savePeriod} className="mt-5 grid gap-4 sm:grid-cols-2">
-          <div className="space-y-2"><Label htmlFor="journey-start">Dia de início</Label><Input id="journey-start" type="date" required value={start} onChange={(e) => setStart(e.target.value)} /></div>
-          <div className="space-y-2"><Label htmlFor="journey-end">Dia de fim</Label><Input id="journey-end" type="date" required min={start} value={end} onChange={(e) => setEnd(e.target.value)} /></div>
-          {error && <p role="alert" className="text-sm text-destructive sm:col-span-2">{error}</p>}
-          <div className="sm:col-span-2"><Button disabled={busy} type="submit"><Save className="size-4" />{busy ? "Salvando…" : "Salvar período"}</Button></div>
-        </form>
-      </section>
-      <section className="mt-5 rounded-lg border border-border bg-card/70 p-5 sm:p-6">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <h2 className="font-display text-xl font-medium">Minhas áreas</h2>
-          <Button variant="outline" onClick={() => setAdding(true)} disabled={adding}><Plus className="size-4" /> Nova área</Button>
+    <section className="mt-5 rounded-lg border border-border bg-card/70 p-5 sm:p-6">
+      <h2 className="font-display flex items-center gap-2 text-xl font-medium"><CalendarRange className="size-5 text-link" /> Minha jornada</h2>
+      <p className="mt-2 text-sm text-muted-foreground">{formatDateBR(data.period.start_date)} — {formatDateBR(data.period.end_date)}</p>
+      <form onSubmit={savePeriod} className="mt-5 grid gap-4 sm:grid-cols-2">
+        <div className="space-y-2"><Label htmlFor="journey-start">Dia de início</Label><Input id="journey-start" type="date" required value={start} onChange={(e) => setStart(e.target.value)} /></div>
+        <div className="space-y-2"><Label htmlFor="journey-end">Dia de fim</Label><Input id="journey-end" type="date" required min={start} value={end} onChange={(e) => setEnd(e.target.value)} /></div>
+        {error && <p role="alert" className="text-sm text-destructive sm:col-span-2">{error}</p>}
+        <div className="sm:col-span-2"><Button disabled={busy} type="submit"><Save className="size-4" />{busy ? "Salvando…" : "Salvar período"}</Button></div>
+      </form>
+    </section>
+  );
+}
+
+/** Áreas como uma lista curta; cada uma só abre para editar quando você toca em Editar. */
+function AreasSettings() {
+  const { data } = useSuspenseQuery(settingsQueryOptions());
+  const [open, setOpen] = useState<string | null>(null);
+  return (
+    <section className="mt-5 rounded-lg border border-border bg-card/70 p-5 sm:p-6">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <h2 className="font-display text-xl font-medium">Minhas áreas</h2>
+        <Button variant="outline" onClick={() => setOpen("new")} disabled={open === "new"}><Plus className="size-4" /> Nova área</Button>
+      </div>
+      <p className="mt-2 text-sm text-muted-foreground">Trocar o nome ou a cor de uma área mantém as metas e hábitos ligados a ela.</p>
+      <ul className="mt-4 divide-y divide-border">
+        {data.areas.map((area) => {
+          const color = COOL_COLORS.find((c) => c.token === area.token)?.className ?? "";
+          const icon = AREA_ICONS.find((i) => i.id === area.image);
+          return (
+            <li key={area.id} className="py-3">
+              <div className="flex items-center gap-3">
+                <span className={`size-3.5 shrink-0 rounded-full ${color}`} aria-hidden />
+                {icon && <img src={icon.src} alt="" className="size-8 object-contain" />}
+                <span className="min-w-0 flex-1 truncate">{area.label}</span>
+                <Button variant="ghost" size="sm" aria-expanded={open === area.id} onClick={() => setOpen(open === area.id ? null : area.id)}>
+                  {open === area.id ? "Fechar" : "Editar"}
+                </Button>
+              </div>
+              {open === area.id && (
+                <div className="mt-4">
+                  <AreaEditor key={`${area.id}:${area.label}:${area.token}:${area.image ?? ""}`} area={area} all={data.areas} onDone={() => setOpen(null)} />
+                </div>
+              )}
+            </li>
+          );
+        })}
+      </ul>
+      {open === "new" && (
+        <div className="mt-4">
+          <AreaEditor area={{ id: "", label: "", token: "ciano" }} isNew onDone={() => setOpen(null)} />
         </div>
-        <div className="mt-5 grid gap-4 sm:grid-cols-2">
-          {data.areas.map((area) => <AreaEditor key={`${area.id}:${area.label}:${area.token}:${area.image ?? ""}`} area={area} all={data.areas} />)}
-          {adding && <AreaEditor area={{ id: "", label: "", token: "ciano" }} isNew onDone={() => setAdding(false)} />}
-        </div>
-      </section>
-      <AppearanceSettings />
-      <section className="mt-5 rounded-lg border border-border bg-card/70 p-5 sm:p-6">
-        <h2 className="font-display text-xl">Personalizar telas</h2>
-        <p className="mt-2 text-sm text-muted-foreground">Mude nomes e ícones das abas do menu, textos do painel, fontes, tamanho das letras, arredondamento e fundo. Com o modo ligado, você pode navegar pelas telas para editar; para sair, toque em Concluir ou no X do painel de edição.</p>
-        <div className="mt-4"><EditModeToggle /></div>
-      </section>
-      <ProfileSettings />
-      <SpecialEditions />
-      <PlannerSettingsSection />
-      <WorkoutSettingsSection />
-      <SyncSettings />
-      <BackupSettings />
-    </div>
+      )}
+    </section>
   );
 }
 
@@ -227,7 +326,7 @@ function WorkoutSettingsSection() {
   ];
   return (
     <section id="treinos" className="mt-5 scroll-mt-20 rounded-lg border border-border bg-card/70 p-5 sm:p-6">
-      <h2 className="font-display flex items-center gap-2 text-xl font-medium"><Dumbbell className="size-5 text-primary" /> Treinos</h2>
+      <h2 className="font-display flex items-center gap-2 text-xl font-medium"><Dumbbell className="size-5 text-link" /> Treinos</h2>
       <form
         className="mt-5 grid gap-4 sm:grid-cols-2"
         onSubmit={(e) => {
@@ -284,7 +383,7 @@ function SyncSettings() {
     : when ? `Sincronizado em ${when}.` : "Conectado.";
   return (
     <section id="sincronizacao" className="mt-5 scroll-mt-20 rounded-lg border border-border bg-card/70 p-5 sm:p-6">
-      <h2 className="font-display flex items-center gap-2 text-xl font-medium"><Cloud className="size-5 text-primary" /> Sincronização</h2>
+      <h2 className="font-display flex items-center gap-2 text-xl font-medium"><Cloud className="size-5 text-link" /> Sincronização</h2>
       <p className="mt-2 text-sm text-muted-foreground">
         Mantém celular e computador iguais, quase na hora: o que você digita num aparelho aparece no outro em poucos segundos. Entre com a mesma conta em cada aparelho. O app continua funcionando sem internet e envia quando a conexão voltar.
       </p>
@@ -338,7 +437,7 @@ function PushSettings({ onEnabled }: { onEnabled: () => void }) {
       {!pushSupported() ? (
         <p className="mt-3 text-sm text-destructive">Este navegador não recebe notificações. No celular Android, abra o Life Hub no Chrome.</p>
       ) : !logged ? (
-        <p className="mt-3 text-sm">Para ativar, entre na sua conta em <a href="#sincronizacao" className="text-primary underline">Sincronização</a> (é por ela que o servidor sabe dos seus avisos).</p>
+        <p className="mt-3 text-sm">Para ativar, entre na sua conta em <Link to="/configuracoes" hash="sincronizacao" className="text-link underline">Conta e sincronização</Link> (é por ela que o servidor sabe dos seus avisos).</p>
       ) : (
         <>
           <p role="status" className="mt-3 text-sm">{on === null ? "Verificando…" : on ? "Ativadas neste aparelho." : "Desativadas neste aparelho."}</p>
@@ -374,7 +473,7 @@ function PlannerSettingsSection() {
   }
   return (
     <section id="planner" className="mt-5 scroll-mt-20 rounded-lg border border-border bg-card/70 p-5 sm:p-6">
-      <h2 className="font-display flex items-center gap-2 text-xl font-medium"><BellRing className="size-5 text-primary" /> Planner</h2>
+      <h2 className="font-display flex items-center gap-2 text-xl font-medium"><BellRing className="size-5 text-link" /> Planner</h2>
       <div className="mt-4 flex items-center justify-between gap-3">
         <div>
           <Label htmlFor="alerts-on">Avisos dos compromissos</Label>
