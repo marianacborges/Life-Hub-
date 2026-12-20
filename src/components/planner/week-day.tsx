@@ -1,3 +1,4 @@
+import { PriorityBadge } from "@/components/priority";
 import { useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
@@ -142,6 +143,9 @@ export function WeekView({ date, byDate }: { date: string; byDate: Map<string, P
                         title="Toque para editar"
                         className={`min-w-0 flex-1 cursor-pointer text-left [overflow-wrap:break-word] hover:underline ${it.done ? "paper-muted line-through" : ""}`}
                       >
+                        {it.priority && (
+                          <PriorityBadge p={it.priority} className="mr-1 align-middle" />
+                        )}
                         {it.time && <b className="font-bold">{it.time} </b>}
                         {it.title}
                         {it.recurring && (
@@ -442,6 +446,7 @@ export function DayView({ date, byDate }: { date: string; byDate: Map<string, Pl
           />
         </span>
         <div className={`min-w-0 flex-1 text-sm ${it.done ? "paper-muted line-through" : ""}`}>
+          {it.priority && <PriorityBadge p={it.priority} className="mr-1.5 align-middle" />}
           {it.time && <b className="font-bold">{it.time} </b>}
           {it.title}
           {it.recurring && (

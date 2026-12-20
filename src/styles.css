@@ -651,3 +651,9 @@ button.photo-cal-cell:disabled .photo-cal-day { opacity: 0.4; }
 
 /* Barra de abas do celular: respeita a área do gesto/barra do sistema embaixo. */
 .mobile-tabbar { padding-bottom: max(0.5rem, env(safe-area-inset-bottom)); }
+
+/* Prioridade (agenda e listas): pílulas claras com texto escuro, legíveis no tema escuro e no papel do planner. */
+.prio-badge { display: inline-flex; align-items: center; flex-shrink: 0; border-radius: 999px; padding: 0 0.45rem; font-size: 0.75rem; line-height: 1.35rem; font-weight: 600; white-space: nowrap; }
+.prio-badge[data-p="1"] { background: #f7b2c6; color: #4a0a1e; }
+.prio-badge[data-p="2"] { background: #f6d58f; color: #3d2600; }
+.prio-badge[data-p="3"] { background: #bcdcf0; color: #0d2a40; }

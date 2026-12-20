@@ -3,6 +3,7 @@ import { toISODate } from "./dates";
 import { newId, nowISO, readData, writeData, type StoredData } from "./store";
 import { queryClient } from "./query-client";
 import { playChime } from "./celebrations";
+import { isPriority, priorityRank, type Priority } from "./priority";
 
 /**
  * Listas da aba Hábitos.
@@ -17,6 +18,8 @@ export interface ChecklistItem {
   done: boolean;
   /** Dia (AAAA-MM-DD) em que foi marcado; usado nas listas diárias. */
   done_on?: string | null | undefined;
+  /** Prioridade: 1 = Alta, 2 = Média, 3 = Baixa. Ausente = sem prioridade. */
+  priority?: Priority | null | undefined;
 }
 
 export interface StoredChecklist {
@@ -112,6 +115,24 @@ export function toggleItem(
   return now;
 }
 
+export function setItemPriority(
+  d: StoredData,
+  listId: string,
+  itemId: string,
+  priority: Priority | null,
+): void {
+  const item = find(d, listId).items.find((i) => i.id === itemId);
+  if (item) item.priority = isPriority(priority) ? priority : null;
+}
+
+/** Itens na ordem de mostrar: Alta, Média, Baixa e depois os sem prioridade (mantendo a ordem de criação). */
+export function itemsByPriority(items: ChecklistItem[]): ChecklistItem[] {
+  return items
+    .map((it, i) => ({ it, i }))
+    .sort((a, b) => priorityRank(a.it.priority) - priorityRank(b.it.priority) || a.i - b.i)
+    .map((x) => x.it);
+}
+
 export function restartList(d: StoredData, listId: string): void {
   find(d, listId).items.forEach((i) => {
     i.done = false;
@@ -152,6 +173,8 @@ export const deleteChecklist = (id: string) => run((d) => removeList(d, id));
 export const addChecklistItem = (id: string, text: string) => run((d) => addItem(d, id, text));
 export const deleteChecklistItem = (id: string, itemId: string) =>
   run((d) => removeItem(d, id, itemId));
+export const setChecklistItemPriority = (id: string, itemId: string, priority: Priority | null) =>
+  run((d) => setItemPriority(d, id, itemId, priority));
 export const restartChecklist = (id: string) => run((d) => restartList(d, id));
 export async function toggleChecklistItem(id: string, itemId: string) {
   let checked = false;

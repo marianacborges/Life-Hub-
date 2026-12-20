@@ -5,6 +5,7 @@ import { toast } from "sonner";
 
 import { Button } from "@/components/ui/button";
 import { CreateDialog, MoreMenu, PageHeader } from "@/components/page-header";
+import { PriorityPicker } from "@/components/priority";
 import { Input } from "@/components/ui/input";
 import {
   addChecklistItem,
@@ -13,6 +14,8 @@ import {
   deleteChecklist,
   deleteChecklistItem,
   favoriteChecklist,
+  itemsByPriority,
+  setChecklistItemPriority,
   isChecked,
   kindOf,
   renameChecklist,
@@ -32,7 +35,10 @@ export function DailyChecklistsTop() {
   const daily = lists.filter((l) => kindOf(l) === "diario");
   if (daily.length === 0) return null;
   return (
-    <section aria-label="Checklist diário" className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-1">
+    <section
+      aria-label="Checklist diário"
+      className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-1"
+    >
       {daily.map((l) => (
         <ChecklistCard key={l.id} list={l} />
       ))}
@@ -216,7 +222,7 @@ export function ChecklistCard({ list }: { list: StoredChecklist }) {
       </div>
 
       <ul className="mt-3 space-y-1.5">
-        {list.items.map((item) => {
+        {itemsByPriority(list.items).map((item) => {
           const checked = isChecked(list, item);
           return (
             <li key={item.id} className="group flex items-center gap-2">
@@ -235,6 +241,11 @@ export function ChecklistCard({ list }: { list: StoredChecklist }) {
               >
                 {item.text}
               </span>
+              <PriorityPicker
+                value={item.priority}
+                itemLabel={item.text}
+                onChange={(p) => void setChecklistItemPriority(list.id, item.id, p)}
+              />
               <button
                 type="button"
                 aria-label={`Remover ${item.text}`}

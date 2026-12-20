@@ -3,6 +3,7 @@ import { Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { ArrowRight, CalendarDays, Check, Flame, Plus, Sparkles, Star } from "lucide-react";
 import { removeHabitLog, toggleHabitLog } from "@/lib/mutations";
+import { PriorityBadge } from "@/components/priority";
 import { calendarEventsQueryOptions, eventsByDate } from "@/lib/calendar-events";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
@@ -95,6 +96,7 @@ export function TodayAgenda() {
             <span
               className={`min-w-0 flex-1 truncate ${it.done ? "text-muted-foreground line-through" : ""}`}
             >
+              {it.priority && <PriorityBadge p={it.priority} className="mr-1.5" />}
               {it.title}
             </span>
             {!it.done && (
@@ -372,6 +374,7 @@ export function TodayCard() {
               <span
                 className={`min-w-0 flex-1 truncate ${it.done ? "text-muted-foreground line-through" : ""}`}
               >
+                {it.priority && <PriorityBadge p={it.priority} className="mr-1.5" />}
                 {it.time ? `${it.time} · ` : ""}
                 {it.title}
               </span>

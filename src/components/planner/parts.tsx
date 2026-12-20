@@ -1,3 +1,4 @@
+import { PRIORITIES, type Priority } from "@/lib/priority";
 import {
   createContext,
   useContext,
@@ -205,6 +206,7 @@ export function ItemForm({
       ? String(item.alert ?? "")
       : String(settings?.alerts_enabled ? (settings.default_alert ?? "") : ""),
   );
+  const [priority, setPriority] = useState<string>(item?.priority ? String(item.priority) : "");
   const [open, setOpen] = useState(!compact || !!item);
   const [alertTouched, setAlertTouched] = useState(false);
   // Item novo: quando as configurações chegam, usa o aviso padrão (se ninguém mexeu ainda).
@@ -225,6 +227,8 @@ export function ItemForm({
         notes,
         repeat: freq === "none" ? null : { freq, days, until: until || null },
         alert: alert === "" ? null : Number(alert),
+        // A forma rápida (compacta) não mostra prioridade: não mexe na que já existe.
+        ...(compact ? {} : { priority: priority === "" ? null : (Number(priority) as Priority) }),
       });
       if (!item) {
         setTitle("");
@@ -232,6 +236,7 @@ export function ItemForm({
         setNotes("");
         setFreq("none");
         setUntil("");
+        setPriority("");
         if (compact) setOpen(false);
       }
       onDone?.();
@@ -330,6 +335,22 @@ export function ItemForm({
               {ALERT_OPTIONS.map((o) => (
                 <option key={o.label} value={o.minutes === null ? "" : String(o.minutes)}>
                   {o.label}
+                </option>
+              ))}
+            </select>
+          </label>
+          <label className="grid gap-1 text-xs">
+            <span className="paper-muted">Prioridade</span>
+            <select
+              value={priority}
+              onChange={(e) => setPriority(e.target.value)}
+              aria-label="Prioridade"
+              className={field}
+            >
+              <option value="">Sem prioridade</option>
+              {PRIORITIES.map((x) => (
+                <option key={x.value} value={String(x.value)}>
+                  {x.value}ª · {x.label}
                 </option>
               ))}
             </select>

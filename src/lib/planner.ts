@@ -1,3 +1,4 @@
+import { isPriority, priorityRank, type Priority } from "./priority";
 import { queryOptions } from "@tanstack/react-query";
 import { toISODate } from "./dates";
 import { newId, nowISO, readData, writeData, type StoredData } from "./store";
@@ -25,6 +26,8 @@ export interface PlannerItem {
   alert?: number | null | undefined;
   /** Dias em que este item foi a "opção escolhida" do seu horário (quando há mais de uma). */
   chosen_dates?: string[] | undefined;
+  /** Prioridade: 1 = Alta, 2 = Média, 3 = Baixa. Ausente = sem prioridade. */
+  priority?: Priority | null | undefined;
 }
 
 export type RepeatFreq = "daily" | "weekdays" | "weekly" | "biweekly" | "monthly" | "yearly";
@@ -198,12 +201,17 @@ export function shift(view: PlannerView, iso: string, dir: -1 | 1): string {
 
 /* ------------------------------ itens ------------------------------ */
 
+/** Compromissos por horário (no mesmo horário, a prioridade decide); tarefas sem horário por prioridade. */
 export function sortItems<T extends PlannerItem>(items: T[]): T[] {
   return [...items].sort((a, b) => {
-    if (a.time && b.time) return a.time.localeCompare(b.time);
+    if (a.time && b.time)
+      return a.time.localeCompare(b.time) || priorityRank(a.priority) - priorityRank(b.priority);
     if (a.time) return -1;
     if (b.time) return 1;
-    return a.created_at.localeCompare(b.created_at);
+    return (
+      priorityRank(a.priority) - priorityRank(b.priority) ||
+      a.created_at.localeCompare(b.created_at)
+    );
   });
 }
 
@@ -292,6 +300,8 @@ export type PlannerItemInput = {
   area: string | null;
   repeat?: Repeat | null | undefined;
   alert?: number | null | undefined;
+  /** Ausente = não mexe na prioridade que o item já tem. */
+  priority?: Priority | null | undefined;
 };
 
 function clean(input: PlannerItemInput) {
@@ -323,6 +333,9 @@ function clean(input: PlannerItemInput) {
     area: input.area || null,
     repeat,
     alert,
+    ...(input.priority === undefined
+      ? {}
+      : { priority: isPriority(input.priority) ? input.priority : null }),
   };
 }
 
