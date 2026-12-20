@@ -18,6 +18,8 @@ import { formatDateBR, periodStats } from "@/lib/dates";
 import { defaultPeriod } from "@/lib/store";
 import { MonthProgress, TodayAgenda, WeekRecap } from "@/components/dashboard-blocks";
 import { ChristmasCard, useChristmas } from "@/components/christmas/christmas";
+import { FavoriteLists } from "@/components/checklists";
+import { checklistsQueryOptions } from "@/lib/checklists";
 import { removeHabitLog, toggleHabitLog } from "@/lib/mutations";
 import { todayISO } from "@/lib/dates";
 import { greeting } from "@/lib/motivation";
@@ -44,6 +46,7 @@ export const Route = createFileRoute("/_app/painel")({
       context.queryClient.ensureQueryData(goalsQueryOptions()),
       context.queryClient.ensureQueryData(habitsQueryOptions()),
       context.queryClient.ensureQueryData(settingsQueryOptions()),
+      context.queryClient.ensureQueryData(checklistsQueryOptions()),
     ]);
   },
   component: Painel,
@@ -285,6 +288,9 @@ function Painel() {
           )}
         </section>
       </div>
+
+      {/* Listas marcadas com estrela na aba Listas */}
+      <FavoriteLists />
 
       {/* Bloco 5 — Resumo das áreas da vida */}
       <section className="mt-8">

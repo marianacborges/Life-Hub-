@@ -23,6 +23,8 @@ export interface StoredChecklist {
   id: string;
   title: string;
   kind?: ChecklistKind | undefined;
+  /** Lista favorita: aparece também no Painel. */
+  favorite?: boolean | undefined;
   items: ChecklistItem[];
   created_at: string;
 }
@@ -73,6 +75,10 @@ export function changeKind(d: StoredData, id: string, kind: ChecklistKind): void
     i.done = false;
     i.done_on = null;
   });
+}
+
+export function setFavorite(d: StoredData, id: string, favorite: boolean): void {
+  find(d, id).favorite = favorite;
 }
 
 export function removeList(d: StoredData, id: string): void {
@@ -140,6 +146,8 @@ export const createChecklist = (title: string, kind: ChecklistKind) =>
 export const renameChecklist = (id: string, title: string) => run((d) => renameList(d, id, title));
 export const setChecklistKind = (id: string, kind: ChecklistKind) =>
   run((d) => changeKind(d, id, kind));
+export const favoriteChecklist = (id: string, favorite: boolean) =>
+  run((d) => setFavorite(d, id, favorite));
 export const deleteChecklist = (id: string) => run((d) => removeList(d, id));
 export const addChecklistItem = (id: string, text: string) => run((d) => addItem(d, id, text));
 export const deleteChecklistItem = (id: string, itemId: string) =>
