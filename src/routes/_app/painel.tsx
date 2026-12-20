@@ -2,7 +2,7 @@ import { EditableText } from "@/components/edit-mode";
 import { createFileRoute } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
-import { ArrowUpRight, Check, Flame, Plus } from "lucide-react";
+import { Check, Flame } from "lucide-react";
 
 import {
   goalsQueryOptions,
@@ -90,22 +90,6 @@ function Painel() {
           <p className="mt-1 text-sm text-muted-foreground capitalize">
             {todayLabel()}
           </p>
-        </div>
-        <div className="flex items-center gap-2">
-          <Link
-            to="/metas"
-            search={{ area: undefined, status: "todas" }}
-            className="inline-flex items-center gap-1.5 rounded-2xl border border-input px-4 py-2 text-sm hover:bg-accent"
-          >
-            Ver metas <ArrowUpRight className="size-4" />
-          </Link>
-          <Link
-            to="/metas"
-            search={{ area: undefined, status: "todas" }}
-            className="inline-flex items-center gap-1.5 rounded-2xl bg-primary px-4 py-2 text-sm text-primary-foreground hover:opacity-90"
-          >
-            <Plus className="size-4" /> Nova meta
-          </Link>
         </div>
       </header>
 
