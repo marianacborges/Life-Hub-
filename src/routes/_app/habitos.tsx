@@ -11,7 +11,7 @@ import { habitsQueryOptions, settingsQueryOptions, useAreas } from "@/lib/querie
 import { createHabit, deleteHabit, removeHabitLog, toggleHabitLog } from "@/lib/mutations";
 import { checklistsQueryOptions } from "@/lib/checklists";
 import { DailyChecklistsTop } from "@/components/checklists";
-import iconListas from "@/assets/tab-icons/tamagotchi.png";
+import iconListas from "@/assets/tab-icons/gatinho-flores.png";
 import { ChristmasTitleSticker } from "@/components/christmas/christmas";
 
 export const Route = createFileRoute("/_app/habitos")({

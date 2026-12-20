@@ -18,7 +18,7 @@ import iconSapo from "@/assets/tab-icons/sapo.png";
 import iconAguaViva from "@/assets/tab-icons/agua-viva.png";
 import iconCogumelo from "@/assets/tab-icons/cogumelo.png";
 import iconLivros from "@/assets/planner-stickers/livros.png";
-import iconTamagotchi from "@/assets/tab-icons/tamagotchi.png";
+import iconGatinho from "@/assets/tab-icons/gatinho-flores.png";
 import { useQuery } from "@tanstack/react-query";
 
 import {
@@ -51,7 +51,7 @@ const TAB_ICONS: Record<string, string> = {
   "/contagens": iconAguaViva,
   "/vitorias": iconCogumelo,
   "/leituras": iconLivros,
-  "/listas": iconTamagotchi,
+  "/listas": iconGatinho,
 };
 const iconFor = (url: string, custom: string | null) => custom ?? TAB_ICONS[url] ?? tabIcon;
 
