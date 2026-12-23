@@ -19,7 +19,7 @@ import { formatDateBR, periodStats } from "@/lib/dates";
 import { defaultPeriod } from "@/lib/store";
 import { MonthProgress, TodayAgenda, TodayCard, WeekRecap } from "@/components/dashboard-blocks";
 import { ChristmasCard, useChristmas } from "@/components/christmas/christmas";
-import { FavoriteLists } from "@/components/checklists";
+import { FavoriteLists, RemindersCard } from "@/components/checklists";
 import { checklistsQueryOptions } from "@/lib/checklists";
 import { removeHabitLog, toggleHabitLog } from "@/lib/mutations";
 import { todayISO } from "@/lib/dates";
@@ -97,7 +97,9 @@ function Painel() {
               ✦
             </span>
           </h1>
-          <p className="mt-1 text-sm text-muted-foreground first-letter:uppercase">{todayLabel()}</p>
+          <p className="mt-1 text-sm text-muted-foreground first-letter:uppercase">
+            {todayLabel()}
+          </p>
         </div>
         <span
           className="inline-flex items-center gap-1 rounded-full bg-muted px-3 py-1 text-sm font-semibold text-gold md:hidden"
@@ -121,6 +123,9 @@ function Painel() {
         </div>
         <WeekRecap />
       </div>
+
+      {/* Lembretes: a página onde se criam as listas abre só por aqui */}
+      <RemindersCard />
 
       <div className="md:hidden">
         <FavoriteLists />

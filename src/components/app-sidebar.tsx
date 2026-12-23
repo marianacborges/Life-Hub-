@@ -57,7 +57,8 @@ const TAB_ICONS: Record<string, string> = {
 };
 /** Leituras abre pelo Diário, então o Diário fica marcado no menu enquanto ela está aberta. */
 const isActiveTab = (url: string, pathname: string) =>
-  pathname === url || pathname.startsWith(url + "/") || (url === "/diario" && pathname.startsWith("/leituras"));
+  pathname === url || pathname.startsWith(url + "/") || (url === "/diario" && pathname.startsWith("/leituras")) ||
+  (url === "/painel" && pathname.startsWith("/lembretes"));
 const iconFor = (url: string, custom: string | null) => custom ?? TAB_ICONS[url] ?? tabIcon;
 
 /** Ícone da aba (o escolhido na personalização ou o padrão), para os cabeçalhos das telas. */

@@ -16,6 +16,7 @@ import { Route as AppContagensRouteImport } from './routes/_app/contagens'
 import { Route as AppDiarioRouteImport } from './routes/_app/diario'
 import { Route as AppHabitosRouteImport } from './routes/_app/habitos'
 import { Route as AppLeiturasRouteImport } from './routes/_app/leituras'
+import { Route as AppLembretesRouteImport } from './routes/_app/lembretes'
 import { Route as AppListasRouteImport } from './routes/_app/listas'
 import { Route as AppMetasRouteImport } from './routes/_app/metas'
 import { Route as AppPainelRouteImport } from './routes/_app/painel'
@@ -62,6 +63,11 @@ const AppHabitosRoute = AppHabitosRouteImport.update({
 const AppLeiturasRoute = AppLeiturasRouteImport.update({
   id: '/leituras',
   path: '/leituras',
+  getParentRoute: () => AppRouteRoute,
+} as any)
+const AppLembretesRoute = AppLembretesRouteImport.update({
+  id: '/lembretes',
+  path: '/lembretes',
   getParentRoute: () => AppRouteRoute,
 } as any)
 const AppListasRoute = AppListasRouteImport.update({
@@ -137,6 +143,7 @@ export interface FileRoutesByFullPath {
   '/diario': typeof AppDiarioRoute
   '/habitos': typeof AppHabitosRoute
   '/leituras': typeof AppLeiturasRoute
+  '/lembretes': typeof AppLembretesRoute
   '/listas': typeof AppListasRoute
   '/metas': typeof AppMetasRoute
   '/painel': typeof AppPainelRoute
@@ -158,6 +165,7 @@ export interface FileRoutesByTo {
   '/diario': typeof AppDiarioRoute
   '/habitos': typeof AppHabitosRoute
   '/leituras': typeof AppLeiturasRoute
+  '/lembretes': typeof AppLembretesRoute
   '/listas': typeof AppListasRoute
   '/metas': typeof AppMetasRoute
   '/painel': typeof AppPainelRoute
@@ -181,6 +189,7 @@ export interface FileRoutesById {
   '/_app/diario': typeof AppDiarioRoute
   '/_app/habitos': typeof AppHabitosRoute
   '/_app/leituras': typeof AppLeiturasRoute
+  '/_app/lembretes': typeof AppLembretesRoute
   '/_app/listas': typeof AppListasRoute
   '/_app/metas': typeof AppMetasRoute
   '/_app/painel': typeof AppPainelRoute
@@ -204,6 +213,7 @@ export interface FileRouteTypes {
     | '/diario'
     | '/habitos'
     | '/leituras'
+    | '/lembretes'
     | '/listas'
     | '/metas'
     | '/painel'
@@ -225,6 +235,7 @@ export interface FileRouteTypes {
     | '/diario'
     | '/habitos'
     | '/leituras'
+    | '/lembretes'
     | '/listas'
     | '/metas'
     | '/painel'
@@ -247,6 +258,7 @@ export interface FileRouteTypes {
     | '/_app/diario'
     | '/_app/habitos'
     | '/_app/leituras'
+    | '/_app/lembretes'
     | '/_app/listas'
     | '/_app/metas'
     | '/_app/painel'
@@ -316,6 +328,13 @@ declare module '@tanstack/react-router' {
       path: '/leituras'
       fullPath: '/leituras'
       preLoaderRoute: typeof AppLeiturasRouteImport
+      parentRoute: typeof AppRouteRoute
+    }
+    '/_app/lembretes': {
+      id: '/_app/lembretes'
+      path: '/lembretes'
+      fullPath: '/lembretes'
+      preLoaderRoute: typeof AppLembretesRouteImport
       parentRoute: typeof AppRouteRoute
     }
     '/_app/listas': {
@@ -418,6 +437,7 @@ interface AppRouteRouteChildren {
   AppDiarioRoute: typeof AppDiarioRoute
   AppHabitosRoute: typeof AppHabitosRoute
   AppLeiturasRoute: typeof AppLeiturasRoute
+  AppLembretesRoute: typeof AppLembretesRoute
   AppListasRoute: typeof AppListasRoute
   AppMetasRoute: typeof AppMetasRoute
   AppPainelRoute: typeof AppPainelRoute
@@ -439,6 +459,7 @@ const AppRouteRouteChildren: AppRouteRouteChildren = {
   AppDiarioRoute: AppDiarioRoute,
   AppHabitosRoute: AppHabitosRoute,
   AppLeiturasRoute: AppLeiturasRoute,
+  AppLembretesRoute: AppLembretesRoute,
   AppListasRoute: AppListasRoute,
   AppMetasRoute: AppMetasRoute,
   AppPainelRoute: AppPainelRoute,

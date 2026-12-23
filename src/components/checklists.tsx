@@ -1,3 +1,4 @@
+import { Link } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { useState } from "react";
 import { Check, Pencil, Plus, RotateCcw, Star, Trash2, X } from "lucide-react";
@@ -5,7 +6,8 @@ import { toast } from "sonner";
 
 import { Button } from "@/components/ui/button";
 import { CreateDialog, MoreMenu, PageHeader } from "@/components/page-header";
-import { PriorityPicker } from "@/components/priority";
+import { PriorityBadge, PriorityPicker } from "@/components/priority";
+import iconLembretes from "@/assets/planner-stickers/brilhos.png";
 import { Input } from "@/components/ui/input";
 import {
   addChecklistItem,
@@ -17,6 +19,7 @@ import {
   itemsByPriority,
   setChecklistItemPriority,
   isChecked,
+  isReminderList,
   kindOf,
   renameChecklist,
   restartChecklist,
@@ -32,7 +35,7 @@ const fail = (e: unknown) =>
 /** Checklists diários no topo de Hábitos (todas as listas ficam na aba Listas). */
 export function DailyChecklistsTop() {
   const { data: lists } = useSuspenseQuery(checklistsQueryOptions());
-  const daily = lists.filter((l) => kindOf(l) === "diario");
+  const daily = lists.filter((l) => kindOf(l) === "diario" && !isReminderList(l));
   if (daily.length === 0) return null;
   return (
     <section
@@ -48,7 +51,8 @@ export function DailyChecklistsTop() {
 
 /** Todas as listas juntas, com o formulário de criar; usado na aba Listas. */
 export function Checklists() {
-  const { data: lists } = useSuspenseQuery(checklistsQueryOptions());
+  const { data: all } = useSuspenseQuery(checklistsQueryOptions());
+  const lists = all.filter((l) => !isReminderList(l));
   const favorites = lists.filter((l) => l.favorite).length;
 
   return (
@@ -83,13 +87,21 @@ export function Checklists() {
   );
 }
 
-function NewListForm({ onDone }: { onDone: () => void }) {
+function NewListForm({
+  onDone,
+  group,
+  placeholder = "Ex.: Mercado",
+}: {
+  onDone: () => void;
+  group?: StoredChecklist["group"];
+  placeholder?: string;
+}) {
   const [title, setTitle] = useState("");
   async function create(e: React.FormEvent) {
     e.preventDefault();
     try {
       // Listas novas não têm tipo para escolher: ficam marcadas até você recomeçar.
-      await createChecklist(title, "reset");
+      await createChecklist(title, "reset", group);
       onDone();
     } catch (err) {
       fail(err);
@@ -104,7 +116,7 @@ function NewListForm({ onDone }: { onDone: () => void }) {
           value={title}
           onChange={(e) => setTitle(e.target.value)}
           maxLength={60}
-          placeholder="Ex.: Mercado"
+          placeholder={placeholder}
         />
       </label>
       <div className="flex justify-end gap-2">
@@ -173,19 +185,23 @@ export function ChecklistCard({ list }: { list: StoredChecklist }) {
           </p>
         </div>
         <div className="flex shrink-0">
-          <Button
-            size="icon"
-            variant="ghost"
-            className="size-8"
-            aria-label={
-              list.favorite ? `Tirar ${list.title} dos favoritos` : `Favoritar ${list.title}`
-            }
-            aria-pressed={!!list.favorite}
-            title={list.favorite ? "Favorita: aparece no Painel" : "Favoritar (mostrar no Painel)"}
-            onClick={() => void favoriteChecklist(list.id, !list.favorite)}
-          >
-            <Star className={`size-4 ${list.favorite ? "fill-current text-link" : ""}`} />
-          </Button>
+          {!isReminderList(list) && (
+            <Button
+              size="icon"
+              variant="ghost"
+              className="size-8"
+              aria-label={
+                list.favorite ? `Tirar ${list.title} dos favoritos` : `Favoritar ${list.title}`
+              }
+              aria-pressed={!!list.favorite}
+              title={
+                list.favorite ? "Favorita: aparece no Painel" : "Favoritar (mostrar no Painel)"
+              }
+              onClick={() => void favoriteChecklist(list.id, !list.favorite)}
+            >
+              <Star className={`size-4 ${list.favorite ? "fill-current text-link" : ""}`} />
+            </Button>
+          )}
           <MoreMenu
             label={`Mais ações da lista ${list.title}`}
             items={[
@@ -292,7 +308,7 @@ export function ChecklistCard({ list }: { list: StoredChecklist }) {
 /** Listas favoritas, mostradas no Painel. */
 export function FavoriteLists() {
   const { data: lists } = useSuspenseQuery(checklistsQueryOptions());
-  const favorites = lists.filter((l) => l.favorite);
+  const favorites = lists.filter((l) => l.favorite && !isReminderList(l));
   if (favorites.length === 0) return null;
   return (
     <section aria-label="Listas favoritas" className="mt-4">
@@ -301,6 +317,112 @@ export function FavoriteLists() {
           <ChecklistCard key={l.id} list={l} />
         ))}
       </div>
+    </section>
+  );
+}
+
+/* ------------------------------- Lembretes ------------------------------- */
+
+/** Página Lembretes (aberta só pelo Painel): as listas de lembretes e o botão de criar. */
+export function ReminderLists() {
+  const { data: all } = useSuspenseQuery(checklistsQueryOptions());
+  const lists = all.filter(isReminderList);
+  const open = lists.reduce((n, l) => n + l.items.filter((i) => !isChecked(l, i)).length, 0);
+  return (
+    <>
+      <PageHeader
+        tab="/lembretes"
+        icon={iconLembretes}
+        title="Lembretes"
+        subtitle={
+          lists.length === 0
+            ? "Crie uma lista de lembretes; ela aparece no Painel."
+            : `${open} ${open === 1 ? "lembrete pendente" : "lembretes pendentes"} · tudo aparece no Painel`
+        }
+        action={
+          <CreateDialog label="Nova lista" title="Nova lista de lembretes">
+            {(close) => (
+              <NewListForm
+                onDone={close}
+                group="lembretes"
+                placeholder="Ex.: Ligar, pagar, comprar"
+              />
+            )}
+          </CreateDialog>
+        }
+      />
+      {lists.length === 0 ? (
+        <p className="panel mt-6 rounded-2xl p-8 text-center text-sm text-muted-foreground">
+          Nenhuma lista de lembretes ainda. Toque em “Nova lista” para criar a primeira.
+        </p>
+      ) : (
+        <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {lists.map((l) => (
+            <ChecklistCard key={l.id} list={l} />
+          ))}
+        </div>
+      )}
+    </>
+  );
+}
+
+/** Cartão do Painel: os lembretes pendentes de todas as listas, com o atalho para a página Lembretes. */
+export function RemindersCard() {
+  const { data: all } = useSuspenseQuery(checklistsQueryOptions());
+  const lists = all.filter(isReminderList);
+  const pending = lists.flatMap((l) =>
+    itemsByPriority(l.items)
+      .filter((i) => !isChecked(l, i))
+      .map((i) => ({ list: l, item: i })),
+  );
+  const shown = pending.slice(0, 6);
+  return (
+    <section aria-labelledby="painel-lembretes" className="panel mt-4 rounded-[1.75rem] p-6">
+      <div className="flex items-center justify-between gap-3">
+        <h2 id="painel-lembretes" className="font-display flex items-center gap-2 text-lg">
+          <img src={iconLembretes} alt="" className="size-7 object-contain" /> Lembretes
+        </h2>
+        <Link to="/lembretes" className="text-sm text-link hover:underline">
+          {lists.length === 0 ? "Criar lembretes ›" : "Abrir lembretes ›"}
+        </Link>
+      </div>
+      {lists.length === 0 ? (
+        <p className="mt-2 text-sm text-muted-foreground">
+          Guarde aqui o que não pode esquecer. Crie suas listas na página Lembretes.
+        </p>
+      ) : pending.length === 0 ? (
+        <p className="mt-2 text-sm text-muted-foreground">Tudo em dia ✓</p>
+      ) : (
+        <ul className="mt-3 space-y-0.5">
+          {shown.map(({ list, item }) => (
+            <li key={item.id} className="flex min-h-10 items-center gap-3">
+              <button
+                type="button"
+                role="checkbox"
+                aria-checked={false}
+                aria-label={item.text}
+                onClick={() => void toggleChecklistItem(list.id, item.id)}
+                className="grid size-6 shrink-0 place-items-center rounded-full border-2 border-muted-foreground"
+              />
+              <span className="min-w-0 flex-1">
+                {item.priority && <PriorityBadge p={item.priority} className="mr-1.5" />}
+                {item.text}
+                {lists.length > 1 && (
+                  <span className="ml-2 text-xs text-muted-foreground">{list.title}</span>
+                )}
+              </span>
+            </li>
+          ))}
+          {pending.length > shown.length && (
+            <li className="pt-1 text-sm">
+              <Link to="/lembretes" className="text-link hover:underline">
+                + {pending.length - shown.length}{" "}
+                {pending.length - shown.length === 1 ? "lembrete" : "lembretes"}
+              </Link>
+            </li>
+          )}
+        </ul>
+      )}
     </section>
   );
 }

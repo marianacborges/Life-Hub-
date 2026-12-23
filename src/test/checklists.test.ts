@@ -14,3 +14,16 @@ describe("listas favoritas", () => {
     expect(d.checklists?.find((l) => l.id === a)?.favorite).toBe(false);
   });
 });
+
+describe("listas de lembretes", () => {
+  it("ficam marcadas como lembretes e separadas das listas comuns", async () => {
+    const { isReminderList } = await import("@/lib/checklists");
+    const d = {} as StoredData;
+    addList(d, "Mercado", "reset");
+    addList(d, "Contas", "reset", "lembretes");
+    const [contas, mercado] = d.checklists!;
+    expect(isReminderList(contas!)).toBe(true);
+    expect(isReminderList(mercado!)).toBe(false);
+    expect(mercado).not.toHaveProperty("group");
+  });
+});

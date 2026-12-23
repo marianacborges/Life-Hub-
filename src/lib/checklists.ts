@@ -28,6 +28,8 @@ export interface StoredChecklist {
   kind?: ChecklistKind | undefined;
   /** Lista favorita: aparece também no Painel. */
   favorite?: boolean | undefined;
+  /** "lembretes": lista da página Lembretes (aberta pelo Painel), fora da aba Listas. */
+  group?: "lembretes" | undefined;
   items: ChecklistItem[];
   created_at: string;
 }
@@ -38,6 +40,9 @@ export const KIND_LABEL: Record<ChecklistKind, string> = {
 };
 
 export const kindOf = (l: StoredChecklist): ChecklistKind => l.kind ?? "reset";
+
+/** Lista de lembretes (página Lembretes) — não aparece na aba Listas. */
+export const isReminderList = (l: StoredChecklist) => l.group === "lembretes";
 
 export function isChecked(
   list: StoredChecklist,
@@ -57,11 +62,23 @@ function find(d: StoredData, id: string): StoredChecklist {
   return l;
 }
 
-export function addList(d: StoredData, title: string, kind: ChecklistKind): string {
+export function addList(
+  d: StoredData,
+  title: string,
+  kind: ChecklistKind,
+  group?: StoredChecklist["group"],
+): string {
   const t = title.trim();
   if (!t) throw new Error("Dê um nome à lista.");
   const id = newId();
-  lists(d).unshift({ id, title: t, kind, items: [], created_at: nowISO() });
+  lists(d).unshift({
+    id,
+    title: t,
+    kind,
+    ...(group ? { group } : {}),
+    items: [],
+    created_at: nowISO(),
+  });
   return id;
 }
 
@@ -162,8 +179,11 @@ async function run(fn: (d: StoredData) => unknown) {
   await queryClient.invalidateQueries({ queryKey: ["checklists"] });
 }
 
-export const createChecklist = (title: string, kind: ChecklistKind) =>
-  run((d) => addList(d, title, kind));
+export const createChecklist = (
+  title: string,
+  kind: ChecklistKind,
+  group?: StoredChecklist["group"],
+) => run((d) => addList(d, title, kind, group));
 export const renameChecklist = (id: string, title: string) => run((d) => renameList(d, id, title));
 export const setChecklistKind = (id: string, kind: ChecklistKind) =>
   run((d) => changeKind(d, id, kind));
