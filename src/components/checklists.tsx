@@ -1,7 +1,14 @@
 import { Link } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { useState } from "react";
-import { Check, Pencil, Plus, RotateCcw, Star, Trash2, X } from "lucide-react";
+import { Check, ChevronDown, Pencil, Plus, RotateCcw, Star, Trash2, X } from "lucide-react";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 import { toast } from "sonner";
 
 import { Button } from "@/components/ui/button";
@@ -379,10 +386,31 @@ const REMINDER_GRID: Record<number, string> = {
 };
 const PER_COLUMN = 8;
 
+const PICK_KEY = "life-hub:lembrete-painel";
+const readPick = () => {
+  try {
+    return localStorage.getItem(PICK_KEY);
+  } catch {
+    return null;
+  }
+};
+
 export function RemindersCard() {
   const { data: all } = useSuspenseQuery(checklistsQueryOptions());
   const lists = all.filter(isReminderList);
   const { cols, fontPx } = reminderLayout(lists.length);
+  // No celular aparece uma lista por vez (a escolhida neste aparelho, ou a primeira).
+  const [pickId, setPickId] = useState<string | null>(readPick);
+  const picked = lists.find((l) => l.id === pickId) ?? lists[0];
+  function pick(id: string) {
+    setPickId(id);
+    try {
+      localStorage.setItem(PICK_KEY, id);
+    } catch {
+      /* sem armazenamento: vale só até fechar */
+    }
+  }
+
   return (
     <section aria-labelledby="painel-lembretes" className="panel mt-4 rounded-[1.75rem] p-6">
       <div className="flex items-center justify-between gap-3">
@@ -393,57 +421,100 @@ export function RemindersCard() {
           {lists.length === 0 ? "Criar lembretes ›" : "Abrir lembretes ›"}
         </Link>
       </div>
-      {lists.length === 0 ? (
+      {lists.length === 0 || !picked ? (
         <p className="mt-2 text-sm text-muted-foreground">
           Guarde aqui o que não pode esquecer. Crie suas listas na página Lembretes.
         </p>
       ) : (
-        <div
-          className={`reminder-cols mt-4 grid gap-x-6 gap-y-5 ${REMINDER_GRID[cols]}`}
-          style={{ "--reminder-fs": `${fontPx}px` } as React.CSSProperties}
-        >
-          {lists.map((l) => {
-            const pending = l.items.filter((i) => !isChecked(l, i));
-            const shown = pending.slice(0, PER_COLUMN);
-            return (
-              <div key={l.id} className="min-w-0" role="group" aria-label={l.title}>
-                <h3 className="flex items-baseline justify-between gap-2 border-b border-border pb-1.5 font-semibold">
-                  <span className="truncate">{l.title}</span>
-                  <span className="shrink-0 text-xs font-normal text-muted-foreground">
-                    {pending.length}
-                  </span>
-                </h3>
-                {pending.length === 0 ? (
-                  <p className="mt-2 text-muted-foreground">Nada pendente ✓</p>
-                ) : (
-                  <ul className="mt-1.5 space-y-0.5">
-                    {shown.map((item) => (
-                      <li key={item.id} className="flex min-h-9 items-center gap-2.5">
-                        <button
-                          type="button"
-                          role="checkbox"
-                          aria-checked={false}
-                          aria-label={item.text}
-                          onClick={() => void toggleChecklistItem(l.id, item.id)}
-                          className="size-5 shrink-0 rounded-full border-2 border-muted-foreground"
+        <>
+          {/* Celular: uma lista, com o título que troca a lista mostrada */}
+          <div className="reminder-cols mt-4 sm:hidden">
+            <ReminderColumn
+              list={picked}
+              title={
+                <DropdownMenu>
+                  <DropdownMenuTrigger asChild>
+                    <button
+                      type="button"
+                      className="flex min-w-0 items-center gap-1 text-left text-link"
+                      aria-label={`Lista mostrada: ${picked.title}. Trocar lista`}
+                    >
+                      <span className="truncate">{picked.title}</span>
+                      <ChevronDown className="size-4 shrink-0" aria-hidden />
+                    </button>
+                  </DropdownMenuTrigger>
+                  <DropdownMenuContent align="start" className="min-w-56">
+                    {lists.map((l) => (
+                      <DropdownMenuItem key={l.id} onSelect={() => pick(l.id)}>
+                        <Check
+                          className={`size-4 ${l.id === picked.id ? "" : "invisible"}`}
+                          aria-hidden
                         />
-                        <span className="min-w-0 flex-1 leading-snug break-words">{item.text}</span>
-                      </li>
+                        <span className="flex-1">{l.title}</span>
+                        <span className="text-xs text-muted-foreground">
+                          {l.items.filter((i) => !isChecked(l, i)).length}
+                        </span>
+                      </DropdownMenuItem>
                     ))}
-                    {pending.length > shown.length && (
-                      <li className="pt-1">
-                        <Link to="/lembretes" className="text-link hover:underline">
-                          + {pending.length - shown.length}
-                        </Link>
-                      </li>
-                    )}
-                  </ul>
-                )}
-              </div>
-            );
-          })}
-        </div>
+                    <DropdownMenuSeparator />
+                    <DropdownMenuItem asChild>
+                      <Link to="/lembretes">Ver e criar listas</Link>
+                    </DropdownMenuItem>
+                  </DropdownMenuContent>
+                </DropdownMenu>
+              }
+            />
+          </div>
+          {/* Tablet e computador: uma coluna por lista */}
+          <div
+            className={`reminder-cols mt-4 hidden gap-x-6 gap-y-5 sm:grid ${REMINDER_GRID[cols]}`}
+            style={{ "--reminder-fs": `${fontPx}px` } as React.CSSProperties}
+          >
+            {lists.map((l) => (
+              <ReminderColumn key={l.id} list={l} />
+            ))}
+          </div>
+        </>
       )}
     </section>
+  );
+}
+
+function ReminderColumn({ list: l, title }: { list: StoredChecklist; title?: React.ReactNode }) {
+  const pending = l.items.filter((i) => !isChecked(l, i));
+  const shown = pending.slice(0, PER_COLUMN);
+  return (
+    <div className="min-w-0" role="group" aria-label={l.title}>
+      <h3 className="flex items-baseline justify-between gap-2 border-b border-border pb-1.5 font-semibold">
+        {title ?? <span className="truncate">{l.title}</span>}
+        <span className="shrink-0 text-xs font-normal text-muted-foreground">{pending.length}</span>
+      </h3>
+      {pending.length === 0 ? (
+        <p className="mt-2 text-muted-foreground">Nada pendente ✓</p>
+      ) : (
+        <ul className="mt-1.5 space-y-0.5">
+          {shown.map((item) => (
+            <li key={item.id} className="flex min-h-9 items-center gap-2.5">
+              <button
+                type="button"
+                role="checkbox"
+                aria-checked={false}
+                aria-label={item.text}
+                onClick={() => void toggleChecklistItem(l.id, item.id)}
+                className="size-5 shrink-0 rounded-full border-2 border-muted-foreground"
+              />
+              <span className="min-w-0 flex-1 leading-snug break-words">{item.text}</span>
+            </li>
+          ))}
+          {pending.length > shown.length && (
+            <li className="pt-1">
+              <Link to="/lembretes" className="text-link hover:underline">
+                + {pending.length - shown.length}
+              </Link>
+            </li>
+          )}
+        </ul>
+      )}
+    </div>
   );
 }
