@@ -6,7 +6,7 @@ import { toast } from "sonner";
 
 import { Button } from "@/components/ui/button";
 import { CreateDialog, MoreMenu, PageHeader } from "@/components/page-header";
-import { PriorityBadge, PriorityPicker } from "@/components/priority";
+import { PriorityPicker } from "@/components/priority";
 import iconLembretes from "@/assets/planner-stickers/brilhos.png";
 import { Input } from "@/components/ui/input";
 import {
@@ -238,7 +238,7 @@ export function ChecklistCard({ list }: { list: StoredChecklist }) {
       </div>
 
       <ul className="mt-3 space-y-1.5">
-        {itemsByPriority(list.items).map((item) => {
+        {(isReminderList(list) ? list.items : itemsByPriority(list.items)).map((item) => {
           const checked = isChecked(list, item);
           return (
             <li key={item.id} className="group flex items-center gap-2">
@@ -257,11 +257,13 @@ export function ChecklistCard({ list }: { list: StoredChecklist }) {
               >
                 {item.text}
               </span>
-              <PriorityPicker
-                value={item.priority}
-                itemLabel={item.text}
-                onChange={(p) => void setChecklistItemPriority(list.id, item.id, p)}
-              />
+              {!isReminderList(list) && (
+                <PriorityPicker
+                  value={item.priority}
+                  itemLabel={item.text}
+                  onChange={(p) => void setChecklistItemPriority(list.id, item.id, p)}
+                />
+              )}
               <button
                 type="button"
                 aria-label={`Remover ${item.text}`}
@@ -366,14 +368,12 @@ export function ReminderLists() {
   );
 }
 
-/** Cartão do Painel: os lembretes pendentes de todas as listas, com o atalho para a página Lembretes. */
+/** Cartão do Painel: os lembretes pendentes de todas as listas (sem prioridade, na ordem em que foram criados), com o atalho para a página Lembretes. */
 export function RemindersCard() {
   const { data: all } = useSuspenseQuery(checklistsQueryOptions());
   const lists = all.filter(isReminderList);
   const pending = lists.flatMap((l) =>
-    itemsByPriority(l.items)
-      .filter((i) => !isChecked(l, i))
-      .map((i) => ({ list: l, item: i })),
+    l.items.filter((i) => !isChecked(l, i)).map((i) => ({ list: l, item: i })),
   );
   const shown = pending.slice(0, 6);
   return (
@@ -405,7 +405,6 @@ export function RemindersCard() {
                 className="grid size-6 shrink-0 place-items-center rounded-full border-2 border-muted-foreground"
               />
               <span className="min-w-0 flex-1">
-                {item.priority && <PriorityBadge p={item.priority} className="mr-1.5" />}
                 {item.text}
                 {lists.length > 1 && (
                   <span className="ml-2 text-xs text-muted-foreground">{list.title}</span>
