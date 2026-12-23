@@ -27,3 +27,17 @@ describe("listas de lembretes", () => {
     expect(mercado).not.toHaveProperty("group");
   });
 });
+
+describe("colunas dos lembretes no Painel", () => {
+  it("uma coluna por lista até 5, com letra menor a cada coluna e nunca abaixo de 12 px", async () => {
+    const { reminderLayout } = await import("@/lib/checklists");
+    expect([1, 2, 3, 4, 5, 8].map((n) => reminderLayout(n))).toEqual([
+      { cols: 1, fontPx: 16 },
+      { cols: 2, fontPx: 15 },
+      { cols: 3, fontPx: 14 },
+      { cols: 4, fontPx: 13 },
+      { cols: 5, fontPx: 12 },
+      { cols: 5, fontPx: 12 },
+    ]);
+  });
+});

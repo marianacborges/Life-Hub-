@@ -657,3 +657,7 @@ button.photo-cal-cell:disabled .photo-cal-day { opacity: 0.4; }
 .prio-badge[data-p="1"] { background: #f7b2c6; color: #4a0a1e; }
 .prio-badge[data-p="2"] { background: #f6d58f; color: #3d2600; }
 .prio-badge[data-p="3"] { background: #bcdcf0; color: #0d2a40; }
+
+/* Cartão Lembretes do Painel: a letra diminui conforme aumentam as colunas (definida em reminderLayout). */
+.reminder-cols { font-size: 15px; }
+@media (min-width: 64rem) { .reminder-cols { font-size: var(--reminder-fs, 15px); } }

@@ -41,6 +41,15 @@ export const KIND_LABEL: Record<ChecklistKind, string> = {
 
 export const kindOf = (l: StoredChecklist): ChecklistKind => l.kind ?? "reset";
 
+/**
+ * Colunas do cartão Lembretes no Painel: uma por lista, até 5 lado a lado (depois continua
+ * na linha de baixo). Quanto mais colunas, menor a letra — nunca abaixo de 12 px.
+ */
+export function reminderLayout(lists: number): { cols: number; fontPx: number } {
+  const cols = Math.min(Math.max(lists, 1), 5);
+  return { cols, fontPx: [16, 15, 14, 13, 12][cols - 1] ?? 12 };
+}
+
 /** Lista de lembretes (página Lembretes) — não aparece na aba Listas. */
 export const isReminderList = (l: StoredChecklist) => l.group === "lembretes";
 

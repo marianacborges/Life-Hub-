@@ -20,6 +20,7 @@ import {
   setChecklistItemPriority,
   isChecked,
   isReminderList,
+  reminderLayout,
   kindOf,
   renameChecklist,
   restartChecklist,
@@ -369,13 +370,19 @@ export function ReminderLists() {
 }
 
 /** Cartão do Painel: os lembretes pendentes de todas as listas (sem prioridade, na ordem em que foram criados), com o atalho para a página Lembretes. */
+const REMINDER_GRID: Record<number, string> = {
+  1: "grid-cols-1",
+  2: "sm:grid-cols-2",
+  3: "sm:grid-cols-2 lg:grid-cols-3",
+  4: "sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4",
+  5: "sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5",
+};
+const PER_COLUMN = 8;
+
 export function RemindersCard() {
   const { data: all } = useSuspenseQuery(checklistsQueryOptions());
   const lists = all.filter(isReminderList);
-  const pending = lists.flatMap((l) =>
-    l.items.filter((i) => !isChecked(l, i)).map((i) => ({ list: l, item: i })),
-  );
-  const shown = pending.slice(0, 6);
+  const { cols, fontPx } = reminderLayout(lists.length);
   return (
     <section aria-labelledby="painel-lembretes" className="panel mt-4 rounded-[1.75rem] p-6">
       <div className="flex items-center justify-between gap-3">
@@ -390,37 +397,52 @@ export function RemindersCard() {
         <p className="mt-2 text-sm text-muted-foreground">
           Guarde aqui o que não pode esquecer. Crie suas listas na página Lembretes.
         </p>
-      ) : pending.length === 0 ? (
-        <p className="mt-2 text-sm text-muted-foreground">Tudo em dia ✓</p>
       ) : (
-        <ul className="mt-3 space-y-0.5">
-          {shown.map(({ list, item }) => (
-            <li key={item.id} className="flex min-h-10 items-center gap-3">
-              <button
-                type="button"
-                role="checkbox"
-                aria-checked={false}
-                aria-label={item.text}
-                onClick={() => void toggleChecklistItem(list.id, item.id)}
-                className="grid size-6 shrink-0 place-items-center rounded-full border-2 border-muted-foreground"
-              />
-              <span className="min-w-0 flex-1">
-                {item.text}
-                {lists.length > 1 && (
-                  <span className="ml-2 text-xs text-muted-foreground">{list.title}</span>
+        <div
+          className={`reminder-cols mt-4 grid gap-x-6 gap-y-5 ${REMINDER_GRID[cols]}`}
+          style={{ "--reminder-fs": `${fontPx}px` } as React.CSSProperties}
+        >
+          {lists.map((l) => {
+            const pending = l.items.filter((i) => !isChecked(l, i));
+            const shown = pending.slice(0, PER_COLUMN);
+            return (
+              <div key={l.id} className="min-w-0" role="group" aria-label={l.title}>
+                <h3 className="flex items-baseline justify-between gap-2 border-b border-border pb-1.5 font-semibold">
+                  <span className="truncate">{l.title}</span>
+                  <span className="shrink-0 text-xs font-normal text-muted-foreground">
+                    {pending.length}
+                  </span>
+                </h3>
+                {pending.length === 0 ? (
+                  <p className="mt-2 text-muted-foreground">Nada pendente ✓</p>
+                ) : (
+                  <ul className="mt-1.5 space-y-0.5">
+                    {shown.map((item) => (
+                      <li key={item.id} className="flex min-h-9 items-center gap-2.5">
+                        <button
+                          type="button"
+                          role="checkbox"
+                          aria-checked={false}
+                          aria-label={item.text}
+                          onClick={() => void toggleChecklistItem(l.id, item.id)}
+                          className="size-5 shrink-0 rounded-full border-2 border-muted-foreground"
+                        />
+                        <span className="min-w-0 flex-1 leading-snug break-words">{item.text}</span>
+                      </li>
+                    ))}
+                    {pending.length > shown.length && (
+                      <li className="pt-1">
+                        <Link to="/lembretes" className="text-link hover:underline">
+                          + {pending.length - shown.length}
+                        </Link>
+                      </li>
+                    )}
+                  </ul>
                 )}
-              </span>
-            </li>
-          ))}
-          {pending.length > shown.length && (
-            <li className="pt-1 text-sm">
-              <Link to="/lembretes" className="text-link hover:underline">
-                + {pending.length - shown.length}{" "}
-                {pending.length - shown.length === 1 ? "lembrete" : "lembretes"}
-              </Link>
-            </li>
-          )}
-        </ul>
+              </div>
+            );
+          })}
+        </div>
       )}
     </section>
   );
