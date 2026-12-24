@@ -2,7 +2,8 @@ import { EditableText } from "@/components/edit-mode";
 import { createFileRoute } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
-import { Check, ChevronDown, Flame } from "lucide-react";
+import { Check, ChevronDown, Flame, PanelRightOpen } from "lucide-react";
+import { openMiniPainel } from "@/lib/mini";
 import { useState } from "react";
 
 import {
@@ -101,6 +102,14 @@ function Painel() {
             {todayLabel()}
           </p>
         </div>
+        <button
+          type="button"
+          onClick={openMiniPainel}
+          title="Abre uma janela pequena com Hoje, Lembretes e a lista favorita, para deixar num canto da tela"
+          className="hidden items-center gap-1.5 rounded-2xl border border-border px-3 py-2 text-sm hover:bg-accent md:inline-flex"
+        >
+          <PanelRightOpen className="size-4" aria-hidden /> Mini Painel
+        </button>
         <span
           className="inline-flex items-center gap-1 rounded-full bg-muted px-3 py-1 text-sm font-semibold text-gold md:hidden"
           aria-label={`Contagem regressiva: ${left} ${left === 1 ? "dia" : "dias"}`}

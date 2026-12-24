@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AppRouteRouteImport } from './routes/_app/route'
+import { Route as MiniRouteImport } from './routes/mini'
 import { Route as AppConfiguracoesRouteImport } from './routes/_app/configuracoes'
 import { Route as AppContagensRouteImport } from './routes/_app/contagens'
 import { Route as AppDiarioRouteImport } from './routes/_app/diario'
@@ -38,6 +39,11 @@ const IndexRoute = IndexRouteImport.update({
 } as any)
 const AppRouteRoute = AppRouteRouteImport.update({
   id: '/_app',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MiniRoute = MiniRouteImport.update({
+  id: '/mini',
+  path: '/mini',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AppConfiguracoesRoute = AppConfiguracoesRouteImport.update({
@@ -138,6 +144,7 @@ const AppTreinosHistoricoRoute = AppTreinosHistoricoRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/mini': typeof MiniRoute
   '/configuracoes': typeof AppConfiguracoesRoute
   '/contagens': typeof AppContagensRoute
   '/diario': typeof AppDiarioRoute
@@ -160,6 +167,7 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/mini': typeof MiniRoute
   '/configuracoes': typeof AppConfiguracoesRoute
   '/contagens': typeof AppContagensRoute
   '/diario': typeof AppDiarioRoute
@@ -184,6 +192,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/_app': typeof AppRouteRouteWithChildren
+  '/mini': typeof MiniRoute
   '/_app/configuracoes': typeof AppConfiguracoesRoute
   '/_app/contagens': typeof AppContagensRoute
   '/_app/diario': typeof AppDiarioRoute
@@ -208,6 +217,7 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/mini'
     | '/configuracoes'
     | '/contagens'
     | '/diario'
@@ -230,6 +240,7 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/mini'
     | '/configuracoes'
     | '/contagens'
     | '/diario'
@@ -253,6 +264,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/_app'
+    | '/mini'
     | '/_app/configuracoes'
     | '/_app/contagens'
     | '/_app/diario'
@@ -277,6 +289,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AppRouteRoute: typeof AppRouteRouteWithChildren
+  MiniRoute: typeof MiniRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -293,6 +306,13 @@ declare module '@tanstack/react-router' {
       path: ''
       fullPath: '/'
       preLoaderRoute: typeof AppRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/mini': {
+      id: '/mini'
+      path: '/mini'
+      fullPath: '/mini'
+      preLoaderRoute: typeof MiniRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_app/configuracoes': {
@@ -482,6 +502,7 @@ const AppRouteRouteWithChildren = AppRouteRoute._addFileChildren(
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AppRouteRoute: AppRouteRouteWithChildren,
+  MiniRoute: MiniRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
