@@ -24,7 +24,7 @@ import { FavoriteLists, RemindersCard } from "@/components/checklists";
 import { checklistsQueryOptions } from "@/lib/checklists";
 import { removeHabitLog, toggleHabitLog } from "@/lib/mutations";
 import { todayISO } from "@/lib/dates";
-import { greeting } from "@/lib/motivation";
+import { greetingLine } from "@/lib/motivation";
 import { countdownColor, countdownsQueryOptions } from "@/lib/countdowns";
 
 export const Route = createFileRoute("/_app/painel")({
@@ -92,8 +92,7 @@ function Painel() {
       <header className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <h1 className="font-display text-3xl font-semibold sm:text-4xl">
-            {greeting()}
-            {profile?.display_name ? `, ${profile.display_name}` : ""}{" "}
+            {greetingLine(profile?.display_name)}{" "}
             <span aria-hidden className="text-gold">
               ✦
             </span>

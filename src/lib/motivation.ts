@@ -1,5 +1,66 @@
 import { toISODate } from "./dates";
 
+/** Frases de cumprimento por parte do dia. {nome} vira o nome da pessoa (ou some, sem nome). */
+export const GREETINGS = {
+  madrugada: [
+    "Ainda por aqui, {nome}?",
+    "Boa madrugada, {nome}",
+    "Noite longa, {nome}? Descanse um pouco",
+    "Olá, {nome}. O mundo dorme, você planeja",
+  ],
+  manha: [
+    "Bom dia, {nome}",
+    "Bom dia, {nome}! Café já tomado?",
+    "Que a manhã seja leve, {nome}",
+    "Bom dia, {nome}. Um passo de cada vez",
+    "Olá, {nome}! A manhã é sua",
+    "Bom dia, {nome}! Bora começar?",
+    "Manhã nova, {nome}, página em branco",
+  ],
+  tarde: [
+    "Boa tarde, {nome}",
+    "Boa tarde, {nome}! Como está o dia?",
+    "Olá de novo, {nome}",
+    "Boa tarde, {nome}. Ainda dá tempo para muita coisa",
+    "Oi, {nome}! Pausa para respirar?",
+    "Boa tarde, {nome}! Já bebeu água hoje?",
+    "Tarde boa por aí, {nome}?",
+  ],
+  noite: [
+    "Boa noite, {nome}",
+    "Boa noite, {nome}! Hora de desacelerar",
+    "Que bom te ver, {nome}",
+    "Boa noite, {nome}. Como foi o dia?",
+    "Oi, {nome}! O dia rendeu?",
+    "Boa noite, {nome}. Amanhã tem mais",
+    "Noite tranquila, {nome}?",
+  ],
+} as const;
+export type DayPart = keyof typeof GREETINGS;
+
+export function dayPart(now = new Date()): DayPart {
+  const h = now.getHours();
+  if (h < 5) return "madrugada";
+  if (h < 12) return "manha";
+  if (h < 18) return "tarde";
+  return "noite";
+}
+
+/**
+ * Cumprimento variado: muda com a parte do dia e de um dia para o outro, mas fica o mesmo
+ * enquanto a pessoa está na mesma parte do dia (não troca a cada vez que a tela atualiza).
+ */
+export function greetingLine(name?: string | null, now = new Date()): string {
+  const part = dayPart(now);
+  const list = GREETINGS[part];
+  const key = `${now.getFullYear()}-${now.getMonth()}-${now.getDate()}-${part}`;
+  let hash = 0;
+  for (const ch of key) hash = (hash * 31 + ch.charCodeAt(0)) >>> 0;
+  const phrase: string = list[hash % list.length] ?? list[0];
+  const n = name?.trim();
+  return n ? phrase.replace("{nome}", n) : phrase.replace(/,? ?\{nome\}/, "").replace(/ \./, ".");
+}
+
 export function greeting(now = new Date()): string {
   const h = now.getHours();
   if (h >= 5 && h < 12) return "Bom dia";

@@ -8,7 +8,8 @@ import { VictoryTicket } from "@/components/victory-ticket";
 import { TodayCard } from "@/components/dashboard-blocks";
 import { FavoriteLists, RemindersCard } from "@/components/checklists";
 import { checklistsQueryOptions } from "@/lib/checklists";
-import { habitsQueryOptions, settingsQueryOptions } from "@/lib/queries";
+import { habitsQueryOptions, profileQueryOptions, settingsQueryOptions } from "@/lib/queries";
+import { greetingLine } from "@/lib/motivation";
 import { periodStats } from "@/lib/dates";
 import { defaultPeriod } from "@/lib/store";
 import { useQuery } from "@tanstack/react-query";
@@ -31,6 +32,7 @@ export const Route = createFileRoute("/mini")({
 
 function MiniPainel() {
   const { data: settings } = useQuery(settingsQueryOptions());
+  const { data: profile } = useQuery(profileQueryOptions());
   const period = settings?.period ?? defaultPeriod();
   const left = periodStats(period.start_date, period.end_date).daysLeft;
   const today = new Date().toLocaleDateString("pt-BR", {
@@ -57,6 +59,9 @@ function MiniPainel() {
       <VictoryTicket />
       <header className="flex items-center justify-between gap-2 px-1">
         <div className="min-w-0">
+          <p className="font-display text-lg leading-tight font-semibold">
+            {greetingLine(profile?.display_name)}
+          </p>
           <p className="truncate text-sm text-muted-foreground first-letter:uppercase">{today}</p>
           <p className="text-xs font-semibold text-gold">
             ✦ {left} {left === 1 ? "dia" : "dias"}
