@@ -75,6 +75,8 @@ export interface StoredData {
   book_tbr?: import("./books").TbrItem[];
   /** Foto do dia: uma entrada por dia (a foto fica no aparelho e no Storage, não aqui). */
   day_photos?: import("./day-photos").DayPhoto[];
+  /** Mini Painel: blocos e aparência escolhidos em Configurações. */
+  mini_painel?: Partial<import("./mini").MiniSettings>;
   book_settings?: Partial<import("./books").BookSettings>;
   /** Frase-resumo opcional no topo da aba Metas. */
   goals_summary?: string;

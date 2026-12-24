@@ -1,22 +1,27 @@
+import { useEffect } from "react";
 import { createFileRoute } from "@tanstack/react-router";
+import { useQuery, useSuspenseQuery } from "@tanstack/react-query";
 import { ArrowUpRight } from "lucide-react";
 
 import { AppearanceProvider } from "@/components/appearance-provider";
 import { CustomizeProvider } from "@/components/edit-mode";
 import { SyncEngine } from "@/components/sync-status";
 import { VictoryTicket } from "@/components/victory-ticket";
-import { TodayCard } from "@/components/dashboard-blocks";
+import { MonthProgress, TodayCard, WeekRecap } from "@/components/dashboard-blocks";
 import { FavoriteLists, RemindersCard } from "@/components/checklists";
+import { CountdownsMini, GoalsMini } from "@/components/mini-blocks";
 import { checklistsQueryOptions } from "@/lib/checklists";
 import { habitsQueryOptions, profileQueryOptions, settingsQueryOptions } from "@/lib/queries";
 import { greetingLine } from "@/lib/motivation";
 import { periodStats } from "@/lib/dates";
 import { defaultPeriod } from "@/lib/store";
-import { useQuery } from "@tanstack/react-query";
+import { MINI_TEXT, miniSettingsQueryOptions, type MiniBlockId } from "@/lib/mini";
+import { queryClient } from "@/lib/query-client";
 
 /**
  * Mini Painel: a parte "do dia" do Painel numa tela estreita, para deixar aberta num canto
  * da tela do notebook como um widget (janela pequena do app instalado).
+ * O que aparece, em que ordem e o tamanho do texto vêm de Configurações → Mini Painel.
  */
 export const Route = createFileRoute("/mini")({
   ssr: false,
@@ -26,11 +31,23 @@ export const Route = createFileRoute("/mini")({
       context.queryClient.ensureQueryData(checklistsQueryOptions()),
       context.queryClient.ensureQueryData(habitsQueryOptions()),
       context.queryClient.ensureQueryData(settingsQueryOptions()),
+      context.queryClient.ensureQueryData(miniSettingsQueryOptions()),
     ]),
   component: MiniPainel,
 });
 
+const BLOCK: Record<MiniBlockId, () => React.ReactNode> = {
+  hoje: () => <TodayCard />,
+  lembretes: () => <RemindersCard />,
+  favorita: () => <FavoriteLists />,
+  semana: () => <WeekRecap />,
+  mes: () => <MonthProgress />,
+  contagens: () => <CountdownsMini />,
+  metas: () => <GoalsMini />,
+};
+
 function MiniPainel() {
+  const { data: mini } = useSuspenseQuery(miniSettingsQueryOptions());
   const { data: settings } = useQuery(settingsQueryOptions());
   const { data: profile } = useQuery(profileQueryOptions());
   const period = settings?.period ?? defaultPeriod();
@@ -40,6 +57,16 @@ function MiniPainel() {
     day: "numeric",
     month: "long",
   });
+  const shown = mini.blocks.filter((b) => b.on);
+
+  // O que muda na janela principal (mesmo navegador) aparece aqui na hora.
+  useEffect(() => {
+    const onStorage = (e: StorageEvent) => {
+      if (e.key === "constelacao:v1") void queryClient.invalidateQueries();
+    };
+    window.addEventListener("storage", onStorage);
+    return () => window.removeEventListener("storage", onStorage);
+  }, []);
 
   return (
     <div
@@ -57,29 +84,43 @@ function MiniPainel() {
       <CustomizeProvider />
       <SyncEngine />
       <VictoryTicket />
-      <header className="flex items-center justify-between gap-2 px-1">
-        <div className="min-w-0">
-          <p className="font-display text-lg leading-tight font-semibold">
-            {greetingLine(profile?.display_name)}
-          </p>
-          <p className="truncate text-sm text-muted-foreground first-letter:uppercase">{today}</p>
-          <p className="text-xs font-semibold text-gold">
-            ✦ {left} {left === 1 ? "dia" : "dias"}
-          </p>
+      <div style={{ zoom: MINI_TEXT[mini.text] }}>
+        <header className="flex items-start justify-between gap-2 px-1">
+          <div className="min-w-0">
+            {mini.greeting && (
+              <p className="font-display text-lg leading-tight font-semibold">
+                {greetingLine(profile?.display_name)}
+              </p>
+            )}
+            {mini.date && (
+              <>
+                <p className="truncate text-sm text-muted-foreground first-letter:uppercase">
+                  {today}
+                </p>
+                <p className="text-xs font-semibold text-gold">
+                  ✦ {left} {left === 1 ? "dia" : "dias"}
+                </p>
+              </>
+            )}
+          </div>
+          <a
+            href={`${import.meta.env.BASE_URL}painel`}
+            target="life-hub-principal"
+            rel="noopener"
+            className="inline-flex shrink-0 items-center gap-1 text-sm text-link hover:underline"
+          >
+            Abrir Life Hub <ArrowUpRight className="size-4" aria-hidden />
+          </a>
+        </header>
+        <div className="mt-3 space-y-3 [&_section]:!mt-0 [&>div>section]:!mt-0">
+          {shown.length === 0 ? (
+            <p className="panel rounded-2xl p-6 text-center text-sm text-muted-foreground">
+              Nenhum bloco escolhido. Escolha o que aparece aqui em Configurações → Mini Painel.
+            </p>
+          ) : (
+            shown.map((b) => <div key={b.id}>{BLOCK[b.id]()}</div>)
+          )}
         </div>
-        <a
-          href={`${import.meta.env.BASE_URL}painel`}
-          target="life-hub-principal"
-          rel="noopener"
-          className="inline-flex shrink-0 items-center gap-1 text-sm text-link hover:underline"
-        >
-          Abrir Life Hub <ArrowUpRight className="size-4" aria-hidden />
-        </a>
-      </header>
-      <div className="mt-3 [&>section]:!mt-3">
-        <TodayCard />
-        <RemindersCard />
-        <FavoriteLists />
       </div>
     </div>
   );
