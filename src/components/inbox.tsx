@@ -115,12 +115,11 @@ export function InboxCard() {
           <ArrowRight className="size-4" />
         </Button>
       </form>
-      <div id="caixa-destino" aria-live="polite" className="mt-2 min-h-5 text-sm">
+      <div id="caixa-destino" aria-live="polite" className={plan ? "mt-2 text-sm" : ""}>
         {plan ? (
           <div className="flex flex-wrap items-center gap-x-2 gap-y-2">
-            <span>
-              Vai para <b className="text-link">{destLabel(plan.dest, today)}</b>
-              <span className="text-muted-foreground"> · {plan.reason}</span>
+            <span className="text-muted-foreground" title={plan.reason}>
+              → <span className="text-link">{destLabel(plan.dest, today)}</span>
             </span>
             <span
               className="flex flex-wrap gap-1.5"
@@ -159,12 +158,7 @@ export function InboxCard() {
                 )}
             </span>
           </div>
-        ) : (
-          <p className="text-muted-foreground">
-            Dicas: “pagar…”, “ligar…” → Lembretes · “ler…” → Leituras · “estudar…”, “sexta às 15h” →
-            Agenda · “comprar…” ou “#lista” → Listas
-          </p>
-        )}
+        ) : null}
       </div>
     </section>
   );
