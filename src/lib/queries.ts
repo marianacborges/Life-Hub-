@@ -15,7 +15,7 @@ export function useAreas() {
   return ((data?.areas ?? AREAS) as StoredArea[]).map((a) => ({ ...a, image: a.image ?? null, icon: AREAS.find((base) => base.id === a.id)?.icon ?? AREAS[3]?.icon }));
 }
 import { toISODate } from "./dates";
-import { pauseDates, streakWithPauses } from "./pause-days";
+import { pauseDates, pausesFor, streakWithPauses } from "./pause-days";
 
 export type GoalStatus = "ativa" | "pausada" | "concluida";
 
@@ -58,6 +58,8 @@ export interface Habit {
   logs: string[];
   streak: number;
   done_today: boolean;
+  /** Fica de fora dos dias de pausa. */
+  pause_exempt?: boolean | undefined;
 }
 
 export interface JournalEntry {
@@ -122,7 +124,7 @@ export function habitsQueryOptions() {
           ...h,
           area: h.area as AreaId,
           logs: days,
-          streak: streakWithPauses(days, pauses, today),
+          streak: streakWithPauses(days, pausesFor(h, pauses), today),
           done_today: days.includes(today),
         };
       });

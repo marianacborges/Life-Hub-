@@ -4,12 +4,14 @@ import {
   countsForRate,
   longestWithPauses,
   pauseDates,
+  pausesFor,
+  setHabitPauseExempt,
   setPause,
   streakWithPauses,
   togglePause,
 } from "@/lib/pause-days";
 import { areaProgress } from "@/lib/area-progress";
-import { monthStars } from "@/lib/motivation";
+import { monthStars, weekRecap } from "@/lib/motivation";
 import type { StoredData } from "@/lib/store";
 import type { Habit } from "@/lib/queries";
 
@@ -132,5 +134,70 @@ describe("taxa de conclusão com dias de pausa", () => {
     const now3 = new Date(2026, 11, 3, 20);
     expect(monthStars({ habits, entries }, now3).starDays).toEqual(days(1, 2));
     expect(monthStars({ habits, entries, pauses: P(3) }, now3).starDays).toEqual(days(1, 2, 3));
+  });
+});
+
+describe("hábitos fora dos dias de pausa", () => {
+  it("liga e desliga a exceção no hábito", () => {
+    const data = {
+      habits: [
+        {
+          id: "h",
+          name: "Remédio",
+          area: "saude",
+          reminder_time: null,
+          reminder_enabled: false,
+          created_at: "",
+        },
+      ],
+    } as unknown as StoredData;
+    setHabitPauseExempt(data, "h", true);
+    expect(data.habits[0]?.pause_exempt).toBe(true);
+    setHabitPauseExempt(data, "h", false);
+    expect(data.habits[0]).not.toHaveProperty("pause_exempt");
+  });
+
+  it("hábito sem pausa: o dia de pausa sem marcação quebra a ofensiva", () => {
+    expect(streakWithPauses(days(1, 2, 4, 5), pausesFor({ pause_exempt: true }, P(3)), d(5))).toBe(
+      2,
+    );
+    expect(streakWithPauses(days(1, 2, 4, 5), pausesFor({}, P(3)), d(5))).toBe(4);
+  });
+
+  it("hábito sem pausa: o dia de pausa continua na taxa de conclusão", () => {
+    const now = new Date(2026, 11, 7, 12);
+    const h = {
+      id: "h",
+      name: "Remédio",
+      area: "pessoal",
+      created_at: "2026-11-01T10:00:00",
+      logs: days(1, 2, 4, 5, 6, 7),
+      streak: 0,
+      done_today: false,
+      pause_exempt: true,
+    } as unknown as Habit;
+    const r = areaProgress("pessoal", [], [h], 7, now, P(3));
+    expect(r.habitsProgress[0]).toMatchObject({ done: 6, possible: 7 });
+  });
+
+  it("hábito sem pausa: no dia de pausa ainda conta para o dia estrela", () => {
+    const now3 = new Date(2026, 11, 3, 20);
+    const habits = [
+      { created_at: "2026-11-01T10:00:00", logs: days(1, 2) },
+      { created_at: "2026-11-01T10:00:00", logs: days(1, 2), pause_exempt: true },
+    ];
+    expect(monthStars({ habits, entries: [], pauses: P(3) }, now3).starDays).toEqual(days(1, 2));
+    const feito = [habits[0]!, { ...habits[1]!, logs: days(1, 2, 3) }];
+    expect(monthStars({ habits: feito, entries: [], pauses: P(3) }, now3).starDays).toEqual(
+      days(1, 2, 3),
+    );
+  });
+
+  it("recorde da semana respeita a exceção", () => {
+    const now = new Date(2026, 11, 7, 12);
+    const logs = days(1, 2, 4, 5).map((day) => ({ habit_id: "h", day }));
+    const base = { logs, steps: [], plannerItems: [], pauses: P(3) };
+    expect(weekRecap(base, now).bestStreak).toBe(4);
+    expect(weekRecap({ ...base, exempt: new Set(["h"]) }, now).bestStreak).toBe(2);
   });
 });

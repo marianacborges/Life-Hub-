@@ -162,6 +162,7 @@ export function WeekRecap() {
   const { set: pauses } = usePauses();
   const r = weekRecap({
     pauses,
+    exempt: new Set(habits.filter((h) => h.pause_exempt).map((h) => h.id)),
     logs: habits.flatMap((h) => h.logs.map((day) => ({ habit_id: h.id, day }))),
     steps: goals.flatMap((g) => g.steps),
     plannerItems: items,
@@ -279,7 +280,7 @@ export function TodayCard() {
   const [time, setTime] = useState("");
   // Dia de pausa: hábito não feito fica neutro (sai da conta do anel).
   const { set: pauses } = usePauses();
-  const counted = pauses.has(today) ? habits.filter((h) => h.done_today) : habits;
+  const counted = pauses.has(today) ? habits.filter((h) => h.done_today || h.pause_exempt) : habits;
   const total = list.length + counted.length;
   const done = list.filter((i) => i.done).length + counted.filter((h) => h.done_today).length;
   const missing = total - done;

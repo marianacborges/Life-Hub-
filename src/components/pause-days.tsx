@@ -5,6 +5,8 @@ import { toast } from "sonner";
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { Checkbox } from "@/components/ui/checkbox";
+import { habitsQueryOptions } from "@/lib/queries";
 import { todayISO } from "@/lib/dates";
 import { monthWeeks } from "@/lib/day-photos";
 import {
@@ -13,6 +15,7 @@ import {
   pauseDaysQueryOptions,
   pauseLabel,
   removePause,
+  saveHabitPauseExempt,
   savePause,
   togglePauseDay,
   type PauseDay,
@@ -41,6 +44,8 @@ export function PauseToday({ className = "" }: { className?: string }) {
   const today = todayISO();
   const { byDay } = usePauses();
   const current = byDay.get(today);
+  const { data: habits = [] } = useQuery(habitsQueryOptions());
+  const exempt = habits.filter((h) => h.pause_exempt).length;
   return (
     <div className={className}>
       <div
@@ -72,6 +77,10 @@ export function PauseToday({ className = "" }: { className?: string }) {
         <p className="mt-2 text-sm text-muted-foreground" aria-live="polite">
           Dia de pausa ({pauseLabel(current.kind).toLowerCase()}): suas ofensivas ficam guardadas.
           Se fizer algum hábito hoje, ele conta normalmente.
+          {exempt > 0 &&
+            (exempt === 1
+              ? " O hábito marcado como “sem pausa” continua valendo."
+              : " Os hábitos marcados como “sem pausa” continuam valendo.")}
         </p>
       )}
     </div>
@@ -232,6 +241,8 @@ export function PauseSettings() {
         </div>
       </div>
 
+      <HabitsPauseRule />
+
       <section aria-labelledby="pausas-marcadas">
         <h3 id="pausas-marcadas" className="font-display text-lg">
           Pausas marcadas
@@ -262,5 +273,39 @@ export function PauseSettings() {
         )}
       </section>
     </div>
+  );
+}
+
+/** Quais hábitos respeitam os dias de pausa (todos, por padrão). */
+function HabitsPauseRule() {
+  const { data: habits = [] } = useQuery(habitsQueryOptions());
+  if (habits.length === 0) return null;
+  return (
+    <section aria-labelledby="habitos-pausa">
+      <h3 id="habitos-pausa" className="font-display text-lg">
+        Hábitos que usam a pausa
+      </h3>
+      <p className="mt-1 text-sm text-muted-foreground">
+        Desmarque um hábito para ele contar normalmente mesmo em dias de pausa (por exemplo, um
+        remédio que você toma todo dia).
+      </p>
+      <ul className="mt-2 space-y-1">
+        {habits.map((h) => (
+          <li key={h.id}>
+            <label className="flex min-h-10 cursor-pointer items-center gap-3 text-sm">
+              <Checkbox
+                checked={!h.pause_exempt}
+                onCheckedChange={(on) => void saveHabitPauseExempt(h.id, on !== true).catch(fail)}
+                aria-label={`${h.name} usa os dias de pausa`}
+              />
+              <span className="min-w-0 flex-1">{h.name}</span>
+              {h.pause_exempt && (
+                <span className="text-xs text-muted-foreground">conta normalmente</span>
+              )}
+            </label>
+          </li>
+        ))}
+      </ul>
+    </section>
   );
 }

@@ -124,6 +124,8 @@ export interface WeekRecapInput {
   logs: { habit_id: string; day: string }[];
   /** Dias de pausa: dia sem marcação não quebra a sequência. */
   pauses?: ReadonlySet<string>;
+  /** Hábitos que ficam de fora dos dias de pausa. */
+  exempt?: ReadonlySet<string>;
   steps: { done: boolean; done_at: string | null }[];
   plannerItems: { date: string; done: boolean }[];
 }
@@ -140,14 +142,14 @@ export function weekRecap(d: WeekRecapInput, now = new Date()) {
     steps: base.steps,
     tasksDone: planned.filter((i) => i.done).length,
     tasksTotal: planned.length,
-    bestStreak: Math.max(0, ...[...byHabit.values()].map((ds) => longestStreak(ds.filter((x) => x >= from && x <= to), d.pauses))),
+    bestStreak: Math.max(0, ...[...byHabit.entries()].map(([id, ds]) => longestStreak(ds.filter((x) => x >= from && x <= to), d.exempt?.has(id) ? new Set() : d.pauses))),
     /** hábitos feitos por dia da semana, para o mini gráfico */
     perDay: days.map((day) => ({ day, count: d.logs.filter((l) => l.day === day).length })),
   };
 }
 
 export interface MonthStarsInput {
-  habits: { created_at: string; logs: string[] }[];
+  habits: { created_at: string; logs: string[]; pause_exempt?: boolean | undefined }[];
   /** Itens do planner já expandidos (um por dia, com as repetições). */
   entries: { date: string; done: boolean }[];
   /** Dias de pausa: hábito não feito nesse dia fica neutro (não impede o dia estrela). */
@@ -165,7 +167,7 @@ export function monthStars(d: MonthStarsInput, now = new Date()) {
   for (let n = 1; n <= elapsed; n++) {
     const day = toISODate(new Date(y, m, n));
     const paused = d.pauses?.has(day) ?? false;
-    const habits = d.habits.filter((h) => toISODate(new Date(h.created_at)) <= day && (!paused || h.logs.includes(day)));
+    const habits = d.habits.filter((h) => toISODate(new Date(h.created_at)) <= day && (!paused || h.pause_exempt || h.logs.includes(day)));
     const items = d.entries.filter((e) => e.date === day);
     if (habits.length + items.length === 0) continue;
     if (habits.every((h) => h.logs.includes(day)) && items.every((i) => i.done)) starDays.push(day);

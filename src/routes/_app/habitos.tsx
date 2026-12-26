@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { useState } from "react";
+import { toast } from "sonner";
 import {
   ArrowLeft,
   ArrowRight,
@@ -11,7 +12,7 @@ import {
   Trash2,
 } from "lucide-react";
 import { PauseIcon, PauseToday, usePauses } from "@/components/pause-days";
-import { pauseLabel } from "@/lib/pause-days";
+import { pauseLabel, saveHabitPauseExempt } from "@/lib/pause-days";
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -114,6 +115,11 @@ function Habitos() {
                   className={`min-w-0 flex-1 ${h.done_today ? "text-muted-foreground line-through" : ""}`}
                 >
                   {h.name}
+                  {h.pause_exempt && (
+                    <span className="ml-2 inline-block rounded-full bg-muted px-2 py-0.5 text-xs text-muted-foreground no-underline">
+                      sem pausa
+                    </span>
+                  )}
                 </span>
                 <span
                   className="text-sm text-muted-foreground lg:hidden"
@@ -131,6 +137,18 @@ function Habitos() {
                 <MoreMenu
                   label={`Mais ações de ${h.name}`}
                   items={[
+                    {
+                      label: h.pause_exempt ? "Usar dias de pausa" : "Não usar dias de pausa",
+                      icon: <Thermometer className="size-4" />,
+                      onSelect: () =>
+                        void saveHabitPauseExempt(h.id, !h.pause_exempt).then(() =>
+                          toast.success(
+                            h.pause_exempt
+                              ? `“${h.name}” volta a respeitar os dias de pausa.`
+                              : `“${h.name}” agora conta normalmente mesmo em dias de pausa.`,
+                          ),
+                        ),
+                    },
                     {
                       label: "Apagar hábito",
                       icon: <Trash2 className="size-4" />,
@@ -270,7 +288,7 @@ function HabitMonth() {
                   const on = set.has(d);
                   const future = d > today;
                   // Dia de pausa sem conclusão: nem feito nem não feito, tem ícone próprio.
-                  const pause = !on ? byDay.get(d) : undefined;
+                  const pause = !on && !h.pause_exempt ? byDay.get(d) : undefined;
                   return (
                     <button
                       key={d}

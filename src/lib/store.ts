@@ -41,6 +41,8 @@ export interface StoredHabit {
   reminder_time: string | null;
   reminder_enabled: boolean;
   created_at: string;
+  /** Fica de fora dos dias de pausa: sem marcação, o dia de pausa conta como não feito. */
+  pause_exempt?: boolean | undefined;
 }
 export interface StoredData {
   period: JourneyPeriod;

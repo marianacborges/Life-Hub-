@@ -80,6 +80,13 @@ export function longestWithPauses(done: Iterable<string>, pauses: ReadonlySet<st
   return best;
 }
 
+const NONE: ReadonlySet<string> = new Set();
+/** As pausas valem para este hábito? Hábito marcado como "sem pausa" ignora todas. */
+export const pausesFor = (
+  habit: { pause_exempt?: boolean | undefined },
+  pauses: ReadonlySet<string>,
+) => (habit.pause_exempt ? NONE : pauses);
+
 /** O dia conta na taxa de conclusão? Dia de pausa sem conclusão fica de fora. */
 export const countsForRate = (day: string, done: boolean, pauses: ReadonlySet<string>) =>
   done || !pauses.has(day);
@@ -109,6 +116,14 @@ export function togglePause(d: StoredData, day: string, kind: PauseKind) {
   else setPause(d, day, kind);
 }
 
+/** Liga ou desliga a regra da pausa para um hábito. */
+export function setHabitPauseExempt(d: StoredData, habitId: string, exempt: boolean) {
+  const h = d.habits.find((x) => x.id === habitId);
+  if (!h) return;
+  if (exempt) h.pause_exempt = true;
+  else delete h.pause_exempt;
+}
+
 /* ------------------------------ consultas e gravações ------------------------------ */
 
 export function pauseDaysQueryOptions() {
@@ -133,6 +148,10 @@ export async function savePause(day: string, kind: PauseKind, note?: string) {
 }
 export async function removePause(day: string) {
   writeData((d) => clearPause(d, day));
+  await refresh();
+}
+export async function saveHabitPauseExempt(habitId: string, exempt: boolean) {
+  writeData((d) => setHabitPauseExempt(d, habitId, exempt));
   await refresh();
 }
 export async function togglePauseDay(day: string, kind: PauseKind) {
