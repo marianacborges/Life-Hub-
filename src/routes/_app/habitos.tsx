@@ -1,7 +1,17 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { useState } from "react";
-import { ArrowLeft, ArrowRight, Check, Flame, Trash2 } from "lucide-react";
+import {
+  ArrowLeft,
+  ArrowRight,
+  CalendarClock,
+  Check,
+  Flame,
+  Thermometer,
+  Trash2,
+} from "lucide-react";
+import { PauseIcon, PauseToday, usePauses } from "@/components/pause-days";
+import { pauseLabel } from "@/lib/pause-days";
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -79,6 +89,8 @@ function Habitos() {
       <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] lg:items-start lg:gap-6">
         <div>
           <DailyChecklistsTop />
+
+          {habits.length > 0 && <PauseToday className="mt-6" />}
 
           <ul className="mt-6 space-y-2" aria-label="Hábitos">
             {habits.map((h) => (
@@ -221,6 +233,7 @@ function HabitMonth() {
   const areas = useAreas();
   const { data: habits } = useSuspenseQuery(habitsQueryOptions());
   const today = todayISO();
+  const { byDay } = usePauses();
   const ym = today.slice(0, 7);
   const days = new Date(+ym.slice(0, 4), +ym.slice(5, 7), 0).getDate();
   const list = Array.from({ length: days }, (_, i) => `${ym}-${String(i + 1).padStart(2, "0")}`);
@@ -256,23 +269,29 @@ function HabitMonth() {
                 {list.map((d) => {
                   const on = set.has(d);
                   const future = d > today;
+                  // Dia de pausa sem conclusão: nem feito nem não feito, tem ícone próprio.
+                  const pause = !on ? byDay.get(d) : undefined;
                   return (
                     <button
                       key={d}
                       type="button"
                       disabled={future}
                       aria-pressed={on}
-                      aria-label={`${h.name}, dia ${+d.slice(8)}${on ? ", feito" : ""}`}
-                      title={`Dia ${+d.slice(8)}`}
+                      aria-label={`${h.name}, dia ${+d.slice(8)}${on ? ", feito" : pause ? `, dia de pausa (${pauseLabel(pause.kind).toLowerCase()})` : future ? "" : ", não feito"}`}
+                      title={`Dia ${+d.slice(8)}${pause ? ` · pausa: ${pauseLabel(pause.kind)}${pause.note ? ` (${pause.note})` : ""}` : ""}`}
                       onClick={() => void (on ? removeHabitLog(h.id, d) : toggleHabitLog(h.id, d))}
-                      className={`aspect-square rounded-[4px] ${
+                      className={`grid aspect-square place-items-center rounded-[4px] ${
                         on
                           ? areaColor(areas, h.area)
-                          : future
-                            ? "bg-muted/30"
-                            : "bg-muted hover:ring-1 hover:ring-foreground/40"
+                          : pause
+                            ? "border border-dashed border-link/70 text-link"
+                            : future
+                              ? "bg-muted/30"
+                              : "bg-muted hover:ring-1 hover:ring-foreground/40"
                       } ${d === today ? "ring-2 ring-foreground/70" : ""}`}
-                    />
+                    >
+                      {pause && <PauseIcon kind={pause.kind} className="size-[85%] stroke-[2.5]" />}
+                    </button>
                   );
                 })}
               </div>
@@ -281,7 +300,10 @@ function HabitMonth() {
         })}
       </div>
       <p className="mt-4 text-sm text-muted-foreground">
-        Toque num dia que já passou para marcar ou desmarcar. O dia de hoje tem contorno.
+        Toque num dia que já passou para marcar ou desmarcar. O dia de hoje tem contorno. Dias com{" "}
+        <Thermometer className="inline size-4 text-link" aria-label="termômetro" /> ou{" "}
+        <CalendarClock className="inline size-4 text-link" aria-label="calendário" /> são dias de
+        pausa: não contam como falha.
       </p>
     </section>
   );

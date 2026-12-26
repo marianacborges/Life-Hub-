@@ -9,6 +9,7 @@ import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { monthStars, weekRecap } from "@/lib/motivation";
+import { PauseToday, usePauses } from "@/components/pause-days";
 import { goalsQueryOptions, habitsQueryOptions, useAreas } from "@/lib/queries";
 import {
   plannerItemsQueryOptions,
@@ -158,7 +159,9 @@ export function WeekRecap() {
   const { data: habits = [] } = useQuery(habitsQueryOptions());
   const { data: goals = [] } = useQuery(goalsQueryOptions());
   const { data: items = [] } = useQuery(plannerItemsQueryOptions());
+  const { set: pauses } = usePauses();
   const r = weekRecap({
+    pauses,
     logs: habits.flatMap((h) => h.logs.map((day) => ({ habit_id: h.id, day }))),
     steps: goals.flatMap((g) => g.steps),
     plannerItems: items,
@@ -222,7 +225,8 @@ export function MonthProgress() {
   const { data: items = [] } = useQuery(plannerItemsQueryOptions());
   const now = new Date();
   const first = todayISO().slice(0, 8) + "01";
-  const r = monthStars({ habits, entries: expandItems(items, first, todayISO()) }, now);
+  const { set: pauses } = usePauses();
+  const r = monthStars({ habits, pauses, entries: expandItems(items, first, todayISO()) }, now);
   const month = now.toLocaleDateString("pt-BR", { month: "long" });
   return (
     <section aria-label="Progresso do mês" className="panel rounded-[1.75rem] p-7">
@@ -273,8 +277,11 @@ export function TodayCard() {
   const events = eventsByDate(stored, today, today).get(today) ?? [];
   const [title, setTitle] = useState("");
   const [time, setTime] = useState("");
-  const total = list.length + habits.length;
-  const done = list.filter((i) => i.done).length + habits.filter((h) => h.done_today).length;
+  // Dia de pausa: hábito não feito fica neutro (sai da conta do anel).
+  const { set: pauses } = usePauses();
+  const counted = pauses.has(today) ? habits.filter((h) => h.done_today) : habits;
+  const total = list.length + counted.length;
+  const done = list.filter((i) => i.done).length + counted.filter((h) => h.done_today).length;
   const missing = total - done;
   const R = 24;
   const C = 2 * Math.PI * R;
@@ -343,6 +350,8 @@ export function TodayCard() {
           Planner ›
         </Link>
       </div>
+
+      {habits.length > 0 && <PauseToday className="mt-3" />}
 
       {events.length > 0 && (
         <ul className="mt-3 flex flex-wrap gap-1.5" aria-label="Datas de hoje">

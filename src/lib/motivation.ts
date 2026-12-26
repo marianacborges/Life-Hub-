@@ -1,4 +1,5 @@
 import { toISODate } from "./dates";
+import { longestWithPauses } from "./pause-days";
 
 /** Frases de cumprimento por parte do dia. {nome} vira o nome da pessoa (ou some, sem nome). */
 export const GREETINGS = {
@@ -68,18 +69,9 @@ export function greeting(now = new Date()): string {
   return "Boa noite";
 }
 
-/** Longest run of consecutive days in a list of ISO dates. */
-export function longestStreak(days: string[]): number {
-  const sorted = [...new Set(days)].sort();
-  let best = 0, run = 0, prev: string | null = null;
-  for (const d of sorted) {
-    if (prev) {
-      const p = new Date(prev + "T12:00:00"); p.setDate(p.getDate() + 1);
-      run = toISODate(p) === d ? run + 1 : 1;
-    } else run = 1;
-    best = Math.max(best, run); prev = d;
-  }
-  return best;
+/** Longest run of consecutive days in a list of ISO dates (pause days without a check-in are skipped). */
+export function longestStreak(days: string[], pauses: ReadonlySet<string> = new Set()): number {
+  return longestWithPauses(days, pauses);
 }
 
 export const XP = { step: 10, habit: 5, goal: 50 } as const;
@@ -130,6 +122,8 @@ export function weekSummary(habitDays: string[], stepDoneAt: (string | null)[], 
 /** Resumo dos últimos 7 dias (com hoje) para o Painel. */
 export interface WeekRecapInput {
   logs: { habit_id: string; day: string }[];
+  /** Dias de pausa: dia sem marcação não quebra a sequência. */
+  pauses?: ReadonlySet<string>;
   steps: { done: boolean; done_at: string | null }[];
   plannerItems: { date: string; done: boolean }[];
 }
@@ -146,7 +140,7 @@ export function weekRecap(d: WeekRecapInput, now = new Date()) {
     steps: base.steps,
     tasksDone: planned.filter((i) => i.done).length,
     tasksTotal: planned.length,
-    bestStreak: Math.max(0, ...[...byHabit.values()].map((ds) => longestStreak(ds.filter((x) => x >= from && x <= to)))),
+    bestStreak: Math.max(0, ...[...byHabit.values()].map((ds) => longestStreak(ds.filter((x) => x >= from && x <= to), d.pauses))),
     /** hábitos feitos por dia da semana, para o mini gráfico */
     perDay: days.map((day) => ({ day, count: d.logs.filter((l) => l.day === day).length })),
   };
@@ -156,6 +150,8 @@ export interface MonthStarsInput {
   habits: { created_at: string; logs: string[] }[];
   /** Itens do planner já expandidos (um por dia, com as repetições). */
   entries: { date: string; done: boolean }[];
+  /** Dias de pausa: hábito não feito nesse dia fica neutro (não impede o dia estrela). */
+  pauses?: ReadonlySet<string>;
 }
 /**
  * "Dia estrela": o dia em que todos os hábitos (os que já existiam) e todos os itens do planner
@@ -168,7 +164,8 @@ export function monthStars(d: MonthStarsInput, now = new Date()) {
   const starDays: string[] = [];
   for (let n = 1; n <= elapsed; n++) {
     const day = toISODate(new Date(y, m, n));
-    const habits = d.habits.filter((h) => toISODate(new Date(h.created_at)) <= day);
+    const paused = d.pauses?.has(day) ?? false;
+    const habits = d.habits.filter((h) => toISODate(new Date(h.created_at)) <= day && (!paused || h.logs.includes(day)));
     const items = d.entries.filter((e) => e.date === day);
     if (habits.length + items.length === 0) continue;
     if (habits.every((h) => h.logs.includes(day)) && items.every((i) => i.done)) starDays.push(day);

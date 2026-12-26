@@ -23,6 +23,7 @@ import { ChristmasCard, useChristmas } from "@/components/christmas/christmas";
 import { FavoriteLists, RemindersCard } from "@/components/checklists";
 import { InboxCard } from "@/components/inbox";
 import { ChinesCard } from "@/components/chines";
+import { PauseToday } from "@/components/pause-days";
 import { checklistsQueryOptions } from "@/lib/checklists";
 import { removeHabitLog, toggleHabitLog } from "@/lib/mutations";
 import { todayISO } from "@/lib/dates";
@@ -266,6 +267,7 @@ function Painel() {
                 {habits.length || 0} concluídos
               </p>
             </div>
+            {habits.length > 0 && <PauseToday className="mt-4" />}
             <ul className="mt-5 space-y-2.5">
               {habits.slice(0, 6).map((habit) => (
                 <li key={habit.id} className="flex items-center gap-3">

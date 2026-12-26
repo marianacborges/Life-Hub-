@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { ChartContainer, ChartTooltip, ChartTooltipContent } from "@/components/ui/chart";
 import { goalsQueryOptions, habitsQueryOptions, settingsQueryOptions, goalProgress } from "@/lib/queries";
 import { areaProgress } from "@/lib/area-progress";
+import { usePauses } from "@/components/pause-days";
 import { areaColor } from "@/lib/areas";
 import { areaIconSrc } from "@/lib/area-icons";
 import { formatDateBR } from "@/lib/dates";
@@ -40,7 +41,8 @@ function AreaPage() {
   const { data: habits } = useSuspenseQuery(habitsQueryOptions());
   const [days, setDays] = useState(7);
   const area = settings.areas.find((item) => item.id === areaId);
-  const progress = areaProgress(areaId, goals, habits, days);
+  const { set: pauses } = usePauses();
+  const progress = areaProgress(areaId, goals, habits, days, new Date(), pauses);
   if (!area) return (
     <div className="mx-auto max-w-6xl py-10">
       <h1 className="font-display text-3xl">Área não encontrada</h1>

@@ -14,7 +14,8 @@ export function useAreas() {
   const { data } = useQuery(settingsQueryOptions());
   return ((data?.areas ?? AREAS) as StoredArea[]).map((a) => ({ ...a, image: a.image ?? null, icon: AREAS.find((base) => base.id === a.id)?.icon ?? AREAS[3]?.icon }));
 }
-import { currentStreak, toISODate } from "./dates";
+import { toISODate } from "./dates";
+import { pauseDates, streakWithPauses } from "./pause-days";
 
 export type GoalStatus = "ativa" | "pausada" | "concluida";
 
@@ -110,6 +111,7 @@ export function habitsQueryOptions() {
     queryFn: async (): Promise<Habit[]> => {
       const d = readData();
       const today = toISODate(new Date());
+      const pauses = pauseDates(d.pause_days);
       return d.habits.map((h) => {
         const days = d.logs
           .filter((l) => l.habit_id === h.id)
@@ -120,7 +122,7 @@ export function habitsQueryOptions() {
           ...h,
           area: h.area as AreaId,
           logs: days,
-          streak: currentStreak(days),
+          streak: streakWithPauses(days, pauses, today),
           done_today: days.includes(today),
         };
       });
