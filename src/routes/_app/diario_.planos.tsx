@@ -241,8 +241,6 @@ function PlanDetail({ plan }: { plan: ReadingPlan }) {
   const [editing, setEditing] = useState(false);
   const [notes, setNotes] = useState(plan.notes);
   const groups = [...new Set(plan.parts.map((p) => p.group ?? ""))];
-  // Planos com muitas partes (ex.: os 66 livros da Bíblia) usam cartões menores.
-  const compact = plan.parts.length > 12;
   const R = 34;
   const C = 2 * Math.PI * R;
 
@@ -345,11 +343,9 @@ function PlanDetail({ plan }: { plan: ReadingPlan }) {
         const gDone = parts.reduce((n, p) => n + Math.min(p.done, p.total), 0);
         const gTotal = parts.reduce((n, p) => n + p.total, 0);
         const tiles = (
-          <div
-            className={`grid gap-3 ${compact ? "grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5" : "sm:grid-cols-2 lg:grid-cols-3"}`}
-          >
+          <div className="panel divide-y divide-border rounded-[1.5rem] px-4 sm:px-5">
             {parts.map((p) => (
-              <PartTile key={p.id} plan={plan} part={p} today={today} compact={compact} />
+              <PartRow key={p.id} plan={plan} part={p} today={today} />
             ))}
           </div>
         );
@@ -410,33 +406,29 @@ function Stat({ label, value }: { label: string; value: string }) {
   );
 }
 
-function PartTile({
-  plan,
-  part,
-  today,
-  compact = false,
-}: {
-  plan: ReadingPlan;
-  part: PlanPart;
-  today: string;
-  compact?: boolean;
-}) {
+/** Até este total a parte mostra um quadradinho por unidade; acima, uma barra com − e +. */
+const MAX_SQUARES = 200;
+
+function PartRow({ plan, part, today }: { plan: ReadingPlan; part: PlanPart; today: string }) {
   const [edit, setEdit] = useState(false);
   const [name, setName] = useState(part.name);
   const [total, setTotal] = useState(part.total);
-  const pct = part.total ? (part.done / part.total) * 100 : 0;
   const complete = part.done >= part.total;
   const set = (n: number) => void savePartProgress(plan.id, part.id, n, today).catch(fail);
+  const squares = part.total <= MAX_SQUARES;
 
   return (
-    <article
-      aria-label={part.name}
-      className={`panel rounded-2xl p-4 ${complete ? "ring-1 ring-primary/50" : ""}`}
-    >
-      <div className="flex items-start gap-2">
-        <h3 className={`min-w-0 flex-1 font-medium ${compact ? "truncate text-sm" : ""}`}>
+    <article aria-label={part.name} className="py-3">
+      <div className="flex items-center gap-2">
+        <h3
+          className={`min-w-0 flex-1 truncate text-sm font-medium ${complete ? "text-link" : ""}`}
+        >
           {part.name}
+          {complete && " ✓"}
         </h3>
+        <span className="shrink-0 text-sm text-muted-foreground tabular-nums">
+          {part.done}/{part.total}
+        </span>
         <MoreMenu
           label={`Mais ações de ${part.name}`}
           items={[
@@ -449,6 +441,15 @@ function PartTile({
                 setEdit(true);
               },
             },
+            ...(part.done > 0
+              ? [
+                  {
+                    label: "Desmarcar tudo",
+                    icon: <Minus className="size-4" />,
+                    onSelect: () => set(0),
+                  },
+                ]
+              : []),
             {
               label: "Apagar parte",
               icon: <Trash2 className="size-4" />,
@@ -463,7 +464,7 @@ function PartTile({
       </div>
       {edit ? (
         <form
-          className="mt-2 grid gap-2"
+          className="mt-2 grid gap-2 sm:grid-cols-[1fr_8rem_auto]"
           onSubmit={(e) => {
             e.preventDefault();
             void updatePart(plan.id, part.id, { name, total }).then(() => setEdit(false), fail);
@@ -491,50 +492,67 @@ function PartTile({
             </Button>
           </div>
         </form>
-      ) : (
-        <>
-          <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-muted">
-            <div className="h-full rounded-full bg-primary" style={{ width: `${pct}%` }} />
-          </div>
-          <div className={`flex items-center ${compact ? "mt-2 gap-1" : "mt-3 gap-2"}`}>
-            <Button
-              size="icon"
-              variant="outline"
-              className="size-8 rounded-full"
-              aria-label={`Menos 1 em ${part.name}`}
-              disabled={part.done === 0}
-              onClick={() => set(part.done - 1)}
-            >
-              <Minus className="size-4" />
-            </Button>
-            <label className="flex flex-1 items-baseline justify-center gap-1 text-sm">
-              <input
-                type="number"
-                min={0}
-                max={part.total}
-                defaultValue={part.done}
-                onBlur={(e) => Number(e.target.value) !== part.done && set(Number(e.target.value))}
-                onKeyDown={(e) => e.key === "Enter" && (e.target as HTMLInputElement).blur()}
-                aria-label={`${plan.unit} lidos em ${part.name}`}
-                className={`rounded-md border border-transparent bg-transparent text-right font-semibold hover:border-input focus:border-input ${compact ? "w-10 text-base" : "w-14 text-lg"}`}
-                key={part.done}
+      ) : squares ? (
+        <div
+          className="mt-1.5 flex flex-wrap gap-[3px]"
+          role="group"
+          aria-label={`${plan.unit} de ${part.name}`}
+        >
+          {Array.from({ length: part.total }, (_, i) => {
+            const on = i < part.done;
+            return (
+              <button
+                key={i}
+                type="button"
+                aria-pressed={on}
+                aria-label={`${part.name} ${i + 1}`}
+                title={`${i + 1}`}
+                // Tocar num quadradinho marca até ele; tocar no último marcado desmarca só ele.
+                onClick={() => set(i + 1 === part.done ? i : i + 1)}
+                className={`size-3.5 rounded-[3px] transition-colors ${on ? "bg-link" : "bg-muted hover:bg-primary/60"}`}
               />
-              <span className="whitespace-nowrap text-muted-foreground">de {part.total}</span>
-            </label>
-            <Button
-              size="icon"
-              className="size-8 rounded-full"
-              aria-label={`Mais 1 em ${part.name}`}
-              disabled={complete}
-              onClick={() => set(part.done + 1)}
-            >
-              <Plus className="size-4" />
-            </Button>
+            );
+          })}
+        </div>
+      ) : (
+        <div className="mt-2 flex items-center gap-2">
+          <Button
+            size="icon"
+            variant="outline"
+            className="size-8 rounded-full"
+            aria-label={`Menos 1 em ${part.name}`}
+            disabled={part.done === 0}
+            onClick={() => set(part.done - 1)}
+          >
+            <Minus className="size-4" />
+          </Button>
+          <div className="h-2 flex-1 overflow-hidden rounded-full bg-muted">
+            <div
+              className="h-full rounded-full bg-link"
+              style={{ width: `${(part.done / part.total) * 100}%` }}
+            />
           </div>
-          {complete && (
-            <p className="mt-2 text-center text-xs font-semibold text-link">Concluído ✓</p>
-          )}
-        </>
+          <input
+            type="number"
+            min={0}
+            max={part.total}
+            key={part.done}
+            defaultValue={part.done}
+            onBlur={(e) => Number(e.target.value) !== part.done && set(Number(e.target.value))}
+            onKeyDown={(e) => e.key === "Enter" && (e.target as HTMLInputElement).blur()}
+            aria-label={`${plan.unit} lidos em ${part.name}`}
+            className="w-16 rounded-md border border-input bg-transparent px-1 text-right text-sm"
+          />
+          <Button
+            size="icon"
+            className="size-8 rounded-full"
+            aria-label={`Mais 1 em ${part.name}`}
+            disabled={complete}
+            onClick={() => set(part.done + 1)}
+          >
+            <Plus className="size-4" />
+          </Button>
+        </div>
       )}
     </article>
   );

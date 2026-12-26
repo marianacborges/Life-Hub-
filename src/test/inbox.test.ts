@@ -47,13 +47,13 @@ describe("caixa de entrada: para onde vai cada frase", () => {
       dest: { date: "2026-12-28" },
     });
     expect(plan("reunião dia 10").dest).toMatchObject({ date: "2027-01-10" });
-    expect(plan("prova 15/01").dest).toMatchObject({ date: "2027-01-15" });
+    expect(plan("viagem 15/01").dest).toMatchObject({ date: "2027-01-15" });
     expect(plan("comprar 2 pães").dest.kind).toBe("lista");
   });
 
   it("estudar, treinar… viram tarefa de hoje, na área certa", () => {
-    expect(plan("estudar farmacologia")).toMatchObject({
-      title: "Estudar farmacologia",
+    expect(plan("estudar inglês")).toMatchObject({
+      title: "Estudar inglês",
       dest: { kind: "agenda", date: today, time: null, area: "carreira" },
     });
     expect(plan("treinar perna").dest).toMatchObject({ area: "saude" });

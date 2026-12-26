@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { useState } from "react";
-import { ArrowRight, Check, Flame, Trash2 } from "lucide-react";
+import { ArrowLeft, ArrowRight, Check, Flame, Trash2 } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -51,6 +51,12 @@ function Habitos() {
 
   return (
     <div className="mx-auto w-full max-w-3xl pt-8 lg:max-w-6xl">
+      <Link
+        to="/diario"
+        className="mb-3 inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground"
+      >
+        <ArrowLeft className="size-4" /> Diário
+      </Link>
       <PageHeader
         tab="/habitos"
         title={

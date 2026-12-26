@@ -84,8 +84,8 @@ export const KEYWORDS = {
 
 const AREA_HINTS: { words: string[]; area: RegExp }[] = [
   {
-    words: ["estudar", "revisar", "prova", "aula", "faculdade", "trabalho", "reuniao", "entregar"],
-    area: /estud|carreira|facul|trabalh/,
+    words: ["estudar", "revisar", "trabalho", "reuniao", "entregar"],
+    area: /estud|carreira|trabalh/,
   },
   {
     words: ["treinar", "academia", "medico", "dentista", "consulta", "corrida", "exame", "terapia"],
