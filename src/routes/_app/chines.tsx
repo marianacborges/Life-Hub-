@@ -6,10 +6,10 @@ import { ChinesConteudo } from "@/components/chines";
 export const Route = createFileRoute("/_app/chines")({
   head: () => ({
     meta: [
-      { title: "Chinês — Life Hub" },
+      { title: "Mandarim — Life Hub" },
       {
         name: "description",
-        content: "Prévia do estudo de chinês do dia, vinda do app de estudo.",
+        content: "Prévia do estudo de mandarim do dia, vinda do app de estudo.",
       },
     ],
   }),
@@ -27,7 +27,7 @@ function Chines() {
       </Link>
       <PageHeader
         tab="/chines"
-        title="Chinês"
+        title="Mandarim"
         subtitle="O estudo de hoje, vindo do seu app de estudo."
       />
       <ChinesConteudo />

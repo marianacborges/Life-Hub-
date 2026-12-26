@@ -70,7 +70,7 @@ function Aviso({ estado }: { estado: Exclude<ChinesEstado, { estado: "ok" }> }) 
           <li>
             Em{" "}
             <Link to="/configuracoes" hash="chines" className="text-link underline">
-              Configurações → Estudo de chinês
+              Configurações → Estudo de mandarim
             </Link>
             , toque em <b>Gerar código</b> e copie.
           </li>
@@ -341,10 +341,10 @@ export function ChinesCard({ mini = false }: { mini?: boolean }) {
     if (!mini) return null;
     return (
       <section
-        aria-label="Chinês"
+        aria-label="Mandarim"
         className="panel rounded-[1.5rem] p-4 text-sm text-muted-foreground"
       >
-        Chinês: ligue o app de estudo em Configurações → Estudo de chinês.
+        Mandarim: ligue o app de estudo em Configurações → Estudo de mandarim.
       </section>
     );
   }
@@ -362,7 +362,7 @@ export function ChinesCard({ mini = false }: { mini?: boolean }) {
   ].filter(Boolean);
   return (
     <section
-      aria-label="Chinês"
+      aria-label="Mandarim"
       className={`panel flex items-center gap-4 rounded-[1.5rem] ${mini ? "p-3" : "p-4 sm:p-5"}`}
     >
       <span
@@ -374,7 +374,16 @@ export function ChinesCard({ mini = false }: { mini?: boolean }) {
       </span>
       <div className="min-w-0 flex-1">
         <div className="flex items-baseline justify-between gap-2">
-          <h2 className="font-display text-lg">{w ? "Chinês · palavra do dia" : "Chinês"}</h2>
+          <h2 className="font-display text-lg">
+            {w ? (
+              <>
+                <span className="whitespace-nowrap">Mandarim ·</span>{" "}
+                <span className="whitespace-nowrap">palavra do dia</span>
+              </>
+            ) : (
+              "Mandarim"
+            )}
+          </h2>
           <Link to="/chines" className="shrink-0 text-sm text-link hover:underline">
             Ver estudo ›
           </Link>
@@ -424,12 +433,12 @@ export function ChinesSettings() {
     }
   }
   async function desligar() {
-    if (!window.confirm("Desligar o estudo de chinês? O resumo guardado será apagado.")) return;
+    if (!window.confirm("Desligar o estudo de mandarim? O resumo guardado será apagado.")) return;
     setBusy(true);
     try {
       await desligarChines();
       setCodigo(null);
-      toast.success("Estudo de chinês desligado.");
+      toast.success("Estudo de mandarim desligado.");
     } catch (e) {
       toast.error(e instanceof Error ? e.message : "Não foi possível desligar.");
     } finally {
@@ -452,8 +461,8 @@ export function ChinesSettings() {
   return (
     <div className="space-y-4">
       <p className="text-sm text-muted-foreground">
-        O estudo-chines.html envia um resumo para a sua conta e a página Chinês mostra. O código só
-        permite enviar o resumo, nunca ler nada.
+        O estudo-chines.html envia um resumo para a sua conta e a página Mandarim mostra. O código
+        só permite enviar o resumo, nunca ler nada.
       </p>
       <p className="text-sm">
         {data.estado === "ok" ? (

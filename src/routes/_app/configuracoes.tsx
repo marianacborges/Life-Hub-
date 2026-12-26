@@ -89,7 +89,7 @@ const SECTIONS = [
   { id: "perfil", label: "Perfil", hint: "Seu nome, nome do app e frase do topo" },
   { id: "planner", label: "Planner e avisos", hint: "Avisos e notificações no celular" },
   { id: "treinos", label: "Treinos", hint: "Descanso entre séries e avisos" },
-  { id: "chines", label: "Estudo de chinês", hint: "Ligar o app de estudo de chinês" },
+  { id: "chines", label: "Estudo de mandarim", hint: "Ligar o app de estudo de mandarim" },
   {
     id: "sincronizacao",
     label: "Conta e sincronização",
