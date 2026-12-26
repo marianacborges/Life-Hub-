@@ -32,6 +32,8 @@ import {
 import { ItemForm, Paper, PaperCheck, useAreaStyle } from "./parts";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { DayEvents, EventTag, useEventsByDate } from "./events";
+import { PauseIcon, usePauses } from "@/components/pause-days";
+import { pauseLabel } from "@/lib/pause-days";
 
 const dayMonth = (d: string) =>
   `${parseISO(d).getDate()} ${MONTHS[parseISO(d).getMonth()]!.slice(0, 3).toLowerCase()}`;
@@ -48,6 +50,7 @@ export function WeekView({ date, byDate }: { date: string; byDate: Map<string, P
   const { data: habits = [] } = useQuery(habitsQueryOptions());
   const months = new Set(days.map((d) => parseISO(d).getMonth()));
   const events = useEventsByDate(days[0]!, days[6]!);
+  const { byDay: pauses } = usePauses();
   const year = parseISO(days[3]!).getFullYear();
 
   return (
@@ -103,13 +106,14 @@ export function WeekView({ date, byDate }: { date: string; byDate: Map<string, P
                   to="/planner"
                   search={{ v: "dia", d }}
                   className={`week-line flex items-center justify-center gap-2 border-b px-1 py-2 hover:opacity-80 xl:flex-col xl:gap-0.5 ${isToday ? "bg-[var(--paper-accent)] text-white" : "text-[var(--paper-accent)]"}`}
-                  aria-label={`Abrir ${WEEKDAYS_LONG[i]}, ${parseISO(d).getDate()}`}
+                  aria-label={`Abrir ${WEEKDAYS_LONG[i]}, ${parseISO(d).getDate()}${pauses.get(d) ? `, dia de pausa: ${pauseLabel(pauses.get(d)!.kind).toLowerCase()}` : ""}`}
                 >
                   <span className="text-[11px] font-semibold tracking-wide uppercase">
                     {WEEKDAYS_LONG[i]!.replace("-feira", "")}
                   </span>
-                  <b className="font-[family-name:var(--font-paper)] text-xl leading-none">
+                  <b className="inline-flex items-center gap-1 font-[family-name:var(--font-paper)] text-xl leading-none">
                     {parseISO(d).getDate()}
+                    {pauses.get(d) && <PauseIcon kind={pauses.get(d)!.kind} className="size-4" />}
                   </b>
                 </Link>
                 {events.has(d) && (
@@ -388,6 +392,7 @@ export function DayView({ date, byDate }: { date: string; byDate: Map<string, Pl
   const areaStyle = useAreaStyle();
   const [editing, setEditing] = useState<string | null>(null);
   const [deleting, setDeleting] = useState<string | null>(null);
+  const pause = usePauses().byDay.get(date);
   const today = todayISO();
 
   // Linha do tempo das 8h às 18h, esticada se houver compromisso fora disso.
@@ -538,6 +543,13 @@ export function DayView({ date, byDate }: { date: string; byDate: Map<string, Pl
           de {MONTHS[d.getMonth()]!.toLowerCase()}
         </small>
       </h2>
+      {pause && (
+        <p className="mt-1 inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--paper-accent)]">
+          <PauseIcon kind={pause.kind} className="size-4" />
+          Dia de pausa: {pauseLabel(pause.kind)}
+          {pause.note && <span className="font-normal"> · {pause.note}</span>}
+        </p>
+      )}
       <DayEvents date={date} />
       <div className="mt-5 grid gap-8 lg:grid-cols-[1.25fr_1fr]">
         <div>

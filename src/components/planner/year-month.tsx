@@ -17,6 +17,8 @@ import {
   type PlannerItem,
 } from "@/lib/planner";
 import { Paper, useAreaStyle } from "./parts";
+import { PauseIcon, usePauses } from "@/components/pause-days";
+import { pauseLabel } from "@/lib/pause-days";
 import { EventTag, useEventsByDate } from "./events";
 
 /* ------------------------------ Anual ------------------------------ */
@@ -98,6 +100,7 @@ export function MonthView({ date, byDate }: { date: string; byDate: Map<string, 
   const firstDay = weeks[0]!.find(Boolean)!;
   const lastDay = weeks[weeks.length - 1]!.filter(Boolean).at(-1)!;
   const events = useEventsByDate(firstDay, lastDay);
+  const { byDay: pauses } = usePauses();
 
   return (
     <div className="flex min-w-0 flex-col gap-10">
@@ -143,19 +146,32 @@ export function MonthView({ date, byDate }: { date: string; byDate: Map<string, 
                 const items = byDate.get(day) ?? [];
                 const evs = events.get(day) ?? [];
                 const room = Math.max(0, 3 - evs.length);
+                const pause = pauses.get(day);
                 return (
                   <Link
                     key={day}
                     to="/planner"
                     search={{ v: "dia", d: day }}
-                    aria-label={`${parseISO(day).getDate()} de ${MONTHS[month]}${evs.map((e) => `, ${e.title}`).join("")}${items.length ? `, ${items.length} ${items.length === 1 ? "item" : "itens"}` : ""}`}
-                    className={`paper-cell block h-14 min-w-0 overflow-hidden border-r border-b p-1 hover:bg-white sm:h-[5.5rem] ${day === today ? "!bg-[var(--paper-today-cell)]" : ""}`}
+                    aria-label={`${parseISO(day).getDate()} de ${MONTHS[month]}${evs.map((e) => `, ${e.title}`).join("")}${items.length ? `, ${items.length} ${items.length === 1 ? "item" : "itens"}` : ""}${pause ? `, dia de pausa: ${pauseLabel(pause.kind).toLowerCase()}` : ""}`}
+                    className={`paper-cell relative block h-14 min-w-0 overflow-hidden border-r border-b p-1 hover:bg-white sm:h-[5.5rem] ${day === today ? "!bg-[var(--paper-today-cell)]" : ""}`}
                   >
                     <span
                       className={`inline-grid size-5 place-items-center rounded-full text-xs font-bold ${day === today ? "paper-today" : ""}`}
                     >
                       {parseISO(day).getDate()}
                     </span>
+                    {pause && (
+                      <>
+                        <PauseIcon
+                          kind={pause.kind}
+                          className="ml-0.5 hidden size-3.5 align-middle text-[var(--paper-accent)] sm:inline"
+                        />
+                        <PauseIcon
+                          kind={pause.kind}
+                          className="absolute top-0.5 right-0.5 size-3 text-[var(--paper-accent)] sm:hidden"
+                        />
+                      </>
+                    )}
                     {/* celular: bolinhas; telas maiores: até 3 itens */}
                     <span className="mt-0.5 flex justify-center gap-0.5 sm:hidden">
                       {evs.length > 0 && (
