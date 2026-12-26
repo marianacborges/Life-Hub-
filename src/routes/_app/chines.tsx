@@ -1,7 +1,9 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, BookOpen } from "lucide-react";
 import { PageHeader } from "@/components/page-header";
+import { Button } from "@/components/ui/button";
 import { ChinesConteudo } from "@/components/chines";
+import { ESTUDO_URL } from "@/lib/chines";
 
 export const Route = createFileRoute("/_app/chines")({
   head: () => ({
@@ -29,6 +31,13 @@ function Chines() {
         tab="/chines"
         title="Mandarim"
         subtitle="O estudo de hoje, vindo do seu app de estudo."
+        action={
+          <Button asChild className="rounded-2xl">
+            <a href={ESTUDO_URL}>
+              <BookOpen className="size-4" aria-hidden /> Estudar
+            </a>
+          </Button>
+        }
       />
       <ChinesConteudo />
     </div>

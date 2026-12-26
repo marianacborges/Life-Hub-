@@ -259,6 +259,9 @@ export function vistaDoDia(r: Resumo, hoje: string): VistaDia {
 const pad = (n: number) => String(n).padStart(2, "0");
 const localDay = (d: Date) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
 
+/** O app de estudo é uma página do mesmo site, fora das rotas do Life Hub (public/estudo-chines.html). */
+export const ESTUDO_URL = `${import.meta.env.BASE_URL}estudo-chines.html`;
+
 /** "Atualizado hoje, 09:15", "Atualizado ontem, 22:10" ou "Atualizado em 20/12, 08:00". */
 export function atualizadoEm(enviadoEm: string, agora = new Date()): string {
   const d = new Date(enviadoEm);
@@ -273,7 +276,7 @@ export function atualizadoEm(enviadoEm: string, agora = new Date()): string {
 
 /** Título curto do próximo passo (para o cartão do Painel e o Mini Painel). */
 export function tituloProximo(p: Proximo | null): { zh: string; linha: string } {
-  if (!p) return { zh: "", linha: "Abra o estudo-chines.html no computador" };
+  if (!p) return { zh: "", linha: "Abra o app de estudo" };
   if (p.tipo === "pinyin") return { zh: "拼音", linha: "Preparação: pinyin antes da lição 1" };
   if (p.tipo === "prova")
     return {

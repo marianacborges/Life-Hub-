@@ -7,7 +7,14 @@ import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { todayISO } from "@/lib/dates";
 import { useSyncState } from "@/lib/cloud-sync";
-import { atualizadoEm, palavraDoDia, tituloProximo, vistaDoDia, type Resumo } from "@/lib/chines";
+import {
+  ESTUDO_URL,
+  atualizadoEm,
+  palavraDoDia,
+  tituloProximo,
+  vistaDoDia,
+  type Resumo,
+} from "@/lib/chines";
 import {
   chinesQueryOptions,
   desligarChines,
@@ -46,7 +53,13 @@ function Card({
   );
 }
 
-const ABRIR = "Abra o estudo-chines.html no computador";
+function LinkEstudo({ children }: { children: React.ReactNode }) {
+  return (
+    <a href={ESTUDO_URL} className="text-link underline">
+      {children}
+    </a>
+  );
+}
 
 /* ------------------------------ estados sem resumo ------------------------------ */
 
@@ -74,7 +87,10 @@ function Aviso({ estado }: { estado: Exclude<ChinesEstado, { estado: "ok" }> }) 
             </Link>
             , toque em <b>Gerar código</b> e copie.
           </li>
-          <li>{ABRIR} e cole o código na ligação com o Life Hub.</li>
+          <li>
+            <LinkEstudo>Abra o app de estudo</LinkEstudo>, vá em Ajustes e cole o código em{" "}
+            <b>Life Hub</b>.
+          </li>
           <li>Estude normalmente: o resumo aparece aqui sozinho, também no celular.</li>
         </ol>
       </Card>
@@ -83,7 +99,8 @@ function Aviso({ estado }: { estado: Exclude<ChinesEstado, { estado: "ok" }> }) 
     return (
       <Card title="Ligado, esperando o primeiro resumo">
         <p className="text-sm text-muted-foreground">
-          {ABRIR} e faça qualquer mudança no estudo. O resumo aparece aqui em seguida.
+          <LinkEstudo>Abra o app de estudo</LinkEstudo> e faça qualquer mudança. O resumo aparece
+          aqui em seguida.
         </p>
       </Card>
     );
@@ -169,7 +186,7 @@ function ChinesDia({
           </div>
         ) : null}
         <p className="mt-4 text-xs text-muted-foreground">
-          Para marcar o passo: {ABRIR.toLowerCase()}.
+          Para marcar o passo, <LinkEstudo>abra o app de estudo</LinkEstudo>.
         </p>
       </section>
 
@@ -461,8 +478,8 @@ export function ChinesSettings() {
   return (
     <div className="space-y-4">
       <p className="text-sm text-muted-foreground">
-        O estudo-chines.html envia um resumo para a sua conta e a página Mandarim mostra. O código
-        só permite enviar o resumo, nunca ler nada.
+        O app de estudo envia um resumo para a sua conta e a página Mandarim mostra. O código só
+        permite enviar o resumo, nunca ler nada.
       </p>
       <p className="text-sm">
         {data.estado === "ok" ? (
@@ -498,7 +515,7 @@ export function ChinesSettings() {
             </Button>
           </div>
           <p className="mt-2 text-xs text-muted-foreground">
-            {ABRIR} e cole na ligação com o Life Hub.
+            <LinkEstudo>Abra o app de estudo</LinkEstudo>, vá em Ajustes e cole em <b>Life Hub</b>.
           </p>
         </div>
       )}

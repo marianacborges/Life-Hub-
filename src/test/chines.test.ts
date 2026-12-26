@@ -55,7 +55,7 @@ describe("resumo do estudo de chinês", () => {
       "Prova simulada · HSK 1 · nº 2",
     );
     expect(tipo("fim", { licao: { titulo: "再见", nivel: 1 } })).toMatchObject({ zh: "再见" });
-    expect(tipo("outro").linha).toMatch(/estudo-chines.html/);
+    expect(tipo("outro").linha).toMatch(/app de estudo/);
   });
 
   it("campos faltando não quebram e campos novos são ignorados", () => {
