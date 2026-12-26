@@ -298,3 +298,11 @@ export function tituloProximo(p: Proximo | null): { zh: string; linha: string } 
       .join(" · "),
   };
 }
+
+/** Uma palavra da lição para o Painel: fica a mesma o dia todo e muda de um dia para o outro. */
+export function palavraDoDia(r: Resumo, hoje: string): Palavra | null {
+  if (r.palavras.length === 0) return null;
+  let h = 0;
+  for (const c of hoje) h = (h * 31 + c.charCodeAt(0)) >>> 0;
+  return r.palavras[h % r.palavras.length] ?? null;
+}

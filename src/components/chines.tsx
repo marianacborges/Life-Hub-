@@ -7,7 +7,7 @@ import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { todayISO } from "@/lib/dates";
 import { useSyncState } from "@/lib/cloud-sync";
-import { atualizadoEm, tituloProximo, vistaDoDia, type Resumo } from "@/lib/chines";
+import { atualizadoEm, palavraDoDia, tituloProximo, vistaDoDia, type Resumo } from "@/lib/chines";
 import {
   chinesQueryOptions,
   desligarChines,
@@ -349,28 +349,50 @@ export function ChinesCard({ mini = false }: { mini?: boolean }) {
     );
   }
   const r = data.resumo;
+  const hoje = todayISO();
   const t = tituloProximo(r.proximo);
-  const v = vistaDoDia(r, todayISO());
+  const v = vistaDoDia(r, hoje);
+  const w = palavraDoDia(r, hoje);
+  const passo = r.proximo?.passo;
+  const detalhe = [
+    r.proximo?.licao?.titulo ? null : t.linha,
+    passo?.numero && passo.total ? `Passo ${passo.numero} de ${passo.total}` : null,
+    `${v.revisarHoje} revisar`,
+    `${v.novasHoje} novas`,
+  ].filter(Boolean);
   return (
-    <section aria-label="Chinês" className={`panel rounded-[1.5rem] ${mini ? "p-4" : "p-5"}`}>
-      <div className="flex items-baseline justify-between gap-2">
-        <h2 className="font-display text-lg">Chinês</h2>
-        <Link to="/chines" className="text-sm text-link hover:underline">
-          Ver estudo ›
-        </Link>
-      </div>
-      <div className="mt-2 flex items-center gap-4">
-        {t.zh && (
-          <p {...ZH} className={`${mini ? "text-3xl" : "text-4xl"} font-semibold`}>
-            {t.zh}
+    <section
+      aria-label="Chinês"
+      className={`panel flex items-center gap-4 rounded-[1.5rem] ${mini ? "p-3" : "p-4 sm:p-5"}`}
+    >
+      <span
+        {...ZH}
+        className={`grid shrink-0 place-items-center rounded-2xl bg-primary/25 font-semibold ${mini ? "size-16 text-3xl" : "size-20 text-4xl sm:size-24 sm:text-5xl"}`}
+        aria-hidden={!w}
+      >
+        {w ? w.zh : t.zh.slice(0, 2) || "中"}
+      </span>
+      <div className="min-w-0 flex-1">
+        <div className="flex items-baseline justify-between gap-2">
+          <h2 className="font-display text-lg">{w ? "Chinês · palavra do dia" : "Chinês"}</h2>
+          <Link to="/chines" className="shrink-0 text-sm text-link hover:underline">
+            Ver estudo ›
+          </Link>
+        </div>
+        {w && (
+          <p className="mt-0.5">
+            {w.pinyin}
+            {w.pt && <> — {w.pt}</>}
           </p>
         )}
-        <div className="min-w-0">
-          <p className="text-sm font-semibold">{t.linha}</p>
-          <p className="text-sm text-muted-foreground">
-            {v.revisarHoje} para revisar · {v.novasHoje} novas
-          </p>
-        </div>
+        <p className="mt-1 text-sm text-muted-foreground">
+          {r.proximo?.licao?.titulo && (
+            <>
+              Lição <span {...ZH}>{r.proximo.licao.titulo}</span> ·{" "}
+            </>
+          )}
+          {detalhe.join(" · ")}
+        </p>
       </div>
     </section>
   );

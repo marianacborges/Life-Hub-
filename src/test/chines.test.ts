@@ -1,6 +1,13 @@
 import { describe, expect, it } from "vitest";
 import exemplo from "./fixtures/chines-resumo.json";
-import { atualizadoEm, parseResumo, safeUrl, tituloProximo, vistaDoDia } from "@/lib/chines";
+import {
+  atualizadoEm,
+  palavraDoDia,
+  parseResumo,
+  safeUrl,
+  tituloProximo,
+  vistaDoDia,
+} from "@/lib/chines";
 
 const base = () => JSON.parse(JSON.stringify(exemplo)) as Record<string, unknown>;
 
@@ -87,5 +94,13 @@ describe("resumo do estudo de chinês", () => {
     expect(atualizadoEm(new Date(2026, 11, 20, 8, 0).toISOString(), agora)).toBe(
       "Atualizado em 20/12, 08:00",
     );
+  });
+
+  it("palavra do dia: fixa no dia, vem da lição e falta sem palavras", () => {
+    const r = parseResumo(exemplo)!;
+    const w = palavraDoDia(r, "2026-12-26");
+    expect(r.palavras).toContainEqual(w);
+    expect(palavraDoDia(r, "2026-12-26")).toEqual(w);
+    expect(palavraDoDia({ ...r, palavras: [] }, "2026-12-26")).toBeNull();
   });
 });
