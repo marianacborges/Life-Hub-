@@ -3,12 +3,14 @@
 // Arquivos de /assets/ têm nome com hash, então podem vir direto da cópia guardada.
 // A prévia de teste (<site>/teste/) tem a própria cópia guardada, separada da do site normal.
 const IS_TEST = self.registration.scope.endsWith("/teste/");
+// O app de estudo é uma página separada, com a própria cópia: não pode ficar no lugar da do Life Hub.
+const ESTUDO = "./estudo-chines.html";
 const CACHE = IS_TEST ? "life-hub-teste-v1" : "life-hub-v1";
 
 // precache.json (gerado na publicação) lista todos os arquivos do app, para todas as telas abrirem offline.
 async function precache() {
   const c = await caches.open(CACHE);
-  await c.addAll(["./", "./manifest.webmanifest", "./favicon.png"]);
+  await c.addAll(["./", ESTUDO, "./manifest.webmanifest", "./favicon.png"]);
   try {
     const list = await (await fetch("./precache.json", { cache: "no-store" })).json();
     await c.addAll(list);
@@ -36,6 +38,21 @@ self.addEventListener("fetch", (event) => {
   if (req.method !== "GET" || url.origin !== self.location.origin) return;
   // O site normal não mexe nas páginas da prévia de teste (ela tem o próprio service worker).
   if (!IS_TEST && url.pathname.startsWith(new URL("teste/", self.registration.scope).pathname)) return;
+
+  if (req.mode === "navigate" && url.pathname === new URL(ESTUDO, self.registration.scope).pathname) {
+    event.respondWith(
+      fetch(req)
+        .then((res) => {
+          if (res.ok) {
+            const copy = res.clone();
+            caches.open(CACHE).then((c) => c.put(ESTUDO, copy));
+          }
+          return res;
+        })
+        .catch(() => caches.match(ESTUDO)),
+    );
+    return;
+  }
 
   if (req.mode === "navigate") {
     event.respondWith(

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-tema="claro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Estudo de mandarim</title>
+<link rel="icon" type="image/png" href="/*ICONE*/">
+<script>/* tema antes da primeira pintura */
+try{var t=JSON.parse(localStorage.getItem('estudo-chines')).config.tema}catch(e){}
+if(t==='escuro'||(t!=='claro'&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.dataset.tema='escuro'</script>
+<style>
+/*CSS*/
+</style>
+</head>
+<body>
+<header class="topo"><span class="nome">Estudo de mandarim</span><nav aria-label="Principal"><a href="#/hoje">Hoje</a><a href="#/roteiro">Roteiro</a><a href="#/flashcards">Flashcards</a><a class="extra" href="#/provas">Provas</a><a class="extra" href="#/pratica">Prática</a><a href="#/imersao">Imersão</a><a class="extra" href="#/progresso">Progresso</a><button class="extra" data-a="ajustes">Ajustes</button><button class="so-mais" data-a="mais" aria-haspopup="dialog">Mais</button></nav><button class="sol-lua" data-a="sol-lua"><i></i></button></header>
+<div id="aviso"></div>
+<main></main>
+<div class="sala" id="sala"></div>
+<div class="recado" id="recado" role="status"></div>
+<dialog id="ajustes" aria-label="Ajustes"></dialog>
+<dialog id="mais" aria-label="Mais seções"></dialog>
+<dialog id="confirma" aria-label="Confirmação"></dialog>
+<input type="file" id="arquivo" accept=".json,application/json" hidden>
+<script type="application/json" id="dados">/*DADOS*/</script>
+<script type="application/json" id="quiz-dados">/*QUIZ*/</script>
+<script>
+/*JS*/
+</script>
+</body>
+</html>

@@ -1,0 +1,8008 @@
+{
+ "niveis": [
+  {
+   "nivel": 1,
+   "palavrasAcumuladas": 150,
+   "horasPorLicao": "2-3",
+   "licoes": [
+    {
+     "id": "hsk1-l1",
+     "n": 1,
+     "titulo": "你好",
+     "pinyin": "Nǐ hǎo",
+     "traducao": "Olá",
+     "foco": "pronúncia: iniciais e finais (1), os quatro tons, 3º tom + 3º tom",
+     "etapa": "1 · Fundamentos",
+     "livro": {
+      "arquivo": "HSK-1-Textbook.pdf",
+      "pagina": 2,
+      "paginaPdf": 22
+     },
+     "vocabulario": [
+      {
+       "zh": "你",
+       "pinyin": "nǐ",
+       "pt": "você"
+      },
+      {
+       "zh": "好",
+       "pinyin": "hǎo",
+       "pt": "bom, bem"
+      },
+      {
+       "zh": "您",
+       "pinyin": "nín",
+       "pt": "você (formal)"
+      },
+      {
+       "zh": "你们",
+       "pinyin": "nǐmen",
+       "pt": "vocês"
+      },
+      {
+       "zh": "对不起",
+       "pinyin": "duìbuqǐ",
+       "pt": "desculpe"
+      },
+      {
+       "zh": "没关系",
+       "pinyin": "méi guānxi",
+       "pt": "não tem problema"
+      }
+     ],
+     "caderno": {
+      "arquivo": "HSK-1-Workbook.pdf",
+      "paginaPdf": 9
+     }
+    },
+    {
+     "id": "hsk1-l2",
+     "n": 2,
+     "titulo": "谢谢你",
+     "pinyin": "Xièxie nǐ",
+     "traducao": "Obrigado(a)",
+     "foco": "pronúncia: iniciais e finais (2), tom neutro, regras do pinyin",
+     "etapa": "1 · Fundamentos",
+     "livro": {
+      "arquivo": "HSK-1-Textbook.pdf",
+      "pagina": 8,
+      "paginaPdf": 28
+     },
+     "vocabulario": [
+      {
+       "zh": "谢谢",
+       "pinyin": "xièxie",
+       "pt": "obrigado(a)"
+      },
+      {
+       "zh": "不",
+       "pinyin": "bù",
+       "pt": "não"
+      },
+      {
+       "zh": "不客气",
+       "pinyin": "bú kèqi",
+       "pt": "de nada"
+      },
+      {
+       "zh": "再见",
+       "pinyin": "zàijiàn",
+       "pt": "tchau"
+      }
+     ],
+     "caderno": {
+      "arquivo": "HSK-1-Workbook.pdf",
+      "paginaPdf": 13
+     }
+    },
+    {
+     "id": "hsk1-l3",
+     "n": 3,
+     "titulo": "你叫什么名字",
+     "pinyin": "Nǐ jiào shénme míngzi",
+     "traducao": "Qual é o seu nome?",
+     "foco": "什么; frases com 是; perguntas com 吗",
+     "etapa": "1 · Fundamentos",
+     "livro": {
+      "arquivo": "HSK-1-Textbook.pdf",
+      "pagina": 14,
+      "paginaPdf": 34
+     },
+     "vocabulario": [
+      {
+       "zh": "叫",
+       "pinyin": "jiào",
+       "pt": "chamar-se"
+      },
+      {
+       "zh": "什么",
+       "pinyin": "shénme",
+       "pt": "o que, qual"
+      },
+      {
+       "zh": "名字",
+       "pinyin": "míngzi",
+       "pt": "nome"
+      },
+      {
+       "zh": "我",
+       "pinyin": "wǒ",
+       "pt": "eu"
+      },
+      {
+       "zh": "是",
+       "pinyin": "shì",
+       "pt": "ser"
+      },
+      {
+       "zh": "老师",
+       "pinyin": "lǎoshī",
+       "pt": "professor(a)"
+      },
+      {
+       "zh": "吗",
+       "pinyin": "ma",
+       "pt": "partícula de pergunta"
+      },
+      {
+       "zh": "学生",
+       "pinyin": "xuésheng",
+       "pt": "estudante"
+      },
+      {
+       "zh": "人",
+       "pinyin": "rén",
+       "pt": "pessoa"
+      },
+      {
+       "zh": "中国",
+       "pinyin": "Zhōngguó",
+       "pt": "China"
+      },
+      {
+       "zh": "美国",
+       "pinyin": "Měiguó",
+       "pt": "Estados Unidos"
+      }
+     ],
+     "caderno": {
+      "arquivo": "HSK-1-Workbook.pdf",
+      "paginaPdf": 17
+     }
+    },
+    {
+     "id": "hsk1-l4",
+     "n": 4,
+     "titulo": "她是我的汉语老师",
+     "pinyin": "Tā shì wǒ de Hànyǔ lǎoshī",
+     "traducao": "Ela é minha professora de chinês",
+     "foco": "谁 e 哪; partícula 的; 呢 (1)",
+     "etapa": "1 · Fundamentos",
+     "livro": {
+      "arquivo": "HSK-1-Textbook.pdf",
+      "pagina": 22,
+      "paginaPdf": 42
+     },
+     "vocabulario": [
+      {
+       "zh": "她",
+       "pinyin": "tā",
+       "pt": "ela"
+      },
+      {
+       "zh": "谁",
+       "pinyin": "shéi",
+       "pt": "quem"
+      },
+      {
+       "zh": "的",
+       "pinyin": "de",
+       "pt": "partícula de posse"
+      },
+      {
+       "zh": "汉语",
+       "pinyin": "Hànyǔ",
+       "pt": "língua chinesa"
+      },
+      {
+       "zh": "哪",
+       "pinyin": "nǎ",
+       "pt": "qual"
+      },
+      {
+       "zh": "国",
+       "pinyin": "guó",
+       "pt": "país"
+      },
+      {
+       "zh": "呢",
+       "pinyin": "ne",
+       "pt": "partícula: e...?"
+      },
+      {
+       "zh": "他",
+       "pinyin": "tā",
+       "pt": "ele"
+      },
+      {
+       "zh": "同学",
+       "pinyin": "tóngxué",
+       "pt": "colega de classe"
+      },
+      {
+       "zh": "朋友",
+       "pinyin": "péngyou",
+       "pt": "amigo(a)"
+      }
+     ],
+     "caderno": {
+      "arquivo": "HSK-1-Workbook.pdf",
+      "paginaPdf": 25
+     }
+    },
+    {
+     "id": "hsk1-l5",
+     "n": 5,
+     "titulo": "她女儿今年二十岁",
+     "pinyin": "Tā nǚ'ér jīnnián èrshí suì",
+     "traducao": "A filha dela tem 20 anos",
+     "foco": "几; números até 100; 了 de mudança; 多大",
+     "etapa": "1 · Fundamentos",
+     "livro": {
+      "arquivo": "HSK-1-Textbook.pdf",
+      "pagina": 30,
+      "paginaPdf": 50
+     },
+     "vocabulario": [
+      {
+       "zh": "家",
+       "pinyin": "jiā",
+       "pt": "casa, família"
+      },
+      {
+       "zh": "有",
+       "pinyin": "yǒu",
+       "pt": "ter"
+      },
+      {
+       "zh": "口",
+       "pinyin": "kǒu",
+       "pt": "classificador de membros da família"
+      },
+      {
+       "zh": "女儿",
+       "pinyin": "nǚ'ér",
+       "pt": "filha"
+      },
+      {
+       "zh": "几",
+       "pinyin": "jǐ",
+       "pt": "quantos (poucos)"
+      },
+      {
+       "zh": "岁",
+       "pinyin": "suì",
+       "pt": "anos de idade"
+      },
+      {
+       "zh": "了",
+       "pinyin": "le",
+       "pt": "partícula de mudança ou conclusão"
+      },
+      {
+       "zh": "今年",
+       "pinyin": "jīnnián",
+       "pt": "este ano"
+      },
+      {
+       "zh": "多",
+       "pinyin": "duō",
+       "pt": "quão, muito"
+      },
+      {
+       "zh": "大",
+       "pinyin": "dà",
+       "pt": "grande"
+      }
+     ],
+     "caderno": {
+      "arquivo": "HSK-1-Workbook.pdf",
+      "paginaPdf": 33
+     },
+     "cultura": "Como perguntar a idade na China",
+     "mockDepois": 1
+    },
+    {
+     "id": "hsk1-l6",
+     "n": 6,
+     "titulo": "我会说汉语",
+     "pinyin": "Wǒ huì shuō Hànyǔ",
+     "traducao": "Eu sei falar chinês",
+     "foco": "会 (1); predicado adjetival; 怎么 (1)",
+     "etapa": "2 · Construção",
+     "livro": {
+      "arquivo": "HSK-1-Textbook.pdf",
+      "pagina": 40,
+      "paginaPdf": 60
+     },
+     "vocabulario": [
+      {
+       "zh": "会",
+       "pinyin": "huì",
+       "pt": "saber (fazer), ir (futuro)"
+      },
+      {
+       "zh": "说",
+       "pinyin": "shuō",
+       "pt": "falar"
+      },
+      {
+       "zh": "妈妈",
+       "pinyin": "māma",
+       "pt": "mãe"
+      },
+      {
+       "zh": "菜",
+       "pinyin": "cài",
+       "pt": "prato, comida"
+      },
+      {
+       "zh": "很",
+       "pinyin": "hěn",
+       "pt": "muito"
+      },
+      {
+       "zh": "好吃",
+       "pinyin": "hǎochī",
+       "pt": "gostoso"
+      },
+      {
+       "zh": "做",
+       "pinyin": "zuò",
+       "pt": "fazer"
+      },
+      {
+       "zh": "写",
+       "pinyin": "xiě",
+       "pt": "escrever"
+      },
+      {
+       "zh": "汉字",
+       "pinyin": "Hànzì",
+       "pt": "caractere chinês"
+      },
+      {
+       "zh": "字",
+       "pinyin": "zì",
+       "pt": "caractere"
+      },
+      {
+       "zh": "怎么",
+       "pinyin": "zěnme",
+       "pt": "como"
+      },
+      {
+       "zh": "读",
+       "pinyin": "dú",
+       "pt": "ler"
+      }
+     ],
+     "caderno": {
+      "arquivo": "HSK-1-Workbook.pdf",
+      "paginaPdf": 41
+     }
+    },
+    {
+     "id": "hsk1-l7",
+     "n": 7,
+     "titulo": "今天几号",
+     "pinyin": "Jīntiān jǐ hào",
+     "traducao": "Que dia é hoje?",
+     "foco": "datas (1); predicado nominal; 去 + lugar + ação",
+     "etapa": "2 · Construção",
+     "livro": {
+      "arquivo": "HSK-1-Textbook.pdf",
+      "pagina": 48,
+      "paginaPdf": 68
+     },
+     "vocabulario": [
+      {
+       "zh": "请",
+       "pinyin": "qǐng",
+       "pt": "por favor"
+      },
+      {
+       "zh": "问",
+       "pinyin": "wèn",
+       "pt": "perguntar"
+      },
+      {
+       "zh": "今天",
+       "pinyin": "jīntiān",
+       "pt": "hoje"
+      },
+      {
+       "zh": "号",
+       "pinyin": "hào",
+       "pt": "dia do mês"
+      },
+      {
+       "zh": "月",
+       "pinyin": "yuè",
+       "pt": "mês"
+      },
+      {
+       "zh": "星期",
+       "pinyin": "xīngqī",
+       "pt": "semana"
+      },
+      {
+       "zh": "昨天",
+       "pinyin": "zuótiān",
+       "pt": "ontem"
+      },
+      {
+       "zh": "明天",
+       "pinyin": "míngtiān",
+       "pt": "amanhã"
+      },
+      {
+       "zh": "去",
+       "pinyin": "qù",
+       "pt": "ir"
+      },
+      {
+       "zh": "学校",
+       "pinyin": "xuéxiào",
+       "pt": "escola"
+      },
+      {
+       "zh": "看",
+       "pinyin": "kàn",
+       "pt": "ver, ler"
+      },
+      {
+       "zh": "书",
+       "pinyin": "shū",
+       "pt": "livro"
+      }
+     ],
+     "caderno": {
+      "arquivo": "HSK-1-Workbook.pdf",
+      "paginaPdf": 49
+     }
+    },
+    {
+     "id": "hsk1-l8",
+     "n": 8,
+     "titulo": "我想喝茶",
+     "pinyin": "Wǒ xiǎng hē chá",
+     "traducao": "Quero tomar chá",
+     "foco": "想; 多少; classificadores 个 e 口; valores em dinheiro",
+     "etapa": "2 · Construção",
+     "livro": {
+      "arquivo": "HSK-1-Textbook.pdf",
+      "pagina": 56,
+      "paginaPdf": 76
+     },
+     "vocabulario": [
+      {
+       "zh": "想",
+       "pinyin": "xiǎng",
+       "pt": "querer, pensar"
+      },
+      {
+       "zh": "喝",
+       "pinyin": "hē",
+       "pt": "beber"
+      },
+      {
+       "zh": "茶",
+       "pinyin": "chá",
+       "pt": "chá"
+      },
+      {
+       "zh": "吃",
+       "pinyin": "chī",
+       "pt": "comer"
+      },
+      {
+       "zh": "米饭",
+       "pinyin": "mǐfàn",
+       "pt": "arroz cozido"
+      },
+      {
+       "zh": "下午",
+       "pinyin": "xiàwǔ",
+       "pt": "tarde"
+      },
+      {
+       "zh": "商店",
+       "pinyin": "shāngdiàn",
+       "pt": "loja"
+      },
+      {
+       "zh": "买",
+       "pinyin": "mǎi",
+       "pt": "comprar"
+      },
+      {
+       "zh": "个",
+       "pinyin": "gè",
+       "pt": "classificador geral"
+      },
+      {
+       "zh": "杯子",
+       "pinyin": "bēizi",
+       "pt": "copo, xícara"
+      },
+      {
+       "zh": "这",
+       "pinyin": "zhè",
+       "pt": "este, isto"
+      },
+      {
+       "zh": "多少",
+       "pinyin": "duōshao",
+       "pt": "quanto"
+      },
+      {
+       "zh": "钱",
+       "pinyin": "qián",
+       "pt": "dinheiro"
+      },
+      {
+       "zh": "块",
+       "pinyin": "kuài",
+       "pt": "yuan (coloquial)"
+      },
+      {
+       "zh": "那",
+       "pinyin": "nà",
+       "pt": "aquele, aquilo"
+      }
+     ],
+     "caderno": {
+      "arquivo": "HSK-1-Workbook.pdf",
+      "paginaPdf": 57
+     }
+    },
+    {
+     "id": "hsk1-l9",
+     "n": 9,
+     "titulo": "你儿子在哪儿工作",
+     "pinyin": "Nǐ érzi zài nǎr gōngzuò",
+     "traducao": "Onde seu filho trabalha?",
+     "foco": "在 (verbo e preposição); 哪儿; 呢 (2)",
+     "etapa": "2 · Construção",
+     "livro": {
+      "arquivo": "HSK-1-Textbook.pdf",
+      "pagina": 64,
+      "paginaPdf": 84
+     },
+     "vocabulario": [
+      {
+       "zh": "小",
+       "pinyin": "xiǎo",
+       "pt": "pequeno"
+      },
+      {
+       "zh": "猫",
+       "pinyin": "māo",
+       "pt": "gato"
+      },
+      {
+       "zh": "在",
+       "pinyin": "zài",
+       "pt": "estar em, em"
+      },
+      {
+       "zh": "那儿",
+       "pinyin": "nàr",
+       "pt": "ali, lá"
+      },
+      {
+       "zh": "狗",
+       "pinyin": "gǒu",
+       "pt": "cachorro"
+      },
+      {
+       "zh": "椅子",
+       "pinyin": "yǐzi",
+       "pt": "cadeira"
+      },
+      {
+       "zh": "下面",
+       "pinyin": "xiàmiàn",
+       "pt": "embaixo"
+      },
+      {
+       "zh": "哪儿",
+       "pinyin": "nǎr",
+       "pt": "onde"
+      },
+      {
+       "zh": "工作",
+       "pinyin": "gōngzuò",
+       "pt": "trabalhar, trabalho"
+      },
+      {
+       "zh": "儿子",
+       "pinyin": "érzi",
+       "pt": "filho"
+      },
+      {
+       "zh": "医院",
+       "pinyin": "yīyuàn",
+       "pt": "hospital"
+      },
+      {
+       "zh": "医生",
+       "pinyin": "yīshēng",
+       "pt": "médico(a)"
+      },
+      {
+       "zh": "爸爸",
+       "pinyin": "bàba",
+       "pt": "pai"
+      }
+     ],
+     "caderno": {
+      "arquivo": "HSK-1-Workbook.pdf",
+      "paginaPdf": 65
+     }
+    },
+    {
+     "id": "hsk1-l10",
+     "n": 10,
+     "titulo": "我能坐这儿吗",
+     "pinyin": "Wǒ néng zuò zhèr ma",
+     "traducao": "Posso me sentar aqui?",
+     "foco": "有 de existência; 和; 能; pedidos com 请",
+     "etapa": "2 · Construção",
+     "livro": {
+      "arquivo": "HSK-1-Textbook.pdf",
+      "pagina": 72,
+      "paginaPdf": 92
+     },
+     "vocabulario": [
+      {
+       "zh": "桌子",
+       "pinyin": "zhuōzi",
+       "pt": "mesa"
+      },
+      {
+       "zh": "上",
+       "pinyin": "shàng",
+       "pt": "em cima"
+      },
+      {
+       "zh": "电脑",
+       "pinyin": "diànnǎo",
+       "pt": "computador"
+      },
+      {
+       "zh": "和",
+       "pinyin": "hé",
+       "pt": "e"
+      },
+      {
+       "zh": "本",
+       "pinyin": "běn",
+       "pt": "classificador de livros"
+      },
+      {
+       "zh": "里",
+       "pinyin": "lǐ",
+       "pt": "dentro"
+      },
+      {
+       "zh": "前面",
+       "pinyin": "qiánmiàn",
+       "pt": "na frente"
+      },
+      {
+       "zh": "后面",
+       "pinyin": "hòumiàn",
+       "pt": "atrás"
+      },
+      {
+       "zh": "这儿",
+       "pinyin": "zhèr",
+       "pt": "aqui"
+      },
+      {
+       "zh": "没有",
+       "pinyin": "méiyǒu",
+       "pt": "não ter"
+      },
+      {
+       "zh": "能",
+       "pinyin": "néng",
+       "pt": "poder"
+      },
+      {
+       "zh": "坐",
+       "pinyin": "zuò",
+       "pt": "sentar, ir de (transporte)"
+      }
+     ],
+     "caderno": {
+      "arquivo": "HSK-1-Workbook.pdf",
+      "paginaPdf": 73
+     },
+     "cultura": "Características dos nomes chineses",
+     "mockDepois": 2
+    },
+    {
+     "id": "hsk1-l11",
+     "n": 11,
+     "titulo": "现在几点",
+     "pinyin": "Xiànzài jǐ diǎn",
+     "traducao": "Que horas são?",
+     "foco": "horas; tempo como adjunto; 前",
+     "etapa": "3 · Reta final",
+     "livro": {
+      "arquivo": "HSK-1-Textbook.pdf",
+      "pagina": 82,
+      "paginaPdf": 102
+     },
+     "vocabulario": [
+      {
+       "zh": "现在",
+       "pinyin": "xiànzài",
+       "pt": "agora"
+      },
+      {
+       "zh": "点",
+       "pinyin": "diǎn",
+       "pt": "hora"
+      },
+      {
+       "zh": "分",
+       "pinyin": "fēn",
+       "pt": "minuto"
+      },
+      {
+       "zh": "中午",
+       "pinyin": "zhōngwǔ",
+       "pt": "meio-dia"
+      },
+      {
+       "zh": "吃饭",
+       "pinyin": "chī fàn",
+       "pt": "fazer uma refeição"
+      },
+      {
+       "zh": "时候",
+       "pinyin": "shíhou",
+       "pt": "momento"
+      },
+      {
+       "zh": "回",
+       "pinyin": "huí",
+       "pt": "voltar"
+      },
+      {
+       "zh": "我们",
+       "pinyin": "wǒmen",
+       "pt": "nós"
+      },
+      {
+       "zh": "电影",
+       "pinyin": "diànyǐng",
+       "pt": "filme"
+      },
+      {
+       "zh": "住",
+       "pinyin": "zhù",
+       "pt": "morar"
+      },
+      {
+       "zh": "前",
+       "pinyin": "qián",
+       "pt": "antes"
+      },
+      {
+       "zh": "北京",
+       "pinyin": "Běijīng",
+       "pt": "Pequim"
+      }
+     ],
+     "caderno": {
+      "arquivo": "HSK-1-Workbook.pdf",
+      "paginaPdf": 81
+     }
+    },
+    {
+     "id": "hsk1-l12",
+     "n": 12,
+     "titulo": "明天天气怎么样",
+     "pinyin": "Míngtiān tiānqì zěnmeyàng",
+     "traducao": "Como estará o tempo amanhã?",
+     "foco": "怎么样; predicado sujeito-predicado; 太; 会 (2)",
+     "etapa": "3 · Reta final",
+     "livro": {
+      "arquivo": "HSK-1-Textbook.pdf",
+      "pagina": 90,
+      "paginaPdf": 110
+     },
+     "vocabulario": [
+      {
+       "zh": "天气",
+       "pinyin": "tiānqì",
+       "pt": "tempo (clima)"
+      },
+      {
+       "zh": "怎么样",
+       "pinyin": "zěnmeyàng",
+       "pt": "como é, que tal"
+      },
+      {
+       "zh": "太",
+       "pinyin": "tài",
+       "pt": "demais"
+      },
+      {
+       "zh": "热",
+       "pinyin": "rè",
+       "pt": "quente"
+      },
+      {
+       "zh": "冷",
+       "pinyin": "lěng",
+       "pt": "frio"
+      },
+      {
+       "zh": "下雨",
+       "pinyin": "xià yǔ",
+       "pt": "chover"
+      },
+      {
+       "zh": "小姐",
+       "pinyin": "xiǎojiě",
+       "pt": "senhorita"
+      },
+      {
+       "zh": "来",
+       "pinyin": "lái",
+       "pt": "vir"
+      },
+      {
+       "zh": "身体",
+       "pinyin": "shēntǐ",
+       "pt": "corpo, saúde"
+      },
+      {
+       "zh": "爱",
+       "pinyin": "ài",
+       "pt": "amar, gostar de"
+      },
+      {
+       "zh": "些",
+       "pinyin": "xiē",
+       "pt": "alguns"
+      },
+      {
+       "zh": "水果",
+       "pinyin": "shuǐguǒ",
+       "pt": "fruta"
+      },
+      {
+       "zh": "水",
+       "pinyin": "shuǐ",
+       "pt": "água"
+      }
+     ],
+     "caderno": {
+      "arquivo": "HSK-1-Workbook.pdf",
+      "paginaPdf": 89
+     }
+    },
+    {
+     "id": "hsk1-l13",
+     "n": 13,
+     "titulo": "他在学做中国菜呢",
+     "pinyin": "Tā zài xué zuò Zhōngguó cài ne",
+     "traducao": "Ele está aprendendo a cozinhar comida chinesa",
+     "foco": "喂; 在……呢 (ação em andamento); telefones; 吧",
+     "etapa": "3 · Reta final",
+     "livro": {
+      "arquivo": "HSK-1-Textbook.pdf",
+      "pagina": 98,
+      "paginaPdf": 118
+     },
+     "vocabulario": [
+      {
+       "zh": "喂",
+       "pinyin": "wèi",
+       "pt": "alô"
+      },
+      {
+       "zh": "也",
+       "pinyin": "yě",
+       "pt": "também"
+      },
+      {
+       "zh": "学习",
+       "pinyin": "xuéxí",
+       "pt": "estudar"
+      },
+      {
+       "zh": "上午",
+       "pinyin": "shàngwǔ",
+       "pt": "manhã"
+      },
+      {
+       "zh": "睡觉",
+       "pinyin": "shuì jiào",
+       "pt": "dormir"
+      },
+      {
+       "zh": "电视",
+       "pinyin": "diànshì",
+       "pt": "televisão"
+      },
+      {
+       "zh": "喜欢",
+       "pinyin": "xǐhuan",
+       "pt": "gostar"
+      },
+      {
+       "zh": "给",
+       "pinyin": "gěi",
+       "pt": "dar, para"
+      },
+      {
+       "zh": "打电话",
+       "pinyin": "dǎ diànhuà",
+       "pt": "telefonar"
+      },
+      {
+       "zh": "吧",
+       "pinyin": "ba",
+       "pt": "partícula de sugestão"
+      }
+     ],
+     "caderno": {
+      "arquivo": "HSK-1-Workbook.pdf",
+      "paginaPdf": 98
+     }
+    },
+    {
+     "id": "hsk1-l14",
+     "n": 14,
+     "titulo": "她买了不少衣服",
+     "pinyin": "Tā mǎile bù shǎo yīfu",
+     "traducao": "Ela comprou bastante roupa",
+     "foco": "了 de conclusão; 后; 啊; 都",
+     "etapa": "3 · Reta final",
+     "livro": {
+      "arquivo": "HSK-1-Textbook.pdf",
+      "pagina": 104,
+      "paginaPdf": 124
+     },
+     "vocabulario": [
+      {
+       "zh": "东西",
+       "pinyin": "dōngxi",
+       "pt": "coisa"
+      },
+      {
+       "zh": "一点儿",
+       "pinyin": "yìdiǎnr",
+       "pt": "um pouco"
+      },
+      {
+       "zh": "苹果",
+       "pinyin": "píngguǒ",
+       "pt": "maçã"
+      },
+      {
+       "zh": "看见",
+       "pinyin": "kànjiàn",
+       "pt": "enxergar, ver"
+      },
+      {
+       "zh": "先生",
+       "pinyin": "xiānsheng",
+       "pt": "senhor"
+      },
+      {
+       "zh": "开",
+       "pinyin": "kāi",
+       "pt": "dirigir, abrir"
+      },
+      {
+       "zh": "车",
+       "pinyin": "chē",
+       "pt": "carro"
+      },
+      {
+       "zh": "回来",
+       "pinyin": "huílai",
+       "pt": "voltar (para cá)"
+      },
+      {
+       "zh": "分钟",
+       "pinyin": "fēnzhōng",
+       "pt": "minuto (duração)"
+      },
+      {
+       "zh": "后",
+       "pinyin": "hòu",
+       "pt": "depois"
+      },
+      {
+       "zh": "衣服",
+       "pinyin": "yīfu",
+       "pt": "roupa"
+      },
+      {
+       "zh": "漂亮",
+       "pinyin": "piàoliang",
+       "pt": "bonito(a)"
+      },
+      {
+       "zh": "啊",
+       "pinyin": "a",
+       "pt": "partícula de exclamação"
+      },
+      {
+       "zh": "少",
+       "pinyin": "shǎo",
+       "pt": "pouco"
+      },
+      {
+       "zh": "这些",
+       "pinyin": "zhèxiē",
+       "pt": "estes"
+      },
+      {
+       "zh": "都",
+       "pinyin": "dōu",
+       "pt": "todos"
+      }
+     ],
+     "caderno": {
+      "arquivo": "HSK-1-Workbook.pdf",
+      "paginaPdf": 107
+     }
+    },
+    {
+     "id": "hsk1-l15",
+     "n": 15,
+     "titulo": "我是坐飞机来的",
+     "pinyin": "Wǒ shì zuò fēijī lái de",
+     "traducao": "Eu vim de avião",
+     "foco": "是……的; datas (2)",
+     "etapa": "3 · Reta final",
+     "livro": {
+      "arquivo": "HSK-1-Textbook.pdf",
+      "pagina": 112,
+      "paginaPdf": 132
+     },
+     "vocabulario": [
+      {
+       "zh": "认识",
+       "pinyin": "rènshi",
+       "pt": "conhecer"
+      },
+      {
+       "zh": "年",
+       "pinyin": "nián",
+       "pt": "ano"
+      },
+      {
+       "zh": "大学",
+       "pinyin": "dàxué",
+       "pt": "universidade"
+      },
+      {
+       "zh": "饭店",
+       "pinyin": "fàndiàn",
+       "pt": "hotel, restaurante"
+      },
+      {
+       "zh": "出租车",
+       "pinyin": "chūzūchē",
+       "pt": "táxi"
+      },
+      {
+       "zh": "一起",
+       "pinyin": "yìqǐ",
+       "pt": "juntos"
+      },
+      {
+       "zh": "高兴",
+       "pinyin": "gāoxìng",
+       "pt": "contente"
+      },
+      {
+       "zh": "听",
+       "pinyin": "tīng",
+       "pt": "ouvir"
+      },
+      {
+       "zh": "飞机",
+       "pinyin": "fēijī",
+       "pt": "avião"
+      }
+     ],
+     "caderno": {
+      "arquivo": "HSK-1-Workbook.pdf",
+      "paginaPdf": 115
+     },
+     "cultura": "Meios de comunicação comuns na China"
+    }
+   ],
+   "materiais": [
+    {
+     "nome": "NEW HSK3.0 1 BOOK & AUDIO",
+     "url": "https://drive.google.com/drive/folders/1ItD5mtUZRJXM3KX0lIZNLzM-QP-zfDJk?usp=sharing"
+    },
+    {
+     "nome": "HSK 1 Standard Course Book",
+     "url": "https://drive.google.com/file/d/14GhZZvpVKEnjpK-XYTewbEXB6gEA6aHI/view?usp=sharing"
+    },
+    {
+     "nome": "HSK 1 Standard Course Book Audio",
+     "url": "https://drive.google.com/drive/folders/12r1WNIAoExMvvJDI9kBpxjgKcDA-rX_a?usp=sharing"
+    },
+    {
+     "nome": "HSK 1 Standard Course Book Answers",
+     "url": "https://docs.google.com/document/d/1lK3BO1Me91Ujew0dEIEMhueempuAWycu/edit?usp=sharing&ouid=113935192008493393299&rtpof=true&sd=true"
+    },
+    {
+     "nome": "HSK 1 Workbook",
+     "url": "https://drive.google.com/file/d/1kWCRlpKCMU6nQkrqV9-7TajYdkL905jm/view?usp=sharing"
+    },
+    {
+     "nome": "HSK 1 Workbook Audio",
+     "url": "https://drive.google.com/drive/folders/1wLc-hbQXeqCLl-H30bW5VfQOYmMkAJUU?usp=sharing"
+    },
+    {
+     "nome": "HSK 1 Workbook Answers",
+     "url": "https://docs.google.com/document/d/1n6-_JyWkxDivhv64Ag7kUGQIymB9ircU/edit?usp=sharing&ouid=113935192008493393299&rtpof=true&sd=true"
+    },
+    {
+     "nome": "HSK 1 Mock Test / Past Papers",
+     "url": "https://drive.google.com/drive/folders/1keorbdNMadOaffIVY8_CdJYfZJf87RX_?usp=sharing"
+    },
+    {
+     "nome": "HSK 1 Vocabulary List",
+     "url": "https://drive.google.com/file/d/1ahsU49hzrgsfQt5Dub0uePENsSiuqEjy/view?usp=sharing"
+    }
+   ],
+   "flashcards": [
+    {
+     "nome": "HSK 1 Online Flash Cards",
+     "url": "https://www.newconceptmandarin.com/hsk-1-flashcards/"
+    },
+    {
+     "nome": "HSK 1 Anki Flash Cards",
+     "url": "https://ankiweb.net/shared/info/1161302916"
+    },
+    {
+     "nome": "HSK 1 Quizlet Flash Cards",
+     "url": "https://quizlet.com/3886305/hsk-level-1-flash-cards/"
+    }
+   ],
+   "caracteres": [
+    {
+     "nome": "HSK 1 Characters Practice Sheet",
+     "url": "https://drive.google.com/file/d/1pgix9GbWnFFZV-HKniLzgr04vptXpKgF/view?usp=sharing"
+    }
+   ]
+  },
+  {
+   "nivel": 2,
+   "palavrasAcumuladas": 300,
+   "horasPorLicao": "2-3",
+   "licoes": [
+    {
+     "id": "hsk2-l1",
+     "n": 1,
+     "titulo": "九月去北京旅游最好",
+     "foco": "要; 最; números aproximados com 几 e 多",
+     "etapa": "1 · Chinês do dia a dia",
+     "livro": {
+      "arquivo": "HSK-2-Textbook.pdf",
+      "pagina": 1,
+      "paginaPdf": 21
+     },
+     "caderno": {
+      "arquivo": "HSK-2-Workbook.pdf",
+      "paginaPdf": 9
+     }
+    },
+    {
+     "id": "hsk2-l2",
+     "n": 2,
+     "titulo": "我每天六点起床",
+     "foco": "perguntas com 是不是; 每; 多",
+     "etapa": "1 · Chinês do dia a dia",
+     "livro": {
+      "arquivo": "HSK-2-Textbook.pdf",
+      "pagina": 9,
+      "paginaPdf": 29
+     },
+     "caderno": {
+      "arquivo": "HSK-2-Workbook.pdf",
+      "paginaPdf": 19
+     }
+    },
+    {
+     "id": "hsk2-l3",
+     "n": 3,
+     "titulo": "左边那个红色的是我的",
+     "foco": "expressões com 的; 一下; 真",
+     "etapa": "1 · Chinês do dia a dia",
+     "livro": {
+      "arquivo": "HSK-2-Textbook.pdf",
+      "pagina": 17,
+      "paginaPdf": 37
+     },
+     "caderno": {
+      "arquivo": "HSK-2-Workbook.pdf",
+      "paginaPdf": 29
+     }
+    },
+    {
+     "id": "hsk2-l4",
+     "n": 4,
+     "titulo": "这个工作是他帮我介绍的",
+     "foco": "是……的 (quem fez); ……的时候; 已经",
+     "etapa": "1 · Chinês do dia a dia",
+     "livro": {
+      "arquivo": "HSK-2-Textbook.pdf",
+      "pagina": 25,
+      "paginaPdf": 45
+     },
+     "caderno": {
+      "arquivo": "HSK-2-Workbook.pdf",
+      "paginaPdf": 39
+     }
+    },
+    {
+     "id": "hsk2-l5",
+     "n": 5,
+     "titulo": "就买这件吧",
+     "foco": "就; 还 (1); 有点儿",
+     "etapa": "1 · Chinês do dia a dia",
+     "livro": {
+      "arquivo": "HSK-2-Textbook.pdf",
+      "pagina": 33,
+      "paginaPdf": 53
+     },
+     "caderno": {
+      "arquivo": "HSK-2-Workbook.pdf",
+      "paginaPdf": 49
+     },
+     "cultura": "Etiqueta à mesa",
+     "mockDepois": 1
+    },
+    {
+     "id": "hsk2-l6",
+     "n": 6,
+     "titulo": "你怎么不吃了",
+     "foco": "怎么; repetição de classificadores; 因为……，所以……",
+     "etapa": "2 · Juntando tudo",
+     "livro": {
+      "arquivo": "HSK-2-Textbook.pdf",
+      "pagina": 41,
+      "paginaPdf": 61
+     },
+     "caderno": {
+      "arquivo": "HSK-2-Workbook.pdf",
+      "paginaPdf": 59
+     }
+    },
+    {
+     "id": "hsk2-l7",
+     "n": 7,
+     "titulo": "你家离公司远吗",
+     "foco": "还 (2); 就 de tempo; 离; 呢",
+     "etapa": "2 · Juntando tudo",
+     "livro": {
+      "arquivo": "HSK-2-Textbook.pdf",
+      "pagina": 49,
+      "paginaPdf": 69
+     },
+     "caderno": {
+      "arquivo": "HSK-2-Workbook.pdf",
+      "paginaPdf": 69
+     }
+    },
+    {
+     "id": "hsk2-l8",
+     "n": 8,
+     "titulo": "让我想想再告诉你",
+     "foco": "……，好吗; 再; frases com 让; repetição de verbos",
+     "etapa": "2 · Juntando tudo",
+     "livro": {
+      "arquivo": "HSK-2-Textbook.pdf",
+      "pagina": 57,
+      "paginaPdf": 77
+     },
+     "caderno": {
+      "arquivo": "HSK-2-Workbook.pdf",
+      "paginaPdf": 78
+     }
+    },
+    {
+     "id": "hsk2-l9",
+     "n": 9,
+     "titulo": "题太多，我没做完",
+     "foco": "complemento de resultado; 从; 第",
+     "etapa": "2 · Juntando tudo",
+     "livro": {
+      "arquivo": "HSK-2-Textbook.pdf",
+      "pagina": 65,
+      "paginaPdf": 85
+     },
+     "caderno": {
+      "arquivo": "HSK-2-Workbook.pdf",
+      "paginaPdf": 87
+     }
+    },
+    {
+     "id": "hsk2-l10",
+     "n": 10,
+     "titulo": "别找了，手机在桌子上呢",
+     "foco": "不要……了 / 别……了; 对",
+     "etapa": "2 · Juntando tudo",
+     "livro": {
+      "arquivo": "HSK-2-Textbook.pdf",
+      "pagina": 73,
+      "paginaPdf": 93
+     },
+     "caderno": {
+      "arquivo": "HSK-2-Workbook.pdf",
+      "paginaPdf": 96
+     },
+     "cultura": "Cultura do chá",
+     "mockDepois": 2
+    },
+    {
+     "id": "hsk2-l11",
+     "n": 11,
+     "titulo": "他比我大三岁",
+     "foco": "verbo como modificador; 比 (1); 可能",
+     "etapa": "3 · Reta final",
+     "livro": {
+      "arquivo": "HSK-2-Textbook.pdf",
+      "pagina": 81,
+      "paginaPdf": 101
+     },
+     "caderno": {
+      "arquivo": "HSK-2-Workbook.pdf",
+      "paginaPdf": 105
+     }
+    },
+    {
+     "id": "hsk2-l12",
+     "n": 12,
+     "titulo": "你穿得太少了",
+     "foco": "complemento com 得; 比 (2)",
+     "etapa": "3 · Reta final",
+     "livro": {
+      "arquivo": "HSK-2-Textbook.pdf",
+      "pagina": 89,
+      "paginaPdf": 109
+     },
+     "caderno": {
+      "arquivo": "HSK-2-Workbook.pdf",
+      "paginaPdf": 114
+     }
+    },
+    {
+     "id": "hsk2-l13",
+     "n": 13,
+     "titulo": "门开着呢",
+     "foco": "着; 不是……吗; 往",
+     "etapa": "3 · Reta final",
+     "livro": {
+      "arquivo": "HSK-2-Textbook.pdf",
+      "pagina": 97,
+      "paginaPdf": 117
+     },
+     "caderno": {
+      "arquivo": "HSK-2-Workbook.pdf",
+      "paginaPdf": 123
+     }
+    },
+    {
+     "id": "hsk2-l14",
+     "n": 14,
+     "titulo": "你看过那个电影吗",
+     "foco": "过; 虽然……，但是……; 次",
+     "etapa": "3 · Reta final",
+     "livro": {
+      "arquivo": "HSK-2-Textbook.pdf",
+      "pagina": 105,
+      "paginaPdf": 125
+     },
+     "caderno": {
+      "arquivo": "HSK-2-Workbook.pdf",
+      "paginaPdf": 132
+     }
+    },
+    {
+     "id": "hsk2-l15",
+     "n": 15,
+     "titulo": "新年就要到了",
+     "foco": "要……了; 都……了",
+     "etapa": "3 · Reta final",
+     "livro": {
+      "arquivo": "HSK-2-Textbook.pdf",
+      "pagina": 113,
+      "paginaPdf": 133
+     },
+     "caderno": {
+      "arquivo": "HSK-2-Workbook.pdf",
+      "paginaPdf": 141
+     },
+     "cultura": "Ano-Novo chinês"
+    }
+   ],
+   "materiais": [
+    {
+     "nome": "NEW HSK3.0 2 BOOK & AUDIO",
+     "url": "https://drive.google.com/drive/folders/1qyHo_L9gB_JpKgdNzg4Cnldwh8fNsXmU?usp=sharing"
+    },
+    {
+     "nome": "HSK 2 Standard Course Book",
+     "url": "https://drive.google.com/file/d/1kXHukppsb8JPr4PGt9_ygmug8gpaCigO/view?usp=sharing"
+    },
+    {
+     "nome": "HSK 2 Standard Course Book Audio",
+     "url": "https://drive.google.com/drive/folders/1GVzZv5hMML9w4W4ZpBle-MTVxq9XQ2Wt?usp=sharing"
+    },
+    {
+     "nome": "HSK 2 Standard Course Book Answers",
+     "url": "https://docs.google.com/document/d/1fLmNb3xL3deDbFiOpzoSyXR12CHxMFaH/edit?usp=sharing&ouid=113935192008493393299&rtpof=true&sd=true"
+    },
+    {
+     "nome": "HSK 2 Workbook",
+     "url": "https://drive.google.com/file/d/1X6QfRyCjs8RWY-pTlNcAt2shDTr-45rx/view?usp=sharing"
+    },
+    {
+     "nome": "HSK 2 Workbook Audio",
+     "url": "https://drive.google.com/drive/folders/1kQyFTB8FI4IdykuU6jCCGyx0akIRhwQO?usp=sharing"
+    },
+    {
+     "nome": "HSK 2 Workbook Answers",
+     "url": "https://docs.google.com/document/d/1rPE48VXlWBGuw8fgu2BGy-_BH214aMIE/edit?usp=sharing&ouid=113935192008493393299&rtpof=true&sd=true"
+    },
+    {
+     "nome": "HSK 2 Mock Test / Past Papers",
+     "url": "https://drive.google.com/drive/folders/15qd20hz-_GusFl932k8-IX_-V8tlKhgb?usp=sharing"
+    },
+    {
+     "nome": "HSK 2 Vocabulary List",
+     "url": "https://drive.google.com/file/d/16aaVcdQrvbkRVvKHnh3WEQC2hAO6o5zE/view?usp=sharing"
+    }
+   ],
+   "flashcards": [
+    {
+     "nome": "HSK 2 Anki Flashcards",
+     "url": "https://ankiweb.net/shared/info/393285564"
+    },
+    {
+     "nome": "HSK 2 Quizlet Flashcards (300 words)",
+     "url": "https://quizlet.com/370050584/hsk2-flash-cards/?funnelUUID=c185105b-94ae-492c-8eb9-66f107d7784e"
+    },
+    {
+     "nome": "HSK 2 Quizlet Flashcards (150 new words)",
+     "url": "https://quizlet.com/328050286/hsk-2-flash-cards/?funnelUUID=827b7202-be64-4db4-92f3-08c83f401953"
+    },
+    {
+     "nome": "HSK 2 Online Flashcards",
+     "url": "https://www.newconceptmandarin.com/hsk-2-flashcards/"
+    }
+   ],
+   "caracteres": [
+    {
+     "nome": "HSK 2 Characters Practice Sheet",
+     "url": "https://drive.google.com/file/d/150VhWxEbu5Bi5GjYoO3tiUF31BD9NtBo/view?usp=sharing"
+    }
+   ]
+  },
+  {
+   "nivel": 3,
+   "palavrasAcumuladas": 600,
+   "horasPorLicao": "2-4",
+   "licoes": [
+    {
+     "id": "hsk3-l1",
+     "n": 1,
+     "titulo": "周末你有什么打算",
+     "foco": "resultado com 好; 一……也/都 + 不/没; 那",
+     "etapa": "1 · Descrever",
+     "livro": {
+      "arquivo": "HSK-3-Textbook.pdf",
+      "pagina": 1,
+      "paginaPdf": 17
+     },
+     "caderno": {
+      "arquivo": "HSK-3-Workbook.pdf",
+      "paginaPdf": 5
+     }
+    },
+    {
+     "id": "hsk3-l2",
+     "n": 2,
+     "titulo": "他什么时候回来",
+     "foco": "direcional simples; duas ações seguidas; 能……吗",
+     "etapa": "1 · Descrever",
+     "livro": {
+      "arquivo": "HSK-3-Textbook.pdf",
+      "pagina": 11,
+      "paginaPdf": 27
+     },
+     "caderno": {
+      "arquivo": "HSK-3-Workbook.pdf",
+      "paginaPdf": 12
+     }
+    },
+    {
+     "id": "hsk3-l3",
+     "n": 3,
+     "titulo": "桌子上放着很多饮料",
+     "foco": "还是 e 或者; existência com 着; 会 de possibilidade",
+     "etapa": "1 · Descrever",
+     "livro": {
+      "arquivo": "HSK-3-Textbook.pdf",
+      "pagina": 20,
+      "paginaPdf": 36
+     },
+     "caderno": {
+      "arquivo": "HSK-3-Workbook.pdf",
+      "paginaPdf": 19
+     }
+    },
+    {
+     "id": "hsk3-l4",
+     "n": 4,
+     "titulo": "她总是笑着跟客人说话",
+     "foco": "又……又……; ação simultânea com 着",
+     "etapa": "1 · Descrever",
+     "livro": {
+      "arquivo": "HSK-3-Textbook.pdf",
+      "pagina": 29,
+      "paginaPdf": 45
+     },
+     "caderno": {
+      "arquivo": "HSK-3-Workbook.pdf",
+      "paginaPdf": 26
+     }
+    },
+    {
+     "id": "hsk3-l5",
+     "n": 5,
+     "titulo": "我最近越来越胖了",
+     "foco": "了 de mudança; 越来越",
+     "etapa": "1 · Descrever",
+     "livro": {
+      "arquivo": "HSK-3-Textbook.pdf",
+      "pagina": 37,
+      "paginaPdf": 53
+     },
+     "caderno": {
+      "arquivo": "HSK-3-Workbook.pdf",
+      "paginaPdf": 33
+     },
+     "cultura": "Esportes tradicionais"
+    },
+    {
+     "id": "hsk3-l6",
+     "n": 6,
+     "titulo": "怎么突然找不到了",
+     "foco": "V得/不 + complemento; 呢 de lugar; 刚 e 刚才",
+     "etapa": "1 · Descrever",
+     "livro": {
+      "arquivo": "HSK-3-Textbook.pdf",
+      "pagina": 46,
+      "paginaPdf": 62
+     },
+     "caderno": {
+      "arquivo": "HSK-3-Workbook.pdf",
+      "paginaPdf": 40
+     }
+    },
+    {
+     "id": "hsk3-l7",
+     "n": 7,
+     "titulo": "我跟她都认识五年了",
+     "foco": "duração; expressar interesse; 半, 刻, 差",
+     "etapa": "1 · Descrever",
+     "livro": {
+      "arquivo": "HSK-3-Textbook.pdf",
+      "pagina": 55,
+      "paginaPdf": 71
+     },
+     "caderno": {
+      "arquivo": "HSK-3-Workbook.pdf",
+      "paginaPdf": 47
+     },
+     "mockDepois": 1
+    },
+    {
+     "id": "hsk3-l8",
+     "n": 8,
+     "titulo": "你去哪儿我就去哪儿",
+     "foco": "又 e 再; interrogativos flexíveis (1)",
+     "etapa": "2 · 把 e comparações",
+     "livro": {
+      "arquivo": "HSK-3-Textbook.pdf",
+      "pagina": 64,
+      "paginaPdf": 80
+     },
+     "caderno": {
+      "arquivo": "HSK-3-Workbook.pdf",
+      "paginaPdf": 54
+     }
+    },
+    {
+     "id": "hsk3-l9",
+     "n": 9,
+     "titulo": "她的汉语说得跟中国人一样好",
+     "foco": "越A越B; A跟B一样",
+     "etapa": "2 · 把 e comparações",
+     "livro": {
+      "arquivo": "HSK-3-Textbook.pdf",
+      "pagina": 72,
+      "paginaPdf": 88
+     },
+     "caderno": {
+      "arquivo": "HSK-3-Workbook.pdf",
+      "paginaPdf": 61
+     }
+    },
+    {
+     "id": "hsk3-l10",
+     "n": 10,
+     "titulo": "数学比历史难多了",
+     "foco": "comparação com 一点儿/得多/多了; aproximação (1)",
+     "etapa": "2 · 把 e comparações",
+     "livro": {
+      "arquivo": "HSK-3-Textbook.pdf",
+      "pagina": 81,
+      "paginaPdf": 97
+     },
+     "caderno": {
+      "arquivo": "HSK-3-Workbook.pdf",
+      "paginaPdf": 68
+     },
+     "cultura": "Roupas de casamento"
+    },
+    {
+     "id": "hsk3-l11",
+     "n": 11,
+     "titulo": "别忘了把空调关了",
+     "foco": "把 (1); 左右",
+     "etapa": "2 · 把 e comparações",
+     "livro": {
+      "arquivo": "HSK-3-Textbook.pdf",
+      "pagina": 90,
+      "paginaPdf": 106
+     },
+     "caderno": {
+      "arquivo": "HSK-3-Workbook.pdf",
+      "paginaPdf": 75
+     }
+    },
+    {
+     "id": "hsk3-l12",
+     "n": 12,
+     "titulo": "把重要的东西放在我这儿吧",
+     "foco": "才 e 就; 把 + 在/到/给 (2)",
+     "etapa": "2 · 把 e comparações",
+     "livro": {
+      "arquivo": "HSK-3-Textbook.pdf",
+      "pagina": 98,
+      "paginaPdf": 114
+     },
+     "caderno": {
+      "arquivo": "HSK-3-Workbook.pdf",
+      "paginaPdf": 82
+     }
+    },
+    {
+     "id": "hsk3-l13",
+     "n": 13,
+     "titulo": "我是走回来的",
+     "foco": "direcional composto; 一边……一边……",
+     "etapa": "2 · 把 e comparações",
+     "livro": {
+      "arquivo": "HSK-3-Textbook.pdf",
+      "pagina": 107,
+      "paginaPdf": 123
+     },
+     "caderno": {
+      "arquivo": "HSK-3-Workbook.pdf",
+      "paginaPdf": 89
+     }
+    },
+    {
+     "id": "hsk3-l14",
+     "n": 14,
+     "titulo": "你把水果拿过来",
+     "foco": "把 (3); 先……，再/又……，然后……",
+     "etapa": "2 · 把 e comparações",
+     "livro": {
+      "arquivo": "HSK-3-Textbook.pdf",
+      "pagina": 116,
+      "paginaPdf": 132
+     },
+     "caderno": {
+      "arquivo": "HSK-3-Workbook.pdf",
+      "paginaPdf": 96
+     },
+     "mockDepois": 2
+    },
+    {
+     "id": "hsk3-l15",
+     "n": 15,
+     "titulo": "其他都没什么问题",
+     "foco": "除了……以外; interrogativos flexíveis (2); 极了",
+     "etapa": "3 · Reta final",
+     "livro": {
+      "arquivo": "HSK-3-Textbook.pdf",
+      "pagina": 125,
+      "paginaPdf": 141
+     },
+     "caderno": {
+      "arquivo": "HSK-3-Workbook.pdf",
+      "paginaPdf": 103
+     },
+     "cultura": "Comidas de aniversário"
+    },
+    {
+     "id": "hsk3-l16",
+     "n": 16,
+     "titulo": "我现在累得下了班就想睡觉",
+     "foco": "如果……就……; complemento de estado; repetição de adjetivos",
+     "etapa": "3 · Reta final",
+     "livro": {
+      "arquivo": "HSK-3-Textbook.pdf",
+      "pagina": 135,
+      "paginaPdf": 151
+     },
+     "caderno": {
+      "arquivo": "HSK-3-Workbook.pdf",
+      "paginaPdf": 110
+     }
+    },
+    {
+     "id": "hsk3-l17",
+     "n": 17,
+     "titulo": "谁都有办法看好你的“病”",
+     "foco": "repetição de verbos dissílabos; interrogativos flexíveis (3)",
+     "etapa": "3 · Reta final",
+     "livro": {
+      "arquivo": "HSK-3-Textbook.pdf",
+      "pagina": 143,
+      "paginaPdf": 159
+     },
+     "caderno": {
+      "arquivo": "HSK-3-Workbook.pdf",
+      "paginaPdf": 117
+     }
+    },
+    {
+     "id": "hsk3-l18",
+     "n": 18,
+     "titulo": "我相信他们会同意的",
+     "foco": "只要……就……; 关于",
+     "etapa": "3 · Reta final",
+     "livro": {
+      "arquivo": "HSK-3-Textbook.pdf",
+      "pagina": 151,
+      "paginaPdf": 167
+     },
+     "caderno": {
+      "arquivo": "HSK-3-Workbook.pdf",
+      "paginaPdf": 125
+     }
+    },
+    {
+     "id": "hsk3-l19",
+     "n": 19,
+     "titulo": "你没看出来吗",
+     "foco": "direcional em sentido figurado; 使, 叫, 让",
+     "etapa": "3 · Reta final",
+     "livro": {
+      "arquivo": "HSK-3-Textbook.pdf",
+      "pagina": 159,
+      "paginaPdf": 175
+     },
+     "caderno": {
+      "arquivo": "HSK-3-Workbook.pdf",
+      "paginaPdf": 132
+     }
+    },
+    {
+     "id": "hsk3-l20",
+     "n": 20,
+     "titulo": "我被他影响了",
+     "foco": "被; 只有……才……",
+     "etapa": "3 · Reta final",
+     "livro": {
+      "arquivo": "HSK-3-Textbook.pdf",
+      "pagina": 168,
+      "paginaPdf": 184
+     },
+     "caderno": {
+      "arquivo": "HSK-3-Workbook.pdf",
+      "paginaPdf": 139
+     },
+     "cultura": "Presentes que não se dão"
+    }
+   ],
+   "materiais": [
+    {
+     "nome": "HSK 3 Standard Course Book",
+     "url": "https://drive.google.com/file/d/1wHkqKnbHadL7MKC38gSIjkRC9jaa5zEN/view?usp=sharing"
+    },
+    {
+     "nome": "HSK 3 Standard Course Book Audio",
+     "url": "https://drive.google.com/drive/folders/1jFdUxnURFsOMXzyoUssIx717bC95HxD6?usp=sharing"
+    },
+    {
+     "nome": "HSK 3 Standard Course Book Answers",
+     "url": "https://docs.google.com/document/d/1uSRDsdPHrYo4NkA2C_27cUVbwt2kTgRx/edit?usp=sharing&ouid=113935192008493393299&rtpof=true&sd=true"
+    },
+    {
+     "nome": "HSK 3 Workbook",
+     "url": "https://drive.google.com/file/d/1Wx7N1HnjfAEq6UWY5ciqsKViZ9CvjrR0/view?usp=sharing"
+    },
+    {
+     "nome": "HSK 3 Workbook Audio",
+     "url": "https://drive.google.com/drive/folders/1-OYya3ahVo_pejacPhl0CwQLevjqiPE8?usp=sharing"
+    },
+    {
+     "nome": "HSK 3 Workbook Answers",
+     "url": "https://docs.google.com/document/d/1rvAbqqgzOnQ7p3r_9t8w7hVW2u-JIaCg/edit?usp=sharing&ouid=113935192008493393299&rtpof=true&sd=true"
+    },
+    {
+     "nome": "HSK 3 Mock Test / Past Papers",
+     "url": "https://drive.google.com/drive/folders/1hLN4hBWxX6_7Pw_F7PPB1WMYPFruaHAY?usp=sharing"
+    },
+    {
+     "nome": "HSK 3 Vocabulary List",
+     "url": "https://drive.google.com/file/d/1TBkM85gCk1-HHrB6_z3dNZHbR-HhypsL/view?usp=sharing"
+    }
+   ],
+   "flashcards": [
+    {
+     "nome": "HSK 3 Anki Flashcards",
+     "url": "https://ankiweb.net/shared/info/334610000"
+    },
+    {
+     "nome": "HSK 3 Quizlet Flashcards (600 words)",
+     "url": "https://quizlet.com/6058630/hsk-3-vocabulary-flash-cards/?funnelUUID=ff638045-f959-4aea-a352-d9c66743a1b0"
+    },
+    {
+     "nome": "HSK 3 Quizlet Flashcards (new 300 words)",
+     "url": "https://quizlet.com/gb/503857815/hsk-3-complete-vocabulary-list-flash-cards/"
+    },
+    {
+     "nome": "HSK 3 Online Flashcards",
+     "url": "https://www.newconceptmandarin.com/hsk-3-flashcards/"
+    }
+   ],
+   "caracteres": [
+    {
+     "nome": "HSK 3 Characters Practice Sheet",
+     "url": "https://drive.google.com/file/d/1gfP5Lk3issIRq8yYThdkaU1J7tbNLmzS/view?usp=sharing"
+    }
+   ]
+  },
+  {
+   "nivel": 4,
+   "palavrasAcumuladas": 1200,
+   "horasPorLicao": "4-6",
+   "licoes": [
+    {
+     "id": "hsk4-l1",
+     "n": 1,
+     "titulo": "简单的爱情",
+     "foco": "不仅……也/还/而且; 从来; 刚; 即使……也; (在)……上",
+     "etapa": "1 · Livro 4A",
+     "livro": {
+      "arquivo": "HSK-4A-Textbook.pdf",
+      "pagina": 2,
+      "paginaPdf": 12
+     },
+     "caderno": {
+      "arquivo": "HSK-4A-Workbook.pdf",
+      "paginaPdf": 8
+     }
+    },
+    {
+     "id": "hsk4-l2",
+     "n": 2,
+     "titulo": "真正的朋友",
+     "foco": "正好; 差不多; 尽管; 却; 而",
+     "etapa": "1 · Livro 4A",
+     "livro": {
+      "arquivo": "HSK-4A-Textbook.pdf",
+      "pagina": 14,
+      "paginaPdf": 24
+     },
+     "caderno": {
+      "arquivo": "HSK-4A-Workbook.pdf",
+      "paginaPdf": 18
+     }
+    },
+    {
+     "id": "hsk4-l3",
+     "n": 3,
+     "titulo": "经理对我印象不错",
+     "foco": "挺; 本来; 另外; 首先……其次; 不管",
+     "etapa": "1 · Livro 4A",
+     "livro": {
+      "arquivo": "HSK-4A-Textbook.pdf",
+      "pagina": 26,
+      "paginaPdf": 36
+     },
+     "caderno": {
+      "arquivo": "HSK-4A-Workbook.pdf",
+      "paginaPdf": 28
+     }
+    },
+    {
+     "id": "hsk4-l4",
+     "n": 4,
+     "titulo": "不要太着急赚钱",
+     "foco": "以为; 原来; 并; 按照; 甚至",
+     "etapa": "1 · Livro 4A",
+     "livro": {
+      "arquivo": "HSK-4A-Textbook.pdf",
+      "pagina": 40,
+      "paginaPdf": 50
+     },
+     "caderno": {
+      "arquivo": "HSK-4A-Workbook.pdf",
+      "paginaPdf": 38
+     }
+    },
+    {
+     "id": "hsk4-l5",
+     "n": 5,
+     "titulo": "只买对的，不买贵的",
+     "foco": "肯定; 再说; 实际; 对……来说; 尤其",
+     "etapa": "1 · Livro 4A",
+     "livro": {
+      "arquivo": "HSK-4A-Textbook.pdf",
+      "pagina": 52,
+      "paginaPdf": 62
+     },
+     "caderno": {
+      "arquivo": "HSK-4A-Workbook.pdf",
+      "paginaPdf": 48
+     },
+     "mockDepois": 1
+    },
+    {
+     "id": "hsk4-l6",
+     "n": 6,
+     "titulo": "一分钱一分货",
+     "foco": "竟然; 倍; 值得; 其中; (在)……下",
+     "etapa": "1 · Livro 4A",
+     "livro": {
+      "arquivo": "HSK-4A-Textbook.pdf",
+      "pagina": 66,
+      "paginaPdf": 76
+     },
+     "caderno": {
+      "arquivo": "HSK-4A-Workbook.pdf",
+      "paginaPdf": 58
+     }
+    },
+    {
+     "id": "hsk4-l7",
+     "n": 7,
+     "titulo": "最好的医生是自己",
+     "foco": "估计; 来不及; repetição de verbos separáveis; 要是; 既……又/也/还",
+     "etapa": "1 · Livro 4A",
+     "livro": {
+      "arquivo": "HSK-4A-Textbook.pdf",
+      "pagina": 78,
+      "paginaPdf": 88
+     },
+     "caderno": {
+      "arquivo": "HSK-4A-Workbook.pdf",
+      "paginaPdf": 68
+     }
+    },
+    {
+     "id": "hsk4-l8",
+     "n": 8,
+     "titulo": "生活中不缺少美",
+     "foco": "使; 只要; 可不是; 因此; 往往",
+     "etapa": "1 · Livro 4A",
+     "livro": {
+      "arquivo": "HSK-4A-Textbook.pdf",
+      "pagina": 90,
+      "paginaPdf": 100
+     },
+     "caderno": {
+      "arquivo": "HSK-4A-Workbook.pdf",
+      "paginaPdf": 78
+     }
+    },
+    {
+     "id": "hsk4-l9",
+     "n": 9,
+     "titulo": "阳光总在风雨后",
+     "foco": "难道; 通过; 可是; 结果; 上",
+     "etapa": "1 · Livro 4A",
+     "livro": {
+      "arquivo": "HSK-4A-Textbook.pdf",
+      "pagina": 102,
+      "paginaPdf": 112
+     },
+     "caderno": {
+      "arquivo": "HSK-4A-Workbook.pdf",
+      "paginaPdf": 88
+     }
+    },
+    {
+     "id": "hsk4-l10",
+     "n": 10,
+     "titulo": "幸福的标准",
+     "foco": "不过; 确实; 在……看来; 由于; 比如",
+     "etapa": "1 · Livro 4A",
+     "livro": {
+      "arquivo": "HSK-4A-Textbook.pdf",
+      "pagina": 116,
+      "paginaPdf": 126
+     },
+     "caderno": {
+      "arquivo": "HSK-4A-Workbook.pdf",
+      "paginaPdf": 98
+     },
+     "mockDepois": 2
+    },
+    {
+     "id": "hsk4-l11",
+     "n": 11,
+     "titulo": "读书好，读好书，好读书",
+     "foco": "连; 否则; 无论; 然而; 同时",
+     "etapa": "2 · Livro 4B, parte 1",
+     "livro": {
+      "arquivo": "HSK-4B-Textbook.pdf",
+      "pagina": 2,
+      "paginaPdf": 15
+     },
+     "caderno": {
+      "arquivo": "HSK-4B-Workbook.pdf",
+      "paginaPdf": 4
+     }
+    },
+    {
+     "id": "hsk4-l12",
+     "n": 12,
+     "titulo": "用心发现世界",
+     "foco": "并且; 再……也; 对于; repetição de classificadores; 相反",
+     "etapa": "2 · Livro 4B, parte 1",
+     "livro": {
+      "arquivo": "HSK-4B-Textbook.pdf",
+      "pagina": 15,
+      "paginaPdf": 28
+     },
+     "caderno": {
+      "arquivo": "HSK-4B-Workbook.pdf",
+      "paginaPdf": 14
+     }
+    },
+    {
+     "id": "hsk4-l13",
+     "n": 13,
+     "titulo": "喝着茶看京剧",
+     "foco": "大概; 偶尔; 由; 进行; 随着",
+     "etapa": "2 · Livro 4B, parte 1",
+     "livro": {
+      "arquivo": "HSK-4B-Textbook.pdf",
+      "pagina": 28,
+      "paginaPdf": 41
+     },
+     "caderno": {
+      "arquivo": "HSK-4B-Workbook.pdf",
+      "paginaPdf": 24
+     }
+    },
+    {
+     "id": "hsk4-l14",
+     "n": 14,
+     "titulo": "保护地球母亲",
+     "foco": "够; 以; 既然; 于是; 什么的",
+     "etapa": "2 · Livro 4B, parte 1",
+     "livro": {
+      "arquivo": "HSK-4B-Textbook.pdf",
+      "pagina": 42,
+      "paginaPdf": 55
+     },
+     "caderno": {
+      "arquivo": "HSK-4B-Workbook.pdf",
+      "paginaPdf": 34
+     }
+    },
+    {
+     "id": "hsk4-l15",
+     "n": 15,
+     "titulo": "教育孩子的艺术",
+     "foco": "想起来; 弄; 千万; 来; 左右",
+     "etapa": "2 · Livro 4B, parte 1",
+     "livro": {
+      "arquivo": "HSK-4B-Textbook.pdf",
+      "pagina": 56,
+      "paginaPdf": 69
+     },
+     "caderno": {
+      "arquivo": "HSK-4B-Workbook.pdf",
+      "paginaPdf": 44
+     },
+     "mockDepois": 3
+    },
+    {
+     "id": "hsk4-l16",
+     "n": 16,
+     "titulo": "生活可以更美好",
+     "foco": "可; 恐怕; 到底; 拿……来说; 敢",
+     "etapa": "3 · Livro 4B, parte 2",
+     "livro": {
+      "arquivo": "HSK-4B-Textbook.pdf",
+      "pagina": 72,
+      "paginaPdf": 85
+     },
+     "caderno": {
+      "arquivo": "HSK-4B-Workbook.pdf",
+      "paginaPdf": 54
+     }
+    },
+    {
+     "id": "hsk4-l17",
+     "n": 17,
+     "titulo": "人与自然",
+     "foco": "倒; 干; 趟; 为了……而; 仍然",
+     "etapa": "3 · Livro 4B, parte 2",
+     "livro": {
+      "arquivo": "HSK-4B-Textbook.pdf",
+      "pagina": 86,
+      "paginaPdf": 99
+     },
+     "caderno": {
+      "arquivo": "HSK-4B-Workbook.pdf",
+      "paginaPdf": 64
+     }
+    },
+    {
+     "id": "hsk4-l18",
+     "n": 18,
+     "titulo": "科技与世界",
+     "foco": "是否; 受不了; 接着; 除此以外; 把……叫作",
+     "etapa": "3 · Livro 4B, parte 2",
+     "livro": {
+      "arquivo": "HSK-4B-Textbook.pdf",
+      "pagina": 100,
+      "paginaPdf": 113
+     },
+     "caderno": {
+      "arquivo": "HSK-4B-Workbook.pdf",
+      "paginaPdf": 74
+     }
+    },
+    {
+     "id": "hsk4-l19",
+     "n": 19,
+     "titulo": "生活的味道",
+     "foco": "interrogativos de sentido geral; 上; 出来; 总的来说; 在于",
+     "etapa": "3 · Livro 4B, parte 2",
+     "livro": {
+      "arquivo": "HSK-4B-Textbook.pdf",
+      "pagina": 114,
+      "paginaPdf": 127
+     },
+     "caderno": {
+      "arquivo": "HSK-4B-Workbook.pdf",
+      "paginaPdf": 84
+     }
+    },
+    {
+     "id": "hsk4-l20",
+     "n": 20,
+     "titulo": "路上的风景",
+     "foco": "V着V着; 一……就; 究竟; 起来; V起",
+     "etapa": "3 · Livro 4B, parte 2",
+     "livro": {
+      "arquivo": "HSK-4B-Textbook.pdf",
+      "pagina": 127,
+      "paginaPdf": 140
+     },
+     "caderno": {
+      "arquivo": "HSK-4B-Workbook.pdf",
+      "paginaPdf": 94
+     }
+    }
+   ],
+   "materiais": [
+    {
+     "nome": "HSK 4A Standard Course Book",
+     "url": "https://drive.google.com/file/d/1i-uBF_YxighfM_swBqzR33GQXT9HJIvW/view?usp=sharing"
+    },
+    {
+     "nome": "HSK 4A Standard Course Book Audio",
+     "url": "https://drive.google.com/drive/folders/1-JuH7S6W0Kpq0aIGaXC7RCf4zcgLCc9I?usp=sharing"
+    },
+    {
+     "nome": "HSK 4A Standard Course Book Answers",
+     "url": "https://docs.google.com/document/d/14dTzp4JE5O1rcwuzzJe5riphkFzQvt_H/edit?usp=sharing&ouid=113935192008493393299&rtpof=true&sd=true"
+    },
+    {
+     "nome": "HSK 4A Workbook",
+     "url": "https://drive.google.com/file/d/1ge3m9HP6Lt1xG0WgF_-m1glywIp5bPQb/view?usp=sharing"
+    },
+    {
+     "nome": "HSK 4A Workbook Audio",
+     "url": "https://drive.google.com/drive/folders/1D4slj-wSI4BzduBAfUlJDDhBJv43S4WU?usp=sharing"
+    },
+    {
+     "nome": "HSK 4A Workbook Answers",
+     "url": "https://docs.google.com/document/d/1EJc-dtaRRry22CebxB6R124dgRckxNiW/edit?usp=sharing&ouid=113935192008493393299&rtpof=true&sd=true"
+    },
+    {
+     "nome": "HSK 4B Standard Course Book",
+     "url": "https://drive.google.com/file/d/18alm6w330Ew-ptEJSEOCZ6G-DKadLR1W/view?usp=sharing"
+    },
+    {
+     "nome": "HSK 4B Standard Course Book Audio",
+     "url": "https://drive.google.com/drive/folders/1FvfyOcTmpRhTeMWaz3_NCLBuBginEflG?usp=sharing"
+    },
+    {
+     "nome": "HSK 4B Standard Course Book Answers",
+     "url": "https://docs.google.com/document/d/1HPyNfNpC575BdVBXv6UCOEuZrtzhdri5/edit?usp=sharing&ouid=113935192008493393299&rtpof=true&sd=true"
+    },
+    {
+     "nome": "HSK 4B Workbook",
+     "url": "https://drive.google.com/file/d/1rIqzOKNhsaCr97imBXpUGSeWTZE8ZuP_/view?usp=sharing"
+    },
+    {
+     "nome": "HSK 4B Workbook Audio",
+     "url": "https://drive.google.com/drive/folders/10UkxoyyM_0vKfSu8utR7I7hu_cG7Xk0P?usp=sharing"
+    },
+    {
+     "nome": "HSK 4B Workbook Answers",
+     "url": "https://docs.google.com/document/d/17wXiHnEYdXiL0olKQhsIlR7fkcBBcIq1/edit?usp=sharing&ouid=113935192008493393299&rtpof=true&sd=true"
+    },
+    {
+     "nome": "HSK 4 Mock Test / Past Papers",
+     "url": "https://drive.google.com/drive/folders/1VcRBmo98Vrn8nUEUq1fsM0_J_ws69Vys?usp=sharing"
+    },
+    {
+     "nome": "HSK 4 Vocabulary List",
+     "url": "https://drive.google.com/file/d/1Pea90wrcT3tMz70rP7vEo3ivZ3npTfaP/view?usp=sharing"
+    }
+   ],
+   "flashcards": [
+    {
+     "nome": "HSK 4 Anki Flashcards",
+     "url": "https://ankiweb.net/shared/info/135835395"
+    },
+    {
+     "nome": "HSK 4 Quizlet Flashcards",
+     "url": "https://quizlet.com/sg/249010277/hsk4-flash-cards/?funnelUUID=61063ee2-8aa6-4e49-9ee8-470044cba1c7"
+    },
+    {
+     "nome": "HSK 4A Quizlet Flashcards",
+     "url": "https://quizlet.com/gb/1077909761/hsk-4-a-vocabulary-flash-cards/"
+    },
+    {
+     "nome": "HSk 4B Quizlet Flashcards",
+     "url": "https://quizlet.com/id/1087336155/hsk-4b-all-vocab-flash-cards/"
+    },
+    {
+     "nome": "HSK 4 Online Flashcards",
+     "url": "https://www.newconceptmandarin.com/hsk-4-flashcards/"
+    }
+   ],
+   "caracteres": [
+    {
+     "nome": "HSK 4 Characters Practice Sheet",
+     "url": "https://drive.google.com/file/d/17j6S2X5j66nuXlVvB2uXK0kGBtf--XJW/view?usp=sharing"
+    }
+   ]
+  },
+  {
+   "nivel": 5,
+   "palavrasAcumuladas": 2500,
+   "horasPorLicao": "4-6",
+   "licoes": [
+    {
+     "id": "hsk5-l1",
+     "n": 1,
+     "titulo": "爱的细节",
+     "etapa": "Unidade 1 · 了解生活 · Entender a vida",
+     "livro": {
+      "arquivo": "HSK-5A-Textbook.pdf",
+      "pagina": 2,
+      "paginaPdf": 15
+     },
+     "caderno": {
+      "arquivo": "HSK-5A-Workbook.pdf",
+      "paginaPdf": 9
+     }
+    },
+    {
+     "id": "hsk5-l2",
+     "n": 2,
+     "titulo": "留串钥匙给父母",
+     "etapa": "Unidade 1 · 了解生活 · Entender a vida",
+     "livro": {
+      "arquivo": "HSK-5A-Textbook.pdf",
+      "pagina": 9,
+      "paginaPdf": 22
+     },
+     "caderno": {
+      "arquivo": "HSK-5A-Workbook.pdf",
+      "paginaPdf": 16
+     }
+    },
+    {
+     "id": "hsk5-l3",
+     "n": 3,
+     "titulo": "人生有选择，一切可改变",
+     "etapa": "Unidade 1 · 了解生活 · Entender a vida",
+     "livro": {
+      "arquivo": "HSK-5A-Textbook.pdf",
+      "pagina": 16,
+      "paginaPdf": 29
+     },
+     "caderno": {
+      "arquivo": "HSK-5A-Workbook.pdf",
+      "paginaPdf": 23
+     }
+    },
+    {
+     "id": "hsk5-l4",
+     "n": 4,
+     "titulo": "子路背米",
+     "etapa": "Unidade 2 · 谈古说今 · Do passado ao presente",
+     "livro": {
+      "arquivo": "HSK-5A-Textbook.pdf",
+      "pagina": 26,
+      "paginaPdf": 39
+     },
+     "caderno": {
+      "arquivo": "HSK-5A-Workbook.pdf",
+      "paginaPdf": 31
+     }
+    },
+    {
+     "id": "hsk5-l5",
+     "n": 5,
+     "titulo": "济南的泉水",
+     "etapa": "Unidade 2 · 谈古说今 · Do passado ao presente",
+     "livro": {
+      "arquivo": "HSK-5A-Textbook.pdf",
+      "pagina": 34,
+      "paginaPdf": 47
+     },
+     "caderno": {
+      "arquivo": "HSK-5A-Workbook.pdf",
+      "paginaPdf": 38
+     }
+    },
+    {
+     "id": "hsk5-l6",
+     "n": 6,
+     "titulo": "除夕的由来",
+     "etapa": "Unidade 2 · 谈古说今 · Do passado ao presente",
+     "livro": {
+      "arquivo": "HSK-5A-Textbook.pdf",
+      "pagina": 43,
+      "paginaPdf": 56
+     },
+     "caderno": {
+      "arquivo": "HSK-5A-Workbook.pdf",
+      "paginaPdf": 45
+     },
+     "mockDepois": 1
+    },
+    {
+     "id": "hsk5-l7",
+     "n": 7,
+     "titulo": "成语故事两则",
+     "etapa": "Unidade 3 · 倾听故事 · Ouvir histórias",
+     "livro": {
+      "arquivo": "HSK-5A-Textbook.pdf",
+      "pagina": 54,
+      "paginaPdf": 66
+     },
+     "caderno": {
+      "arquivo": "HSK-5A-Workbook.pdf",
+      "paginaPdf": 53
+     }
+    },
+    {
+     "id": "hsk5-l8",
+     "n": 8,
+     "titulo": "“朝三暮四”的古今义",
+     "etapa": "Unidade 3 · 倾听故事 · Ouvir histórias",
+     "livro": {
+      "arquivo": "HSK-5A-Textbook.pdf",
+      "pagina": 63,
+      "paginaPdf": 75
+     },
+     "caderno": {
+      "arquivo": "HSK-5A-Workbook.pdf",
+      "paginaPdf": 60
+     }
+    },
+    {
+     "id": "hsk5-l9",
+     "n": 9,
+     "titulo": "别样鲁迅",
+     "etapa": "Unidade 3 · 倾听故事 · Ouvir histórias",
+     "livro": {
+      "arquivo": "HSK-5A-Textbook.pdf",
+      "pagina": 71,
+      "paginaPdf": 83
+     },
+     "caderno": {
+      "arquivo": "HSK-5A-Workbook.pdf",
+      "paginaPdf": 67
+     }
+    },
+    {
+     "id": "hsk5-l10",
+     "n": 10,
+     "titulo": "争论的奇迹",
+     "etapa": "Unidade 4 · 走近科学 · Perto da ciência",
+     "livro": {
+      "arquivo": "HSK-5A-Textbook.pdf",
+      "pagina": 80,
+      "paginaPdf": 92
+     },
+     "caderno": {
+      "arquivo": "HSK-5A-Workbook.pdf",
+      "paginaPdf": 75
+     }
+    },
+    {
+     "id": "hsk5-l11",
+     "n": 11,
+     "titulo": "闹钟的危害",
+     "etapa": "Unidade 4 · 走近科学 · Perto da ciência",
+     "livro": {
+      "arquivo": "HSK-5A-Textbook.pdf",
+      "pagina": 88,
+      "paginaPdf": 100
+     },
+     "caderno": {
+      "arquivo": "HSK-5A-Workbook.pdf",
+      "paginaPdf": 82
+     }
+    },
+    {
+     "id": "hsk5-l12",
+     "n": 12,
+     "titulo": "海外用户玩儿微信",
+     "etapa": "Unidade 4 · 走近科学 · Perto da ciência",
+     "livro": {
+      "arquivo": "HSK-5A-Textbook.pdf",
+      "pagina": 97,
+      "paginaPdf": 109
+     },
+     "caderno": {
+      "arquivo": "HSK-5A-Workbook.pdf",
+      "paginaPdf": 89
+     },
+     "mockDepois": 2
+    },
+    {
+     "id": "hsk5-l13",
+     "n": 13,
+     "titulo": "锯掉生活的“筐底”",
+     "etapa": "Unidade 5 · 放眼世界 · Olhar para o mundo",
+     "livro": {
+      "arquivo": "HSK-5A-Textbook.pdf",
+      "pagina": 106,
+      "paginaPdf": 117
+     },
+     "caderno": {
+      "arquivo": "HSK-5A-Workbook.pdf",
+      "paginaPdf": 97
+     }
+    },
+    {
+     "id": "hsk5-l14",
+     "n": 14,
+     "titulo": "北京的四合院",
+     "etapa": "Unidade 5 · 放眼世界 · Olhar para o mundo",
+     "livro": {
+      "arquivo": "HSK-5A-Textbook.pdf",
+      "pagina": 114,
+      "paginaPdf": 125
+     },
+     "caderno": {
+      "arquivo": "HSK-5A-Workbook.pdf",
+      "paginaPdf": 104
+     }
+    },
+    {
+     "id": "hsk5-l15",
+     "n": 15,
+     "titulo": "纸上谈兵",
+     "etapa": "Unidade 5 · 放眼世界 · Olhar para o mundo",
+     "livro": {
+      "arquivo": "HSK-5A-Textbook.pdf",
+      "pagina": 123,
+      "paginaPdf": 134
+     },
+     "caderno": {
+      "arquivo": "HSK-5A-Workbook.pdf",
+      "paginaPdf": 111
+     }
+    },
+    {
+     "id": "hsk5-l16",
+     "n": 16,
+     "titulo": "体重与节食",
+     "etapa": "Unidade 6 · 修养身心 · Corpo e mente",
+     "livro": {
+      "arquivo": "HSK-5A-Textbook.pdf",
+      "pagina": 134,
+      "paginaPdf": 144
+     },
+     "caderno": {
+      "arquivo": "HSK-5A-Workbook.pdf",
+      "paginaPdf": 119
+     }
+    },
+    {
+     "id": "hsk5-l17",
+     "n": 17,
+     "titulo": "在最美好的时刻离开",
+     "etapa": "Unidade 6 · 修养身心 · Corpo e mente",
+     "livro": {
+      "arquivo": "HSK-5A-Textbook.pdf",
+      "pagina": 142,
+      "paginaPdf": 152
+     },
+     "caderno": {
+      "arquivo": "HSK-5A-Workbook.pdf",
+      "paginaPdf": 126
+     }
+    },
+    {
+     "id": "hsk5-l18",
+     "n": 18,
+     "titulo": "抽象艺术美不美",
+     "etapa": "Unidade 6 · 修养身心 · Corpo e mente",
+     "livro": {
+      "arquivo": "HSK-5A-Textbook.pdf",
+      "pagina": 150,
+      "paginaPdf": 160
+     },
+     "caderno": {
+      "arquivo": "HSK-5A-Workbook.pdf",
+      "paginaPdf": 133
+     },
+     "mockDepois": 3
+    },
+    {
+     "id": "hsk5-l19",
+     "n": 19,
+     "titulo": "家乡的萝卜饼",
+     "etapa": "Unidade 7 · 交流文化 · Troca cultural",
+     "livro": {
+      "arquivo": "HSK-5B-Textbook.pdf",
+      "pagina": 2,
+      "paginaPdf": 15
+     },
+     "caderno": {
+      "arquivo": "HSK-5B-Workbook.pdf",
+      "paginaPdf": 10,
+      "transcricaoPdf": 161
+     }
+    },
+    {
+     "id": "hsk5-l20",
+     "n": 20,
+     "titulo": "小人书摊",
+     "etapa": "Unidade 7 · 交流文化 · Troca cultural",
+     "livro": {
+      "arquivo": "HSK-5B-Textbook.pdf",
+      "pagina": 10,
+      "paginaPdf": 23
+     },
+     "caderno": {
+      "arquivo": "HSK-5B-Workbook.pdf",
+      "paginaPdf": 17,
+      "transcricaoPdf": 164
+     }
+    },
+    {
+     "id": "hsk5-l21",
+     "n": 21,
+     "titulo": "汉字叔叔：一个美国人的汉字情缘",
+     "etapa": "Unidade 7 · 交流文化 · Troca cultural",
+     "livro": {
+      "arquivo": "HSK-5B-Textbook.pdf",
+      "pagina": 18,
+      "paginaPdf": 31
+     },
+     "caderno": {
+      "arquivo": "HSK-5B-Workbook.pdf",
+      "paginaPdf": 24,
+      "transcricaoPdf": 167
+     }
+    },
+    {
+     "id": "hsk5-l22",
+     "n": 22,
+     "titulo": "阅读与思考",
+     "etapa": "Unidade 8 · 体会教育 · Entender a educação",
+     "livro": {
+      "arquivo": "HSK-5B-Textbook.pdf",
+      "pagina": 28,
+      "paginaPdf": 41
+     },
+     "caderno": {
+      "arquivo": "HSK-5B-Workbook.pdf",
+      "paginaPdf": 32,
+      "transcricaoPdf": 170
+     }
+    },
+    {
+     "id": "hsk5-l23",
+     "n": 23,
+     "titulo": "放手",
+     "etapa": "Unidade 8 · 体会教育 · Entender a educação",
+     "livro": {
+      "arquivo": "HSK-5B-Textbook.pdf",
+      "pagina": 35,
+      "paginaPdf": 48
+     },
+     "caderno": {
+      "arquivo": "HSK-5B-Workbook.pdf",
+      "paginaPdf": 39,
+      "transcricaoPdf": 173
+     }
+    },
+    {
+     "id": "hsk5-l24",
+     "n": 24,
+     "titulo": "支教行动",
+     "etapa": "Unidade 8 · 体会教育 · Entender a educação",
+     "livro": {
+      "arquivo": "HSK-5B-Textbook.pdf",
+      "pagina": 43,
+      "paginaPdf": 56
+     },
+     "caderno": {
+      "arquivo": "HSK-5B-Workbook.pdf",
+      "paginaPdf": 46,
+      "transcricaoPdf": 176
+     },
+     "mockDepois": 4
+    },
+    {
+     "id": "hsk5-l25",
+     "n": 25,
+     "titulo": "给自己加满水",
+     "etapa": "Unidade 9 · 感受人生 · Sentir a vida",
+     "livro": {
+      "arquivo": "HSK-5B-Textbook.pdf",
+      "pagina": 52,
+      "paginaPdf": 65
+     },
+     "caderno": {
+      "arquivo": "HSK-5B-Workbook.pdf",
+      "paginaPdf": 54,
+      "transcricaoPdf": 179
+     }
+    },
+    {
+     "id": "hsk5-l26",
+     "n": 26,
+     "titulo": "你属于哪一种“忙”",
+     "etapa": "Unidade 9 · 感受人生 · Sentir a vida",
+     "livro": {
+      "arquivo": "HSK-5B-Textbook.pdf",
+      "pagina": 59,
+      "paginaPdf": 72
+     },
+     "caderno": {
+      "arquivo": "HSK-5B-Workbook.pdf",
+      "paginaPdf": 61,
+      "transcricaoPdf": 182
+     }
+    },
+    {
+     "id": "hsk5-l27",
+     "n": 27,
+     "titulo": "下棋",
+     "etapa": "Unidade 9 · 感受人生 · Sentir a vida",
+     "livro": {
+      "arquivo": "HSK-5B-Textbook.pdf",
+      "pagina": 67,
+      "paginaPdf": 80
+     },
+     "caderno": {
+      "arquivo": "HSK-5B-Workbook.pdf",
+      "paginaPdf": 68,
+      "transcricaoPdf": 185
+     }
+    },
+    {
+     "id": "hsk5-l28",
+     "n": 28,
+     "titulo": "最受欢迎的毕业生",
+     "etapa": "Unidade 10 · 关注经济 · Economia",
+     "livro": {
+      "arquivo": "HSK-5B-Textbook.pdf",
+      "pagina": 76,
+      "paginaPdf": 89
+     },
+     "caderno": {
+      "arquivo": "HSK-5B-Workbook.pdf",
+      "paginaPdf": 76,
+      "transcricaoPdf": 188
+     }
+    },
+    {
+     "id": "hsk5-l29",
+     "n": 29,
+     "titulo": "培养对手",
+     "etapa": "Unidade 10 · 关注经济 · Economia",
+     "livro": {
+      "arquivo": "HSK-5B-Textbook.pdf",
+      "pagina": 84,
+      "paginaPdf": 97
+     },
+     "caderno": {
+      "arquivo": "HSK-5B-Workbook.pdf",
+      "paginaPdf": 83,
+      "transcricaoPdf": 191
+     }
+    },
+    {
+     "id": "hsk5-l30",
+     "n": 30,
+     "titulo": "竞争让市场更高效",
+     "etapa": "Unidade 10 · 关注经济 · Economia",
+     "livro": {
+      "arquivo": "HSK-5B-Textbook.pdf",
+      "pagina": 92,
+      "paginaPdf": 105
+     },
+     "caderno": {
+      "arquivo": "HSK-5B-Workbook.pdf",
+      "paginaPdf": 90,
+      "transcricaoPdf": 194
+     },
+     "mockDepois": 5
+    },
+    {
+     "id": "hsk5-l31",
+     "n": 31,
+     "titulo": "登门槛效应",
+     "etapa": "Unidade 11 · 观察社会 · Observar a sociedade",
+     "livro": {
+      "arquivo": "HSK-5B-Textbook.pdf",
+      "pagina": 102,
+      "paginaPdf": 114
+     },
+     "caderno": {
+      "arquivo": "HSK-5B-Workbook.pdf",
+      "paginaPdf": 98,
+      "transcricaoPdf": 197
+     }
+    },
+    {
+     "id": "hsk5-l32",
+     "n": 32,
+     "titulo": "身边的环保",
+     "etapa": "Unidade 11 · 观察社会 · Observar a sociedade",
+     "livro": {
+      "arquivo": "HSK-5B-Textbook.pdf",
+      "pagina": 110,
+      "paginaPdf": 122
+     },
+     "caderno": {
+      "arquivo": "HSK-5B-Workbook.pdf",
+      "paginaPdf": 105,
+      "transcricaoPdf": 200
+     }
+    },
+    {
+     "id": "hsk5-l33",
+     "n": 33,
+     "titulo": "以堵治堵——缓解交通有妙招",
+     "etapa": "Unidade 11 · 观察社会 · Observar a sociedade",
+     "livro": {
+      "arquivo": "HSK-5B-Textbook.pdf",
+      "pagina": 118,
+      "paginaPdf": 130
+     },
+     "caderno": {
+      "arquivo": "HSK-5B-Workbook.pdf",
+      "paginaPdf": 112,
+      "transcricaoPdf": 203
+     }
+    },
+    {
+     "id": "hsk5-l34",
+     "n": 34,
+     "titulo": "鸟儿的护肤术",
+     "etapa": "Unidade 12 · 亲近自然 · Perto da natureza",
+     "livro": {
+      "arquivo": "HSK-5B-Textbook.pdf",
+      "pagina": 128,
+      "paginaPdf": 139
+     },
+     "caderno": {
+      "arquivo": "HSK-5B-Workbook.pdf",
+      "paginaPdf": 120,
+      "transcricaoPdf": 206
+     }
+    },
+    {
+     "id": "hsk5-l35",
+     "n": 35,
+     "titulo": "植物会出汗",
+     "etapa": "Unidade 12 · 亲近自然 · Perto da natureza",
+     "livro": {
+      "arquivo": "HSK-5B-Textbook.pdf",
+      "pagina": 136,
+      "paginaPdf": 147
+     },
+     "caderno": {
+      "arquivo": "HSK-5B-Workbook.pdf",
+      "paginaPdf": 127,
+      "transcricaoPdf": 209
+     }
+    },
+    {
+     "id": "hsk5-l36",
+     "n": 36,
+     "titulo": "老舍与养花",
+     "etapa": "Unidade 12 · 亲近自然 · Perto da natureza",
+     "livro": {
+      "arquivo": "HSK-5B-Textbook.pdf",
+      "pagina": 144,
+      "paginaPdf": 155
+     },
+     "caderno": {
+      "arquivo": "HSK-5B-Workbook.pdf",
+      "paginaPdf": 134,
+      "transcricaoPdf": 212
+     },
+     "mockDepois": 6
+    }
+   ],
+   "materiais": [
+    {
+     "nome": "HSK 5A Standard Course Book",
+     "url": "https://drive.google.com/file/d/1AjF8fWWVXLzAL1biIbi6adqMA2v34GRT/view?usp=sharing"
+    },
+    {
+     "nome": "HSK 5A Standard Course Book Audio",
+     "url": "https://drive.google.com/drive/folders/1M3MLiQfdS6hfr1CIyAeTLtU8Sln1VaGh?usp=sharing"
+    },
+    {
+     "nome": "HSK 5A Standard Course Book Answers",
+     "url": "https://docs.google.com/document/d/1OL82Q34b-UhUDG31fGEEztsfCgfnaNlr/edit?usp=sharing&ouid=113935192008493393299&rtpof=true&sd=true"
+    },
+    {
+     "nome": "HSK 5A Workbook",
+     "url": "https://drive.google.com/file/d/1swxRoHTlYrnFT065LUzUv9QJmuscI80n/view?usp=sharing"
+    },
+    {
+     "nome": "HSK 5A Workbook Audio",
+     "url": "https://drive.google.com/drive/folders/13QBuEd4pl6-gxKfQRcx9kVkpzQbsYAnk?usp=sharing"
+    },
+    {
+     "nome": "HSK 5A Workbook Answers",
+     "url": "https://drive.google.com/file/d/1T6owZC7c1LIZEMKAbexpdEvR19yiDtFC/view?usp=sharing"
+    },
+    {
+     "nome": "HSK 5B Standard Course Book",
+     "url": "https://drive.google.com/file/d/17jvhu1eyteUQPmsyCg7NiUhCqS46eg4a/view?usp=sharing"
+    },
+    {
+     "nome": "HSK 5B Standard Course Book Audio",
+     "url": "https://drive.google.com/drive/folders/1k98GvAp_ZN5fsdPc1KtqXbHYzf_wFLjk?usp=sharing"
+    },
+    {
+     "nome": "HSK 5B Standard Course Book Answers",
+     "url": "https://docs.google.com/document/d/15lW9_V7eYmI8UsPktJssAxImsI2kUK2L/edit?usp=sharing&ouid=113935192008493393299&rtpof=true&sd=true"
+    },
+    {
+     "nome": "HSK 5B Workbook",
+     "url": "https://drive.google.com/file/d/18maJQ51MdhMTozltUE55Ar3WWBNsFyL9/view?usp=sharing"
+    },
+    {
+     "nome": "HSK 5B Workbook Audio",
+     "url": "https://drive.google.com/drive/folders/1e798r1F_wIMBaBq8TgEhMUD-vpRMwtU0?usp=sharing"
+    },
+    {
+     "nome": "HSK 5B Workbook Answers",
+     "url": "https://drive.google.com/file/d/1U2pvv8iZXoAZDnNn9Sz7SPswrakWDNBG/view?usp=sharing"
+    },
+    {
+     "nome": "HSK 5 Mock Test / Past Papers",
+     "url": "https://drive.google.com/drive/folders/1udYx3cHJJducbDfQKatUxrd4dWhFUZ7M?usp=sharing"
+    },
+    {
+     "nome": "HSK 5 Vocabulary List",
+     "url": "https://drive.google.com/file/d/1XjZsCRJAYUOqPoQn6bEDpEXBzhw8aPNv/view?usp=sharing"
+    }
+   ],
+   "flashcards": [
+    {
+     "nome": "HSK 5 Anki Flashcards",
+     "url": "https://ankiweb.net/shared/info/236250141"
+    },
+    {
+     "nome": "HSK 5 Quizlet Flashcards",
+     "url": "https://quizlet.com/281451065/hsk-5-vocabulary-flash-cards/"
+    },
+    {
+     "nome": "HSK 5 Quizlet Flashcards (1300 new words)",
+     "url": "https://quizlet.com/cn/305212355/new-words-hsk-5-flash-cards/"
+    }
+   ],
+   "caracteres": [
+    {
+     "nome": "HSK 5 Characters Practice Sheet",
+     "url": "https://drive.google.com/file/d/1ypbatbv2tIv-wSAHg_7EzQamUQ1G6r_J/view?usp=sharing"
+    }
+   ]
+  },
+  {
+   "nivel": 6,
+   "palavrasAcumuladas": 5000,
+   "horasPorLicao": "6-8",
+   "licoes": [
+    {
+     "id": "hsk6-l1",
+     "n": 1,
+     "titulo": "孩子给我们的启示",
+     "etapa": "Unidade 1 · 生活点滴 · Momentos da vida",
+     "livro": {
+      "arquivo": "HSK-6A-Textbook.pdf",
+      "pagina": 2,
+      "paginaPdf": 15
+     },
+     "caderno": {
+      "arquivo": "HSK-6A-Workbook.pdf",
+      "paginaPdf": 10
+     }
+    },
+    {
+     "id": "hsk6-l2",
+     "n": 2,
+     "titulo": "父母之爱",
+     "etapa": "Unidade 1 · 生活点滴 · Momentos da vida",
+     "livro": {
+      "arquivo": "HSK-6A-Textbook.pdf",
+      "pagina": 12,
+      "paginaPdf": 25
+     },
+     "caderno": {
+      "arquivo": "HSK-6A-Workbook.pdf",
+      "paginaPdf": 18
+     }
+    },
+    {
+     "id": "hsk6-l3",
+     "n": 3,
+     "titulo": "一盒月饼",
+     "etapa": "Unidade 1 · 生活点滴 · Momentos da vida",
+     "livro": {
+      "arquivo": "HSK-6A-Textbook.pdf",
+      "pagina": 21,
+      "paginaPdf": 34
+     },
+     "caderno": {
+      "arquivo": "HSK-6A-Workbook.pdf",
+      "paginaPdf": 26
+     }
+    },
+    {
+     "id": "hsk6-l4",
+     "n": 4,
+     "titulo": "完美的胜利",
+     "etapa": "Unidade 1 · 生活点滴 · Momentos da vida",
+     "livro": {
+      "arquivo": "HSK-6A-Textbook.pdf",
+      "pagina": 32,
+      "paginaPdf": 45
+     },
+     "caderno": {
+      "arquivo": "HSK-6A-Workbook.pdf",
+      "paginaPdf": 34
+     }
+    },
+    {
+     "id": "hsk6-l5",
+     "n": 5,
+     "titulo": "学一门外语需要理由吗",
+     "etapa": "Unidade 2 · 不甘平庸 · Não se conformar",
+     "livro": {
+      "arquivo": "HSK-6A-Textbook.pdf",
+      "pagina": 42,
+      "paginaPdf": 55
+     },
+     "caderno": {
+      "arquivo": "HSK-6A-Workbook.pdf",
+      "paginaPdf": 44
+     }
+    },
+    {
+     "id": "hsk6-l6",
+     "n": 6,
+     "titulo": "当好职场插班生",
+     "etapa": "Unidade 2 · 不甘平庸 · Não se conformar",
+     "livro": {
+      "arquivo": "HSK-6A-Textbook.pdf",
+      "pagina": 53,
+      "paginaPdf": 66
+     },
+     "caderno": {
+      "arquivo": "HSK-6A-Workbook.pdf",
+      "paginaPdf": 52
+     }
+    },
+    {
+     "id": "hsk6-l7",
+     "n": 7,
+     "titulo": "我的人生我做主",
+     "etapa": "Unidade 2 · 不甘平庸 · Não se conformar",
+     "livro": {
+      "arquivo": "HSK-6A-Textbook.pdf",
+      "pagina": 62,
+      "paginaPdf": 75
+     },
+     "caderno": {
+      "arquivo": "HSK-6A-Workbook.pdf",
+      "paginaPdf": 60
+     }
+    },
+    {
+     "id": "hsk6-l8",
+     "n": 8,
+     "titulo": "遇见原来的我",
+     "etapa": "Unidade 2 · 不甘平庸 · Não se conformar",
+     "livro": {
+      "arquivo": "HSK-6A-Textbook.pdf",
+      "pagina": 73,
+      "paginaPdf": 86
+     },
+     "caderno": {
+      "arquivo": "HSK-6A-Workbook.pdf",
+      "paginaPdf": 68
+     },
+     "mockDepois": 1
+    },
+    {
+     "id": "hsk6-l9",
+     "n": 9,
+     "titulo": "不用手机的日子",
+     "etapa": "Unidade 3 · 多彩社会 · Sociedade colorida",
+     "livro": {
+      "arquivo": "HSK-6A-Textbook.pdf",
+      "pagina": 84,
+      "paginaPdf": 97
+     },
+     "caderno": {
+      "arquivo": "HSK-6A-Workbook.pdf",
+      "paginaPdf": 78
+     }
+    },
+    {
+     "id": "hsk6-l10",
+     "n": 10,
+     "titulo": "全球化视野中的中国饮食",
+     "etapa": "Unidade 3 · 多彩社会 · Sociedade colorida",
+     "livro": {
+      "arquivo": "HSK-6A-Textbook.pdf",
+      "pagina": 95,
+      "paginaPdf": 108
+     },
+     "caderno": {
+      "arquivo": "HSK-6A-Workbook.pdf",
+      "paginaPdf": 86
+     }
+    },
+    {
+     "id": "hsk6-l11",
+     "n": 11,
+     "titulo": "我不在时，猫在干什么",
+     "etapa": "Unidade 3 · 多彩社会 · Sociedade colorida",
+     "livro": {
+      "arquivo": "HSK-6A-Textbook.pdf",
+      "pagina": 104,
+      "paginaPdf": 117
+     },
+     "caderno": {
+      "arquivo": "HSK-6A-Workbook.pdf",
+      "paginaPdf": 94
+     }
+    },
+    {
+     "id": "hsk6-l12",
+     "n": 12,
+     "titulo": "我们都爱白噪音",
+     "etapa": "Unidade 3 · 多彩社会 · Sociedade colorida",
+     "livro": {
+      "arquivo": "HSK-6A-Textbook.pdf",
+      "pagina": 114,
+      "paginaPdf": 127
+     },
+     "caderno": {
+      "arquivo": "HSK-6A-Workbook.pdf",
+      "paginaPdf": 102
+     }
+    },
+    {
+     "id": "hsk6-l13",
+     "n": 13,
+     "titulo": "从旅游指南看世事变迁",
+     "etapa": "Unidade 4 · 走遍天下 · Viajar pelo mundo",
+     "livro": {
+      "arquivo": "HSK-6A-Textbook.pdf",
+      "pagina": 124,
+      "paginaPdf": 137
+     },
+     "caderno": {
+      "arquivo": "HSK-6A-Workbook.pdf",
+      "paginaPdf": 112
+     }
+    },
+    {
+     "id": "hsk6-l14",
+     "n": 14,
+     "titulo": "背着电饭锅拍北极",
+     "etapa": "Unidade 4 · 走遍天下 · Viajar pelo mundo",
+     "livro": {
+      "arquivo": "HSK-6A-Textbook.pdf",
+      "pagina": 135,
+      "paginaPdf": 148
+     },
+     "caderno": {
+      "arquivo": "HSK-6A-Workbook.pdf",
+      "paginaPdf": 120
+     }
+    },
+    {
+     "id": "hsk6-l15",
+     "n": 15,
+     "titulo": "山脉上的雕刻",
+     "etapa": "Unidade 4 · 走遍天下 · Viajar pelo mundo",
+     "livro": {
+      "arquivo": "HSK-6A-Textbook.pdf",
+      "pagina": 144,
+      "paginaPdf": 157
+     },
+     "caderno": {
+      "arquivo": "HSK-6A-Workbook.pdf",
+      "paginaPdf": 128
+     }
+    },
+    {
+     "id": "hsk6-l16",
+     "n": 16,
+     "titulo": "徐健和他的野生动物摄影师们",
+     "etapa": "Unidade 4 · 走遍天下 · Viajar pelo mundo",
+     "livro": {
+      "arquivo": "HSK-6A-Textbook.pdf",
+      "pagina": 155,
+      "paginaPdf": 168
+     },
+     "caderno": {
+      "arquivo": "HSK-6A-Workbook.pdf",
+      "paginaPdf": 136
+     },
+     "mockDepois": 2
+    },
+    {
+     "id": "hsk6-l17",
+     "n": 17,
+     "titulo": "小动物眼中的慢世界",
+     "etapa": "Unidade 5 · 美丽家园 · Nosso belo lar",
+     "livro": {
+      "arquivo": "HSK-6A-Textbook.pdf",
+      "pagina": 166,
+      "paginaPdf": 179
+     },
+     "caderno": {
+      "arquivo": "HSK-6A-Workbook.pdf",
+      "paginaPdf": 146
+     }
+    },
+    {
+     "id": "hsk6-l18",
+     "n": 18,
+     "titulo": "神奇的丝瓜",
+     "etapa": "Unidade 5 · 美丽家园 · Nosso belo lar",
+     "livro": {
+      "arquivo": "HSK-6A-Textbook.pdf",
+      "pagina": 176,
+      "paginaPdf": 189
+     },
+     "caderno": {
+      "arquivo": "HSK-6A-Workbook.pdf",
+      "paginaPdf": 154
+     }
+    },
+    {
+     "id": "hsk6-l19",
+     "n": 19,
+     "titulo": "无阳光的深海世界",
+     "etapa": "Unidade 5 · 美丽家园 · Nosso belo lar",
+     "livro": {
+      "arquivo": "HSK-6A-Textbook.pdf",
+      "pagina": 185,
+      "paginaPdf": 198
+     },
+     "caderno": {
+      "arquivo": "HSK-6A-Workbook.pdf",
+      "paginaPdf": 162
+     }
+    },
+    {
+     "id": "hsk6-l20",
+     "n": 20,
+     "titulo": "金鸡窝",
+     "etapa": "Unidade 5 · 美丽家园 · Nosso belo lar",
+     "livro": {
+      "arquivo": "HSK-6A-Textbook.pdf",
+      "pagina": 195,
+      "paginaPdf": 208
+     },
+     "caderno": {
+      "arquivo": "HSK-6A-Workbook.pdf",
+      "paginaPdf": 170
+     },
+     "mockDepois": 3
+    },
+    {
+     "id": "hsk6-l21",
+     "n": 21,
+     "titulo": "未来商店",
+     "etapa": "Unidade 6 · 趣味世界 · Mundo divertido",
+     "livro": {
+      "arquivo": "HSK-6B-Textbook.pdf",
+      "pagina": 2,
+      "paginaPdf": 17
+     },
+     "caderno": {
+      "arquivo": "HSK-6B-Workbook.pdf",
+      "paginaPdf": 11
+     }
+    },
+    {
+     "id": "hsk6-l22",
+     "n": 22,
+     "titulo": "2050年的汽车什么样",
+     "etapa": "Unidade 6 · 趣味世界 · Mundo divertido",
+     "livro": {
+      "arquivo": "HSK-6B-Textbook.pdf",
+      "pagina": 11,
+      "paginaPdf": 26
+     },
+     "caderno": {
+      "arquivo": "HSK-6B-Workbook.pdf",
+      "paginaPdf": 19
+     }
+    },
+    {
+     "id": "hsk6-l23",
+     "n": 23,
+     "titulo": "大数据时代",
+     "etapa": "Unidade 6 · 趣味世界 · Mundo divertido",
+     "livro": {
+      "arquivo": "HSK-6B-Textbook.pdf",
+      "pagina": 21,
+      "paginaPdf": 36
+     },
+     "caderno": {
+      "arquivo": "HSK-6B-Workbook.pdf",
+      "paginaPdf": 27
+     }
+    },
+    {
+     "id": "hsk6-l24",
+     "n": 24,
+     "titulo": "体育明星们的离奇遭遇",
+     "etapa": "Unidade 6 · 趣味世界 · Mundo divertido",
+     "livro": {
+      "arquivo": "HSK-6B-Textbook.pdf",
+      "pagina": 30,
+      "paginaPdf": 45
+     },
+     "caderno": {
+      "arquivo": "HSK-6B-Workbook.pdf",
+      "paginaPdf": 35
+     }
+    },
+    {
+     "id": "hsk6-l25",
+     "n": 25,
+     "titulo": "草船借箭",
+     "etapa": "Unidade 7 · 经典阅读 · Ler os clássicos",
+     "livro": {
+      "arquivo": "HSK-6B-Textbook.pdf",
+      "pagina": 40,
+      "paginaPdf": 55
+     },
+     "caderno": {
+      "arquivo": "HSK-6B-Workbook.pdf",
+      "paginaPdf": 45
+     }
+    },
+    {
+     "id": "hsk6-l26",
+     "n": 26,
+     "titulo": "奇异的灯光",
+     "etapa": "Unidade 7 · 经典阅读 · Ler os clássicos",
+     "livro": {
+      "arquivo": "HSK-6B-Textbook.pdf",
+      "pagina": 50,
+      "paginaPdf": 65
+     },
+     "caderno": {
+      "arquivo": "HSK-6B-Workbook.pdf",
+      "paginaPdf": 53
+     }
+    },
+    {
+     "id": "hsk6-l27",
+     "n": 27,
+     "titulo": "完璧归赵",
+     "etapa": "Unidade 7 · 经典阅读 · Ler os clássicos",
+     "livro": {
+      "arquivo": "HSK-6B-Textbook.pdf",
+      "pagina": 59,
+      "paginaPdf": 74
+     },
+     "caderno": {
+      "arquivo": "HSK-6B-Workbook.pdf",
+      "paginaPdf": 61
+     }
+    },
+    {
+     "id": "hsk6-l28",
+     "n": 28,
+     "titulo": "高山流水遇知音",
+     "etapa": "Unidade 7 · 经典阅读 · Ler os clássicos",
+     "livro": {
+      "arquivo": "HSK-6B-Textbook.pdf",
+      "pagina": 69,
+      "paginaPdf": 84
+     },
+     "caderno": {
+      "arquivo": "HSK-6B-Workbook.pdf",
+      "paginaPdf": 69
+     },
+     "mockDepois": 4
+    },
+    {
+     "id": "hsk6-l29",
+     "n": 29,
+     "titulo": "“笑”的备忘录",
+     "etapa": "Unidade 8 · 人体探秘 · Explorar o corpo humano",
+     "livro": {
+      "arquivo": "HSK-6B-Textbook.pdf",
+      "pagina": 80,
+      "paginaPdf": 95
+     },
+     "caderno": {
+      "arquivo": "HSK-6B-Workbook.pdf",
+      "paginaPdf": 79
+     }
+    },
+    {
+     "id": "hsk6-l30",
+     "n": 30,
+     "titulo": "你睡好了吗",
+     "etapa": "Unidade 8 · 人体探秘 · Explorar o corpo humano",
+     "livro": {
+      "arquivo": "HSK-6B-Textbook.pdf",
+      "pagina": 91,
+      "paginaPdf": 106
+     },
+     "caderno": {
+      "arquivo": "HSK-6B-Workbook.pdf",
+      "paginaPdf": 87
+     }
+    },
+    {
+     "id": "hsk6-l31",
+     "n": 31,
+     "titulo": "运动的学问",
+     "etapa": "Unidade 8 · 人体探秘 · Explorar o corpo humano",
+     "livro": {
+      "arquivo": "HSK-6B-Textbook.pdf",
+      "pagina": 100,
+      "paginaPdf": 115
+     },
+     "caderno": {
+      "arquivo": "HSK-6B-Workbook.pdf",
+      "paginaPdf": 95
+     }
+    },
+    {
+     "id": "hsk6-l32",
+     "n": 32,
+     "titulo": "有时，不妨悲伤",
+     "etapa": "Unidade 8 · 人体探秘 · Explorar o corpo humano",
+     "livro": {
+      "arquivo": "HSK-6B-Textbook.pdf",
+      "pagina": 110,
+      "paginaPdf": 125
+     },
+     "caderno": {
+      "arquivo": "HSK-6B-Workbook.pdf",
+      "paginaPdf": 103
+     }
+    },
+    {
+     "id": "hsk6-l33",
+     "n": 33,
+     "titulo": "怀念慢生活",
+     "etapa": "Unidade 9 · 古今博览 · Do antigo ao moderno",
+     "livro": {
+      "arquivo": "HSK-6B-Textbook.pdf",
+      "pagina": 122,
+      "paginaPdf": 137
+     },
+     "caderno": {
+      "arquivo": "HSK-6B-Workbook.pdf",
+      "paginaPdf": 113
+     }
+    },
+    {
+     "id": "hsk6-l34",
+     "n": 34,
+     "titulo": "为文物而生的人",
+     "etapa": "Unidade 9 · 古今博览 · Do antigo ao moderno",
+     "livro": {
+      "arquivo": "HSK-6B-Textbook.pdf",
+      "pagina": 131,
+      "paginaPdf": 146
+     },
+     "caderno": {
+      "arquivo": "HSK-6B-Workbook.pdf",
+      "paginaPdf": 121
+     }
+    },
+    {
+     "id": "hsk6-l35",
+     "n": 35,
+     "titulo": "走近木版年画",
+     "etapa": "Unidade 9 · 古今博览 · Do antigo ao moderno",
+     "livro": {
+      "arquivo": "HSK-6B-Textbook.pdf",
+      "pagina": 142,
+      "paginaPdf": 157
+     },
+     "caderno": {
+      "arquivo": "HSK-6B-Workbook.pdf",
+      "paginaPdf": 129
+     }
+    },
+    {
+     "id": "hsk6-l36",
+     "n": 36,
+     "titulo": "中国古代书院",
+     "etapa": "Unidade 9 · 古今博览 · Do antigo ao moderno",
+     "livro": {
+      "arquivo": "HSK-6B-Textbook.pdf",
+      "pagina": 153,
+      "paginaPdf": 168
+     },
+     "caderno": {
+      "arquivo": "HSK-6B-Workbook.pdf",
+      "paginaPdf": 137
+     },
+     "mockDepois": 5
+    },
+    {
+     "id": "hsk6-l37",
+     "n": 37,
+     "titulo": "警察的故事",
+     "etapa": "Unidade 10 · 热点追踪 · Temas em alta",
+     "livro": {
+      "arquivo": "HSK-6B-Textbook.pdf",
+      "pagina": 164,
+      "paginaPdf": 179
+     },
+     "caderno": {
+      "arquivo": "HSK-6B-Workbook.pdf",
+      "paginaPdf": 147
+     }
+    },
+    {
+     "id": "hsk6-l38",
+     "n": 38,
+     "titulo": "慧眼捕捉商机",
+     "etapa": "Unidade 10 · 热点追踪 · Temas em alta",
+     "livro": {
+      "arquivo": "HSK-6B-Textbook.pdf",
+      "pagina": 175,
+      "paginaPdf": 190
+     },
+     "caderno": {
+      "arquivo": "HSK-6B-Workbook.pdf",
+      "paginaPdf": 155
+     }
+    },
+    {
+     "id": "hsk6-l39",
+     "n": 39,
+     "titulo": "互联网时代的生活",
+     "etapa": "Unidade 10 · 热点追踪 · Temas em alta",
+     "livro": {
+      "arquivo": "HSK-6B-Textbook.pdf",
+      "pagina": 186,
+      "paginaPdf": 201
+     },
+     "caderno": {
+      "arquivo": "HSK-6B-Workbook.pdf",
+      "paginaPdf": 163
+     }
+    },
+    {
+     "id": "hsk6-l40",
+     "n": 40,
+     "titulo": "人类超能力会改变世界纪录吗",
+     "etapa": "Unidade 10 · 热点追踪 · Temas em alta",
+     "livro": {
+      "arquivo": "HSK-6B-Textbook.pdf",
+      "pagina": 196,
+      "paginaPdf": 211
+     },
+     "caderno": {
+      "arquivo": "HSK-6B-Workbook.pdf",
+      "paginaPdf": 171
+     },
+     "mockDepois": 6
+    }
+   ],
+   "materiais": [
+    {
+     "nome": "HSK 6A Standard Course Book",
+     "url": "https://drive.google.com/file/d/1H5eHQNgzoNWk02fj-e1od9_nlXWysr9X/view?usp=sharing"
+    },
+    {
+     "nome": "HSK 6A Standard Course Book Audio",
+     "url": "https://drive.google.com/drive/folders/1g6q5hlmbjdM7-WjIQCFzL6xh_OEDziup?usp=sharing"
+    },
+    {
+     "nome": "HSK 6A Standard Course Book Answers",
+     "url": "https://drive.google.com/file/d/10cUJgfCOyujnkHqad5Hmd-_ynpMTq0wQ/view?usp=sharing"
+    },
+    {
+     "nome": "HSK 6A Workbook",
+     "url": "https://drive.google.com/file/d/1a9FPk2HX8nqe0n4vv3LMPxqRUZHCnIF-/view?usp=sharing"
+    },
+    {
+     "nome": "HSK 6A Workbook Audio",
+     "url": "https://drive.google.com/drive/folders/1GYQ4eWrfEKYhmIZjOUekaLaVhB8IEoqm?usp=sharing"
+    },
+    {
+     "nome": "HSK 6A Workbook Answers",
+     "url": "https://drive.google.com/file/d/1kx1okg0U4Fay9aJ9xRC4s5SspgGtKGGa/view?usp=sharing"
+    },
+    {
+     "nome": "HSK 6B Standard Course Book",
+     "url": "https://drive.google.com/file/d/1070NgZXnw0DfyxzRyAhiyRtOFvk4xKBn/view?usp=sharing"
+    },
+    {
+     "nome": "HSK 6B Standard Course Book Audio",
+     "url": "https://drive.google.com/drive/folders/1XDwuhos6RynmEZQTH7_yd3gcJjE0q3Jn?usp=sharing"
+    },
+    {
+     "nome": "HSK 6B Standard Course Book Answers",
+     "url": "https://drive.google.com/file/d/1Pt66fZ-d7e-e9ujSSTVEuXVyevVGvSgM/view?usp=sharing"
+    },
+    {
+     "nome": "HSK 6B Workbook",
+     "url": "https://drive.google.com/file/d/1TTYH8Cq044kP0K-S29_UVoBXtBxXvSl1/view?usp=sharing"
+    },
+    {
+     "nome": "HSK 6B Workbook Audio",
+     "url": "https://drive.google.com/drive/folders/1FJ4tzDN8VO1zqZOujdccij07sULp4jK2?usp=sharing"
+    },
+    {
+     "nome": "HSK 6B Workbook Answers",
+     "url": "https://drive.google.com/file/d/1F9FQkOtmadFy8MQPoKIGOOfV-DQa4yF0/view?usp=sharing"
+    },
+    {
+     "nome": "HSK 6 Mock Test / Past Papers",
+     "url": "https://drive.google.com/drive/folders/1hp9dAdWPgyH9lyWEQbKWjteaVPm4Sctm?usp=sharing"
+    },
+    {
+     "nome": "HSK 6 Vocabulary List",
+     "url": "https://drive.google.com/file/d/113TPb1bXlUr35iJKihN0jKUxxFg4Atjn/view?usp=sharing"
+    },
+    {
+     "nome": "HSK 6 Vocabulary List Study Guide",
+     "url": "https://quizlet.com/study-guides/hsk-6-vocabulary-word-list-66702696-5642-4b69-92ed-82ae4e3351fb"
+    }
+   ],
+   "flashcards": [
+    {
+     "nome": "HSK 6 Anki Flashcards",
+     "url": "https://ankiweb.net/shared/info/202350676"
+    },
+    {
+     "nome": "HSK 6 Quizlet Flashcards",
+     "url": "https://quizlet.com/hk/879392957/hsk-6-vocabulary-flash-cards/"
+    },
+    {
+     "nome": "HSK 6 Quizlet Flashcards (1140 new words)",
+     "url": "https://quizlet.com/1131240063/new-hsk-6-vocabulary-list-extra-1140-on-top-of-new-hsk-5-flash-cards/"
+    }
+   ],
+   "caracteres": [
+    {
+     "nome": "HSK 6 Characters Practice Sheet",
+     "url": "https://drive.google.com/file/d/1dcS5MQiHX2JBcr5QDpj4L9rOXhkHGCFX/view?usp=sharing"
+    }
+   ]
+  }
+ ],
+ "habitoDiario": {
+  "minutos": 15,
+  "itens": [
+   "Revisar flashcards",
+   "Escolher um: imersão ou prática extra"
+  ]
+ },
+ "passosDaLicao": [
+  "Aprender o vocabulário e fazer uma prévia do texto com áudio",
+  "Estudar a gramática e escrever 2 ou 3 frases próprias",
+  "Relembrar o vocabulário da lição anterior sem o livro e fazer a audição do caderno",
+  "Imersão da semana e leitura do caderno (do HSK 3 em diante, também a escrita)",
+  "Autoteste sem o livro: lembrar e recontar o texto",
+  "Refazer o que errou no caderno e ouvir o áudio de novo"
+ ],
+ "preparacaoPinyin": [
+  "Iniciais e finais",
+  "Os quatro tons e o tom neutro",
+  "ui, un e iu são abreviações de uei, uen e iou",
+  "u depois de j, q, x e y se pronuncia ü",
+  "Os três sons da letra i: depois de z/c/s, depois de zh/ch/sh/r e nos demais casos"
+ ],
+ "audicao": [
+  {
+   "nome": "Online shopping in Chinese",
+   "canal": "Chinese Daily Podcast",
+   "duracao": "14:24",
+   "niveis": [
+    3,
+    4
+   ],
+   "url": "https://youtu.be/y5tLbhBE3hU?si=CPz_08_5yJ6NuJRA"
+  },
+  {
+   "nome": "What I eat in a day",
+   "canal": "Jiayou Chinese",
+   "duracao": "15:58",
+   "niveis": [
+    1,
+    2,
+    3
+   ],
+   "url": "https://youtu.be/oLHfnK9IVZs?si=ZCCqhaVgi9hyo-42"
+  },
+  {
+   "nome": "Self introduction in Chinese",
+   "canal": "Chinese Daily Podcast",
+   "duracao": "16:13",
+   "niveis": [
+    1,
+    2
+   ],
+   "url": "https://youtu.be/8MTp5dZoFGM?si=0XXA0Me8YShfKbqp"
+  },
+  {
+   "nome": "The great zodiac race",
+   "canal": "Chinese Daily Podcast",
+   "duracao": "18:33",
+   "niveis": [
+    3,
+    4
+   ],
+   "url": "https://youtu.be/DvSaq8UPv_w?si=f0SLvEbNtca9959J"
+  },
+  {
+   "nome": "Why you still can’t speak Chinese",
+   "canal": "Chinese Daily Podcast",
+   "duracao": "18:57",
+   "niveis": [
+    1,
+    2
+   ],
+   "url": "https://youtu.be/DVRy3l9ojq4?si=8_ppVoNFA755Bxvi"
+  },
+  {
+   "nome": "Spend a morning with me",
+   "canal": "Shuoshuo Chinese",
+   "duracao": "8:02",
+   "niveis": [
+    1,
+    2,
+    3
+   ],
+   "url": "https://youtu.be/V6SrjHDisDs?si=fnrrykhjfWCUBBJh"
+  },
+  {
+   "nome": "Don’t just wait for luck",
+   "canal": "Chinese Daily Podcast",
+   "duracao": "16:49",
+   "niveis": [
+    1,
+    2,
+    3
+   ],
+   "url": "https://youtu.be/bCKpG5OMKUE?si=9xU5UxGr2rKY1JkY"
+  },
+  {
+   "nome": "Why am I wearing winter clothes in Bali",
+   "canal": "Speak your Chinese",
+   "duracao": "8:53",
+   "niveis": [
+    3,
+    4
+   ],
+   "url": "https://youtu.be/aXpVa8hdzOo?si=bw6oSdtBy8_9zt5t"
+  },
+  {
+   "nome": "Are Chinese obsessed with white skin?",
+   "canal": "Mandarin Corner",
+   "duracao": "27:56",
+   "niveis": [
+    4,
+    5,
+    6
+   ],
+   "url": "https://youtu.be/g_oPAH6U4c4?si=2sS04gKUzBLeRXAv"
+  },
+  {
+   "nome": "Tea or Coffee?",
+   "canal": "Chinese Daily Podcast",
+   "duracao": "16:34",
+   "niveis": [
+    1,
+    2,
+    3
+   ],
+   "url": "https://youtu.be/GFPOvOvFgQI?si=JF65GeDwKuwu4Woe"
+  },
+  {
+   "nome": "Spend the day with me",
+   "canal": "Chilling Chinese",
+   "duracao": "4:28",
+   "niveis": [
+    1,
+    2
+   ],
+   "url": "https://youtu.be/l5eMUEGHv5Y?si=4VcUOuTk10vcl16w"
+  },
+  {
+   "nome": "Talking about Chinese beauty standards",
+   "canal": "Mandarin Corner",
+   "duracao": "38:05",
+   "niveis": [
+    4,
+    5
+   ],
+   "url": "https://youtu.be/XdcOx1tS2qE?si=jn7ftl0qXVcXO1XZ"
+  },
+  {
+   "nome": "The grumpy Chinese driver",
+   "canal": "Lazy Chinese",
+   "duracao": "5:11",
+   "niveis": [
+    3,
+    4
+   ],
+   "url": "https://youtu.be/qOFSoC9rEeo?si=BSrPqBnYfkR_GsG4"
+  },
+  {
+   "nome": "Learn Chinese through news: Workers",
+   "canal": "Sys Mandarin",
+   "duracao": "14:22",
+   "niveis": [
+    5,
+    6
+   ],
+   "url": "https://youtu.be/vViyglryf9s?si=waUzy1lPoWJBsQjY"
+  },
+  {
+   "nome": "Walk around Chengdu",
+   "canal": "Talk in Chinese Redred",
+   "duracao": "24:27",
+   "niveis": [
+    2,
+    3
+   ],
+   "url": "https://youtu.be/xlMBzIwAOlI?si=5P0_yjWep7ONxLfV"
+  },
+  {
+   "nome": "Talk about your day!",
+   "canal": "Chinese Daily Podcast",
+   "duracao": "9:07",
+   "niveis": [
+    1,
+    2
+   ],
+   "url": "https://youtu.be/MYQrQvbR8Vk?si=0QXFUapkXPQjpH8U"
+  },
+  {
+   "nome": "Spend a weekend with me",
+   "canal": "Shuoshuo Chinese",
+   "duracao": "12:40",
+   "niveis": [
+    2,
+    3,
+    4
+   ],
+   "url": "https://youtu.be/aQMDb0rvE9o?si=_O4vwYp482_SQo7-"
+  },
+  {
+   "nome": "Fast life vs slow life",
+   "canal": "Chinese Daily Podcast",
+   "duracao": "19:34",
+   "niveis": [
+    3,
+    4
+   ],
+   "url": "https://youtu.be/axmAzYilZKA?si=Krvs6p6AYZ3ZNs3W"
+  },
+  {
+   "nome": "Learn Chinese through news: Queen",
+   "canal": "Sys Mandarin",
+   "duracao": "23:11",
+   "niveis": [
+    5,
+    6
+   ],
+   "url": "https://youtu.be/QXOPS-EwkU4?si=K6sXXc44mKrJkww4"
+  },
+  {
+   "nome": "You just need these habits",
+   "canal": "Chinese Daily Podcast",
+   "duracao": "18:43",
+   "niveis": [
+    1,
+    2
+   ],
+   "url": "https://youtu.be/KN3YgmVew4U?si=7EeqDsITRFCucnEt"
+  },
+  {
+   "nome": "Survive Chinese restaurants",
+   "canal": "Chinese Daily Podcast",
+   "duracao": "14:49",
+   "niveis": [
+    3,
+    4
+   ],
+   "url": "https://youtu.be/qAbVNWgPRJE?si=NQODL4V0Dzz4mEJ5"
+  },
+  {
+   "nome": "Simplifying life",
+   "canal": "Blabla Chinese",
+   "duracao": "27:03",
+   "niveis": [
+    4,
+    5,
+    6
+   ],
+   "url": "https://youtu.be/MyOTPZs8LSo?si=tsd3obqERTL6NLNg"
+  },
+  {
+   "nome": "A rainy morning",
+   "canal": "Talk in Chinese Redred",
+   "duracao": "12:14",
+   "niveis": [
+    3,
+    4
+   ],
+   "url": "https://youtu.be/YjyY8CeIlJg?si=w4cga7LKcpB7P2YL"
+  },
+  {
+   "nome": "Declutter your life",
+   "canal": "Chinese Daily Podcast",
+   "duracao": "18:02",
+   "niveis": [
+    3,
+    4
+   ],
+   "url": "https://youtu.be/_oeqqZRVfG8?si=eb-c5yJNTrL8U6lM"
+  },
+  {
+   "nome": "Survived in an avalanche",
+   "canal": "Acquire Mandarin",
+   "duracao": "6:29",
+   "niveis": [
+    4,
+    5
+   ],
+   "url": "https://youtu.be/lf__2BzZQDE?si=9yV2T74CdBzwgjod"
+  },
+  {
+   "nome": "Slow travel in Thailand",
+   "canal": "Chinese tales with Xiao Lin",
+   "duracao": "13:26",
+   "niveis": [
+    3,
+    4,
+    5
+   ],
+   "url": "https://youtu.be/25MUMfUYMNc?si=oYl51-Bk3aTdsA-u"
+  },
+  {
+   "nome": "Daily Chinese tips",
+   "canal": "Chinese Daily Podcast",
+   "duracao": "15:59",
+   "niveis": [
+    1,
+    2
+   ],
+   "url": "https://youtu.be/uv8KNcXpels?si=2KYI9RHeF2ygGk60"
+  },
+  {
+   "nome": "Learn Chinese through news: Customers",
+   "canal": "Sys Mandarin",
+   "duracao": "10:21",
+   "niveis": [
+    5,
+    6
+   ],
+   "url": "https://youtu.be/1_0Qj13DS1E?si=brK-osbUupzF0usA"
+  },
+  {
+   "nome": "Learn Chinese through news: Laobei",
+   "canal": "Sys Mandarin",
+   "duracao": "14:14",
+   "niveis": [
+    5,
+    6
+   ],
+   "url": "https://youtu.be/9gFd_MHt9gg?si=8NaSZvdMUeiE0KVN"
+  },
+  {
+   "nome": "Exploring Chinese snacks",
+   "canal": "Acquire Mandarin",
+   "duracao": "7:57",
+   "niveis": [
+    4,
+    5
+   ],
+   "url": "https://youtu.be/QUHbQf_GuVg?si=oUDZR40j2JM2IPof"
+  },
+  {
+   "nome": "Stories of happiness",
+   "canal": "Chinese Daily Podcast",
+   "duracao": "16:58",
+   "niveis": [
+    3,
+    4
+   ],
+   "url": "https://youtu.be/0WsXRQFkY4s?si=Drq77zJ-o4CRB8lt"
+  },
+  {
+   "nome": "Learn Chinese With Story",
+   "canal": "Jiayun Chinese",
+   "duracao": "10:52",
+   "niveis": [
+    4
+   ],
+   "url": "https://youtu.be/J7kc_4jVnBQ?si=MmrD0uo9rOmo6lA_"
+  },
+  {
+   "nome": "Couchsurfing adventures",
+   "canal": "Acquire Mandarin",
+   "duracao": "14:22",
+   "niveis": [
+    4,
+    5,
+    6
+   ],
+   "url": "https://youtu.be/sYxsZ-g0IKI?si=RHr7fmzFGHTBCi9_"
+  },
+  {
+   "nome": "Learn Chinese through news: Astronomy",
+   "canal": "Sys Mandarin",
+   "duracao": "11:35",
+   "niveis": [
+    4,
+    5,
+    6
+   ],
+   "url": "https://youtu.be/BOPT2cQRVA4?si=coW1jOHN4jfr-l5U"
+  },
+  {
+   "nome": "Import-export beauty products factory",
+   "canal": "Mandarin Corner",
+   "duracao": "60:00",
+   "niveis": [
+    5,
+    6
+   ],
+   "url": "https://youtu.be/ylH-VEO5IbQ?si=e6h2iwwGMS1qO9ca"
+  },
+  {
+   "nome": "Food delivery business in China",
+   "canal": "Mandarin Corner",
+   "duracao": "33:38",
+   "niveis": [
+    4,
+    5
+   ],
+   "url": "https://youtu.be/Hvh21Ks2HEg?si=YnYv4aDeg7Al85JI"
+  },
+  {
+   "nome": "Chinese table manners",
+   "canal": "Chinese Daily Podcast",
+   "duracao": "16:19",
+   "niveis": [
+    3,
+    4
+   ],
+   "url": "https://youtu.be/tQKsIFE-Y0g?si=91hLntZ-bqCLaiTq"
+  },
+  {
+   "nome": "China night market barbecue food seller",
+   "canal": "Mandarin Corner",
+   "duracao": "31:21",
+   "niveis": [
+    5,
+    6
+   ],
+   "url": "https://youtu.be/0sBZ4rrdyzY?si=ITia9iutXrDtMiSU"
+  },
+  {
+   "nome": "Food & feelings in Chinese",
+   "canal": "Chinese Daily Podcast",
+   "duracao": "16:35",
+   "niveis": [
+    1,
+    2
+   ],
+   "url": "https://youtu.be/O_kkptuQPY8?si=1fKUWPNfVMXGgEMw"
+  },
+  {
+   "nome": "Freedom",
+   "canal": "Mandarin Melon",
+   "duracao": "1:31",
+   "niveis": [
+    4,
+    5
+   ],
+   "url": "https://youtu.be/DqwLHETcAIE?si=ZMrdooqHCiW08rW_"
+  },
+  {
+   "nome": "Would Chinese date foreigners?",
+   "canal": "Mandarin Corner",
+   "duracao": "23:40",
+   "niveis": [
+    4,
+    5,
+    6
+   ],
+   "url": "https://youtu.be/I_E38TJpU6Q?si=0tV96bOfRzZDWSJ8"
+  },
+  {
+   "nome": "A sad stoy about instant noodle",
+   "canal": "Lazy Chinese",
+   "duracao": "6:06",
+   "niveis": [
+    4
+   ],
+   "url": "https://youtu.be/FnkBd97qW8c?si=4pcHUDOJMejlyUGD"
+  },
+  {
+   "nome": "“She” slept with 1600+ men?!",
+   "canal": "Mandarin Corner",
+   "duracao": "48:07",
+   "niveis": [
+    5,
+    6
+   ],
+   "url": "https://youtu.be/pgVxIq-zcCI?si=q4aHCaHYhKSb7Eq3"
+  },
+  {
+   "nome": "My biggest regret",
+   "canal": "Chinese Daily Podcast",
+   "duracao": "20:23",
+   "niveis": [
+    1,
+    2,
+    3
+   ],
+   "url": "https://youtu.be/Zz3nw1hSEog?si=0ljzuCM8CkCJfxR_"
+  },
+  {
+   "nome": "What type of men Chinese girls like",
+   "canal": "Blabla Chinese",
+   "duracao": "59:05",
+   "niveis": [
+    4,
+    5,
+    6
+   ],
+   "url": "https://youtu.be/BLUPuR4g4-o?si=_CNsaeZKOzBcsRvG"
+  },
+  {
+   "nome": "What behaviors do Chinese people find annoying?",
+   "canal": "Mandarin Corner",
+   "duracao": "34:20",
+   "niveis": [
+    5,
+    6
+   ],
+   "url": "https://youtu.be/lhYViU0hG_U?si=cYfVCFbRLxDa5l5c"
+  },
+  {
+   "nome": "Being a lesbian in China",
+   "canal": "Mandarin Corner",
+   "duracao": "44:31",
+   "niveis": [
+    5,
+    6
+   ],
+   "url": "https://youtu.be/KuvDtc4I_Hg?si=hOQWscKdYuiUuxHa"
+  },
+  {
+   "nome": "Why Chinese have problem expressing deeper concepts and thoughts?",
+   "canal": "Mandarin Corner",
+   "duracao": "30:06",
+   "niveis": [
+    5,
+    6
+   ],
+   "url": "https://youtu.be/wtyEp-eXELk?si=Y6x1ZN2gvkfVjzrK"
+  },
+  {
+   "nome": "Chinese learning mindset",
+   "canal": "Chinese Daily Podcast",
+   "duracao": "14:55",
+   "niveis": [
+    1,
+    2,
+    3
+   ],
+   "url": "https://youtu.be/q2rSKIHezSs?si=9dUtrBRE6XP-KGaJ"
+  },
+  {
+   "nome": "Grocery shopping at a supermarket",
+   "canal": "Jiayou Chinese",
+   "duracao": "7:20",
+   "niveis": [
+    1,
+    2,
+    3
+   ],
+   "url": "https://youtu.be/ive5H8hCBFs?si=-bgC5DW0eDQkVbvs"
+  }
+ ],
+ "fala": [
+  {
+   "nome": "The weather",
+   "canal": "Mandarin Bites",
+   "duracao": "6:51",
+   "niveis": [
+    2
+   ],
+   "url": "https://youtu.be/5u-Tx8m2-rc?si=bLWITWJN0gql4HYr"
+  },
+  {
+   "nome": "Birthday gifts",
+   "canal": "Mandarin Bites",
+   "duracao": "7:48",
+   "niveis": [
+    2
+   ],
+   "url": "https://youtu.be/C0WS4rTZR1s?si=Ro7u1iz3ODW96SZM"
+  },
+  {
+   "nome": "Social interactions",
+   "canal": "Mandarin Bites",
+   "duracao": "8:14",
+   "niveis": [
+    1
+   ],
+   "url": "https://youtu.be/K8lj_wzyFPQ?si=KC_IwjtQqpC4_-nm"
+  },
+  {
+   "nome": "At the restaurant",
+   "canal": "Mandarin Bites",
+   "duracao": "5:54",
+   "niveis": [
+    1
+   ],
+   "url": "https://youtu.be/NKK4aJKE8sg?si=6S4XyJ8hEi79tRhK"
+  },
+  {
+   "nome": "Ask for direction",
+   "canal": "Mandarin Bites",
+   "duracao": "7:52",
+   "niveis": [
+    2
+   ],
+   "url": "https://youtu.be/l4RNvioF46E?si=eFu7QELCllZeulPn"
+  },
+  {
+   "nome": "Introduce yourself",
+   "canal": "Mandarin Bites",
+   "duracao": "7:29",
+   "niveis": [
+    1
+   ],
+   "url": "https://youtu.be/wcxnp4VBTRI?si=iOzTIECujxY_0SJH"
+  },
+  {
+   "nome": "Mary’s younger sibling",
+   "canal": "Mandarin Bites",
+   "duracao": "8:52",
+   "niveis": [
+    2
+   ],
+   "url": "https://youtu.be/Pc_eicVgAsk?si=38A3kE5_VNTHcGcp"
+  },
+  {
+   "nome": "LIkes and dislikes of a cat",
+   "canal": "Mandarin Bites",
+   "duracao": "7:27",
+   "niveis": [
+    2
+   ],
+   "url": "https://youtu.be/YaIRAouL1OU?si=tboiFosPPucMqCbA"
+  },
+  {
+   "nome": "My families",
+   "canal": "Mandarin Bites",
+   "duracao": "9:35",
+   "niveis": [
+    1
+   ],
+   "url": "https://youtu.be/_C60dHVnoEs?si=ocv11ZVMQCp5HagC"
+  },
+  {
+   "nome": "Take a taxi",
+   "canal": "Mandarin Bites",
+   "duracao": "7:48",
+   "niveis": [
+    2
+   ],
+   "url": "https://youtu.be/7zgmQOA1S8A?si=NKo9D8OZAL2_TB1a"
+  },
+  {
+   "nome": "My friends",
+   "canal": "Mandarin Bites",
+   "duracao": "5:45",
+   "niveis": [
+    1
+   ],
+   "url": "https://youtu.be/nGUwuyE1mc8?si=h5Fjg_HqxgQZmv4C"
+  },
+  {
+   "nome": "Date and make a date",
+   "canal": "Mandarin Bites",
+   "duracao": "10:20",
+   "niveis": [
+    1
+   ],
+   "url": "https://youtu.be/5aW7oXdvWxA?si=WPN1BlnpbIygy-up"
+  },
+  {
+   "nome": "Daily routines",
+   "canal": "Mandarin Bites",
+   "duracao": "5:33",
+   "niveis": [
+    1
+   ],
+   "url": "https://youtu.be/rR7J_Q7u_HA?si=-di5G6dWJrqhzhxN"
+  },
+  {
+   "nome": "A day at work",
+   "canal": "Chinese podcast",
+   "duracao": "13:35",
+   "niveis": [
+    1,
+    2,
+    3
+   ],
+   "url": "https://youtu.be/WZiEBFtIDNI?si=UNu_ZweCzAvLTwjM"
+  },
+  {
+   "nome": "Housing Theme",
+   "canal": "Nicole Chinese Mandarin",
+   "duracao": "12:14",
+   "niveis": [
+    3,
+    4
+   ],
+   "url": "https://youtu.be/TXYdYLNrdSk?si=lTxQQFTyFUZ_x-Ov"
+  },
+  {
+   "nome": "Give personal information",
+   "canal": "Mandarin Bites",
+   "duracao": "9:24",
+   "niveis": [
+    1
+   ],
+   "url": "https://youtu.be/HARVmMbqzik?si=mdAOcc3dVTCy5AM7"
+  },
+  {
+   "nome": "Go to the supermarket",
+   "canal": "Chinese Podcast",
+   "duracao": "12:46",
+   "niveis": [
+    1,
+    2,
+    3
+   ],
+   "url": "https://youtu.be/bYzaG_HrzW8?si=adRBIVlh_IOoC-lY"
+  },
+  {
+   "nome": "At the store",
+   "canal": "Mandarin Bites",
+   "duracao": "6:35",
+   "niveis": [
+    1
+   ],
+   "url": "https://youtu.be/fzwp0x0j9p0?si=D_1-U6zFD_sWuzvg"
+  },
+  {
+   "nome": "Mike is in China",
+   "canal": "Mandarin Click",
+   "duracao": "4:11",
+   "niveis": [
+    3,
+    4
+   ],
+   "url": "https://youtu.be/WzP128eXnZU?si=R6F7jirp17Lp5F2m"
+  },
+  {
+   "nome": "Talking about mike’s Chinese friend",
+   "canal": "Study Chinese with Anran",
+   "duracao": "12:12",
+   "niveis": [
+    4
+   ],
+   "url": "https://youtu.be/jPaHQZPhaIo?si=b3p3SY45vYr7cZ9G"
+  },
+  {
+   "nome": "Good morning and nice to meet you",
+   "canal": "Mandarin Home",
+   "duracao": "4:48",
+   "niveis": [
+    1
+   ],
+   "url": "https://youtu.be/5BuxB45eaUE?si=AZ9uxqKpfFQ45GdE"
+  },
+  {
+   "nome": "Go to the restaurant",
+   "canal": "Chinese Podcast",
+   "duracao": "12:44",
+   "niveis": [
+    1,
+    2,
+    3
+   ],
+   "url": "https://youtu.be/OEeL7RgIaFQ?si=YmGo7u8255EXQHkM"
+  },
+  {
+   "nome": "The manager has a good impression of me",
+   "canal": "Study Chinese with Anran",
+   "duracao": "10:39",
+   "niveis": [
+    4
+   ],
+   "url": "https://youtu.be/Zmx816VQVV4?si=lSq7hghqOjN2SfLV"
+  },
+  {
+   "nome": "Hobbies",
+   "canal": "Mandarin Bites",
+   "duracao": "9:49",
+   "niveis": [
+    2
+   ],
+   "url": "https://youtu.be/v9FbQg_pnFo?si=YP8bIpED7TYB-lxW"
+  },
+  {
+   "nome": "Daily Routine",
+   "canal": "Chinese Unleash",
+   "duracao": "9:50",
+   "niveis": [
+    1,
+    2
+   ],
+   "url": "https://youtu.be/zFgJN43l9qY?si=4uQI8Q_B6GwHdndV"
+  },
+  {
+   "nome": "Don’t be too hurried finding money",
+   "canal": "Study Chinese with Anran",
+   "duracao": "10:33",
+   "niveis": [
+    4
+   ],
+   "url": "https://youtu.be/_TOOBio3dkw?si=h1nf4kCFf5gxML0p"
+  },
+  {
+   "nome": "Summer",
+   "canal": "Mandarin Click",
+   "duracao": "4:04",
+   "niveis": [
+    3,
+    4
+   ],
+   "url": "https://youtu.be/JXt-W7GlXzw?si=GlBqYOZVL4vZ990K"
+  },
+  {
+   "nome": "Jack Ma’s Speech",
+   "canal": "Sys Mandarin",
+   "duracao": "10:04",
+   "niveis": [
+    5,
+    6
+   ],
+   "url": "https://youtu.be/_3OQ7qXLVi0?si=JWFV-pA7G2d3ksNT"
+  },
+  {
+   "nome": "Where is the cat?",
+   "canal": "Mandarin Bites",
+   "duracao": "5:45",
+   "niveis": [
+    1
+   ],
+   "url": "https://youtu.be/GNUwKpzgun4?si=rx7aCSPRQq0AJfiu"
+  },
+  {
+   "nome": "Reply",
+   "canal": "Mandarin Click",
+   "duracao": "5:23",
+   "niveis": [
+    3,
+    4
+   ],
+   "url": "https://youtu.be/SSJCf3O8pCE?si=ArQNc_iowPW1_AW0"
+  },
+  {
+   "nome": "Shopping for clothes",
+   "canal": "Mandarin Bites",
+   "duracao": "5:46",
+   "niveis": [
+    2
+   ],
+   "url": "https://youtu.be/JUi9EJyiTk8?si=fgf7vjFO7GaC9pgf"
+  },
+  {
+   "nome": "Travel plans",
+   "canal": "Mandarin Bites",
+   "duracao": "6:27",
+   "niveis": [
+    2
+   ],
+   "url": "https://youtu.be/hSNQ14k19y0?si=P_jjid1ol5eK4n4j"
+  },
+  {
+   "nome": "Just right",
+   "canal": "Mandarin Click",
+   "duracao": "2:06",
+   "niveis": [
+    3,
+    4
+   ],
+   "url": "https://youtu.be/MXC13FdEQAk?si=6nLW97WULbaLq935"
+  },
+  {
+   "nome": "At the doctors",
+   "canal": "Mandarin Bites",
+   "duracao": "7:37",
+   "niveis": [
+    2
+   ],
+   "url": "https://youtu.be/MB9a3iq7xbA?si=hNBeHj9gvp1-e-Sh"
+  },
+  {
+   "nome": "Late night",
+   "canal": "Mandarin Click",
+   "duracao": "2:50",
+   "niveis": [
+    3,
+    4
+   ],
+   "url": "https://youtu.be/FWJEpylgCfo?si=VCdAEZBfZWIySifR"
+  },
+  {
+   "nome": "Talking on the phone",
+   "canal": "Mandarin Bites",
+   "duracao": "7:35",
+   "niveis": [
+    1
+   ],
+   "url": "https://youtu.be/2d_mDwc_v0g?si=sKTBSrVtc6H_IyKc"
+  },
+  {
+   "nome": "Grandma’s life",
+   "canal": "Mandarin Click",
+   "duracao": "3:04",
+   "niveis": [
+    3,
+    4
+   ],
+   "url": "https://youtu.be/vzbuhR-Pkeo?si=26ZdndX7aXyP7i6Q"
+  },
+  {
+   "nome": "Xiaomei’s house",
+   "canal": "Mandarin Click",
+   "duracao": "3:22",
+   "niveis": [
+    3,
+    4
+   ],
+   "url": "https://youtu.be/ABuDzoj9Lbk?si=W6P5o3NUSVt-rh6T"
+  },
+  {
+   "nome": "A traditional market in yanji",
+   "canal": "Talk in Chinese Redred",
+   "duracao": "9:55",
+   "niveis": [
+    3,
+    4,
+    5
+   ],
+   "url": "https://youtu.be/WTwxm_wyh2Y?si=F7txX82lXAvMS_zr"
+  },
+  {
+   "nome": "News: Beijing’s Economy",
+   "canal": "Sys Mandarin",
+   "duracao": "21:44",
+   "niveis": [
+    5,
+    6
+   ],
+   "url": "https://youtu.be/ns6orBVvoEQ?si=w1iL-RTY7EY8Tjxb"
+  },
+  {
+   "nome": "Simple love",
+   "canal": "Study Chinese with Anran",
+   "duracao": "10:27",
+   "niveis": [
+    4
+   ],
+   "url": "https://youtu.be/666nxGERQ9A?si=cWwUAO3NGVB0ElH3"
+  },
+  {
+   "nome": "Breaking the power of guilt",
+   "canal": "TEDX",
+   "duracao": "14:27",
+   "niveis": [
+    5,
+    6
+   ],
+   "url": "https://youtu.be/snZ811wvjjw?si=s_uPFTVNW8F4yDO2"
+  },
+  {
+   "nome": "It’s never too late to start",
+   "canal": "TEDX",
+   "duracao": "16:49",
+   "niveis": [
+    5,
+    6
+   ],
+   "url": "https://youtu.be/wkCFzHtExUM?si=ywRA-jM_rwd7Watc"
+  },
+  {
+   "nome": "Why shouldn’t we “pursue” love?",
+   "canal": "TEDX",
+   "duracao": "22:03",
+   "niveis": [
+    5,
+    6
+   ],
+   "url": "https://youtu.be/O2ucDApdbvs?si=a-efHrDR7RfGpR5X"
+  },
+  {
+   "nome": "爱夸耀的渔夫",
+   "canal": "Talk in Chinese Redred",
+   "duracao": "11:47",
+   "niveis": [
+    5,
+    6
+   ],
+   "url": "https://youtu.be/QgdtUZZWByY?si=Wt1UsUO6DHosNAfm"
+  },
+  {
+   "nome": "My goals for 2023",
+   "canal": "Talk in Chinese Redred",
+   "duracao": "11:20",
+   "niveis": [
+    5,
+    6
+   ],
+   "url": "https://youtu.be/jM55Qj1A3fg?si=Bd7QjIac59bwFt-Q"
+  },
+  {
+   "nome": "Talk to me in Chinese",
+   "canal": "Talk in Chinese Redred",
+   "duracao": "10:25",
+   "niveis": [
+    5,
+    6
+   ],
+   "url": "https://youtu.be/tIfQqE82zIc?si=GXg4T59Az4r5oEKG"
+  }
+ ],
+ "sitesDeLeitura": [
+  {
+   "nome": "https://fanqienovel.com",
+   "url": "https://fanqienovel.com/"
+  },
+  {
+   "nome": "https://www.52shuku.net",
+   "url": "https://www.52shuku.net/"
+  },
+  {
+   "nome": "https://www.jjwxc.net/",
+   "url": "https://www.jjwxc.net/"
+  }
+ ],
+ "hub": [
+  {
+   "tipo": "Livro de ficção",
+   "titulo": "The Wedding Party",
+   "tituloChines": "钟鼓楼",
+   "generos": [
+    "Historical"
+   ]
+  },
+  {
+   "tipo": "Livro de ficção",
+   "titulo": "A Perfect Crime",
+   "tituloChines": "下面，我该干些什么",
+   "generos": [
+    "Crime",
+    "Mystery"
+   ]
+  },
+  {
+   "tipo": "Livro de ficção",
+   "titulo": "The Song of Everlasting Sorrow",
+   "tituloChines": "长恨歌",
+   "generos": [
+    "Classics",
+    "Historical",
+    "Romance"
+   ]
+  },
+  {
+   "tipo": "Livro de ficção",
+   "titulo": "May we be together year after year",
+   "tituloChines": "许我们岁岁年年",
+   "generos": [
+    "Romance",
+    "School",
+    "Youth"
+   ]
+  },
+  {
+   "tipo": "Livro de ficção",
+   "titulo": "Wake Me Up at Nine in the Morning",
+   "tituloChines": "早上九点叫醒我",
+   "generos": [
+    "Crime",
+    "Mystery"
+   ]
+  },
+  {
+   "tipo": "Livro de ficção",
+   "titulo": "Summer Kiss",
+   "tituloChines": "吻夏",
+   "generos": [
+    "Childhood Sweethearts",
+    "Romance",
+    "School",
+    "Youth"
+   ]
+  },
+  {
+   "tipo": "Livro de ficção",
+   "titulo": "Dream of the Red Chamber",
+   "tituloChines": "红楼梦",
+   "generos": [
+    "Classics",
+    "Drama",
+    "Historical",
+    "Romance"
+   ]
+  },
+  {
+   "tipo": "Livro de ficção",
+   "titulo": "The White Bird Falls into the Forest",
+   "tituloChines": "白鸟坠入密林",
+   "generos": [
+    "Crime",
+    "Mystery"
+   ]
+  },
+  {
+   "tipo": "Livro de ficção",
+   "titulo": "Silent Seperation",
+   "tituloChines": "何以笙箫默",
+   "generos": [
+    "Romance"
+   ]
+  },
+  {
+   "tipo": "Livro de ficção",
+   "titulo": "You Are Still Here",
+   "tituloChines": "原来你还在这里",
+   "generos": [
+    "Romance"
+   ]
+  },
+  {
+   "tipo": "Livro de ficção",
+   "titulo": "Shan Shan Comes to Eat",
+   "tituloChines": "杉杉来吃",
+   "generos": [
+    "Modern",
+    "Romance"
+   ]
+  },
+  {
+   "tipo": "Livro de ficção",
+   "titulo": "The Love Story of a Young Monk",
+   "tituloChines": "受戒",
+   "generos": [
+    "Classics",
+    "Drama",
+    "Historical",
+    "Romance"
+   ]
+  },
+  {
+   "tipo": "Livro de ficção",
+   "titulo": "The Chilli Bean Paste Clan",
+   "tituloChines": "我们家",
+   "generos": [
+    "Drama",
+    "Family"
+   ]
+  },
+  {
+   "tipo": "Livro de ficção",
+   "titulo": "Winter Swimming",
+   "tituloChines": "冬泳",
+   "generos": [
+    "Dongbei Renaissance"
+   ]
+  },
+  {
+   "tipo": "Livro de ficção",
+   "titulo": "Confessions of a Jade Lord",
+   "tituloChines": "时间悄悄的嘴脸",
+   "generos": [
+    "Ethnic Minority Author"
+   ]
+  },
+  {
+   "tipo": "Livro de ficção",
+   "titulo": "Red Poppies",
+   "tituloChines": "尘埃落定",
+   "generos": [
+    "Ethnic Minority Author"
+   ]
+  },
+  {
+   "tipo": "Livro de ficção",
+   "titulo": "The Alien Realm",
+   "tituloChines": "異域",
+   "generos": [
+    "War"
+   ]
+  },
+  {
+   "tipo": "Livro de ficção",
+   "titulo": "You Are the Apple of My Eye",
+   "tituloChines": "那些年，我們一起追的女孩",
+   "generos": [
+    "Coming of Age",
+    "Friendship",
+    "Romance"
+   ]
+  },
+  {
+   "tipo": "Livro de ficção",
+   "titulo": "A Small Town Called Hibiscus",
+   "tituloChines": "芙蓉镇",
+   "generos": [
+    "Classics",
+    "Historical"
+   ]
+  },
+  {
+   "tipo": "Livro de ficção",
+   "titulo": "Fang Si-Chi's First Love Paradise",
+   "tituloChines": "房思琪的初戀樂園",
+   "generos": [
+    "Contemporary",
+    "Drama",
+    "Feminism"
+   ]
+  },
+  {
+   "tipo": "Livro de não ficção",
+   "titulo": "How the Red Sun Rose: The Origin and Development of the Yan'an Rectification Movement, 1930–1945",
+   "tituloChines": "红太阳是怎样升起的——延安整风运动的来龙去脉",
+   "generos": [
+    "Academic",
+    "Historical",
+    "Politics"
+   ]
+  },
+  {
+   "tipo": "Livro de não ficção",
+   "titulo": "Chongzhen: the Diligent Emperor of a Failed Dynasty",
+   "tituloChines": "崇祯往事：明帝国最后的图景 / 崇祯：勤政的亡国君",
+   "generos": [
+    "Academic",
+    "Historical"
+   ]
+  },
+  {
+   "tipo": "Livro de não ficção",
+   "titulo": "From the Soil: The Foundations of Chinese Society",
+   "tituloChines": "乡土中国",
+   "generos": [
+    "Academic",
+    "Sociology"
+   ]
+  },
+  {
+   "tipo": "Livro de não ficção",
+   "titulo": "How China Works: An Introduction to China’s State-led Economic Development",
+   "tituloChines": "置身事内：中国政府与经济发展",
+   "generos": [
+    "Academic",
+    "Economics"
+   ]
+  },
+  {
+   "tipo": "Livro de não ficção",
+   "titulo": "Imagining ‘Tianxia’:  Building Ideology in Contemporary China",
+   "tituloChines": "想像天下: 當代中國的意識形態建構",
+   "generos": [
+    "Academic",
+    "Politics"
+   ]
+  },
+  {
+   "tipo": "Livro de não ficção",
+   "titulo": "The Qing Empire and the Opium War: The Collapse of the Heavenly Dynasty",
+   "tituloChines": "天朝的崩溃：鸦片战争再研究",
+   "generos": [
+    "Academic",
+    "Historical"
+   ]
+  },
+  {
+   "tipo": "Livro de não ficção",
+   "titulo": "The Great Tangshan Earthquake",
+   "tituloChines": "唐山大地震",
+   "generos": [
+    "Academic",
+    "Historical"
+   ]
+  },
+  {
+   "tipo": "Livro de não ficção",
+   "titulo": "Moving Away from the Imperial Regime",
+   "tituloChines": "走出帝制：从晚清到民国的历史回望",
+   "generos": [
+    "Academic",
+    "Historical",
+    "Law"
+   ]
+  },
+  {
+   "tipo": "Livro de não ficção",
+   "titulo": "This is not the Sunflower Movement: The Full Account of the March 18th Movement",
+   "tituloChines": "這不是太陽花學運: 318運動全記錄",
+   "generos": [
+    "Academic",
+    "Politics"
+   ]
+  },
+  {
+   "tipo": "Livro de não ficção",
+   "titulo": "State vs Farmers: The Great Guangxi Famine",
+   "tituloChines": "國家VS農民: 廣西大饑荒",
+   "generos": [
+    "Academic",
+    "Historical"
+   ]
+  },
+  {
+   "tipo": "Livro de não ficção",
+   "titulo": "Beijing Courier",
+   "tituloChines": "我在北京送快递",
+   "generos": [
+    "Memoir"
+   ]
+  },
+  {
+   "tipo": "Livro de não ficção",
+   "titulo": "The Corner of Altay",
+   "tituloChines": "阿勒泰的角落",
+   "generos": [
+    "Memoir",
+    "Travel"
+   ]
+  },
+  {
+   "tipo": "Livro de não ficção",
+   "titulo": "Her Factory Makes No Dreams: The Working Stories of Thirteen Shenzhen Female Workers",
+   "tituloChines": "她的工廠不造夢: 十三位深圳女工的打工史",
+   "generos": [
+    "Academic",
+    "Interview"
+   ]
+  },
+  {
+   "tipo": "Livro de não ficção",
+   "titulo": "Rise and Fall, Prosperity and Decline: An Autobiography at Eighty",
+   "tituloChines": "沉浮与枯荣：八十自述",
+   "generos": [
+    "Academic",
+    "Autobiography",
+    "Law"
+   ]
+  },
+  {
+   "tipo": "Livro de não ficção",
+   "titulo": "To the Wonder",
+   "tituloChines": "我的阿勒泰",
+   "generos": [
+    "Memoir",
+    "Travel"
+   ]
+  },
+  {
+   "tipo": "Livro de não ficção",
+   "titulo": "Dust",
+   "tituloChines": "尘土",
+   "generos": [
+    "Dongbei Renaissance"
+   ]
+  },
+  {
+   "tipo": "Livro de não ficção",
+   "titulo": "Stories of the Sahara",
+   "tituloChines": "撒哈拉的故事",
+   "generos": [
+    "Memoir",
+    "Travel"
+   ]
+  },
+  {
+   "tipo": "Livro de não ficção",
+   "titulo": "Hasty",
+   "tituloChines": "潦草",
+   "generos": [
+    "Dongbei Renaissance"
+   ]
+  },
+  {
+   "tipo": "Livro de não ficção",
+   "titulo": "On Children",
+   "tituloChines": "你的孩子不是你的孩子: 被考試綁架的家庭故事 一位家教老師的見證",
+   "generos": [
+    "Education"
+   ]
+  },
+  {
+   "tipo": "Livro de não ficção",
+   "titulo": "China: In the Absence of a Remedy",
+   "tituloChines": "中国，少了一味药",
+   "generos": [
+    "Journalism"
+   ]
+  },
+  {
+   "tipo": "Livro de não ficção",
+   "titulo": "In Fact, I Still Want to Make Progress",
+   "tituloChines": "我，其实还想进步",
+   "generos": [
+    "Journalism"
+   ]
+  },
+  {
+   "tipo": "Livro de não ficção",
+   "titulo": "My Brothers and Sisters in Picun",
+   "tituloChines": "我的皮村兄妹",
+   "generos": [
+    "Journalism"
+   ]
+  },
+  {
+   "tipo": "Livro de não ficção",
+   "titulo": "What The Law? Who Has The Final Say? If You’re a Judge, How Would You Decide?",
+   "tituloChines": "What The 法：法律誰說了算? 若你是法官，你會怎麼判?",
+   "generos": [
+    "Law"
+   ]
+  },
+  {
+   "tipo": "Livro de não ficção",
+   "titulo": "Wuhan Diary: Dispatches from a Quarantined City",
+   "tituloChines": "方方日记",
+   "generos": [
+    "Journalism",
+    "Memoir"
+   ]
+  },
+  {
+   "tipo": "Manhua",
+   "titulo": "The Villainess Refuses to Flirt With the Male Lead",
+   "tituloChines": "恶女拒绝泡男主 È Nǚ Jù Jué Pào Nán Zhǔ",
+   "generos": [
+    "Comedy",
+    "Fantasy",
+    "Josei",
+    "Martial Arts",
+    "Romance",
+    "Transmigration"
+   ]
+  },
+  {
+   "tipo": "Manhua",
+   "titulo": "The Script Shop of Dream",
+   "tituloChines": "尘梦剧本 Chén Mèng Jù Běn Guǎn",
+   "generos": [
+    "Crime/Mystery",
+    "Drama",
+    "Josei",
+    "Romance",
+    "Transmigration"
+   ]
+  },
+  {
+   "tipo": "Manhua",
+   "titulo": "Their Story",
+   "tituloChines": "她们的故事 / SQ从你的名字开始",
+   "generos": [
+    "Comedy",
+    "GL",
+    "Romance",
+    "Slice of Life"
+   ]
+  },
+  {
+   "tipo": "Manhua",
+   "titulo": "All Hail the Sect Leader",
+   "tituloChines": "万古最强宗",
+   "generos": [
+    "Action",
+    "Adventure",
+    "Comedy",
+    "Fantasy",
+    "Seinen"
+   ]
+  },
+  {
+   "tipo": "Manhua",
+   "titulo": "Pharaoh’s Concubine",
+   "tituloChines": "砂与海之歌 Shā Yǔ Hǎi Zhī Gē",
+   "generos": [
+    "Drama",
+    "Fantasy",
+    "Historical",
+    "Josei",
+    "Romance",
+    "Time Travel"
+   ]
+  },
+  {
+   "tipo": "Manhua",
+   "titulo": "Apotheosis",
+   "tituloChines": "百炼成神 Bǎi Liàn Chéng Shén",
+   "generos": [
+    "Action",
+    "Adventure",
+    "Fantasy",
+    "Martial Arts",
+    "Seinen"
+   ]
+  },
+  {
+   "tipo": "Manhua",
+   "titulo": "Aisha / Ayeshah’s Secret",
+   "tituloChines": "AISHA  / 艾莎的森林",
+   "generos": [
+    "Josei",
+    "Psychological",
+    "Thriller/Horror"
+   ]
+  },
+  {
+   "tipo": "Manhua",
+   "titulo": "Mejaz Regulus in the World",
+   "tituloChines": "摩耶·人间玉 Mó Yé Rén Jiān Yù",
+   "generos": [
+    "Drama",
+    "Historical",
+    "Josei",
+    "Romance"
+   ]
+  },
+  {
+   "tipo": "Manhua",
+   "titulo": "Ultimate scheming system",
+   "tituloChines": "最强反套路系统 Zuì Qiáng Fǎn Tàolù Xìtǒng",
+   "generos": [
+    "Action",
+    "Adventure",
+    "Comedy",
+    "Fantasy",
+    "Seinen"
+   ]
+  },
+  {
+   "tipo": "Manhua",
+   "titulo": "The Evil Empress",
+   "tituloChines": "恶女为帝  È Nǚ Wèi Dì",
+   "generos": [
+    "Drama",
+    "Fantasy",
+    "Historical",
+    "Josei",
+    "Martial Arts",
+    "Romance"
+   ]
+  },
+  {
+   "tipo": "Manhua",
+   "titulo": "Top tier Providence",
+   "tituloChines": "顶级气运，悄悄修炼千年 / 我悄悄修炼了一千年 Dǐng Jí Qì Yùn, Qiāo Qiāo Xiū Liàn Qiān Nián",
+   "generos": [
+    "Action",
+    "Adventure",
+    "Comedy",
+    "Fantasy",
+    "Romance",
+    "Seinen"
+   ]
+  },
+  {
+   "tipo": "Manhua",
+   "titulo": "Evil Museum",
+   "tituloChines": "傀园",
+   "generos": [
+    "Crime/Mystery",
+    "Psychological",
+    "Supernatural",
+    "Thriller/Horror"
+   ]
+  },
+  {
+   "tipo": "Manhua",
+   "titulo": "Doctor Du Ming",
+   "tituloChines": "医生杜明",
+   "generos": [
+    "Psychological",
+    "Seinen",
+    "Thriller/Horror"
+   ]
+  },
+  {
+   "tipo": "Manhua",
+   "titulo": "The Djinn",
+   "tituloChines": "灯神 Dēng Shén",
+   "generos": [
+    "Drama",
+    "Fantasy",
+    "Josei",
+    "Romance"
+   ]
+  },
+  {
+   "tipo": "Manhua",
+   "titulo": "Phoenix Goes Against the World",
+   "tituloChines": "凤逆天下 Fèng Nì Tiān Xià",
+   "generos": [
+    "Action",
+    "Adventure",
+    "Fantasy",
+    "Josei",
+    "Romance",
+    "Transmigration"
+   ]
+  },
+  {
+   "tipo": "Manhua",
+   "titulo": "Blades of the Guardians",
+   "tituloChines": "镖人",
+   "generos": [
+    "Historical",
+    "Seinen"
+   ]
+  },
+  {
+   "tipo": "Manhua",
+   "titulo": "The Crow",
+   "tituloChines": "乌鸦",
+   "generos": [
+    "Action",
+    "Fantasy",
+    "Seinen",
+    "Supernatural",
+    "Thriller/Horror"
+   ]
+  },
+  {
+   "tipo": "Manhua",
+   "titulo": "Carrier",
+   "tituloChines": "CARRIER携带者",
+   "generos": [
+    "Sci-Fi",
+    "Seinen"
+   ]
+  },
+  {
+   "tipo": "Manhua",
+   "titulo": "Statue",
+   "tituloChines": "雕塑",
+   "generos": [
+    "Josei",
+    "Psychological",
+    "Supernatural",
+    "Thriller/Horror"
+   ]
+  },
+  {
+   "tipo": "Manhua",
+   "titulo": "Realm of Ancient Artifacts",
+   "tituloChines": "古物异境",
+   "generos": [
+    "Adventure",
+    "Crime/Mystery",
+    "Fantasy",
+    "Josei",
+    "Supernatural"
+   ]
+  },
+  {
+   "tipo": "Manhua",
+   "titulo": "Cicada Girl",
+   "tituloChines": "蝉女",
+   "generos": [
+    "Josei",
+    "Modern",
+    "Psychological",
+    "Romance"
+   ]
+  },
+  {
+   "tipo": "Manhua",
+   "titulo": "81 Fatal Questions",
+   "tituloChines": "八十一道超纲题",
+   "generos": [
+    "Josei",
+    "Sci-Fi",
+    "Thriller/Horror"
+   ]
+  },
+  {
+   "tipo": "Manhua",
+   "titulo": "Heresy",
+   "tituloChines": "邪魔外道",
+   "generos": [
+    "Fantasy",
+    "Martial Arts",
+    "Seinen"
+   ]
+  },
+  {
+   "tipo": "Manhua",
+   "titulo": "Nine Lives Man (30th Anniversary Republication)",
+   "tituloChines": "九命人",
+   "generos": [
+    "Sci-Fi",
+    "Seinen",
+    "Thriller/Horror"
+   ]
+  },
+  {
+   "tipo": "Manhua",
+   "titulo": "Dream Seeking Soul",
+   "tituloChines": "寻梦魂 Xún Mèng Hún",
+   "generos": [
+    "Crime/Mystery",
+    "Drama",
+    "Josei",
+    "Romance",
+    "Supernatural"
+   ]
+  },
+  {
+   "tipo": "Manhua",
+   "titulo": "Little Mushroom",
+   "tituloChines": "小蘑菇 Xiǎo Mó Gu",
+   "generos": [
+    "Adventure",
+    "BL",
+    "Drama",
+    "Fantasy",
+    "Romance"
+   ]
+  },
+  {
+   "tipo": "Manhua",
+   "titulo": "The Law of Yama",
+   "tituloChines": "阎王法则",
+   "generos": [
+    "Psychological",
+    "Seinen",
+    "Thriller/Horror"
+   ]
+  },
+  {
+   "tipo": "Manhua",
+   "titulo": "Great Sage of the White Bones",
+   "tituloChines": "白骨大圣",
+   "generos": [
+    "Fantasy",
+    "Historical",
+    "Seinen",
+    "Supernatural",
+    "Thriller/Horror"
+   ]
+  },
+  {
+   "tipo": "Manhua",
+   "titulo": "The Chosen One",
+   "tituloChines": "谷围南亭",
+   "generos": [
+    "Comedy",
+    "Fantasy",
+    "Josei",
+    "Seinen",
+    "Supernatural",
+    "Thriller/Horror"
+   ]
+  },
+  {
+   "tipo": "Manhua",
+   "titulo": "The Yandere Sister Only Wants Me to Bully Her",
+   "tituloChines": "病娇妹妹只想让我欺负她 Bìng Jiāo Mèi Mèi Zhǐ Xiǎng Ràng Wǒ Qīfù Tā",
+   "generos": [
+    "GL",
+    "Modern",
+    "Psychological",
+    "School"
+   ]
+  },
+  {
+   "tipo": "Manhua",
+   "titulo": "Dao the Bizarre Immortal",
+   "tituloChines": "道诡异仙",
+   "generos": [
+    "Fantasy",
+    "Psychological",
+    "Seinen",
+    "Thriller/Horror",
+    "Transmigration"
+   ]
+  },
+  {
+   "tipo": "Manhua",
+   "titulo": "Candy",
+   "tituloChines": "一个关于糖果的故事",
+   "generos": [
+    "Josei",
+    "Seinen",
+    "Slice of Life",
+    "Supernatural"
+   ]
+  },
+  {
+   "tipo": "Manhua",
+   "titulo": "Heaven Official's Blessing",
+   "tituloChines": "天官赐福",
+   "generos": [
+    "Adventure",
+    "BL",
+    "Fantasy",
+    "Romance",
+    "Supernatural"
+   ]
+  },
+  {
+   "tipo": "Manhua",
+   "titulo": "LILY",
+   "tituloChines": "LILY",
+   "generos": [
+    "GL",
+    "School",
+    "Slice of Life"
+   ]
+  },
+  {
+   "tipo": "Manhua",
+   "titulo": "Peony Pavilion",
+   "tituloChines": "游园惊梦",
+   "generos": [
+    "Historical",
+    "Josei",
+    "Romance"
+   ]
+  },
+  {
+   "tipo": "Manhua",
+   "titulo": "Bai Lijin Among Mortals",
+   "tituloChines": "人间百里锦 (Ren Jian Bai Li Jin)",
+   "generos": [
+    "Comedy",
+    "Fantasy",
+    "GL"
+   ]
+  },
+  {
+   "tipo": "Manhua",
+   "titulo": "Deep Blue",
+   "tituloChines": "潜蓝",
+   "generos": [
+    "Family",
+    "Romance",
+    "School",
+    "Seinen",
+    "Slice of Life"
+   ]
+  },
+  {
+   "tipo": "Manhua",
+   "titulo": "Ling Xu You Ji",
+   "tituloChines": "灵墟游记",
+   "generos": [
+    "Fantasy",
+    "Seinen"
+   ]
+  },
+  {
+   "tipo": "Manhua",
+   "titulo": "The Grandmaster of Demonic Cultivation",
+   "tituloChines": "魔道祖师",
+   "generos": [
+    "Action",
+    "BL",
+    "Drama",
+    "Fantasy",
+    "Martial Arts",
+    "Romance"
+   ]
+  },
+  {
+   "tipo": "Manhua",
+   "titulo": "Entangling Branches",
+   "tituloChines": "缠枝 Chán Zhī",
+   "generos": [
+    "GL",
+    "Historical",
+    "Psychological",
+    "Transmigration"
+   ]
+  },
+  {
+   "tipo": "Manhua",
+   "titulo": "The Wind Curse",
+   "tituloChines": "风之咒 Fēng Zhī Zhòu",
+   "generos": [
+    "Crime/Mystery",
+    "Fantasy",
+    "GL",
+    "Psychological"
+   ]
+  },
+  {
+   "tipo": "Manhua",
+   "titulo": "The King and Me",
+   "tituloChines": "再见，我的国王 Zài Jiàn, Wǒ de Guó Wáng",
+   "generos": [
+    "Action",
+    "BL",
+    "Drama",
+    "Fantasy",
+    "Romance",
+    "Time Travel"
+   ]
+  },
+  {
+   "tipo": "Manhua",
+   "titulo": "Here the Clouds Drift",
+   "tituloChines": "此间行云正 (Cǐ Jiān Xíng Yún Zhèng)",
+   "generos": [
+    "Fantasy",
+    "GL",
+    "Historical"
+   ]
+  },
+  {
+   "tipo": "Manhua",
+   "titulo": "Kitchen Goddess and the Assassin",
+   "tituloChines": "厨厨动人 Chú Chú Dòng Rén",
+   "generos": [
+    "Action",
+    "Comedy",
+    "Josei",
+    "Romance",
+    "Slice of Life"
+   ]
+  },
+  {
+   "tipo": "Manhua",
+   "titulo": "God of Mountains and Jujube",
+   "tituloChines": "山神与小枣",
+   "generos": [
+    "Josei",
+    "Romance",
+    "Slice of Life",
+    "Supernatural"
+   ]
+  },
+  {
+   "tipo": "Manhua",
+   "titulo": "Thousand-Eyed CarpGenre",
+   "tituloChines": "千目鲤",
+   "generos": [
+    "Josei",
+    "Modern",
+    "Slice of Life",
+    "Supernatural"
+   ]
+  },
+  {
+   "tipo": "Manhua",
+   "titulo": "Nan hao & Shang feng",
+   "tituloChines": "南号尚风",
+   "generos": [
+    "Comedy",
+    "Josei",
+    "School",
+    "Seinen",
+    "Slice of Life"
+   ]
+  },
+  {
+   "tipo": "Manhua",
+   "titulo": "Mobile Time 7:30",
+   "tituloChines": "手机时间7:30",
+   "generos": [
+    "Action",
+    "Josei",
+    "Romance",
+    "Sci-Fi",
+    "Seinen"
+   ]
+  },
+  {
+   "tipo": "Manhua",
+   "titulo": "Love Out of Thin Air",
+   "tituloChines": "凭空欢喜",
+   "generos": [
+    "Drama",
+    "Josei",
+    "Romance",
+    "Sci-Fi",
+    "Slice of Life"
+   ]
+  },
+  {
+   "tipo": "Manhua",
+   "titulo": "The Priest’s Dream Is to Ride the Eternal Evil Dragon",
+   "tituloChines": "神官的梦想是骑上千古恶龙",
+   "generos": [
+    "BL",
+    "Fantasy",
+    "Romance",
+    "Slice of Life"
+   ]
+  },
+  {
+   "tipo": "Manhua",
+   "titulo": "The Domineering Bully Owes His Master",
+   "tituloChines": "犬大欺主",
+   "generos": [
+    "BL",
+    "Psychological",
+    "School",
+    "Slice of Life"
+   ]
+  },
+  {
+   "tipo": "Manhua",
+   "titulo": "The Polaris",
+   "tituloChines": "繁星告诉我",
+   "generos": [
+    "BL",
+    "Comedy",
+    "Crime/Mystery",
+    "Romance"
+   ]
+  },
+  {
+   "tipo": "Manhua",
+   "titulo": "Formless Form",
+   "tituloChines": "大象无形",
+   "generos": [
+    "Action",
+    "Adventure",
+    "Fantasy",
+    "Seinen",
+    "Supernatural"
+   ]
+  },
+  {
+   "tipo": "Manhua",
+   "titulo": "The Husky and His White Cat Shizun / Erha",
+   "tituloChines": "二哈和他的白猫师尊",
+   "generos": [
+    "BL",
+    "Psychological",
+    "Time Loop"
+   ]
+  },
+  {
+   "tipo": "Manhua",
+   "titulo": "The Scum Villain’s Self-Saving System",
+   "tituloChines": "人渣反派自救系统",
+   "generos": [
+    "BL",
+    "Comedy",
+    "Transmigration"
+   ]
+  },
+  {
+   "tipo": "Manhua",
+   "titulo": "Yang Sheng & Xiaoxue",
+   "tituloChines": "阳生小雪",
+   "generos": [
+    "BL",
+    "Modern",
+    "Psychological",
+    "Slice of Life"
+   ]
+  },
+  {
+   "tipo": "Manhua",
+   "titulo": "Ao Ao Wanted",
+   "tituloChines": "敖敖待捕",
+   "generos": [
+    "BL",
+    "Comedy",
+    "Fantasy"
+   ]
+  },
+  {
+   "tipo": "Manhua",
+   "titulo": "Accidentally Saved the Jianghu Villain",
+   "tituloChines": "不小心救了江湖公敌",
+   "generos": [
+    "BL",
+    "Martial Arts",
+    "Psychological"
+   ]
+  },
+  {
+   "tipo": "Manhua",
+   "titulo": "Blurred Lenses",
+   "tituloChines": "模糊镜头",
+   "generos": [
+    "BL",
+    "School",
+    "Slice of Life"
+   ]
+  },
+  {
+   "tipo": "Manhua",
+   "titulo": "Dinghai Fusheng Records",
+   "tituloChines": "定海浮生录",
+   "generos": [
+    "BL",
+    "Fantasy",
+    "Historical",
+    "Psychological"
+   ]
+  },
+  {
+   "tipo": "Manhua",
+   "titulo": "Those Years In Quest Of Honour Mine",
+   "tituloChines": "当年万里觅封侯",
+   "generos": [
+    "BL",
+    "Historical"
+   ]
+  },
+  {
+   "tipo": "Manhua",
+   "titulo": "Evil Baby",
+   "tituloChines": "恶婴",
+   "generos": [
+    "BL",
+    "Fantasy",
+    "Supernatural",
+    "Thriller/Horror"
+   ]
+  },
+  {
+   "tipo": "Manhua",
+   "titulo": "The Demon Maid Only Wants to Be Bullied by the Villainess",
+   "tituloChines": "恶魔女仆只想被恶役千金欺负 È Mó Nǚ Pú Zhǐ Xiǎng Bèi È Yì Qiān Jīn Qī Fù",
+   "generos": [
+    "Fantasy",
+    "GL",
+    "Romance"
+   ]
+  },
+  {
+   "tipo": "Manhua",
+   "titulo": "Love Gave Me Superpowers",
+   "tituloChines": "恋爱让我有了超能力 Liàn Ài Ràng Wǒ Yǒu Le Chāo Néng Lì",
+   "generos": [
+    "Comedy",
+    "GL",
+    "School"
+   ]
+  },
+  {
+   "tipo": "Manhua",
+   "titulo": "Boss, Your Head Fell Off Again",
+   "tituloChines": "大佬你头又掉了 (Dà Lǎo Nǐ Tóu Yòu Diào Le)",
+   "generos": [
+    "Comedy",
+    "Fantasy",
+    "GL"
+   ]
+  },
+  {
+   "tipo": "Manhua",
+   "titulo": "Slow To See, Dense Foolish Heart",
+   "tituloChines": "日久见人缺心眼",
+   "generos": [
+    "BL",
+    "Comedy",
+    "Modern"
+   ]
+  },
+  {
+   "tipo": "Manhua",
+   "titulo": "The Fox Is Always Lying",
+   "tituloChines": "狐狸总在说谎",
+   "generos": [
+    "Fantasy",
+    "GL",
+    "Romance",
+    "Slice of Life"
+   ]
+  },
+  {
+   "tipo": "Manhua",
+   "titulo": "Embrace the Moon, Cry of the Tide",
+   "tituloChines": "揽月，潮鸣",
+   "generos": [
+    "BL",
+    "Psychological",
+    "Supernatural"
+   ]
+  },
+  {
+   "tipo": "Manhua",
+   "titulo": "Trapped in My Palm",
+   "tituloChines": "囚你于掌中",
+   "generos": [
+    "GL",
+    "Modern",
+    "Psychological"
+   ]
+  },
+  {
+   "tipo": "Manhua",
+   "titulo": "My Junior Keeps Outshining Me",
+   "tituloChines": "又被后辈下克上",
+   "generos": [
+    "Comedy",
+    "GL",
+    "Romance",
+    "Slice of Life"
+   ]
+  },
+  {
+   "tipo": "Manhua",
+   "titulo": "Ring of Evil",
+   "tituloChines": "恶之环",
+   "generos": [
+    "Action",
+    "Fantasy",
+    "Seinen"
+   ]
+  },
+  {
+   "tipo": "Manhua",
+   "titulo": "Straight Girl Trap",
+   "tituloChines": "直女陷阱",
+   "generos": [
+    "GL"
+   ]
+  },
+  {
+   "tipo": "Manhua",
+   "titulo": "Stared At By Wild Beasts",
+   "tituloChines": "被野兽肆意窥探",
+   "generos": [
+    "BL",
+    "Psychological"
+   ]
+  },
+  {
+   "tipo": "Manhua",
+   "titulo": "Rising to the Azure Sky",
+   "tituloChines": "飞越青空",
+   "generos": [
+    "BL",
+    "Comedy",
+    "Slice of Life"
+   ]
+  },
+  {
+   "tipo": "Manhua",
+   "titulo": "Artificial Body Temperature 36.7°C",
+   "tituloChines": "人造体温36.7℃",
+   "generos": [
+    "GL",
+    "Psychological",
+    "Romance",
+    "Sci-Fi"
+   ]
+  },
+  {
+   "tipo": "Manhua",
+   "titulo": "Song Beyond Mortal Turmoil",
+   "tituloChines": "越过尘世的歌",
+   "generos": [
+    "GL",
+    "Psychological",
+    "Romance"
+   ]
+  },
+  {
+   "tipo": "Manhua",
+   "titulo": "Name of Bai Ze",
+   "tituloChines": "白泽之名",
+   "generos": [
+    "BL",
+    "Fantasy",
+    "Psychological"
+   ]
+  },
+  {
+   "tipo": "Manhua",
+   "titulo": "My Own Evil God",
+   "tituloChines": "我的专属邪神",
+   "generos": [
+    "BL",
+    "Comedy",
+    "Supernatural"
+   ]
+  },
+  {
+   "tipo": "Manhua",
+   "titulo": "Dream Peach",
+   "tituloChines": "梦桃",
+   "generos": [
+    "GL",
+    "Psychological",
+    "Romance"
+   ]
+  },
+  {
+   "tipo": "Revista",
+   "titulo": "Beijing Cultural Review",
+   "tituloChines": "文化纵横",
+   "generos": [
+    "Academic",
+    "Politics"
+   ]
+  },
+  {
+   "tipo": "Revista",
+   "titulo": "Yesterday",
+   "tituloChines": "昨天",
+   "generos": []
+  },
+  {
+   "tipo": "Revista",
+   "titulo": "China Through the Ages/Yanhuang Chunqiu",
+   "tituloChines": "炎黄春秋",
+   "generos": [
+    "Academic",
+    "History",
+    "Politics"
+   ]
+  },
+  {
+   "tipo": "Revista",
+   "titulo": "Remembrance",
+   "tituloChines": "记忆",
+   "generos": [
+    "Academic",
+    "History",
+    "Politics"
+   ]
+  },
+  {
+   "tipo": "Revista",
+   "titulo": "People’s Literature",
+   "tituloChines": "人民文学",
+   "generos": []
+  },
+  {
+   "tipo": "Revista",
+   "titulo": "Harvest",
+   "tituloChines": "收获",
+   "generos": [
+    "Literature"
+   ]
+  },
+  {
+   "tipo": "Revista",
+   "titulo": "Dangdai",
+   "tituloChines": "当代",
+   "generos": [
+    "Literature"
+   ]
+  },
+  {
+   "tipo": "Revista",
+   "titulo": "Ink",
+   "tituloChines": "印刻",
+   "generos": [
+    "Literature"
+   ]
+  },
+  {
+   "tipo": "Revista",
+   "titulo": "China Publishing & Media Journal",
+   "tituloChines": "中国出版传媒商报",
+   "generos": [
+    "Literature"
+   ]
+  },
+  {
+   "tipo": "Revista",
+   "titulo": "Master",
+   "tituloChines": "大家",
+   "generos": [
+    "Literature"
+   ]
+  },
+  {
+   "tipo": "Revista",
+   "titulo": "China National Geographic",
+   "tituloChines": "中国国家地理",
+   "generos": [
+    "Geography"
+   ]
+  },
+  {
+   "tipo": "Revista",
+   "titulo": "Bloomberg Businessweek",
+   "tituloChines": "彭博商業周刊",
+   "generos": [
+    "Economics",
+    "News"
+   ]
+  },
+  {
+   "tipo": "Revista",
+   "titulo": "Fleurs des Lettres",
+   "tituloChines": "字花",
+   "generos": [
+    "Literature"
+   ]
+  },
+  {
+   "tipo": "Revista",
+   "titulo": "Commonwealth Magazine",
+   "tituloChines": "天下雜誌",
+   "generos": [
+    "Economics",
+    "News"
+   ]
+  },
+  {
+   "tipo": "Revista",
+   "titulo": "Flower City/Huacheng",
+   "tituloChines": "花城",
+   "generos": [
+    "Literature"
+   ]
+  },
+  {
+   "tipo": "Revista",
+   "titulo": "South Reviews",
+   "tituloChines": "南风窗",
+   "generos": [
+    "Academic",
+    "Politics"
+   ]
+  },
+  {
+   "tipo": "Revista",
+   "titulo": "Science Fiction World",
+   "tituloChines": "科幻世界",
+   "generos": [
+    "Literature"
+   ]
+  },
+  {
+   "tipo": "Revista",
+   "titulo": "Mang Mang",
+   "tituloChines": "莽莽",
+   "generos": [
+    "Interview",
+    "Jounalism",
+    "Politics"
+   ]
+  },
+  {
+   "tipo": "Revista",
+   "titulo": "Duzhe",
+   "tituloChines": "读者",
+   "generos": [
+    "General"
+   ]
+  },
+  {
+   "tipo": "Revista",
+   "titulo": "YiMagazine",
+   "tituloChines": "第一财经",
+   "generos": [
+    "News"
+   ]
+  },
+  {
+   "tipo": "Filme",
+   "titulo": "Eat Drink Man Woman",
+   "tituloChines": "飲食男女",
+   "generos": [
+    "Comedy",
+    "Drama",
+    "Family",
+    "Romance"
+   ]
+  },
+  {
+   "tipo": "Filme",
+   "titulo": "Kaili Blues",
+   "tituloChines": "路边野餐",
+   "generos": [
+    "Drama",
+    "Mystery",
+    "Psychological"
+   ]
+  },
+  {
+   "tipo": "Filme",
+   "titulo": "The Wandering Earth",
+   "tituloChines": "流浪地球",
+   "generos": [
+    "Action",
+    "Adventure",
+    "Sci-Fi",
+    "Thriller"
+   ]
+  },
+  {
+   "tipo": "Filme",
+   "titulo": "Animal World",
+   "tituloChines": "动物世界",
+   "generos": [
+    "Action",
+    "Fantasy",
+    "Sci-Fi",
+    "Superhero",
+    "Thriller"
+   ]
+  },
+  {
+   "tipo": "Filme",
+   "titulo": "An Elephant Sitting Still",
+   "tituloChines": "大象席地而坐",
+   "generos": [
+    "Crime",
+    "Drama",
+    "Psychological"
+   ]
+  },
+  {
+   "tipo": "Filme",
+   "titulo": "Hi, Mom",
+   "tituloChines": "你好，李焕英",
+   "generos": [
+    "Comedy",
+    "Drama",
+    "Emotional",
+    "Family",
+    "Fantasy"
+   ]
+  },
+  {
+   "tipo": "Filme",
+   "titulo": "No More Bets",
+   "tituloChines": "孤注一擲",
+   "generos": [
+    "Crime",
+    "Drama"
+   ]
+  },
+  {
+   "tipo": "Filme",
+   "titulo": "Farewell My Concubine",
+   "tituloChines": "霸王别姬",
+   "generos": [
+    "Drama",
+    "Historical",
+    "Romance",
+    "Tragedy"
+   ]
+  },
+  {
+   "tipo": "Filme",
+   "titulo": "Double World",
+   "tituloChines": "征途",
+   "generos": [
+    "Action",
+    "Adventure",
+    "Fantasy",
+    "Historical",
+    "Martial Arts"
+   ]
+  },
+  {
+   "tipo": "Filme",
+   "titulo": "Raise the Red Lantern",
+   "tituloChines": "大红灯笼高高挂",
+   "generos": [
+    "Dark Romance",
+    "Drama",
+    "Historical",
+    "Tragedy"
+   ]
+  },
+  {
+   "tipo": "Filme",
+   "titulo": "Us and Them",
+   "tituloChines": "后来的我们",
+   "generos": [
+    "Drama",
+    "Romance"
+   ]
+  },
+  {
+   "tipo": "Filme",
+   "titulo": "A Choo",
+   "tituloChines": "打噴嚏",
+   "generos": [
+    "Action",
+    "Comedy",
+    "Coming-of-Age",
+    "Fantasy",
+    "Romance",
+    "Superhero",
+    "Tragedy"
+   ]
+  },
+  {
+   "tipo": "Filme",
+   "titulo": "Pickpocket",
+   "tituloChines": "小武",
+   "generos": [
+    "Drama"
+   ]
+  },
+  {
+   "tipo": "Filme",
+   "titulo": "To Live",
+   "tituloChines": "活着",
+   "generos": [
+    "Drama",
+    "Politics"
+   ]
+  },
+  {
+   "tipo": "Filme",
+   "titulo": "Detective Chinatown 1",
+   "tituloChines": "唐人街探案",
+   "generos": [
+    "Action",
+    "Comedy",
+    "Mystery"
+   ]
+  },
+  {
+   "tipo": "Filme",
+   "titulo": "Nezha 1: The Devil’s Birth",
+   "tituloChines": "哪吒之魔童降世",
+   "generos": [
+    "Action",
+    "Adventure",
+    "Coming-of-Age",
+    "Fantasy",
+    "Martial Arts"
+   ]
+  },
+  {
+   "tipo": "Filme",
+   "titulo": "Detective Chinatown 2",
+   "tituloChines": "唐人街探案",
+   "generos": [
+    "Action",
+    "Comedy",
+    "Crime",
+    "Mystery"
+   ]
+  },
+  {
+   "tipo": "Filme",
+   "titulo": "Nezha 2: The Demon Boy Churns the Sea",
+   "tituloChines": "哪吒之魔童鬧海",
+   "generos": [
+    "Action",
+    "Adventure",
+    "Fantasy",
+    "Martial Arts"
+   ]
+  },
+  {
+   "tipo": "Filme",
+   "titulo": "The Legend of Hei",
+   "tituloChines": "罗小黑战记 Luo Xiaohei zhan ji",
+   "generos": [
+    "Action",
+    "Adventure",
+    "Drama",
+    "Fantasy"
+   ]
+  },
+  {
+   "tipo": "Filme",
+   "titulo": "The Legend of Hei 2",
+   "tituloChines": "罗小黑战记 Luo Xiaohei zhan ji",
+   "generos": [
+    "Action",
+    "Adventure",
+    "Family",
+    "Fantasy"
+   ]
+  },
+  {
+   "tipo": "Filme",
+   "titulo": "Detective Chinatown 3",
+   "tituloChines": "唐人街探案",
+   "generos": [
+    "Action",
+    "Comedy",
+    "Crime",
+    "Mystery"
+   ]
+  },
+  {
+   "tipo": "Filme",
+   "titulo": "Big Fish and Begonia",
+   "tituloChines": "大鱼海棠",
+   "generos": [
+    "Adventure",
+    "Fantasy",
+    "Romance"
+   ]
+  },
+  {
+   "tipo": "Filme",
+   "titulo": "The Shadow’s Edge",
+   "tituloChines": "捕风追影",
+   "generos": [
+    "Action",
+    "Crime",
+    "Drama",
+    "Thriller"
+   ]
+  },
+  {
+   "tipo": "Filme",
+   "titulo": "You Are the Apple of My Eye",
+   "tituloChines": "那些年，我們一起追的女孩",
+   "generos": [
+    "Comedy",
+    "Drama",
+    "Romance"
+   ]
+  },
+  {
+   "tipo": "Filme",
+   "titulo": "Nobody",
+   "tituloChines": "浪浪山小妖怪",
+   "generos": [
+    "Comedy",
+    "Drama",
+    "Fantasy"
+   ]
+  },
+  {
+   "tipo": "Filme",
+   "titulo": "Resurrection",
+   "tituloChines": "狂野时代",
+   "generos": [
+    "Drama",
+    "Psychological",
+    "Sci-Fi"
+   ]
+  },
+  {
+   "tipo": "Filme",
+   "titulo": "Dead to Rights",
+   "tituloChines": "南京照相馆",
+   "generos": [
+    "Drama",
+    "Historical",
+    "Psychological",
+    "War"
+   ]
+  },
+  {
+   "tipo": "Filme",
+   "titulo": "Our Times",
+   "tituloChines": "我的少女时代",
+   "generos": [
+    "Comedy",
+    "Romance"
+   ]
+  },
+  {
+   "tipo": "Filme",
+   "titulo": "I Am What I Am",
+   "tituloChines": "雄狮少年 Xióngshī Shàonián",
+   "generos": [
+    "Adventure",
+    "Comedy",
+    "Drama",
+    "Emotional",
+    "Family",
+    "Martial Arts"
+   ]
+  },
+  {
+   "tipo": "Filme",
+   "titulo": "Ailao Mountain Incident",
+   "tituloChines": "哀牢山",
+   "generos": [
+    "Horror",
+    "Suspense",
+    "Thriller"
+   ]
+  },
+  {
+   "tipo": "Filme",
+   "titulo": "I Am What I Am 2",
+   "tituloChines": "雄狮少年2  Xióngshī Shàonián Èr",
+   "generos": [
+    "Action",
+    "Comedy",
+    "Drama",
+    "Family",
+    "Martial Arts"
+   ]
+  },
+  {
+   "tipo": "Filme",
+   "titulo": "Deep Sea",
+   "tituloChines": "深海 shēnhǎi",
+   "generos": [
+    "Adventure",
+    "Emotional",
+    "Family",
+    "Psychological",
+    "Sci-Fi"
+   ]
+  },
+  {
+   "tipo": "Filme",
+   "titulo": "Endless Journey of Love",
+   "tituloChines": "时间之子 Shí Jiān Zhī Zǐ",
+   "generos": [
+    "Action",
+    "Fantasy",
+    "Romance"
+   ]
+  },
+  {
+   "tipo": "Filme",
+   "titulo": "No More Bets",
+   "tituloChines": "孤注一掷 (Gū Zhù Yī Zhì)",
+   "generos": [
+    "Crime",
+    "Drama"
+   ]
+  },
+  {
+   "tipo": "Filme",
+   "titulo": "Big World",
+   "tituloChines": "小小的我 (Xiǎo Xiǎo de Wǒ)",
+   "generos": [
+    "Drama",
+    "Emotional",
+    "Family"
+   ]
+  },
+  {
+   "tipo": "Filme",
+   "titulo": "It’s OK",
+   "tituloChines": "我，许可 (Wǒ, Xǔ Kě)",
+   "generos": [
+    "Comedy",
+    "Drama",
+    "Emotional",
+    "Family"
+   ]
+  },
+  {
+   "tipo": "Filme",
+   "titulo": "The Wind Guardians",
+   "tituloChines": "风语咒 (Fēng Yǔ Zhòu)",
+   "generos": [
+    "Adventure",
+    "Fantasy"
+   ]
+  },
+  {
+   "tipo": "C-drama",
+   "titulo": "Mysterious Lotus Casebook",
+   "tituloChines": "莲花楼",
+   "generos": [
+    "Crime",
+    "Historical",
+    "Mystery",
+    "Wuxia"
+   ]
+  },
+  {
+   "tipo": "C-drama",
+   "titulo": "Fake It Till You Make It",
+   "tituloChines": "装腔启示录",
+   "generos": [
+    "Business",
+    "Drama",
+    "Romance"
+   ]
+  },
+  {
+   "tipo": "C-drama",
+   "titulo": "Burning Ice",
+   "tituloChines": "无证之罪",
+   "generos": [
+    "Crime",
+    "Mystery"
+   ]
+  },
+  {
+   "tipo": "C-drama",
+   "titulo": "Meet Yourself",
+   "tituloChines": "去有风的地方",
+   "generos": [
+    "Drama",
+    "Life",
+    "Modern",
+    "Romance"
+   ]
+  },
+  {
+   "tipo": "C-drama",
+   "titulo": "Copycat Killer",
+   "tituloChines": "模仿犯",
+   "generos": [
+    "Crime",
+    "Drama",
+    "Mystery",
+    "Psychological",
+    "Thriller"
+   ]
+  },
+  {
+   "tipo": "C-drama",
+   "titulo": "Will Love in Spring",
+   "tituloChines": "春色寄情人",
+   "generos": [
+    "Drama",
+    "Family",
+    "Life",
+    "Modern",
+    "Romance"
+   ]
+  },
+  {
+   "tipo": "C-drama",
+   "titulo": "How Dare You!?",
+   "tituloChines": "成何體統",
+   "generos": [
+    "Comedy",
+    "Fantasy",
+    "Historical",
+    "Romance"
+   ]
+  },
+  {
+   "tipo": "C-drama",
+   "titulo": "The Double",
+   "tituloChines": "墨雨云间",
+   "generos": [
+    "Drama",
+    "Historical",
+    "Mystery",
+    "Revenge",
+    "Romance"
+   ]
+  },
+  {
+   "tipo": "C-drama",
+   "titulo": "When I Fly Towards You",
+   "tituloChines": "当我飞奔向你",
+   "generos": [
+    "Comedy",
+    "Romance",
+    "Youth"
+   ]
+  },
+  {
+   "tipo": "C-drama",
+   "titulo": "Pursuit of Jade",
+   "tituloChines": "逐玉",
+   "generos": [
+    "Historical",
+    "Mystery",
+    "Romance",
+    "War"
+   ]
+  },
+  {
+   "tipo": "C-drama",
+   "titulo": "The First Frost",
+   "tituloChines": "难哄",
+   "generos": [
+    "Drama",
+    "Life",
+    "Romance",
+    "Youth"
+   ]
+  },
+  {
+   "tipo": "C-drama",
+   "titulo": "Imperfect Victim",
+   "tituloChines": "不完美受害人",
+   "generos": [
+    "Crime",
+    "Drama",
+    "Law",
+    "Mystery"
+   ]
+  },
+  {
+   "tipo": "C-drama",
+   "titulo": "Light the Night",
+   "tituloChines": "華燈初上",
+   "generos": [
+    "Drama",
+    "Life",
+    "Romance",
+    "Thriller"
+   ]
+  },
+  {
+   "tipo": "C-drama",
+   "titulo": "Stand by Me",
+   "tituloChines": "那些回不去的年少时光",
+   "generos": [
+    "Life",
+    "Romance",
+    "Youth"
+   ]
+  },
+  {
+   "tipo": "C-drama",
+   "titulo": "Close Your Eyes Before It’s Dark",
+   "tituloChines": "植劇場 - 天黑請閉眼",
+   "generos": [
+    "Horror",
+    "Mystery",
+    "Romance",
+    "Thriller"
+   ]
+  },
+  {
+   "tipo": "C-drama",
+   "titulo": "Hilarious Family",
+   "tituloChines": "兰闺喜事",
+   "generos": [
+    "Comedy",
+    "Family",
+    "Historical",
+    "Life",
+    "Romance"
+   ]
+  },
+  {
+   "tipo": "C-drama",
+   "titulo": "All is Well",
+   "tituloChines": "都挺好",
+   "generos": [
+    "Drama",
+    "Family",
+    "Life"
+   ]
+  },
+  {
+   "tipo": "C-drama",
+   "titulo": "Love’s Ambition",
+   "tituloChines": "许我耀眼",
+   "generos": [
+    "Drama",
+    "Family",
+    "Life",
+    "Romance"
+   ]
+  },
+  {
+   "tipo": "C-drama",
+   "titulo": "Love Game in Eastern Fantasy",
+   "tituloChines": "永夜星河",
+   "generos": [
+    "Comedy",
+    "Fantasy",
+    "Romance",
+    "Wuxia"
+   ]
+  },
+  {
+   "tipo": "C-drama",
+   "titulo": "Love in the Clouds",
+   "tituloChines": "入青雲",
+   "generos": [
+    "Fantasy",
+    "Mystery",
+    "Romance",
+    "Wuxia"
+   ]
+  },
+  {
+   "tipo": "C-drama",
+   "titulo": "Definitely Not Today",
+   "tituloChines": "今天不是最後一天",
+   "generos": [
+    "Drama",
+    "Life",
+    "Romance",
+    "Youth"
+   ]
+  },
+  {
+   "tipo": "C-drama",
+   "titulo": "Minning Town",
+   "tituloChines": "山海情",
+   "generos": [
+    "Drama",
+    "Life"
+   ]
+  },
+  {
+   "tipo": "C-drama",
+   "titulo": "The Untamed",
+   "tituloChines": "陈情令",
+   "generos": [
+    "Crime",
+    "Fantasy",
+    "Martial Arts",
+    "Mystery",
+    "Thriller",
+    "Xianxia"
+   ]
+  },
+  {
+   "tipo": "C-drama",
+   "titulo": "Legend of the Female General",
+   "tituloChines": "锦月如歌",
+   "generos": [
+    "Drama",
+    "Martial Arts",
+    "Romance",
+    "War",
+    "Wuxia"
+   ]
+  },
+  {
+   "tipo": "C-drama",
+   "titulo": "Hidden Love",
+   "tituloChines": "偷偷藏不住",
+   "generos": [
+    "Comedy",
+    "Life",
+    "Romance",
+    "Youth"
+   ]
+  },
+  {
+   "tipo": "C-drama",
+   "titulo": "Dominator of Martial Gods",
+   "tituloChines": "武神主宰",
+   "generos": [
+    "Action",
+    "Fantasy",
+    "Historical",
+    "Wuxia"
+   ]
+  },
+  {
+   "tipo": "C-drama",
+   "titulo": "Story of Kunning Palace",
+   "tituloChines": "宁安如梦",
+   "generos": [
+    "Drama",
+    "Fantasy",
+    "Historical",
+    "Romance"
+   ]
+  },
+  {
+   "tipo": "C-drama",
+   "titulo": "Nothing But Thirty",
+   "tituloChines": "三十而已",
+   "generos": [
+    "Business",
+    "Family",
+    "Modern"
+   ]
+  },
+  {
+   "tipo": "C-drama",
+   "titulo": "Reset",
+   "tituloChines": "开端",
+   "generos": [
+    "Drama",
+    "Mystery",
+    "Sci-Fi",
+    "Time Loop"
+   ]
+  },
+  {
+   "tipo": "C-drama",
+   "titulo": "Professional Single",
+   "tituloChines": "我凭本事单身",
+   "generos": [
+    "Romance",
+    "Youth"
+   ]
+  },
+  {
+   "tipo": "C-drama",
+   "titulo": "When Destiny Brings the Demon",
+   "tituloChines": "献鱼",
+   "generos": [
+    "Fantasy",
+    "Romance",
+    "Wuxia"
+   ]
+  },
+  {
+   "tipo": "C-drama",
+   "titulo": "Love Between Lines",
+   "tituloChines": "轧戏",
+   "generos": [
+    "Drama",
+    "Mystery",
+    "Romance"
+   ]
+  },
+  {
+   "tipo": "C-drama",
+   "titulo": "Douluo Continent",
+   "tituloChines": "斗罗大陆",
+   "generos": [
+    "Action",
+    "Comedy",
+    "Fantasy",
+    "Romance",
+    "Wuxia"
+   ]
+  },
+  {
+   "tipo": "C-drama",
+   "titulo": "Sadistic Love",
+   "tituloChines": "献鱼",
+   "generos": [
+    "Drama",
+    "Revenge",
+    "Romance"
+   ]
+  },
+  {
+   "tipo": "C-drama",
+   "titulo": "The Legend of Bruce Lee",
+   "tituloChines": "李小龙传奇",
+   "generos": [
+    "Action",
+    "Drama",
+    "Historical",
+    "Martial Arts"
+   ]
+  },
+  {
+   "tipo": "C-drama",
+   "titulo": "Strange Tales of Tang Dynasty S1, S2",
+   "tituloChines": "唐朝诡事录",
+   "generos": [
+    "Crime",
+    "Historical"
+   ]
+  },
+  {
+   "tipo": "C-drama",
+   "titulo": "Love Between Fairy and Devil",
+   "tituloChines": "苍兰诀",
+   "generos": [
+    "Comedy",
+    "Fantasy",
+    "Romance",
+    "Wuxia"
+   ]
+  },
+  {
+   "tipo": "C-drama",
+   "titulo": "The Disappearing Child",
+   "tituloChines": "消失的孩子",
+   "generos": [
+    "Crime",
+    "Mystery"
+   ]
+  },
+  {
+   "tipo": "C-drama",
+   "titulo": "Derailment",
+   "tituloChines": "脱轨",
+   "generos": [
+    "Mystery",
+    "Romance",
+    "Sci-Fi"
+   ]
+  },
+  {
+   "tipo": "C-drama",
+   "titulo": "Maid's Revenge",
+   "tituloChines": "Maid's Revenge",
+   "generos": [
+    "Drama",
+    "Historical",
+    "Mystery",
+    "Revenge",
+    "Romance"
+   ]
+  },
+  {
+   "tipo": "C-drama",
+   "titulo": "Love Like the Galaxy",
+   "tituloChines": "星汉灿烂",
+   "generos": [
+    "Historical",
+    "Mystery",
+    "Romance"
+   ]
+  },
+  {
+   "tipo": "C-drama",
+   "titulo": "Amidst a Snowstorm of Love",
+   "tituloChines": "在暴雪时分",
+   "generos": [
+    "Drama",
+    "Romance",
+    "Sport"
+   ]
+  },
+  {
+   "tipo": "C-drama",
+   "titulo": "To the Wonder",
+   "tituloChines": "我的阿勒泰",
+   "generos": [
+    "Family",
+    "Life",
+    "Romance"
+   ]
+  },
+  {
+   "tipo": "C-drama",
+   "titulo": "Ripe Town",
+   "tituloChines": "",
+   "generos": [
+    "Historical",
+    "Mystery"
+   ]
+  },
+  {
+   "tipo": "C-drama",
+   "titulo": "Till the End of the Moon",
+   "tituloChines": "长月烬明",
+   "generos": [
+    "Historical",
+    "Romance",
+    "Time Travel",
+    "Xianxia"
+   ]
+  },
+  {
+   "tipo": "C-drama",
+   "titulo": "The Legend of Zang Hai",
+   "tituloChines": "藏海传",
+   "generos": [
+    "Drama",
+    "Mystery",
+    "Political",
+    "Psychological"
+   ]
+  },
+  {
+   "tipo": "C-drama",
+   "titulo": "Affinity",
+   "tituloChines": "炽热吸引",
+   "generos": [
+    "Psychological",
+    "Romance",
+    "Sci-Fi",
+    "Thriller"
+   ]
+  },
+  {
+   "tipo": "C-drama",
+   "titulo": "Gilded Cage",
+   "tituloChines": "曼陀罗",
+   "generos": [
+    "Drama",
+    "Psychological",
+    "Romance"
+   ]
+  },
+  {
+   "tipo": "Donghua",
+   "titulo": "Fog Hill of Five Elements",
+   "tituloChines": "雾山五行 Wu Shan Wu Xing",
+   "generos": [
+    "Action",
+    "Adventure",
+    "Drama",
+    "Fantasy"
+   ]
+  },
+  {
+   "tipo": "Donghua",
+   "titulo": "Frankenstein Family",
+   "tituloChines": "实验品家庭 Shiyanpin jiating",
+   "generos": [
+    "Sci-Fi",
+    "Slice of Life"
+   ]
+  },
+  {
+   "tipo": "Donghua",
+   "titulo": "Green Snake",
+   "tituloChines": "白蛇2：青蛇劫起 Bai She 2: Qing She jie qi",
+   "generos": [
+    "Action",
+    "Adventure",
+    "Fantasy"
+   ]
+  },
+  {
+   "tipo": "Donghua",
+   "titulo": "Heaven Official’s Blessing",
+   "tituloChines": "天官赐福 Tian Guan Ci Fu",
+   "generos": [
+    "Action",
+    "Adventure",
+    "Comedy",
+    "Drama",
+    "Fantasy"
+   ]
+  },
+  {
+   "tipo": "Donghua",
+   "titulo": "I Am What I Am",
+   "tituloChines": "雄狮少年 Xióngshī Shàonián",
+   "generos": [
+    "Action",
+    "Comedy",
+    "Drama",
+    "Sport"
+   ]
+  },
+  {
+   "tipo": "Donghua",
+   "titulo": "I Am What I Am 2",
+   "tituloChines": "雄狮少年2  Xióngshī Shàonián Èr",
+   "generos": [
+    "Action",
+    "Comedy",
+    "Drama",
+    "Sport"
+   ]
+  },
+  {
+   "tipo": "Donghua",
+   "titulo": "Jade Dynasty",
+   "tituloChines": "诛仙 Zhu Xian",
+   "generos": [
+    "Action",
+    "Adventure",
+    "Fantasy"
+   ]
+  },
+  {
+   "tipo": "Donghua",
+   "titulo": "Jiang Ziya / Legend of Deificatio",
+   "tituloChines": "姜子牙 Jiang Ziya",
+   "generos": [
+    "Action",
+    "Adventure",
+    "Drama",
+    "Fantasy"
+   ]
+  },
+  {
+   "tipo": "Donghua",
+   "titulo": "Big Fish and Begonia",
+   "tituloChines": "大鱼海棠 Da yu hai tang",
+   "generos": [
+    "Adventure",
+    "Fantasy",
+    "Romance"
+   ]
+  },
+  {
+   "tipo": "Donghua",
+   "titulo": "JX Online 3: The Adventure of Shen Jianxin",
+   "tituloChines": "剑网3·侠肝义胆沈剑心 Jian Wang 3: Xia Gan Yi Dan Shen Jianxin",
+   "generos": [
+    "Action",
+    "Adventure",
+    "Comedy",
+    "Fantasy"
+   ]
+  },
+  {
+   "tipo": "Donghua",
+   "titulo": "Link Click",
+   "tituloChines": "时光代理人 shiguang dailiren",
+   "generos": [
+    "Crime",
+    "Drama",
+    "Fantasy",
+    "Mystery"
+   ]
+  },
+  {
+   "tipo": "Donghua",
+   "titulo": "Blades of the Guardians",
+   "tituloChines": "镖人 Biao ren",
+   "generos": [
+    "Action",
+    "Adventure",
+    "Drama"
+   ]
+  },
+  {
+   "tipo": "Donghua",
+   "titulo": "Crystal Sky of Yesterday",
+   "tituloChines": "昨日青空 Zuo ri qing kong",
+   "generos": [
+    "Romance",
+    "Slice of Life"
+   ]
+  },
+  {
+   "tipo": "Donghua",
+   "titulo": "Cinderella Chef",
+   "tituloChines": "萌妻食神 Méng Qī Shí Shén",
+   "generos": [
+    "Fantasy",
+    "Romance",
+    "Slice of Life"
+   ]
+  },
+  {
+   "tipo": "Donghua",
+   "titulo": "Deep Sea",
+   "tituloChines": "深海 shēnhǎi",
+   "generos": [
+    "Adventure",
+    "Drama",
+    "Fantasy"
+   ]
+  },
+  {
+   "tipo": "Donghua",
+   "titulo": "Lord of Mysteries",
+   "tituloChines": "诡秘之主 (Guǐ Mì zhī Zhǔ)",
+   "generos": [
+    "Action",
+    "Adventure",
+    "Fantasy",
+    "Horror",
+    "Mystery"
+   ]
+  },
+  {
+   "tipo": "Donghua",
+   "titulo": "Love Between Fairy and Devil",
+   "tituloChines": "苍兰决 Cang Lan Jue",
+   "generos": [
+    "Comedy",
+    "Fantasy",
+    "Romance"
+   ]
+  },
+  {
+   "tipo": "Donghua",
+   "titulo": "Memory of Chang’an",
+   "tituloChines": "拾忆长安·明月几时有 Shi Yi Chang An: Mingyue Jishi You",
+   "generos": [
+    "Drama",
+    "Romance"
+   ]
+  },
+  {
+   "tipo": "Donghua",
+   "titulo": "Dragon Raja",
+   "tituloChines": "龙族 Long zu",
+   "generos": [
+    "Action",
+    "Adventure",
+    "Coming of age",
+    "Drama",
+    "Fantasy"
+   ]
+  },
+  {
+   "tipo": "Donghua",
+   "titulo": "New Gods: Nezha Reborn",
+   "tituloChines": "新神榜：哪吒重生 Xin Shen bang: Nezha chong sheng",
+   "generos": [
+    "Action",
+    "Fantasy",
+    "Sci-Fi"
+   ]
+  },
+  {
+   "tipo": "Donghua",
+   "titulo": "The Founder of Diabolism",
+   "tituloChines": "魔道祖师 Mo Dao Zu Shi",
+   "generos": [
+    "Action",
+    "Adventure",
+    "Comedy",
+    "Fantasy",
+    "Mystery",
+    "Thriller"
+   ]
+  },
+  {
+   "tipo": "Donghua",
+   "titulo": "Nezha 1: The Devil’s Birth",
+   "tituloChines": "哪吒之魔童降世 Nézhā zhī Mó tóng Jiàngshì",
+   "generos": [
+    "Action",
+    "Drama",
+    "Fantasy"
+   ]
+  },
+  {
+   "tipo": "Donghua",
+   "titulo": "To Be Hero X",
+   "tituloChines": "凸变英雄X Tū Biàn Yīngxióng X",
+   "generos": [
+    "Action",
+    "Adventure",
+    "Drama",
+    "Fantasy"
+   ]
+  },
+  {
+   "tipo": "Donghua",
+   "titulo": "Nezha 2: The Demon Boy Churns the Sea",
+   "tituloChines": "哪吒之魔童鬧海 Nézhā zhī Mó tóng nào hǎi",
+   "generos": [
+    "Action",
+    "Drama",
+    "Fantasy"
+   ]
+  },
+  {
+   "tipo": "Donghua",
+   "titulo": "War God System! I’m Counting on You!",
+   "tituloChines": "靠你啦！战神系统 Kao Ni La! Zhan Shen Xi Tong",
+   "generos": [
+    "Comedy",
+    "Fantasy"
+   ]
+  },
+  {
+   "tipo": "Donghua",
+   "titulo": "No Choice But to Betray the Earth!",
+   "tituloChines": "只好背叛地球了 Zhihao Beipan Diqiule",
+   "generos": [
+    "Comedy",
+    "Drama",
+    "Romance",
+    "Sci-Fi"
+   ]
+  },
+  {
+   "tipo": "Donghua",
+   "titulo": "The Crow",
+   "tituloChines": "楚乌",
+   "generos": [
+    "Action"
+   ]
+  },
+  {
+   "tipo": "Donghua",
+   "titulo": "The Legend of Hei",
+   "tituloChines": "罗小黑战记 Luo Xiaohei zhan ji",
+   "generos": [
+    "Action",
+    "Adventure",
+    "Drama",
+    "Fantasy"
+   ]
+  },
+  {
+   "tipo": "Donghua",
+   "titulo": "The White Moon",
+   "tituloChines": "白月儿 Bai yuer",
+   "generos": [
+    "Slice of Life"
+   ]
+  },
+  {
+   "tipo": "Donghua",
+   "titulo": "The Legend of Hei 2",
+   "tituloChines": "罗小黑战记 Luo Xiaohei zhan ji",
+   "generos": [
+    "Action",
+    "Adventure",
+    "Fantasy"
+   ]
+  },
+  {
+   "tipo": "Donghua",
+   "titulo": "White Snake",
+   "tituloChines": "白蛇：缘起 Bai She: Yuan qi",
+   "generos": [
+    "Action",
+    "Adventure",
+    "Drama",
+    "Fantasy",
+    "Romance"
+   ]
+  },
+  {
+   "tipo": "Donghua",
+   "titulo": "Endless Journey of Love",
+   "tituloChines": "时间之子 Shí Jiān Zhī Zǐ",
+   "generos": [
+    "Action",
+    "Fantasy",
+    "Romance"
+   ]
+  },
+  {
+   "tipo": "Donghua",
+   "titulo": "The Bistro of Li Linke",
+   "tituloChines": "李林克的小馆儿 Li linke de xiao guanr",
+   "generos": [
+    "Slice of Life"
+   ]
+  },
+  {
+   "tipo": "Donghua",
+   "titulo": "White Snake: Afloat",
+   "tituloChines": "白蛇：浮生 Bai she: Fu sheng",
+   "generos": [
+    "Comedy",
+    "Fantasy",
+    "Romance"
+   ]
+  },
+  {
+   "tipo": "Donghua",
+   "titulo": "Fairies Albums",
+   "tituloChines": "百妖谱 Bai Yao Pu",
+   "generos": [
+    "Action",
+    "Adventure",
+    "Drama",
+    "Fantasy",
+    "Mystery",
+    "Romance"
+   ]
+  },
+  {
+   "tipo": "Donghua",
+   "titulo": "The Mirror: Twin Cities",
+   "tituloChines": "镜·双城 jing shuangcheng",
+   "generos": [
+    "Fantasy"
+   ]
+  },
+  {
+   "tipo": "Donghua",
+   "titulo": "The Buried Tree Devil",
+   "tituloChines": "盗墓笔记之秦岭神树 Daomu Biji: Qinling Shen Shu",
+   "generos": [
+    "Action",
+    "Adventure",
+    "Drama",
+    "Fantasy",
+    "Mystery"
+   ]
+  },
+  {
+   "tipo": "Donghua",
+   "titulo": "The Degenerate-Drawing Jianghu",
+   "tituloChines": "画江湖之不良人 Hua Jianghu: Buliang Ren",
+   "generos": [
+    "Action",
+    "Adventure",
+    "Drama",
+    "Fantasy"
+   ]
+  },
+  {
+   "tipo": "Donghua",
+   "titulo": "Fei Ren Zai (Non-Human)",
+   "tituloChines": "非人哉 Fei Ren Zai",
+   "generos": [
+    "Comedy",
+    "Slice of Life"
+   ]
+  },
+  {
+   "tipo": "Donghua",
+   "titulo": "Huo Wang / Dao of the Bizarre Immortal",
+   "tituloChines": "火旺（道诡异仙）",
+   "generos": [
+    "Action",
+    "Horror"
+   ]
+  },
+  {
+   "tipo": "Donghua",
+   "titulo": "Flavors of Youth",
+   "tituloChines": "肆式青春 sì shì qīng chūn",
+   "generos": [
+    "Drama",
+    "Romance",
+    "Slice of Life"
+   ]
+  },
+  {
+   "tipo": "Donghua",
+   "titulo": "The Spirealm Voyage",
+   "tituloChines": "灵境行者",
+   "generos": [
+    "Action",
+    "Adventure",
+    "Fantasy"
+   ]
+  },
+  {
+   "tipo": "Donghua",
+   "titulo": "Above The Great Dao",
+   "tituloChines": "大道之上",
+   "generos": [
+    "Mystery"
+   ]
+  },
+  {
+   "tipo": "Donghua",
+   "titulo": "Millennium Tales",
+   "tituloChines": "千禧异闻录",
+   "generos": [
+    "Suspense"
+   ]
+  },
+  {
+   "tipo": "Donghua",
+   "titulo": "Abyssal Embers",
+   "tituloChines": "深海余烬",
+   "generos": [
+    "Adventure",
+    "Fantasy"
+   ]
+  },
+  {
+   "tipo": "Donghua",
+   "titulo": "A Mortal’s Journey To Immortality",
+   "tituloChines": "凡人修仙传",
+   "generos": [
+    "Adventure",
+    "Slice of Life"
+   ]
+  },
+  {
+   "tipo": "Podcast",
+   "titulo": "Steve Says",
+   "tituloChines": "史蒂夫说",
+   "generos": [
+    "Talk Show"
+   ]
+  },
+  {
+   "tipo": "Podcast",
+   "titulo": "Dao Ke Dao (This is The Way)",
+   "tituloChines": "道可道Science-硬核科普",
+   "generos": []
+  },
+  {
+   "tipo": "Podcast",
+   "titulo": "Left & Right",
+   "tituloChines": "忽左忽右",
+   "generos": [
+    "Culture / Art / Society"
+   ]
+  },
+  {
+   "tipo": "Podcast",
+   "titulo": "Culture Limited",
+   "tituloChines": "文化有限",
+   "generos": [
+    "Culture / Art / Society"
+   ]
+  },
+  {
+   "tipo": "Podcast",
+   "titulo": "Learning Chinese Through Stories",
+   "tituloChines": "听故事说中文",
+   "generos": [
+    "Knowledge"
+   ]
+  },
+  {
+   "tipo": "Podcast",
+   "titulo": "Wang’s Podcast",
+   "tituloChines": "王志安的播客",
+   "generos": [
+    "Politics"
+   ]
+  },
+  {
+   "tipo": "Podcast",
+   "titulo": "Stochastic Volatility",
+   "tituloChines": "Main Site",
+   "generos": [
+    "Talk Show"
+   ]
+  },
+  {
+   "tipo": "Podcast",
+   "titulo": "404 Archive",
+   "tituloChines": "404档案馆",
+   "generos": [
+    "Politics"
+   ]
+  },
+  {
+   "tipo": "Podcast",
+   "titulo": "Loud Murmurs",
+   "tituloChines": "小声喧‪哗‬",
+   "generos": [
+    "Talk Show"
+   ]
+  },
+  {
+   "tipo": "Podcast",
+   "titulo": "Talk to Me in Chinese",
+   "tituloChines": "聊聊东西",
+   "generos": [
+    "Talk Show"
+   ]
+  },
+  {
+   "tipo": "Podcast",
+   "titulo": "Story Time",
+   "tituloChines": "故事 FM",
+   "generos": [
+    "Talk Show"
+   ]
+  },
+  {
+   "tipo": "Podcast",
+   "titulo": "Gadio",
+   "tituloChines": "机核游戏频道",
+   "generos": [
+    "Gaming"
+   ]
+  },
+  {
+   "tipo": "Podcast",
+   "titulo": "Here There",
+   "tituloChines": "你那边几点？",
+   "generos": [
+    "Politics"
+   ]
+  },
+  {
+   "tipo": "Podcast",
+   "titulo": "AmazingPodcast",
+   "tituloChines": "惊奇电台",
+   "generos": [
+    "Knowledge"
+   ]
+  },
+  {
+   "tipo": "Podcast",
+   "titulo": "Chemistry Stories",
+   "tituloChines": "小小化学家·科学故事",
+   "generos": [
+    "Knowledge"
+   ]
+  },
+  {
+   "tipo": "Podcast",
+   "titulo": "ohh, so it’s like that?!",
+   "tituloChines": "原来是这样？！",
+   "generos": [
+    "Knowledge"
+   ]
+  },
+  {
+   "tipo": "Podcast",
+   "titulo": "BB Park",
+   "tituloChines": "日谈公园",
+   "generos": [
+    "Talk Show"
+   ]
+  },
+  {
+   "tipo": "Podcast",
+   "titulo": "in-betweenness",
+   "tituloChines": "时差",
+   "generos": [
+    "Talk Show"
+   ]
+  },
+  {
+   "tipo": "Podcast",
+   "titulo": "Element Cafe",
+   "tituloChines": "元素咖啡·化学视角看世界",
+   "generos": [
+    "Knowledge"
+   ]
+  },
+  {
+   "tipo": "Podcast",
+   "titulo": "Xinwen Suancai Guan",
+   "tituloChines": "新闻酸菜馆",
+   "generos": [
+    "News"
+   ]
+  },
+  {
+   "tipo": "Jogo",
+   "titulo": "The Rewinder",
+   "tituloChines": "山海旅人",
+   "generos": []
+  },
+  {
+   "tipo": "Jogo",
+   "titulo": "ANNO: Mutationem",
+   "tituloChines": "纪元:变异",
+   "generos": []
+  },
+  {
+   "tipo": "Jogo",
+   "titulo": "F.I.S.T.: Forged In Shadow Torch",
+   "tituloChines": "暗影火炬城",
+   "generos": []
+  },
+  {
+   "tipo": "Jogo",
+   "titulo": "Big Brother Is Shaping You",
+   "tituloChines": "假如我是人工智能",
+   "generos": []
+  },
+  {
+   "tipo": "Jogo",
+   "titulo": "ANNO: Mutationem",
+   "tituloChines": "纪元：变异",
+   "generos": []
+  },
+  {
+   "tipo": "Jogo",
+   "titulo": "Eastward",
+   "tituloChines": "风来之国",
+   "generos": []
+  },
+  {
+   "tipo": "Jogo",
+   "titulo": "Devotion",
+   "tituloChines": "還願",
+   "generos": []
+  },
+  {
+   "tipo": "Jogo",
+   "titulo": "Where Winds Meet",
+   "tituloChines": "燕云十六声",
+   "generos": []
+  },
+  {
+   "tipo": "Jogo",
+   "titulo": "Infinity Nikki",
+   "tituloChines": "无限暖暖",
+   "generos": []
+  },
+  {
+   "tipo": "Jogo",
+   "titulo": "Genshin Impact",
+   "tituloChines": "原神",
+   "generos": []
+  },
+  {
+   "tipo": "Jogo",
+   "titulo": "Love and Deepspace",
+   "tituloChines": "恋与深空",
+   "generos": []
+  },
+  {
+   "tipo": "Jogo",
+   "titulo": "Tears of Themis",
+   "tituloChines": "未定事件簿",
+   "generos": []
+  },
+  {
+   "tipo": "Jogo",
+   "titulo": "Black Myth: Wukong",
+   "tituloChines": "黑神话：悟空",
+   "generos": []
+  },
+  {
+   "tipo": "Jogo",
+   "titulo": "Honkai: Star Rail",
+   "tituloChines": "崩坏：星穹铁道",
+   "generos": []
+  },
+  {
+   "tipo": "Jogo",
+   "titulo": "Reverse: 1999",
+   "tituloChines": "重返未来：1999",
+   "generos": []
+  },
+  {
+   "tipo": "Jogo",
+   "titulo": "Light and Night",
+   "tituloChines": "光与夜之恋",
+   "generos": []
+  },
+  {
+   "tipo": "Jogo",
+   "titulo": "Team Leader, Please Check Your Grudge!",
+   "tituloChines": "组长！怨念请查收！",
+   "generos": []
+  },
+  {
+   "tipo": "Jogo",
+   "titulo": "Wuthering Waves",
+   "tituloChines": "鸣潮",
+   "generos": []
+  },
+  {
+   "tipo": "Jogo",
+   "titulo": "Delta Force: Hawk Ops",
+   "tituloChines": "三角洲行动",
+   "generos": []
+  },
+  {
+   "tipo": "Jogo",
+   "titulo": "Dyson Sphere Program",
+   "tituloChines": "戴森球计划",
+   "generos": []
+  },
+  {
+   "tipo": "Jogo",
+   "titulo": "Black Myth: Zhong Kui",
+   "tituloChines": "黑神话：钟馗",
+   "generos": []
+  },
+  {
+   "tipo": "Jogo",
+   "titulo": "Magicraft",
+   "tituloChines": "魔法工艺",
+   "generos": []
+  },
+  {
+   "tipo": "Jogo",
+   "titulo": "The End of Another World",
+   "tituloChines": "他人世界末",
+   "generos": []
+  },
+  {
+   "tipo": "Jogo",
+   "titulo": "Gaokao.Love.100Days",
+   "tituloChines": "高考恋爱一百天",
+   "generos": []
+  },
+  {
+   "tipo": "Jogo",
+   "titulo": "Nine Sols",
+   "tituloChines": "九日",
+   "generos": []
+  },
+  {
+   "tipo": "Jogo",
+   "titulo": "S-Mail",
+   "tituloChines": "S-Mail",
+   "generos": []
+  },
+  {
+   "tipo": "Jogo",
+   "titulo": "Wannabe Galgame God!!!",
+   "tituloChines": "想成为galgame领域大神!!!",
+   "generos": []
+  },
+  {
+   "tipo": "Jogo",
+   "titulo": "Tale of Immortal",
+   "tituloChines": "鬼谷八荒",
+   "generos": []
+  },
+  {
+   "tipo": "Jogo",
+   "titulo": "Lost Soul Aside",
+   "tituloChines": "月影之塔",
+   "generos": []
+  },
+  {
+   "tipo": "Jogo",
+   "titulo": "Total War: Three Kingdoms",
+   "tituloChines": "全面战争：三国",
+   "generos": []
+  },
+  {
+   "tipo": "Jogo",
+   "titulo": "Cyber Paranoia",
+   "tituloChines": "囚生症",
+   "generos": []
+  },
+  {
+   "tipo": "Jogo",
+   "titulo": "Forgotten List",
+   "tituloChines": "遗忘清单",
+   "generos": []
+  },
+  {
+   "tipo": "Jogo",
+   "titulo": "Love Is All Around",
+   "tituloChines": "完蛋！我被美女包围了！",
+   "generos": []
+  },
+  {
+   "tipo": "Jogo",
+   "titulo": "Zenless Zone Zero",
+   "tituloChines": "绝区零",
+   "generos": []
+  },
+  {
+   "tipo": "Jogo",
+   "titulo": "Tricolour Lovestory",
+   "tituloChines": "三色绘恋",
+   "generos": []
+  },
+  {
+   "tipo": "Jogo",
+   "titulo": "Detention",
+   "tituloChines": "返校",
+   "generos": []
+  },
+  {
+   "tipo": "Jogo",
+   "titulo": "Halflight",
+   "tituloChines": "夕生",
+   "generos": []
+  },
+  {
+   "tipo": "Jogo",
+   "titulo": "Bad Kids",
+   "tituloChines": "坏小孩",
+   "generos": []
+  },
+  {
+   "tipo": "Jogo",
+   "titulo": "Unheard",
+   "tituloChines": "疑案追声",
+   "generos": []
+  },
+  {
+   "tipo": "Jogo",
+   "titulo": "Minds Beneath Us",
+   "tituloChines": "沉沒意志",
+   "generos": []
+  },
+  {
+   "tipo": "Jogo",
+   "titulo": "Honor of Kings",
+   "tituloChines": "王者荣耀",
+   "generos": []
+  },
+  {
+   "tipo": "Jogo",
+   "titulo": "The Tale of Spring City",
+   "tituloChines": "花城秘事",
+   "generos": []
+  },
+  {
+   "tipo": "Jogo",
+   "titulo": "Phantom Blade Zero",
+   "tituloChines": "影之刃零",
+   "generos": []
+  },
+  {
+   "tipo": "Jogo",
+   "titulo": "Blind",
+   "tituloChines": "目盲",
+   "generos": []
+  },
+  {
+   "tipo": "Jogo",
+   "titulo": "The Invisible Guardian",
+   "tituloChines": "隐形守护者",
+   "generos": []
+  },
+  {
+   "tipo": "Jogo",
+   "titulo": "Road to Empress",
+   "tituloChines": "女王的游戏：盛世天下",
+   "generos": []
+  },
+  {
+   "tipo": "Jogo",
+   "titulo": "Poem of the Caged",
+   "tituloChines": "囚笼之诗",
+   "generos": []
+  },
+  {
+   "tipo": "Jogo",
+   "titulo": "Qixia Diary",
+   "tituloChines": "栖霞日记",
+   "generos": []
+  },
+  {
+   "tipo": "Jogo",
+   "titulo": "The Internet Is Weird",
+   "tituloChines": "全网有点怪",
+   "generos": []
+  },
+  {
+   "tipo": "Jogo",
+   "titulo": "Black Datura & Red Goat",
+   "tituloChines": "黑色花与红山羊",
+   "generos": []
+  },
+  {
+   "tipo": "Jogo",
+   "titulo": "Wei",
+   "tituloChines": "唯",
+   "generos": []
+  },
+  {
+   "tipo": "Jogo",
+   "titulo": "Our End of the World",
+   "tituloChines": "我和她的世界末日",
+   "generos": []
+  },
+  {
+   "tipo": "Jogo",
+   "titulo": "Yandere Pillow",
+   "tituloChines": "病娇抱枕",
+   "generos": []
+  },
+  {
+   "tipo": "Jogo",
+   "titulo": "The Scroll Of Taiwu",
+   "tituloChines": "太吾绘卷",
+   "generos": []
+  },
+  {
+   "tipo": "Jogo",
+   "titulo": "Curse or Love",
+   "tituloChines": "若诅咒以爱之名",
+   "generos": []
+  },
+  {
+   "tipo": "Jogo",
+   "titulo": "Warm Snow",
+   "tituloChines": "暖雪",
+   "generos": []
+  },
+  {
+   "tipo": "Jogo",
+   "titulo": "Shan Gui II",
+   "tituloChines": "山桂贰",
+   "generos": []
+  },
+  {
+   "tipo": "Jogo",
+   "titulo": "Tales of the Neon Sea",
+   "tituloChines": "迷雾侦探",
+   "generos": []
+  },
+  {
+   "tipo": "Rede social",
+   "titulo": "Douyin",
+   "tituloChines": "抖音",
+   "generos": []
+  },
+  {
+   "tipo": "Rede social",
+   "titulo": "Weibo",
+   "tituloChines": "微博",
+   "generos": []
+  },
+  {
+   "tipo": "Rede social",
+   "titulo": "Zhihu",
+   "tituloChines": "知乎",
+   "generos": []
+  },
+  {
+   "tipo": "Rede social",
+   "titulo": "WeChat",
+   "tituloChines": "微信",
+   "generos": []
+  },
+  {
+   "tipo": "Rede social",
+   "titulo": "Xiaohongshu",
+   "tituloChines": "",
+   "generos": []
+  },
+  {
+   "tipo": "Rede social",
+   "titulo": "Tieba",
+   "tituloChines": "百度贴吧",
+   "generos": []
+  },
+  {
+   "tipo": "Rede social",
+   "titulo": "QQ",
+   "tituloChines": "QQ",
+   "generos": []
+  }
+ ]
+}
