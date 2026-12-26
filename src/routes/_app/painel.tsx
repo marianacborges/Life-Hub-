@@ -21,6 +21,7 @@ import { defaultPeriod } from "@/lib/store";
 import { MonthProgress, TodayAgenda, TodayCard, WeekRecap } from "@/components/dashboard-blocks";
 import { ChristmasCard, useChristmas } from "@/components/christmas/christmas";
 import { FavoriteLists, RemindersCard } from "@/components/checklists";
+import { InboxCard } from "@/components/inbox";
 import { checklistsQueryOptions } from "@/lib/checklists";
 import { removeHabitLog, toggleHabitLog } from "@/lib/mutations";
 import { todayISO } from "@/lib/dates";
@@ -116,6 +117,11 @@ function Painel() {
           ✦ {left} {left === 1 ? "dia" : "dias"}
         </span>
       </header>
+
+      {/* Caixa de entrada: uma frase e ela vai sozinha para o lugar certo */}
+      <div className="mt-5">
+        <InboxCard />
+      </div>
 
       <ChristmasPanel />
 

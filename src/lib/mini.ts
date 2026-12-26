@@ -11,6 +11,11 @@ export const MINI_BLOCKS = [
   { id: "mes", label: "Progresso do mês", hint: "Porcentagem de dias estrela no mês" },
   { id: "contagens", label: "Contagens", hint: "Dias que faltam para as suas contagens" },
   { id: "metas", label: "Metas em foco", hint: "Metas em andamento com a barra de progresso" },
+  {
+    id: "caixa",
+    label: "Caixa de entrada",
+    hint: "Escreva uma frase e ela vai para o lugar certo",
+  },
 ] as const;
 export type MiniBlockId = (typeof MINI_BLOCKS)[number]["id"];
 
