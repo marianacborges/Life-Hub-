@@ -22,6 +22,7 @@ import { MonthProgress, TodayAgenda, TodayCard, WeekRecap } from "@/components/d
 import { ChristmasCard, useChristmas } from "@/components/christmas/christmas";
 import { FavoriteLists, RemindersCard } from "@/components/checklists";
 import { InboxCard } from "@/components/inbox";
+import { ChinesCard } from "@/components/chines";
 import { checklistsQueryOptions } from "@/lib/checklists";
 import { removeHabitLog, toggleHabitLog } from "@/lib/mutations";
 import { todayISO } from "@/lib/dates";
@@ -121,6 +122,9 @@ function Painel() {
       {/* Caixa de entrada: uma frase e ela vai sozinha para o lugar certo */}
       <div className="mt-5">
         <InboxCard />
+      </div>
+      <div className="mt-5 empty:hidden">
+        <ChinesCard />
       </div>
 
       <ChristmasPanel />

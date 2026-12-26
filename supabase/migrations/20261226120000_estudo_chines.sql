@@ -102,8 +102,8 @@ begin
     return jsonb_build_object('ok', false, 'motivo', 'codigo_invalido');
   end if;
   if p_resumo is null or jsonb_typeof(p_resumo) <> 'object'
-     or jsonb_typeof(p_resumo -> 'versao') <> 'number'
-     or jsonb_typeof(p_resumo -> 'enviadoEm') <> 'string' then
+     or coalesce(jsonb_typeof(p_resumo -> 'versao'), '') <> 'number'
+     or coalesce(jsonb_typeof(p_resumo -> 'enviadoEm'), '') <> 'string' then
     return jsonb_build_object('ok', false, 'motivo', 'resumo_invalido');
   end if;
   begin

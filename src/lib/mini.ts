@@ -16,6 +16,7 @@ export const MINI_BLOCKS = [
     label: "Caixa de entrada",
     hint: "Escreva uma frase e ela vai para o lugar certo",
   },
+  { id: "chines", label: "Chinês", hint: "O próximo passo do estudo de chinês" },
 ] as const;
 export type MiniBlockId = (typeof MINI_BLOCKS)[number]["id"];
 

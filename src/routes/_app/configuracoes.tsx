@@ -1,3 +1,4 @@
+import { ChinesSettings } from "@/components/chines";
 import { createFileRoute, Link, useRouterState } from "@tanstack/react-router";
 import { useQuery, useSuspenseQuery } from "@tanstack/react-query";
 import { useEffect, useRef, useState } from "react";
@@ -88,6 +89,7 @@ const SECTIONS = [
   { id: "perfil", label: "Perfil", hint: "Seu nome, nome do app e frase do topo" },
   { id: "planner", label: "Planner e avisos", hint: "Avisos e notificações no celular" },
   { id: "treinos", label: "Treinos", hint: "Descanso entre séries e avisos" },
+  { id: "chines", label: "Estudo de chinês", hint: "Ligar o app de estudo de chinês" },
   {
     id: "sincronizacao",
     label: "Conta e sincronização",
@@ -170,6 +172,7 @@ function SettingsPage() {
               </>
             )}
             {shown === "mini" && <MiniPainelSettings />}
+            {shown === "chines" && <ChinesSettings />}
             {shown === "perfil" && <ProfileSettings />}
             {shown === "planner" && <PlannerSettingsSection />}
             {shown === "treinos" && <WorkoutSettingsSection />}

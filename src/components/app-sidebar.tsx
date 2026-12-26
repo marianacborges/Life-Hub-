@@ -35,6 +35,7 @@ import iconCogumelo from "@/assets/tab-icons/cogumelo.png";
 import iconLivros from "@/assets/planner-stickers/livros.png";
 import iconGatinho from "@/assets/tab-icons/gatinho-flores.png";
 import iconLua from "@/assets/planner-stickers/lua.png";
+import iconLanterna from "@/assets/tab-icons/lanterna.png";
 import { useQuery } from "@tanstack/react-query";
 
 import {
@@ -74,12 +75,16 @@ const TAB_ICONS: Record<string, string> = {
   "/leituras": iconLivros,
   "/listas": iconGatinho,
   "/diario": iconLua,
+  "/chines": iconLanterna,
 };
 /** Leituras abre pelo Diário, então o Diário fica marcado no menu enquanto ela está aberta. */
 const isActiveTab = (url: string, pathname: string) =>
   pathname === url ||
   pathname.startsWith(url + "/") ||
-  (url === "/diario" && (pathname.startsWith("/leituras") || pathname.startsWith("/habitos"))) ||
+  (url === "/diario" &&
+    (pathname.startsWith("/leituras") ||
+      pathname.startsWith("/habitos") ||
+      pathname.startsWith("/chines"))) ||
   (url === "/painel" && pathname.startsWith("/lembretes"));
 const iconFor = (url: string, custom: string | null) => custom ?? TAB_ICONS[url] ?? tabIcon;
 
@@ -96,6 +101,7 @@ type NavUrl =
   | "/listas"
   | "/treinos"
   | "/diario"
+  | "/chines"
   | "/metas"
   | "/contagens"
   | "/vitorias"

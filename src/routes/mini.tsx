@@ -11,6 +11,7 @@ import { MonthProgress, TodayCard, WeekRecap } from "@/components/dashboard-bloc
 import { FavoriteLists, RemindersCard } from "@/components/checklists";
 import { CountdownsMini, GoalsMini } from "@/components/mini-blocks";
 import { InboxCard } from "@/components/inbox";
+import { ChinesCard } from "@/components/chines";
 import { checklistsQueryOptions } from "@/lib/checklists";
 import { habitsQueryOptions, profileQueryOptions, settingsQueryOptions } from "@/lib/queries";
 import { greetingLine } from "@/lib/motivation";
@@ -39,6 +40,7 @@ export const Route = createFileRoute("/mini")({
 
 const BLOCK: Record<MiniBlockId, () => React.ReactNode> = {
   caixa: () => <InboxCard />,
+  chines: () => <ChinesCard mini />,
   hoje: () => <TodayCard />,
   lembretes: () => <RemindersCard />,
   favorita: () => <FavoriteLists />,
