@@ -6,7 +6,7 @@ const r=f=>fs.readFileSync(g+f,'utf8');
 const mandarim=t=>t.replace('"pt":"língua chinesa"','"pt":"mandarim"').replace(/(?<!nome )(?<!caractere )(?<!Ano-Novo )chinês/g,'mandarim').replace(/Chinês do dia/g,'Mandarim do dia');
 const dados=mandarim(JSON.stringify(JSON.parse(fs.readFileSync(up,'utf8')))).replace(/</g,'\\u003c');
 let h=r('modelo.html');
-for(const[k,v]of[['/*CSS*/',r('estilo.css')],['/*DADOS*/',dados],['/*QUIZ*/',r('quiz.json').trim()],['/*JS*/',r('app.js').split('/*LIVROS*/').join(r('livros.js')).split('/*INTERATIVO*/').join(r('interativo.js')).split('/*FLASHCARDS*/').join(r('flashcards.js')).split('/*RESTANTE*/').join(r('restante.js')).split('/*LIGACAO*/').join(r('ligacao.js')).split('/*PAUSAS*/').join(r('pausas.js')).split('/*SEQUENCIA*/').join(r('sequencia.js').trim())]])h=h.split(k).join(v);
+for(const[k,v]of[['/*CSS*/',r('estilo.css')],['/*DADOS*/',dados],['/*QUIZ*/',r('quiz.json').trim()],['/*JS*/',r('app.js').split('/*LIVROS*/').join(r('livros.js')).split('/*INTERATIVO*/').join(r('interativo.js')).split('/*FLASHCARDS*/').join(r('flashcards.js')).split('/*RESTANTE*/').join(r('restante.js')).split('/*LIGACAO*/').join(r('ligacao.js')).split('/*SINCRONIA*/').join(r('sincronia.js')).split('/*PAUSAS*/').join(r('pausas.js')).split('/*SEQUENCIA*/').join(r('sequencia.js').trim())]])h=h.split(k).join(v);
 const b64=f=>fs.readFileSync(f).toString('base64');h=h.replace('/*FONTE*/',b64(__dirname+'/fontes/archivo-black-latin-400-normal.woff2'));
 h=h.replace('/*FONTE2*/',b64(__dirname+'/fontes/gloock-latin-400-normal.woff2'));
 for(const n of['galho','torii','lanterna','palacio','pagode','lua','flor','sol'])h=h.split(`url(/*${n}*/)`).join(`url(data:image/png;base64,${b64(__dirname+'/arte/'+n+'.png')})`);

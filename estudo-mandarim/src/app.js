@@ -104,19 +104,19 @@ let S = estadoNovo(), podeSalvar = true, falha = null, sujo = null;
   falha = `Não consegui abrir o progresso salvo. ${erro} Ele continua guardado e nada novo será salvo por cima. Importe um backup ou apague tudo em Ajustes.`;
 })();
 
-function salvar() {
+function salvar(veioDaConta) {
   clearTimeout(sujo); sujo = null;
   if (!podeSalvar) return;
   try {
     localStorage.setItem(CHAVE, JSON.stringify(S));
     if (falha) { falha = null; pintarAviso(); }
-    agendarEnvio();
+    agendarEnvio(); if (veioDaConta !== true) mudou();
   } catch {
     falha = 'Não consegui salvar seu progresso neste navegador. Baixe um backup antes de fechar a página.';
     pintarAviso();
   }
 }
-const salvarLogo = () => { clearTimeout(sujo); sujo = setTimeout(salvar, 300); };
+const salvarLogo = () => { clearTimeout(sujo); sujo = setTimeout(() => salvar(), 300); };
 const garantir = () => { if (sujo) salvar(); };
 addEventListener('pagehide', garantir);
 
@@ -262,13 +262,14 @@ function abrirAjustes() {
   d.innerHTML = `<div><h2>Ajustes</h2>
     <section><h3>Tema</h3><div class="bts">${[['auto', 'Igual ao sistema'], ['claro', 'Claro'], ['escuro', 'Escuro']].map(([v, n]) => `<button class="bt" data-a="tema" data-v="${v}" data-k="tema-${v}" aria-pressed="${t === v}">${n}</button>`).join('')}</div></section>
     <section id="pausas"></section>
-    <section><h3>Backup</h3><p class="fraco">O progresso fica só neste navegador. O backup leva tudo para outro navegador ou computador.</p>
+    <section id="sinc"></section>
+    <section><h3>Backup</h3><p class="fraco" id="bk-txt"></p>
       <div class="bts"><button class="bt" data-a="exportar">Exportar backup</button><button class="bt" data-a="importar">Importar backup</button></div></section>
     <section id="lig"></section>
     <section><h3>Recomeçar</h3><div class="bts"><button class="bt errado" data-a="apagar">Apagar tudo</button></div></section>
     <div class="bts"><button class="bt forte" data-a="fechar-ajustes">Fechar</button></div></div>`;
   if (!d.open) { cal.ajustes = null; cal.dia = diaLocal(); }
-  pintarPausas(); pintarLig();
+  pintarPausas(); pintarSinc(); pintarLig();
   if (!d.open) d.showModal();
 }
 const sistemaEscuro = matchMedia('(prefers-color-scheme: dark)');
@@ -297,14 +298,14 @@ async function importar(arq) {
   if (erro) { recado(`Backup não importado. ${erro}`); return; }
   const feitas = Object.values(d.dados.licoes).filter(l => l.estudada || l.passos.length === 6).length;
   const quando = d.exportadoEm && !isNaN(new Date(d.exportadoEm)) ? ` de ${new Date(d.exportadoEm).toLocaleDateString('pt-BR')}` : '';
-  if (!await confirmar('Importar este backup?', `O backup${quando} tem ${plural(feitas, 'lição concluída', 'lições concluídas')} e ${plural(Object.keys(d.dados.dias).length, 'dia de estudo', 'dias de estudo')}. Ele substitui tudo o que está salvo aqui agora.`, 'Importar')) return;
-  S = completar(d.dados); juntarMeus(); fc = null; podeSalvar = true; falha = null;
+  if (!await confirmar('Importar este backup?', `O backup${quando} tem ${plural(feitas, 'lição concluída', 'lições concluídas')} e ${plural(Object.keys(d.dados.dias).length, 'dia de estudo', 'dias de estudo')}. ${sincLigada() ? 'Ele substitui o que está neste aparelho e se junta ao que já está na sua conta.' : 'Ele substitui tudo o que está salvo aqui agora.'}`, 'Importar')) return;
+  S = completar(d.dados); juntarMeus(); fc = null; podeSalvar = true; falha = null; if (nuvem.uid) gravarNuvem({base: null});
   $('#ajustes').close(); salvar(); aplicarTema(); pintarAviso(); recado('Backup importado.');
   irPara('#/hoje');
 }
 async function apagar() {
-  if (!await confirmar('Apagar tudo?', 'Lições, respostas, anotações, provas e dias de pausa deste navegador serão apagados. A ligação com o Life Hub continua. Exporte um backup antes, se quiser guardar.', 'Apagar tudo')) return;
-  S = estadoNovo(); juntarMeus(); fc = null; podeSalvar = true; falha = null;
+  if (!await confirmar('Apagar tudo?', `Lições, respostas, anotações, provas e dias de pausa ${sincLigada() ? 'serão apagados daqui, da sua conta e dos outros aparelhos' : 'deste navegador serão apagados'}. A ligação com o Life Hub continua. Exporte um backup antes, se quiser guardar.`, 'Apagar tudo')) return;
+  S = estadoNovo(); juntarMeus(); fc = null; podeSalvar = true; falha = null; if (nuvem.uid) gravarNuvem(sincLigada() ? {zerar: true} : {base: null});
   $('#ajustes').close(); salvar(); aplicarTema(); pintarAviso(); recado('Tudo foi apagado.');
   irPara('#/hoje');
 }
@@ -351,7 +352,7 @@ function telaHoje() {
   const bf = baralho(), rf = resumoFc(bf);
   const feitos = d.passos.map(x => ({...x, l: POR_ID.get(x.licao)})).filter(x => x.l);
   const u = S.ultimo;
-  return `<h1 tabindex="-1">Hoje</h1>${boasVindas()}<div class="hoje"><article class="principal">${c}${tempoHtml('licao', 'Temporizador da lição, 45 minutos')}</article>
+  return `<h1 tabindex="-1">Hoje</h1>${avisoSinc() || boasVindas()}<div class="hoje"><article class="principal">${c}${tempoHtml('licao', 'Temporizador da lição, 45 minutos')}</article>
   <div class="embaixo"><section><h2>Hábito de ${D.habitoDiario.minutos} minutos</h2><p class="fraco">Em dia corrido, só isto já conta como dia estudado.</p>
     <div>${D.habitoDiario.itens.map((t, i) => `<label class="marcar"><input type="checkbox" data-c="habito" data-i="${i}" data-k="hb-${i}" ${d.habito[i] ? 'checked' : ''}><span>${esc(t)}</span></label>`).join('')}</div><div class="bts"><a class="bt" href="#/flashcards">${rf ? `Flashcards: ${rf}` : 'Abrir flashcards'}</a><a class="bt" href="#/imersao">Imersão</a><a class="bt" href="#/pratica">Prática</a></div>${tempoHtml('habito', 'Temporizador do hábito, 15 minutos')}</section>
   <div class="lado">${blocoSequencia()}<section><h2>Feito hoje</h2>${feitos.length || d.prova || d.habito.some(Boolean) ? `<ul>${d.habito.some(Boolean) ? '<li>Hábito diário</li>' : ''}${feitos.map(x => `<li><span lang="zh-CN">${esc(x.l.titulo)}</span>, passo ${x.passo}: ${PASSOS[x.passo - 1].nome}</li>`).join('')}${d.prova ? '<li>Prova simulada</li>' : ''}</ul>` : '<p class="fraco">O que você concluir aparece aqui.</p>'}
@@ -561,6 +562,7 @@ addEventListener('hashchange', () => { garantir(); formP = formT = null; render(
 /*FLASHCARDS*/
 /*RESTANTE*/
 /*LIGACAO*/
+/*SINCRONIA*/
 /*PAUSAS*/
 /* ---------- ações ---------- */
 function concluirEseguir(id, p) {
@@ -650,6 +652,8 @@ document.addEventListener('submit', e => {
     licW(sala.id).palavras.push({zh, pt: f.pt.value.trim()}); salvar(); pintarSala(); $('[data-k=np]').focus();
   } else if (x.form === 'ligar') {
     ligar($('#lig-cod').value);
+  } else if (x.form === 'entrar') {
+    entrar(f);
   } else if (x.form === 'titulo') {
     gravarTitulo(f);
   } else {
@@ -662,5 +666,5 @@ addEventListener('storage', e => { // outra aba salvou: fica com o mais novo
   try { const d = JSON.parse(e.newValue); if (!problema(d)) { clearTimeout(sujo); sujo = null; S = completar(d); juntarMeus(); fc = null; aplicarTema(); render(); } } catch {}
 });
 
-aplicarTema(); pintarAviso(); render();
-lerLig(); agendarEnvio();
+lerNuvem(); aplicarTema(); pintarAviso(); render();
+lerLig(); agendarEnvio(); agendarSinc(0);

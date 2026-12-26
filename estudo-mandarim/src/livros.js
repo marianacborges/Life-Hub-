@@ -49,6 +49,7 @@ async function reabrirPasta() {
   catch { pasta.guardada = null; refazer(); recado('A pasta mudou de lugar. Escolha de novo.'); }
 }
 if (WEB) {
+  $('.ao-hub').hidden = false;   // no site, o Life Hub é a pasta desta página
   document.body.insertAdjacentHTML('beforeend', '<input type="file" id="pasta-livros" webkitdirectory multiple hidden aria-hidden="true" tabindex="-1">');
   $('#pasta-livros').addEventListener('change', e => { if (e.target.files.length) pastaPronta(usarArquivos([...e.target.files])); });
   if (window.showDirectoryPicker) bancoPasta('readonly', s => s.get('h')).then(async h => {
@@ -66,5 +67,5 @@ function convitePasta(l, doc) {
 }
 function boasVindas() { // primeira vez no site: o progresso do arquivo não vem sozinho
   if (!WEB || S.config.semBoasVindas || S.pinyin.situacao || Object.keys(S.licoes).length || Object.keys(S.dias).length) return '';
-  return `<section class="bloco destaque vindas"><h2>Traga seu progresso para cá</h2><p>Você já estudava pelo arquivo no computador? Abra o arquivo, vá em Ajustes e exporte um backup. Depois, importe aqui.</p><div class="bts"><button class="bt" data-a="importar">Importar backup</button><button class="bt leve" data-a="sem-vindas">Começar do zero</button></div></section>`;
+  return `<section class="bloco destaque vindas"><h2>Traga seu progresso para cá</h2><p>Você já estudava pelo arquivo no computador? Abra o arquivo, vá em Ajustes e exporte um backup. Depois, importe aqui.${lerConta() ? '' : ' Se já estuda pelo site em outro aparelho, entre na sua conta do Life Hub.'}</p><div class="bts"><button class="bt" data-a="importar">Importar backup</button>${lerConta() ? '' : '<button class="bt" data-a="ajustes-sinc">Entrar na conta</button>'}<button class="bt leve" data-a="sem-vindas">Começar do zero</button></div></section>`;
 }

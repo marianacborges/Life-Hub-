@@ -218,7 +218,7 @@ function telaProgresso() {
   <section class="bloco"><h2>Palavras do HSK 1</h2><p>Você domina <b>${domina}</b> de ${PALAVRAS.length}${treino ? ` e está treinando ${treino}` : ''}. Uma palavra conta como dominada quando chega às caixas de 14 ou 30 dias dos flashcards.</p>
     <ul class="legenda peq" aria-hidden="true"><li><span class="pl dom">好</span> dominada</li><li><span class="pl tre">好</span> em treino</li><li><span class="pl">好</span> ainda sem revisão</li></ul>
     <ul class="mapa">${PALAVRAS.map(v => { const c = cx(v.zh), s = c === undefined ? '' : c >= CX_DOMINA ? 'dom' : 'tre'; return `<li class="pl ${s}" title="${esc(v.pinyin)}: ${esc(v.pt)}"><span lang="zh-CN">${esc(v.zh)}</span>${s ? `<span class="sr">, ${s === 'dom' ? 'dominada' : 'em treino'}</span>` : ''}</li>`; }).join('')}</ul></section>
-  <section class="bloco"><h2>Backup</h2><p>O progresso fica só neste navegador. Exporte de vez em quando e guarde o arquivo.</p><div class="bts"><button class="bt" data-a="exportar">Exportar backup</button><button class="bt" data-a="importar">Importar backup</button></div></section></div>`;
+  <section class="bloco"><h2>Backup</h2><p>${sincLigada() ? 'Seu progresso já fica na sua conta. O backup é uma cópia extra, em um arquivo.' : 'O progresso fica só neste navegador. Exporte de vez em quando e guarde o arquivo.'}</p><div class="bts"><button class="bt" data-a="exportar">Exportar backup</button><button class="bt" data-a="importar">Importar backup</button></div></section></div>`;
 }
 
 /* ---------- ações desta parte ---------- */

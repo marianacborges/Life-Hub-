@@ -40,7 +40,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .bt[aria-pressed=true]{background:var(--cor-claro);border-color:var(--cor)}
 .bt.errado[aria-pressed=true]{background:var(--erro-claro);border-color:var(--erro);color:var(--erro)}
 .bts{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center}
-input[type=text],input[type=number],input[type=date],select,textarea{width:100%;min-height:44px;padding:.5rem .7rem;border:1px solid var(--campo);border-radius:10px;background:var(--folha)}
+input[type=text],input[type=email],input[type=password],input[type=number],input[type=date],select,textarea{width:100%;min-height:44px;padding:.5rem .7rem;border:1px solid var(--campo);border-radius:10px;background:var(--folha)}
 textarea{min-height:7.5rem;resize:vertical;line-height:1.7}
 input[type=checkbox]{width:1.35rem;height:1.35rem;accent-color:var(--cor);flex:none;margin:0}
 label.campo{display:grid;gap:.3rem;font-weight:550}
@@ -437,7 +437,7 @@ dialog::backdrop{background:rgb(40 8 24/.6)}
 }
 
 /* ligação com o Life Hub */
-.ok-lig{color:var(--ok);font-weight:600}.erro-lig{color:var(--erro)}.erro-lig:empty{display:none}#lig form{gap:.8rem}#lig h3:focus{outline:none}
+.ok-lig{color:var(--ok);font-weight:600}.erro-lig{color:var(--erro)}.erro-lig:empty{display:none}#lig form,#sinc form{gap:.8rem}#lig h3:focus,#sinc h3:focus{outline:none}
 
 /* sequência e dias de pausa */
 .px{width:1.125rem;height:1.125rem;flex:none}
@@ -526,3 +526,10 @@ button.dia[aria-pressed=true]{outline:3px solid var(--cor);outline-offset:2px}
 .convite{display:grid;gap:1rem;align-content:center;justify-items:start;height:100%;max-width:32rem;margin:auto;padding:1.5rem}
 .vindas{margin-bottom:2rem;border-radius:18px}
 .lk{border:0;background:none;padding:0;color:var(--cor);text-decoration:underline;font:inherit;cursor:pointer}
+.ao-hub{display:inline-flex;align-items:center;gap:.35rem;min-height:44px;padding:0 1rem 0 .8rem;border:1px solid color-mix(in srgb,var(--topo-tinta) 55%,transparent);border-radius:999px;color:var(--topo-tinta);text-decoration:none;font-weight:600;white-space:nowrap}
+.ao-hub[hidden]{display:none}
+.ao-hub:hover{background:rgb(255 255 255/.14);border-color:var(--topo-tinta)}
+.ao-hub span{font-size:1.3em;line-height:1}
+@media (min-width:981px) and (max-width:1240px){.ao-hub{padding:0 .8rem 0 .6rem}.topo:has(.ao-hub:not([hidden])) .nome{font-size:1.05rem}}
+@media (max-width:480px){.topo{gap:.7rem}.topo:has(.ao-hub:not([hidden])) .nome{font-size:1rem;white-space:normal}.ao-hub{padding:0 .8rem 0 .6rem}}
+@media (min-width:981px) and (max-width:1120px){.topo:has(.ao-hub:not([hidden])){gap:.6rem}.topo:has(.ao-hub:not([hidden])) .nome{white-space:normal;font-size:.95rem}}
