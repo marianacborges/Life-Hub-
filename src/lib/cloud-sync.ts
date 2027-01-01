@@ -297,6 +297,10 @@ export function syncNow(): Promise<void> {
   setState({ status: "syncing", error: null });
   running = (async () => {
     try {
+      // Sessão expirada ou cancelada (ex.: senha trocada em outro aparelho): pedir para entrar de novo,
+      // em vez de mandar pedidos sem conta (que o Supabase recusa com erro de segurança).
+      const { data: auth } = await sb().auth.getSession();
+      if (!auth.session || auth.session.user.id !== uid) throw new Error("auth: sessão expirada");
       do {
         again = false;
         await syncOnce(uid);
@@ -304,7 +308,8 @@ export function syncNow(): Promise<void> {
       setState({ status: "ok", last_synced_at: readMeta().last_synced_at, error: null });
     } catch (e) {
       const msg = e instanceof Error ? e.message : "";
-      if (/JWT|token|auth/i.test(msg)) setState({ status: "needs-login", error: null });
+      if (/JWT|token|auth|row-level security/i.test(msg))
+        setState({ status: "needs-login", error: null });
       else
         setState({
           status: "error",
