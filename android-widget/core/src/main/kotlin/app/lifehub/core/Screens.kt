@@ -205,10 +205,7 @@ fun screen(kind: String, ref: String?, data: JSONObject?, resumo: JSONObject?, t
         }
         "caixa" -> Screen(
             "Caixa de entrada",
-            "\"sexta às 15h dentista\", \"comprar leite\", \"ler Duna\"…",
             buttons = listOf(Btn("✎  Escreva e vai para o lugar certo", "inbox")),
-            big = "✦",
-            bigSub = "Toque no campo para escrever",
         )
         else -> Screen("Life Hub", empty = "Segure o widget e toque em Configurar para escolher o que ele mostra.")
     }
