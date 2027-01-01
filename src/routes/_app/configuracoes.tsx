@@ -945,60 +945,32 @@ function SyncSettings() {
           </Button>
         </p>
       ) : (
-        <form
-          className="mt-4 grid gap-3 sm:max-w-md"
-          onSubmit={(e) => {
-            e.preventDefault();
-            void run("entrar");
-          }}
-        >
+        <div className="mt-4 grid gap-3 sm:max-w-md">
           {sync.status === "needs-login" && (
             <p role="status" className="text-sm text-destructive">
               {statusText}
             </p>
           )}
-          <div className="space-y-1.5">
-            <Label htmlFor="sync-email">E-mail</Label>
-            <Input
-              id="sync-email"
-              type="email"
-              autoComplete="email"
-              required
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-            />
-          </div>
-          <div className="space-y-1.5">
-            <Label htmlFor="sync-pass">Senha</Label>
-            <Input
-              id="sync-pass"
-              type="password"
-              autoComplete="current-password"
-              minLength={6}
-              required
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-            />
-          </div>
           <div className="flex flex-wrap gap-2">
-            <Button type="submit" disabled={busy}>
-              <Cloud className="size-4" /> Entrar
+            <Button asChild>
+              <Link to="/entrar" search={{ volta: "/configuracoes#sincronizacao" } as never}>
+                <Cloud className="size-4" /> Entrar
+              </Link>
             </Button>
-            <Button
-              type="button"
-              variant="outline"
-              disabled={busy || !email || password.length < 6}
-              onClick={() => void run("criar")}
-            >
-              Criar conta
+            <Button asChild variant="outline">
+              <Link
+                to="/entrar"
+                search={{ criar: 1, volta: "/configuracoes#sincronizacao" } as never}
+              >
+                Criar conta
+              </Link>
             </Button>
           </div>
           <p className="text-xs text-muted-foreground">
-            Primeira vez? Toque em <strong className="font-medium">Criar conta</strong> num aparelho
-            só. Nos outros, use <strong className="font-medium">Entrar</strong> com o mesmo e-mail e
-            senha.
+            Dá para entrar com o Google ou com e-mail e senha. Primeira vez? Crie a conta num
+            aparelho só; nos outros, entre com a mesma conta.
           </p>
-        </form>
+        </div>
       )}
     </section>
   );

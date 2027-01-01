@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AppRouteRouteImport } from './routes/_app/route'
 import { Route as EntradaRouteImport } from './routes/entrada'
+import { Route as EntrarRouteImport } from './routes/entrar'
 import { Route as MiniRouteImport } from './routes/mini'
 import { Route as AppChinesRouteImport } from './routes/_app/chines'
 import { Route as AppConfiguracoesRouteImport } from './routes/_app/configuracoes'
@@ -48,6 +49,11 @@ const AppRouteRoute = AppRouteRouteImport.update({
 const EntradaRoute = EntradaRouteImport.update({
   id: '/entrada',
   path: '/entrada',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EntrarRoute = EntrarRouteImport.update({
+  id: '/entrar',
+  path: '/entrar',
   getParentRoute: () => rootRouteImport,
 } as any)
 const MiniRoute = MiniRouteImport.update({
@@ -169,6 +175,7 @@ const AppTreinosHistoricoRoute = AppTreinosHistoricoRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/entrada': typeof EntradaRoute
+  '/entrar': typeof EntrarRoute
   '/mini': typeof MiniRoute
   '/chines': typeof AppChinesRoute
   '/configuracoes': typeof AppConfiguracoesRoute
@@ -196,6 +203,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/entrada': typeof EntradaRoute
+  '/entrar': typeof EntrarRoute
   '/mini': typeof MiniRoute
   '/chines': typeof AppChinesRoute
   '/configuracoes': typeof AppConfiguracoesRoute
@@ -225,6 +233,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/_app': typeof AppRouteRouteWithChildren
   '/entrada': typeof EntradaRoute
+  '/entrar': typeof EntrarRoute
   '/mini': typeof MiniRoute
   '/_app/chines': typeof AppChinesRoute
   '/_app/configuracoes': typeof AppConfiguracoesRoute
@@ -254,6 +263,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/entrada'
+    | '/entrar'
     | '/mini'
     | '/chines'
     | '/configuracoes'
@@ -281,6 +291,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/entrada'
+    | '/entrar'
     | '/mini'
     | '/chines'
     | '/configuracoes'
@@ -309,6 +320,7 @@ export interface FileRouteTypes {
     | '/'
     | '/_app'
     | '/entrada'
+    | '/entrar'
     | '/mini'
     | '/_app/chines'
     | '/_app/configuracoes'
@@ -338,6 +350,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AppRouteRoute: typeof AppRouteRouteWithChildren
   EntradaRoute: typeof EntradaRoute
+  EntrarRoute: typeof EntrarRoute
   MiniRoute: typeof MiniRoute
 }
 
@@ -362,6 +375,13 @@ declare module '@tanstack/react-router' {
       path: '/entrada'
       fullPath: '/entrada'
       preLoaderRoute: typeof EntradaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/entrar': {
+      id: '/entrar'
+      path: '/entrar'
+      fullPath: '/entrar'
+      preLoaderRoute: typeof EntrarRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/mini': {
@@ -586,6 +606,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AppRouteRoute: AppRouteRouteWithChildren,
   EntradaRoute: EntradaRoute,
+  EntrarRoute: EntrarRoute,
   MiniRoute: MiniRoute,
 }
 export const routeTree = rootRouteImport

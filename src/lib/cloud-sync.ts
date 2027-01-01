@@ -409,6 +409,26 @@ export async function signUp(email: string, password: string): Promise<boolean> 
   return true;
 }
 
+const siteUrl = (path: string) =>
+  `${window.location.origin}${import.meta.env.BASE_URL ?? "/"}${path}`;
+
+/** Entrar (ou criar conta) com o Google: vai ao Google e volta para a página /entrar. */
+export async function signInWithGoogle(): Promise<void> {
+  const { error } = await sb().auth.signInWithOAuth({
+    provider: "google",
+    options: { redirectTo: siteUrl("entrar"), queryParams: { prompt: "select_account" } },
+  });
+  if (error) throw new Error(authError(error.message));
+}
+
+/** Manda um e-mail com o link para criar uma senha nova (abre /entrar?nova-senha). */
+export async function sendPasswordReset(email: string): Promise<void> {
+  const { error } = await sb().auth.resetPasswordForEmail(email.trim(), {
+    redirectTo: siteUrl("entrar?nova-senha=1"),
+  });
+  if (error) throw new Error(authError(error.message));
+}
+
 /** Troca a senha da conta conectada (não precisa da antiga: a sessão já prova quem é). */
 export async function changePassword(password: string): Promise<void> {
   if (password.length < 6) throw new Error("A senha precisa ter pelo menos 6 caracteres.");
