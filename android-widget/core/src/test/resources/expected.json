@@ -1,0 +1,150 @@
+{
+  "week": [
+    {
+      "day": "2027-01-06",
+      "entries": [
+        {
+          "id": "p-util@2027-01-06",
+          "title": "Inglês",
+          "done": false
+        },
+        {
+          "id": "p-hora",
+          "title": "Dentista",
+          "done": true
+        },
+        {
+          "id": "p-rep@2027-01-06",
+          "title": "Pilates",
+          "done": false
+        },
+        {
+          "id": "p-alta",
+          "title": "Entregar relatório",
+          "done": false
+        },
+        {
+          "id": "p-simples",
+          "title": "Pagar a fatura",
+          "done": false
+        }
+      ]
+    },
+    {
+      "day": "2027-01-07",
+      "entries": [
+        {
+          "id": "p-util@2027-01-07",
+          "title": "Inglês",
+          "done": false
+        }
+      ]
+    },
+    {
+      "day": "2027-01-08",
+      "entries": [
+        {
+          "id": "p-util@2027-01-08",
+          "title": "Inglês",
+          "done": false
+        },
+        {
+          "id": "p-mes@2027-01-08",
+          "title": "Aluguel",
+          "done": false
+        }
+      ]
+    },
+    {
+      "day": "2027-01-09",
+      "entries": []
+    },
+    {
+      "day": "2027-01-10",
+      "entries": []
+    },
+    {
+      "day": "2027-01-11",
+      "entries": []
+    },
+    {
+      "day": "2027-01-12",
+      "entries": []
+    }
+  ],
+  "habits": [
+    {
+      "id": "h1",
+      "doneToday": true,
+      "streak": 5
+    },
+    {
+      "id": "h2",
+      "doneToday": false,
+      "streak": 2
+    },
+    {
+      "id": "h3",
+      "doneToday": false,
+      "streak": 0
+    }
+  ],
+  "lists": [
+    {
+      "id": "l1",
+      "checked": [
+        true,
+        false
+      ]
+    },
+    {
+      "id": "l2",
+      "checked": [
+        false,
+        true
+      ]
+    },
+    {
+      "id": "l3",
+      "checked": [
+        false
+      ]
+    }
+  ],
+  "events": [
+    "Aniversário da Ana",
+    "Reunião"
+  ],
+  "countdowns": [
+    {
+      "id": "c1",
+      "daysLeft": 9,
+      "ended": false
+    },
+    {
+      "id": "c2",
+      "daysLeft": 26,
+      "ended": false
+    },
+    {
+      "id": "c3",
+      "daysLeft": 0,
+      "ended": true
+    }
+  ],
+  "word": {
+    "zh": "叫",
+    "pinyin": "jiào",
+    "pt": "chamar-se"
+  },
+  "nextStep": "HSK 1 · Lição 3 · Passo 3 de 6 · Memória e audição",
+  "afterWrites": {
+    "repDone": [
+      "2027-01-04",
+      "2027-01-06"
+    ],
+    "simpleDone": true,
+    "pause": "doente",
+    "trackerState": "s2"
+  }
+}
