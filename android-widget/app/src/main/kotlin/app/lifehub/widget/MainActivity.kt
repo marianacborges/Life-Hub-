@@ -135,7 +135,7 @@ class MainActivity : Activity() {
         }
         checkUpdate()
         // Avisos do planner: pedir a permissão de notificação (Android 13+) uma vez.
-        Notifier.ensureChannel(this)
+        runCatching { Notifier.ensureChannel(this) }
         if (Build.VERSION.SDK_INT >= 33 && Notifier.enabled(this) &&
             checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS) != android.content.pm.PackageManager.PERMISSION_GRANTED &&
             !getSharedPreferences("lifehub", MODE_PRIVATE).getBoolean("asked_notify", false)

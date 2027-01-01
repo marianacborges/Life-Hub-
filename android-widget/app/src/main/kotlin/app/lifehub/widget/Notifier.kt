@@ -48,6 +48,10 @@ object Notifier {
 
     /** Cancela os avisos agendados e agenda de novo a partir dos dados atuais. */
     fun reschedule(c: Context, data: JSONObject?) {
+        runCatching { doReschedule(c, data) }
+    }
+
+    private fun doReschedule(c: Context, data: JSONObject?) {
         val app = c.applicationContext
         val am = app.getSystemService(AlarmManager::class.java)
         val old = prefs(app).getStringSet("alarms", emptySet()) ?: emptySet()
@@ -73,9 +77,9 @@ object Notifier {
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
         )
 
-    fun startPeriodicSync(c: Context) {
+    fun startPeriodicSync(c: Context) = runCatching {
         val js = c.getSystemService(JobScheduler::class.java)
-        if (js.getPendingJob(JOB_ID) != null) return
+        if (js.getPendingJob(JOB_ID) != null) return@runCatching
         js.schedule(
             JobInfo.Builder(JOB_ID, ComponentName(c, SyncJob::class.java))
                 .setPeriodic(15 * 60_000L)
@@ -83,7 +87,7 @@ object Notifier {
                 .setPersisted(true)
                 .build(),
         )
-    }
+    }.let { }
 
     /** Mostra o aviso (chamado na hora marcada). */
     fun show(c: Context, tag: String, title: String, body: String) {
