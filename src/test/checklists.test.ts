@@ -1,5 +1,15 @@
 import { describe, expect, it } from "vitest";
-import { addList, setFavorite } from "@/lib/checklists";
+import {
+  addList,
+  setFavorite,
+  addItem,
+  addSection,
+  groupBySection,
+  NO_SECTION,
+  removeSection,
+  setItemQty,
+  setSectioned,
+} from "@/lib/checklists";
 import type { StoredData } from "@/lib/store";
 
 describe("listas favoritas", () => {
@@ -39,5 +49,63 @@ describe("colunas dos lembretes no Painel", () => {
       { cols: 5, fontPx: 12 },
       { cols: 5, fontPx: 12 },
     ]);
+  });
+});
+
+describe("listas com seções e quantidade", () => {
+  const base = () => {
+    const d = { checklists: [] } as unknown as StoredData;
+    const id = addList(d, "Mercado", "reset");
+    return { d, id, list: () => d.checklists!.find((l) => l.id === id)! };
+  };
+
+  it("sem ligar, quantidade e seção são ignoradas", () => {
+    const { d, id, list } = base();
+    addItem(d, id, "Tomate", { qty: "6 un", section: "Hortifrúti" });
+    expect(list().items[0]).not.toHaveProperty("qty");
+    expect(list().items[0]).not.toHaveProperty("section");
+  });
+
+  it("agrupa pelas seções, na ordem delas, e deixa 'Sem seção' por último", () => {
+    const { d, id, list } = base();
+    setSectioned(d, id, true);
+    addItem(d, id, "Leite", { qty: "2 L", section: "Frios" });
+    addItem(d, id, "Tomate", { qty: "6 un", section: "Hortifrúti" });
+    addItem(d, id, "Café");
+    addItem(d, id, "Queijo", { section: "frios" }); // mesmo nome, outra caixa
+    expect(list().sections).toEqual(["Frios", "Hortifrúti"]);
+    expect(groupBySection(list()).map((g) => [g.section, g.items.map((i) => i.text)])).toEqual([
+      ["Frios", ["Leite", "Queijo"]],
+      ["Hortifrúti", ["Tomate"]],
+      [NO_SECTION, ["Café"]],
+    ]);
+    expect(list().items[0]?.qty).toBe("2 L");
+  });
+
+  it("apagar a seção manda os itens para 'Sem seção'; quantidade pode mudar e sair", () => {
+    const { d, id, list } = base();
+    setSectioned(d, id, true);
+    addSection(d, id, "Limpeza");
+    addItem(d, id, "Sabão", { qty: "1", section: "Limpeza" });
+    const item = list().items[0]!;
+    setItemQty(d, id, item.id, " 2 cx ");
+    expect(item.qty).toBe("2 cx");
+    removeSection(d, id, "Limpeza");
+    expect(item).not.toHaveProperty("section");
+    expect(groupBySection(list())).toEqual([{ section: NO_SECTION, items: [item] }]);
+    setItemQty(d, id, item.id, "");
+    expect(item).not.toHaveProperty("qty");
+    expect(() => addSection(d, id, "  ")).toThrow();
+  });
+
+  it("desligar não apaga nada: ao religar, as seções voltam", () => {
+    const { d, id, list } = base();
+    setSectioned(d, id, true);
+    addItem(d, id, "Tomate", { qty: "6 un", section: "Hortifrúti" });
+    setSectioned(d, id, false);
+    expect(list()).not.toHaveProperty("sectioned");
+    setSectioned(d, id, true);
+    expect(groupBySection(list())[0]).toMatchObject({ section: "Hortifrúti" });
+    expect(list().items[0]?.qty).toBe("6 un");
   });
 });

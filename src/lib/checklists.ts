@@ -20,6 +20,10 @@ export interface ChecklistItem {
   done_on?: string | null | undefined;
   /** Prioridade: 1 = Alta, 2 = Média, 3 = Baixa. Ausente = sem prioridade. */
   priority?: Priority | null | undefined;
+  /** Quantidade livre ("6 un", "2 L"), só nas listas com seções. */
+  qty?: string | undefined;
+  /** Seção do item ("Hortifrúti"), só nas listas com seções. */
+  section?: string | undefined;
 }
 
 export interface StoredChecklist {
@@ -30,6 +34,10 @@ export interface StoredChecklist {
   favorite?: boolean | undefined;
   /** "lembretes": lista da página Lembretes (aberta pelo Painel), fora da aba Listas. */
   group?: "lembretes" | undefined;
+  /** Lista com seções e quantidade (ex.: Mercado). */
+  sectioned?: boolean | undefined;
+  /** Ordem das seções desta lista. */
+  sections?: string[] | undefined;
   items: ChecklistItem[];
   created_at: string;
 }
@@ -114,10 +122,83 @@ export function removeList(d: StoredData, id: string): void {
   d.checklists = lists(d).filter((x) => x.id !== id);
 }
 
-export function addItem(d: StoredData, listId: string, text: string): void {
+export function addItem(
+  d: StoredData,
+  listId: string,
+  text: string,
+  extra: { qty?: string; section?: string } = {},
+): void {
   const t = text.trim();
   if (!t) return;
-  find(d, listId).items.push({ id: newId(), text: t, done: false, done_on: null });
+  const l = find(d, listId);
+  const qty = extra.qty?.trim().slice(0, 20);
+  const section = l.sectioned ? cleanSection(l, extra.section) : undefined;
+  l.items.push({
+    id: newId(),
+    text: t,
+    done: false,
+    done_on: null,
+    ...(qty && l.sectioned ? { qty } : {}),
+    ...(section ? { section } : {}),
+  });
+}
+
+/* ----------------------- seções e quantidade ----------------------- */
+
+const sameName = (a: string, b: string) =>
+  a.localeCompare(b, "pt-BR", { sensitivity: "base" }) === 0;
+
+/** Devolve o nome da seção como está na lista (ou cria). Vazio = sem seção. */
+function cleanSection(l: StoredChecklist, name: string | undefined): string | undefined {
+  const n = name?.trim().slice(0, 30);
+  if (!n) return undefined;
+  l.sections ??= [];
+  const found = l.sections.find((s) => sameName(s, n));
+  if (found) return found;
+  l.sections.push(n);
+  return n;
+}
+
+export function setSectioned(d: StoredData, id: string, on: boolean): void {
+  const l = find(d, id);
+  if (on) l.sectioned = true;
+  else delete l.sectioned; // itens guardam quantidade e seção: religar traz tudo de volta
+}
+
+export function addSection(d: StoredData, id: string, name: string): string {
+  const s = cleanSection(find(d, id), name);
+  if (!s) throw new Error("Escreva o nome da seção.");
+  return s;
+}
+
+/** Apaga a seção; os itens dela ficam em "Sem seção". */
+export function removeSection(d: StoredData, id: string, name: string): void {
+  const l = find(d, id);
+  l.sections = (l.sections ?? []).filter((s) => s !== name);
+  for (const i of l.items) if (i.section === name) delete i.section;
+}
+
+export function setItemQty(d: StoredData, listId: string, itemId: string, qty: string): void {
+  const item = find(d, listId).items.find((i) => i.id === itemId);
+  if (!item) return;
+  const q = qty.trim().slice(0, 20);
+  if (q) item.qty = q;
+  else delete item.qty;
+}
+
+export const NO_SECTION = "Sem seção";
+
+/** Itens agrupados pelas seções da lista, na ordem delas; "Sem seção" por último. */
+export function groupBySection(l: StoredChecklist): { section: string; items: ChecklistItem[] }[] {
+  const order = l.sections ?? [];
+  const known = new Set(order);
+  const groups = order.map((section) => ({
+    section,
+    items: l.items.filter((i) => i.section === section),
+  }));
+  const rest = l.items.filter((i) => !i.section || !known.has(i.section));
+  if (rest.length) groups.push({ section: NO_SECTION, items: rest });
+  return groups;
 }
 
 export function removeItem(d: StoredData, listId: string, itemId: string): void {
@@ -199,7 +280,19 @@ export const setChecklistKind = (id: string, kind: ChecklistKind) =>
 export const favoriteChecklist = (id: string, favorite: boolean) =>
   run((d) => setFavorite(d, id, favorite));
 export const deleteChecklist = (id: string) => run((d) => removeList(d, id));
-export const addChecklistItem = (id: string, text: string) => run((d) => addItem(d, id, text));
+export const addChecklistItem = (
+  id: string,
+  text: string,
+  extra?: { qty?: string; section?: string },
+) => run((d) => addItem(d, id, text, extra));
+export const setChecklistSectioned = (id: string, on: boolean) =>
+  run((d) => setSectioned(d, id, on));
+export const addChecklistSection = (id: string, name: string) =>
+  run((d) => addSection(d, id, name));
+export const removeChecklistSection = (id: string, name: string) =>
+  run((d) => removeSection(d, id, name));
+export const setChecklistItemQty = (id: string, itemId: string, qty: string) =>
+  run((d) => setItemQty(d, id, itemId, qty));
 export const deleteChecklistItem = (id: string, itemId: string) =>
   run((d) => removeItem(d, id, itemId));
 export const setChecklistItemPriority = (id: string, itemId: string, priority: Priority | null) =>
