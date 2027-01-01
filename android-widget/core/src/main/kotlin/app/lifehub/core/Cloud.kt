@@ -124,11 +124,13 @@ class Cloud(
     }
 
     /** Lê, muda e grava; se outro aparelho gravou no meio, repete com os dados novos. */
-    fun <T> mutate(s: Session, change: (JSONObject) -> T): Pair<T, JSONObject> {
+    data class Mutated<T>(val result: T, val data: JSONObject, val version: Long)
+
+    fun <T> mutate(s: Session, change: (JSONObject) -> T): Mutated<T> {
         repeat(5) {
             val (data, version) = state(s) ?: throw IOException("A conta ainda não tem dados. Abra o Life Hub uma vez com essa conta.")
             val out = change(data)
-            if (write(s, data, version) != null) return out to data
+            write(s, data, version)?.let { return Mutated(out, data, it) }
         }
         throw IOException("Não foi possível salvar agora. Tente de novo.")
     }

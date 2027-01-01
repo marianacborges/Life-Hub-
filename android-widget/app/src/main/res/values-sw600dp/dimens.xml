@@ -1,0 +1,8 @@
+<resources>
+    <!-- Tablet: letras e linhas maiores. -->
+    <dimen name="title">19sp</dimen>
+    <dimen name="body">16sp</dimen>
+    <dimen name="small">13sp</dimen>
+    <dimen name="big">44sp</dimen>
+    <dimen name="row">36dp</dimen>
+</resources>

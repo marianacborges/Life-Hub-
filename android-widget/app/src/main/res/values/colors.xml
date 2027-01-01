@@ -1,0 +1,12 @@
+<resources>
+    <!-- Tema Ameixa do Life Hub -->
+    <color name="bg">#F22A1530</color>
+    <color name="bg_solid">#2A1530</color>
+    <color name="card">#3A2142</color>
+    <color name="line">#5A3862</color>
+    <color name="text">#F6E6F3</color>
+    <color name="muted">#CDB2C8</color>
+    <color name="accent">#E9A6CF</color>
+    <color name="accent_dark">#3B1238</color>
+    <color name="gold">#F2C96B</color>
+</resources>

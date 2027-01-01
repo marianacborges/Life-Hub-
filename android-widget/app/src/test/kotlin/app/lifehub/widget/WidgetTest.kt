@@ -1,0 +1,197 @@
+package app.lifehub.widget
+
+import android.app.Activity
+import android.appwidget.AppWidgetManager
+import android.content.Context
+import android.content.Intent
+import android.graphics.Bitmap
+import android.graphics.Canvas
+import android.view.View
+import android.view.ViewGroup
+import android.widget.FrameLayout
+import android.widget.LinearLayout
+import android.widget.ListView
+import android.widget.RemoteViews
+import android.widget.TextView
+import androidx.test.core.app.ApplicationProvider
+import app.lifehub.core.Cloud
+import org.json.JSONObject
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
+import org.junit.Before
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.Robolectric
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.Shadows.shadowOf
+import org.robolectric.annotation.Config
+import org.robolectric.annotation.GraphicsMode
+import org.robolectric.shadows.ShadowLooper
+import java.io.File
+import java.time.LocalDate
+import java.time.temporal.ChronoUnit
+
+/**
+ * Monta cada tipo de widget de verdade (as mesmas peças que o Android usa na tela inicial),
+ * confere o conteúdo e salva uma imagem de cada um em build/widget-shots.
+ */
+@RunWith(RobolectricTestRunner::class)
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
+@Config(sdk = [34], qualifiers = "w411dp-h891dp-xxhdpi")
+class WidgetTest {
+    private val c: Context = ApplicationProvider.getApplicationContext()
+    private val out = File("build/widget-shots").apply { mkdirs() }
+
+    /** O exemplo usa 06/01/2027 como "hoje": as datas são trazidas para o hoje de verdade. */
+    private fun shifted(name: String): String {
+        val raw = javaClass.classLoader!!.getResource(name)!!.readText()
+        val delta = ChronoUnit.DAYS.between(LocalDate.parse("2027-01-06"), LocalDate.now())
+        return Regex("\\d{4}-\\d{2}-\\d{2}").replace(raw) { LocalDate.parse(it.value).plusDays(delta).toString() }
+    }
+
+    @Before fun seed() {
+        Repo.saveSession(c, Cloud.Session("a", "r", Long.MAX_VALUE / 2, "u1", "teste@exemplo.com"))
+        c.getSharedPreferences("lifehub", Context.MODE_PRIVATE).edit()
+            .putString("data", shifted("fixture.json")).putLong("version", 1)
+            .putString("resumo", shifted("resumo.json")).apply()
+    }
+
+    /** Desenha o widget como na tela inicial, com as linhas da lista já preenchidas. */
+    private fun render(kind: String, ref: String? = null, wDp: Int = 320, hDp: Int = 300, file: String = kind): View {
+        val id = 100 + KINDS.indexOfFirst { it.id == kind }
+        Repo.saveConfig(c, id, WidgetConfig(kind, ref))
+        val mgr = AppWidgetManager.getInstance(c)
+        val shadow = shadowOf(mgr)
+        val wid = shadow.createWidget(LifeHubWidget::class.java, R.layout.widget)
+        Repo.saveConfig(c, wid, WidgetConfig(kind, ref))
+        LifeHubWidget.draw(c, mgr, wid)
+        val view = shadow.getViewFor(wid) as ViewGroup
+
+        // A lista vem de um serviço; aqui as linhas são montadas direto para a imagem.
+        val list = view.findViewById<ListView>(R.id.list)
+        if (list.visibility == View.VISIBLE) {
+            val factory = Robolectric.setupService(RowsService::class.java).onGetViewFactory(
+                Intent().putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, wid),
+            )
+            factory.onCreate(); factory.onDataSetChanged()
+            val col = LinearLayout(c).apply { orientation = LinearLayout.VERTICAL }
+            for (i in 0 until factory.count) col.addView(factory.getViewAt(i).apply(c, col))
+            (list.parent as FrameLayout).addView(col)
+            list.visibility = View.GONE
+        }
+        val d = c.resources.displayMetrics.density
+        val host = FrameLayout(c).apply { setBackgroundColor(0xFF6E5A7A.toInt()); setPadding((12 * d).toInt(), (12 * d).toInt(), (12 * d).toInt(), (12 * d).toInt()) }
+        host.addView(view, FrameLayout.LayoutParams((wDp * d).toInt(), (hDp * d).toInt()))
+        host.measure(View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED), View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED))
+        host.layout(0, 0, host.measuredWidth, host.measuredHeight)
+        val bmp = Bitmap.createBitmap(host.measuredWidth, host.measuredHeight, Bitmap.Config.ARGB_8888)
+        host.draw(Canvas(bmp))
+        File(out, "$file.png").outputStream().use { bmp.compress(Bitmap.CompressFormat.PNG, 100, it) }
+        return view
+    }
+
+    private fun texts(v: View): String = when (v) {
+        is ViewGroup -> (0 until v.childCount).joinToString(" | ") { texts(v.getChildAt(it)) }
+        is TextView -> if (v.visibility == View.VISIBLE) v.text.toString() else ""
+        else -> ""
+    }
+
+    @Test fun todosOsTiposAparecem() {
+        val all = mutableMapOf<String, String>()
+        for (k in KINDS) {
+            val ref = when (k.id) { "lembretes" -> "l3"; "lista" -> "l2"; "tracker" -> "t1"; "contagem" -> "c1"; else -> null }
+            all[k.id] = texts(render(k.id, ref))
+        }
+        all.forEach { (k, t) -> println("[$k] " + t.replace(Regex("( \\| )+"), " | ")) }
+        assertTrue(all["hoje"]!!.contains("Dentista"))
+        assertTrue(all["hoje"]!!.contains("Ler 20 páginas"))
+        assertTrue(all["semana"]!!.contains("Agenda da semana"))
+        assertTrue(all["lista"]!!.contains("Frios") && all["lista"]!!.contains("2 L"))
+        assertTrue(all["lembretes"]!!.contains("Pagar o IPTU"))
+        assertTrue(all["habitos"]!!.contains("🔥"))
+        assertTrue(all["tracker"]!!.contains("Registrar hoje") || all["tracker"]!!.contains("Mudar hoje"))
+        assertTrue(all["metas"]!!.contains("33%"))
+        assertTrue(all["contagem"]!!.contains("dias"))
+        assertTrue(all["vitorias"]!!.contains("Vitórias"))
+        assertTrue(all["leituras"]!!.contains("Torto Arado"))
+        assertTrue(all["mandarim"]!!.contains("palavra do dia"))
+        assertTrue(all["pausa"]!!.contains("Doente") && all["pausa"]!!.contains("Compromisso"))
+        assertTrue(all["caixa"]!!.contains("Escreva"))
+        // tablet: widget maior
+        render("hoje", wDp = 520, hDp = 360, file = "hoje-tablet")
+        render("semana", wDp = 520, hDp = 420, file = "semana-tablet")
+    }
+
+    @Test fun marcarNoWidgetMudaOsDados() {
+        val today = LocalDate.now().toString()
+        val w = LifeHubWidget()
+        // hábito
+        w.onReceive(c, Intent(LifeHubWidget.ACTION_TAP).putExtra("act", "habit").putExtra("a", "h3"))
+        var d = Repo.data(c)!!
+        assertTrue(app.lifehub.core.habitsToday(d, LocalDate.now()).first { it.id == "h3" }.doneToday)
+        // item de lista
+        w.onReceive(c, Intent(LifeHubWidget.ACTION_TAP).putExtra("act", "list").putExtra("a", "l2").putExtra("b", "i3"))
+        d = Repo.data(c)!!
+        assertTrue(app.lifehub.core.lists(d, LocalDate.now()).first { it.id == "l2" }.items.first().checked)
+        // compromisso (as repetições são conferidas no teste das regras)
+        w.onReceive(c, Intent(LifeHubWidget.ACTION_TAP).putExtra("act", "entry").putExtra("a", "p-simples"))
+        d = Repo.data(c)!!
+        assertTrue(app.lifehub.core.today(d, LocalDate.now()).entries.first { it.seriesId == "p-simples" }.done)
+        // pausa
+        w.onReceive(c, Intent(LifeHubWidget.ACTION_BUTTON).putExtra("action", "pause").putExtra("arg", "doente"))
+        assertEquals("doente", app.lifehub.core.pauseDays(Repo.data(c)!!)[today])
+        w.onReceive(c, Intent(LifeHubWidget.ACTION_BUTTON).putExtra("action", "pause").putExtra("arg", "doente"))
+        assertEquals(null, app.lifehub.core.pauseDays(Repo.data(c)!!)[today])
+    }
+
+    private fun shot(a: Activity, file: String) {
+        val v = a.window.decorView
+        val d = c.resources.displayMetrics
+        v.measure(View.MeasureSpec.makeMeasureSpec(d.widthPixels, View.MeasureSpec.EXACTLY), View.MeasureSpec.makeMeasureSpec(d.heightPixels, View.MeasureSpec.EXACTLY))
+        v.layout(0, 0, v.measuredWidth, v.measuredHeight)
+        val bmp = Bitmap.createBitmap(v.measuredWidth, v.measuredHeight, Bitmap.Config.ARGB_8888)
+        v.draw(Canvas(bmp))
+        File(out, "$file.png").outputStream().use { bmp.compress(Bitmap.CompressFormat.PNG, 100, it) }
+    }
+
+    private fun click(a: Activity, label: String) {
+        fun find(v: View): View? {
+            if (v is TextView && v.text.toString() == label) return v
+            if (v is ViewGroup) for (i in 0 until v.childCount) find(v.getChildAt(i))?.let { return it }
+            return null
+        }
+        var target = find(a.window.decorView) ?: error("não achei \"$label\"")
+        while (!target.hasOnClickListeners() && target.parent is View) target = target.parent as View
+        target.performClick()
+        ShadowLooper.idleMainLooper()
+    }
+
+    @Test fun escolherOQueOWidgetMostra() {
+        val wid = shadowOf(AppWidgetManager.getInstance(c)).createWidget(LifeHubWidget::class.java, R.layout.widget)
+        val a = Robolectric.buildActivity(
+            ConfigActivity::class.java,
+            Intent(c, ConfigActivity::class.java).putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, wid),
+        ).setup().get()
+        shot(a, "config-1")
+        click(a, "Uma lista")
+        click(a, "Mercado")
+        shot(a, "config-2-lista")
+        click(a, "Colocar widget")
+        assertEquals(WidgetConfig("lista", "l2"), Repo.config(c, wid))
+        assertEquals(Activity.RESULT_OK, shadowOf(a).resultCode)
+    }
+
+    @Test fun entrarNaConta() {
+        Repo.saveSession(c, null)
+        val a = Robolectric.buildActivity(ConfigActivity::class.java).setup().get()
+        shot(a, "entrar")
+        assertTrue(texts(a.window.decorView).contains("Entrar no Life Hub"))
+    }
+
+    @Test fun registrarHojeNoTracker() {
+        val a = Robolectric.buildActivity(TrackerActivity::class.java, Intent(c, TrackerActivity::class.java).putExtra("tracker", "t1")).setup().get()
+        shot(a, "tracker-hoje")
+        click(a, "Bom")
+        assertEquals("s2", app.lifehub.core.trackers(Repo.data(c)!!).first().days[LocalDate.now().toString()])
+    }
+}

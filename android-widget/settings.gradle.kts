@@ -1,13 +1,13 @@
 pluginManagement {
     repositories {
-        maven("https://maven.google.com")
+        google()
         mavenCentral()
         gradlePluginPortal()
     }
 }
 dependencyResolutionManagement {
     repositories {
-        maven("https://maven.google.com")
+        google()
         mavenCentral()
     }
 }
