@@ -56,7 +56,7 @@ import {
   workoutSettingsQueryOptions,
   type WorkoutSettings,
 } from "@/lib/workouts";
-import { signIn, signOut, signUp, syncNow, useSyncState } from "@/lib/cloud-sync";
+import { changePassword, signIn, signOut, signUp, syncNow, useSyncState } from "@/lib/cloud-sync";
 import { disablePush, enablePush, pushEnabledHere, pushSupported, sendTestPush } from "@/lib/push";
 import { canVibrate, restFinishedAlert, unlockAudio } from "@/lib/workout-alerts";
 
@@ -928,6 +928,7 @@ function SyncSettings() {
               Sair
             </Button>
           </div>
+          <NewPassword />
         </>
       ) : sent ? (
         <p role="status" className="mt-4 rounded-md border border-border p-3 text-sm">
@@ -1388,5 +1389,84 @@ function MiniPainelSettings() {
         />
       </div>
     </div>
+  );
+}
+
+/** Criar uma senha nova estando conectada (para entrar no widget do Android ou em outro aparelho). */
+function NewPassword() {
+  const [open, setOpen] = useState(false);
+  const [pass, setPass] = useState("");
+  const [again, setAgain] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
+  if (!open)
+    return (
+      <Button
+        type="button"
+        variant="link"
+        className="mt-3 h-auto px-0"
+        onClick={() => setOpen(true)}
+      >
+        Esqueceu a senha? Criar uma nova
+      </Button>
+    );
+  return (
+    <form
+      className="mt-4 grid max-w-sm gap-2 rounded-md border border-border p-3"
+      onSubmit={(e) => {
+        e.preventDefault();
+        if (pass !== again) return setMsg({ ok: false, text: "As duas senhas não são iguais." });
+        setBusy(true);
+        setMsg(null);
+        changePassword(pass)
+          .then(() => {
+            setMsg({
+              ok: true,
+              text: "Senha nova salva. Use ela no widget e em outros aparelhos.",
+            });
+            setPass("");
+            setAgain("");
+          })
+          .catch((err: Error) => setMsg({ ok: false, text: err.message }))
+          .finally(() => setBusy(false));
+      }}
+    >
+      <p className="text-sm text-muted-foreground">
+        Este aparelho já está conectado à sua conta, então não precisa da senha antiga.
+      </p>
+      <Label htmlFor="nova-senha">Senha nova</Label>
+      <Input
+        id="nova-senha"
+        type="password"
+        autoComplete="new-password"
+        value={pass}
+        onChange={(e) => setPass(e.target.value)}
+        minLength={6}
+        required
+      />
+      <Label htmlFor="nova-senha-2">Repita a senha nova</Label>
+      <Input
+        id="nova-senha-2"
+        type="password"
+        autoComplete="new-password"
+        value={again}
+        onChange={(e) => setAgain(e.target.value)}
+        minLength={6}
+        required
+      />
+      {msg && (
+        <p role="status" className={`text-sm ${msg.ok ? "text-link" : "text-destructive"}`}>
+          {msg.text}
+        </p>
+      )}
+      <div className="flex gap-2">
+        <Button type="submit" disabled={busy}>
+          {busy ? "Salvando…" : "Salvar senha nova"}
+        </Button>
+        <Button type="button" variant="ghost" onClick={() => setOpen(false)}>
+          Fechar
+        </Button>
+      </div>
+    </form>
   );
 }

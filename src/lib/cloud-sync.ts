@@ -409,6 +409,13 @@ export async function signUp(email: string, password: string): Promise<boolean> 
   return true;
 }
 
+/** Troca a senha da conta conectada (não precisa da antiga: a sessão já prova quem é). */
+export async function changePassword(password: string): Promise<void> {
+  if (password.length < 6) throw new Error("A senha precisa ter pelo menos 6 caracteres.");
+  const { error } = await sb().auth.updateUser({ password });
+  if (error) throw new Error(authError(error.message));
+}
+
 export async function signOut(): Promise<void> {
   await sb().auth.signOut();
   onSignedOut();
