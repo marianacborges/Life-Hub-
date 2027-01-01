@@ -51,7 +51,7 @@ class LifeHubWidget : AppWidgetProvider() {
 
             // Título: abre o Life Hub na página certa (ou a tela de entrar na conta).
             val open = if (!logged) Intent(c, ConfigActivity::class.java).putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, id)
-            else Intent(Intent.ACTION_VIEW, Uri.parse(SITE + (kind(cfg.kind)?.path ?: "painel")))
+            else Intent(c, MainActivity::class.java).putExtra("path", kind(cfg.kind)?.path ?: "painel")
             val openPi = PendingIntent.getActivity(c, id * 10 + 1, open.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK), flags())
             v.setOnClickPendingIntent(R.id.title, openPi)
             v.setOnClickPendingIntent(R.id.empty, openPi)

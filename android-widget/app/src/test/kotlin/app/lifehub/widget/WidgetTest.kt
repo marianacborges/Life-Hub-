@@ -194,4 +194,27 @@ class WidgetTest {
         click(a, "Bom")
         assertEquals("s2", app.lifehub.core.trackers(Repo.data(c)!!).first().days[LocalDate.now().toString()])
     }
+
+    @Test fun appAbreOLifeHubComSessaoPropria() {
+        // Sem a sessão da página: pede para entrar de novo (uma vez).
+        var a: Activity = Robolectric.buildActivity(MainActivity::class.java).setup().get()
+        assertEquals(ConfigActivity::class.java.name, shadowOf(a).nextStartedActivity.component?.className)
+        // Com a sessão da página: abre o Painel com ela, uma vez só.
+        Repo.saveWebSession(c, Cloud.Session("web-a", "web-r", java.time.Instant.now().epochSecond + 3600, "u1", "teste@exemplo.com"))
+        a = Robolectric.buildActivity(MainActivity::class.java).setup().get()
+        val url = shadowOf(a.findViewById<android.view.ViewGroup>(android.R.id.content).let { root ->
+            fun find(v: View): android.webkit.WebView? = if (v is android.webkit.WebView) v else if (v is ViewGroup) (0 until v.childCount).firstNotNullOfOrNull { find(v.getChildAt(it)) } else null
+            find(root)!!
+        }).lastLoadedUrl
+        assertTrue(url, url.startsWith(SITE + "painel#access_token=web-a"))
+        assertEquals(null, Repo.takeWebSession(c))
+        assertTrue(Repo.webReady(c))
+        // Sair da conta apaga as duas sessões.
+        Repo.saveSession(c, null)
+        assertTrue(!Repo.webReady(c))
+    }
+
+    @Test fun downloadDaPaginaVaiParaDownloads() {
+        assertTrue(MainActivity.saveDownload(c, "data:application/json;base64," + android.util.Base64.encodeToString("{}".toByteArray(), 0), "backup.json"))
+    }
 }

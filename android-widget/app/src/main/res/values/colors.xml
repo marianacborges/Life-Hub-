@@ -9,4 +9,5 @@
     <color name="accent">#E9A6CF</color>
     <color name="accent_dark">#3B1238</color>
     <color name="gold">#F2C96B</color>
+    <color name="icon_bg">#C9AC62</color>
 </resources>

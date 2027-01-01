@@ -24,6 +24,11 @@ import java.util.concurrent.Executors
  * "O que este widget mostra?". Sem conta ainda: entrar com o e-mail e a senha do Life Hub.
  */
 class ConfigActivity : Activity() {
+    companion object {
+        /** Aberta pelo app (Life Hub de dentro), não pelo widget. */
+        const val FOR_APP = "para_app"
+    }
+
     private var widgetId = AppWidgetManager.INVALID_APPWIDGET_ID
     private val io = Executors.newSingleThreadExecutor()
     private lateinit var body: LinearLayout
@@ -52,6 +57,7 @@ class ConfigActivity : Activity() {
         body.removeAllViews()
         when {
             Repo.session(this) == null -> renderLogin()
+            !Repo.webReady(this) && intent.getBooleanExtra(FOR_APP, false) -> renderLogin()
             isConfigure -> renderChooser()
             else -> renderHome()
         }
@@ -61,7 +67,15 @@ class ConfigActivity : Activity() {
 
     private fun renderLogin() {
         body.addView(title("Entrar no Life Hub"))
-        body.addView(muted("Use o mesmo e-mail e senha da sua conta do Life Hub. Você só faz isso uma vez neste aparelho."))
+        body.addView(
+            muted(
+                if (Repo.session(this) != null) "O app agora tem o Life Hub completo. Entre de novo uma vez para abrir ele aqui."
+                else "Use o mesmo e-mail e senha da sua conta do Life Hub. Você só faz isso uma vez neste aparelho.",
+            ),
+        )
+        body.addView(muted("Não sabe a senha? No site do Life Hub, em Configurações → Conta e sincronização, toque em \"Esqueceu a senha? Criar uma nova\".").apply {
+            setPadding(0, dp(6), 0, 0); textSize = 13f
+        })
         val email = field("E-mail", InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_EMAIL_ADDRESS)
         val pass = field("Senha", InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_PASSWORD)
         val error = muted("").apply { setTextColor(0xFFF2A0A0.toInt()); visibility = View.GONE }
@@ -74,12 +88,18 @@ class ConfigActivity : Activity() {
             }
             go.isEnabled = false; go.text = "Entrando…"; error.visibility = View.GONE
             io.execute {
-                val result = runCatching { Repo.cloud.signIn(e, p) }
+                // Duas sessões: uma para o widget e outra para o Life Hub de dentro do app.
+                val result = runCatching { Repo.cloud.signIn(e, p) to Repo.cloud.signIn(e, p) }
                 runOnUiThread {
-                    result.onSuccess { s ->
+                    result.onSuccess { (s, webSession) ->
                         Repo.saveSession(this, s)
+                        Repo.saveWebSession(this, webSession)
                         go.text = "Buscando seus dados…"
-                        Repo.refresh(this) { render() }
+                        Repo.refresh(this) {
+                            if (intent.getBooleanExtra(FOR_APP, false)) {
+                                startActivity(Intent(this, MainActivity::class.java)); finish()
+                            } else render()
+                        }
                     }.onFailure { ex ->
                         go.isEnabled = true; go.text = "Entrar"
                         error.text = if (ex is app.lifehub.core.Cloud.HttpError && ex.status == 400) "E-mail ou senha incorretos."
@@ -96,7 +116,7 @@ class ConfigActivity : Activity() {
 
     private fun renderHome() {
         val s = Repo.session(this)!!
-        body.addView(title("Life Hub Widget"))
+        body.addView(title("Widgets e conta"))
         body.addView(muted("Conectado como ${s.email}"))
         val when_ = Repo.syncedAt(this).takeIf { it > 0 }?.let {
             android.text.format.DateUtils.getRelativeTimeSpanString(it).toString()
@@ -105,7 +125,10 @@ class ConfigActivity : Activity() {
 
         body.addView(section("Como colocar um widget"))
         body.addView(text("1. Na tela inicial, segure num espaço vazio e toque em Widgets.\n2. Procure \"Life Hub\" e arraste para a tela.\n3. Escolha o que ele vai mostrar.\n\nPara trocar depois: segure o widget e toque em Configurar (ou no lápis)."))
-        body.addView(space(16))
+        body.addView(primary("Abrir o Life Hub").apply {
+            setOnClickListener { startActivity(Intent(this@ConfigActivity, MainActivity::class.java)); finish() }
+        })
+        body.addView(space(8))
         body.addView(secondary("Atualizar agora").apply {
             setOnClickListener { text = "Atualizando…"; Repo.refresh(this@ConfigActivity) { render() } }
         })
@@ -113,6 +136,8 @@ class ConfigActivity : Activity() {
         body.addView(secondary("Sair da conta").apply {
             setOnClickListener {
                 Repo.saveSession(this@ConfigActivity, null)
+                android.webkit.WebStorage.getInstance().deleteAllData()
+                android.webkit.CookieManager.getInstance().removeAllCookies(null)
                 Repo.redrawAll(this@ConfigActivity)
                 render()
             }

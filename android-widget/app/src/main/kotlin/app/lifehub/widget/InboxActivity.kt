@@ -12,7 +12,6 @@ import android.webkit.WebView
 import android.webkit.WebViewClient
 import android.widget.FrameLayout
 import android.widget.Toast
-import java.time.Instant
 
 /**
  * Caixa de entrada por cima da tela inicial. Mostra a página /entrada do próprio Life Hub
@@ -24,9 +23,8 @@ class InboxActivity : Activity() {
     @SuppressLint("SetJavaScriptEnabled")
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        val s = Repo.session(this)
-        if (s == null) {
-            startActivity(Intent(this, ConfigActivity::class.java))
+        if (Repo.session(this) == null || !Repo.webReady(this)) {
+            startActivity(Intent(this, ConfigActivity::class.java).putExtra(ConfigActivity.FOR_APP, true).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
             finish(); return
         }
         web = WebView(this).apply {
@@ -46,11 +44,7 @@ class InboxActivity : Activity() {
         frame.addView(web, FrameLayout.LayoutParams(MATCH_PARENT, (resources.displayMetrics.heightPixels * 0.55).toInt()))
         setContentView(frame)
 
-        // A sessão vai no endereço (como um link de entrada) e a página a guarda só neste aparelho.
-        val expiresIn = (s.expiresAt - Instant.now().epochSecond).coerceAtLeast(60)
-        val hash = "#access_token=${Uri.encode(s.accessToken)}&refresh_token=${Uri.encode(s.refreshToken)}" +
-            "&expires_in=$expiresIn&expires_at=${s.expiresAt}&token_type=bearer&type=magiclink"
-        web.loadUrl(SITE + "entrada" + hash)
+        web.loadUrl(SITE + "entrada" + (Repo.takeWebSession(this)?.let { hashFor(it) } ?: ""))
     }
 
     inner class Bridge {

@@ -1,5 +1,6 @@
 <resources>
-    <string name="app_name">Life Hub Widget</string>
+    <string name="app_name">Life Hub</string>
+    <string name="shortcut_widgets">Widgets e conta</string>
     <string name="widget_name">Life Hub</string>
     <string name="widget_description">Hoje, lembretes, listas, hábitos, habit tracker e mais: você escolhe.</string>
 </resources>

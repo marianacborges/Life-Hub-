@@ -40,9 +40,27 @@ object Repo {
         prefs(c).edit().apply {
             if (s == null) {
                 remove("session"); remove("data"); remove("version"); remove("resumo"); remove("synced_at")
+                remove("web_session"); remove("web_ready")
             } else putString("session", s.toJson())
         }.apply()
         if (s == null) File(c.filesDir, "foto.jpg").delete()
+    }
+
+    /*
+     * O Life Hub de dentro do app (WebView) tem a sua própria sessão, separada da do widget:
+     * cada lado renova a sua, sem um invalidar a do outro.
+     */
+    fun webReady(c: Context): Boolean = prefs(c).getBoolean("web_ready", false)
+
+    fun saveWebSession(c: Context, s: Cloud.Session) {
+        prefs(c).edit().putString("web_session", s.toJson()).putBoolean("web_ready", true).apply()
+    }
+
+    /** A sessão para a página, uma vez só (depois a página guarda e renova a dela). */
+    fun takeWebSession(c: Context): Cloud.Session? {
+        val raw = prefs(c).getString("web_session", null) ?: return null
+        prefs(c).edit().remove("web_session").apply()
+        return runCatching { Cloud.Session.fromJson(raw) }.getOrNull()
     }
 
     /** Sessão válida (renova o acesso quando está para vencer). Só fora da linha principal. */
