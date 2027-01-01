@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Prévia na lista de widgets: sem dados de exemplo (a pessoa escolhe o conteúdo ao colocar). -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@drawable/widget_bg"
+    android:gravity="center"
     android:orientation="vertical"
     android:padding="12dp">
-    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Hoje" android:textColor="@color/text" android:textSize="16sp" android:textStyle="bold" />
-    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="2 de 5 feitos" android:textColor="@color/muted" android:textSize="12sp" />
-    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="✓  Dentista · 09:00" android:textColor="@color/text" android:textSize="14sp" />
-    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="○  Pilates · 18:00" android:textColor="@color/text" android:textSize="14sp" />
-    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="○  Ler 20 páginas" android:textColor="@color/text" android:textSize="14sp" />
+    <ImageView android:layout_width="40dp" android:layout_height="40dp" android:src="@drawable/ic_star" android:contentDescription="@null" />
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:text="Life Hub" android:textColor="@color/text" android:textSize="18sp" android:textStyle="bold" />
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:gravity="center" android:text="Você escolhe: Hoje, lembretes, listas, hábitos, habit tracker…" android:textColor="@color/muted" android:textSize="13sp" />
 </LinearLayout>
