@@ -68,7 +68,25 @@ function Habitos() {
       >
         <ArrowLeft className="size-4" /> Diário
       </Link>
+      {/* O cartão do Habit tracker abre a página, antes do título "Hábitos de hoje". */}
+      <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] lg:gap-6">
+        <Link
+          to="/habitos/habit-tracker"
+          className="panel group flex items-center gap-4 rounded-2xl p-5 transition-colors hover:bg-accent/40"
+        >
+          <img src={iconTracker} alt="" className="size-12 shrink-0 object-contain" />
+          <span className="min-w-0 flex-1">
+            <span className="font-display block text-xl font-medium">Habit tracker</span>
+            <span className="mt-0.5 block text-sm text-muted-foreground">
+              Seus hábitos em quadradinhos, com as suas cores e significados.
+            </span>
+          </span>
+          <ArrowRight className="size-5 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-0.5" />
+        </Link>
+      </div>
+
       <PageHeader
+        className="mt-6"
         tab="/habitos"
         title={
           <>
@@ -76,35 +94,22 @@ function Habitos() {
           </>
         }
       />
+      {/* Embaixo do título: o resumo do dia e o botão de novo hábito. */}
+      <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] lg:gap-6">
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
+          <p className="text-sm text-muted-foreground">
+            {habits.length === 0
+              ? "Crie um hábito para começar."
+              : `${doneToday} de ${habits.length} feitos hoje${best > 1 ? ` · melhor sequência: ${best} dias` : ""}`}
+          </p>
+          <CreateDialog label="Novo hábito" title="Novo hábito">
+            {(close) => <NewHabitForm onDone={close} />}
+          </CreateDialog>
+        </div>
+      </div>
 
       <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] lg:items-start lg:gap-6">
         <div>
-          <Link
-            to="/habitos/habit-tracker"
-            className="panel group mt-6 flex items-center gap-4 rounded-2xl p-5 transition-colors hover:bg-accent/40"
-          >
-            <img src={iconTracker} alt="" className="size-12 shrink-0 object-contain" />
-            <span className="min-w-0 flex-1">
-              <span className="font-display block text-xl font-medium">Habit tracker</span>
-              <span className="mt-0.5 block text-sm text-muted-foreground">
-                Seus hábitos em quadradinhos, com as suas cores e significados.
-              </span>
-            </span>
-            <ArrowRight className="size-5 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-0.5" />
-          </Link>
-
-          {/* Embaixo do cartão do Habit tracker: o resumo do dia e o botão de novo hábito. */}
-          <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
-            <p className="text-sm text-muted-foreground">
-              {habits.length === 0
-                ? "Crie um hábito para começar."
-                : `${doneToday} de ${habits.length} feitos hoje${best > 1 ? ` · melhor sequência: ${best} dias` : ""}`}
-            </p>
-            <CreateDialog label="Novo hábito" title="Novo hábito">
-              {(close) => <NewHabitForm onDone={close} />}
-            </CreateDialog>
-          </div>
-
           <DailyChecklistsTop />
 
           {habits.length > 0 && <PauseToday className="mt-6" />}
