@@ -75,16 +75,6 @@ function Habitos() {
             Hábitos de hoje <ChristmasTitleSticker page="habitos" />
           </>
         }
-        subtitle={
-          habits.length === 0
-            ? "Crie um hábito para começar."
-            : `${doneToday} de ${habits.length} feitos hoje${best > 1 ? ` · melhor sequência: ${best} dias` : ""}`
-        }
-        action={
-          <CreateDialog label="Novo hábito" title="Novo hábito">
-            {(close) => <NewHabitForm onDone={close} />}
-          </CreateDialog>
-        }
       />
 
       <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] lg:items-start lg:gap-6">
@@ -102,6 +92,18 @@ function Habitos() {
             </span>
             <ArrowRight className="size-5 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-0.5" />
           </Link>
+
+          {/* Embaixo do cartão do Habit tracker: o resumo do dia e o botão de novo hábito. */}
+          <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
+            <p className="text-sm text-muted-foreground">
+              {habits.length === 0
+                ? "Crie um hábito para começar."
+                : `${doneToday} de ${habits.length} feitos hoje${best > 1 ? ` · melhor sequência: ${best} dias` : ""}`}
+            </p>
+            <CreateDialog label="Novo hábito" title="Novo hábito">
+              {(close) => <NewHabitForm onDone={close} />}
+            </CreateDialog>
+          </div>
 
           <DailyChecklistsTop />
 
