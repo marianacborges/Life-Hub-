@@ -1033,7 +1033,12 @@ function PushSettings({ onEnabled }: { onEnabled: () => void }) {
         chegam na hora certa, como mensagem de outro app. Ative em cada aparelho que deve receber.
         No Android, use o Chrome ou o app instalado.
       </p>
-      {!pushSupported() ? (
+      {typeof navigator !== "undefined" && navigator.userAgent.includes("LifeHubApp") ? (
+        <p role="status" className="mt-3 text-sm">
+          No app Life Hub do Android os avisos já vêm pelo próprio app. Para ligar ou desligar,
+          segure o ícone do app e toque em <strong className="font-medium">Widgets e conta</strong>.
+        </p>
+      ) : !pushSupported() ? (
         <p className="mt-3 text-sm text-destructive">
           Este navegador não recebe notificações. No celular Android, abra o Life Hub no Chrome.
         </p>

@@ -217,4 +217,33 @@ class WidgetTest {
     @Test fun downloadDaPaginaVaiParaDownloads() {
         assertTrue(MainActivity.saveDownload(c, "data:application/json;base64," + android.util.Base64.encodeToString("{}".toByteArray(), 0), "backup.json"))
     }
+
+    @Test fun avisosDoPlannerPeloApp() {
+        val soon = java.time.LocalDateTime.now().plusHours(3).withSecond(0).withNano(0)
+        val data = JSONObject()
+            .put("planner_settings", JSONObject().put("alerts_enabled", true))
+            .put("planner_items", org.json.JSONArray().put(
+                JSONObject().put("id", "x1").put("date", soon.toLocalDate().toString()).put("title", "Dentista")
+                    .put("time", "%02d:%02d".format(soon.hour, soon.minute)).put("notes", "").put("done", false)
+                    .put("created_at", "x").put("alert", 30),
+            ))
+        c.getSharedPreferences("lifehub", Context.MODE_PRIVATE).edit().putString("data", data.toString()).apply()
+        Notifier.reschedule(c, data)
+        val am = shadowOf(c.getSystemService(android.app.AlarmManager::class.java))
+        val alarm = am.scheduledAlarms.single()
+        val expected = soon.minusMinutes(30).atZone(java.time.ZoneId.systemDefault()).toInstant().toEpochMilli()
+        assertEquals(expected, alarm.triggerAtTime)
+        // Na hora: a notificação aparece com o título e o botão "Feito".
+        shadowOf(alarm.operation).savedIntent.let { ReminderReceiver().onReceive(c, it) }
+        val nm = shadowOf(c.getSystemService(android.app.NotificationManager::class.java))
+        val n = nm.allNotifications.single()
+        assertEquals("Dentista", n.extras.getString(android.app.Notification.EXTRA_TITLE))
+        assertEquals("Feito", n.actions.single().title)
+        // "Feito" marca o compromisso.
+        shadowOf(n.actions.single().actionIntent).savedIntent.let { ReminderReceiver().onReceive(c, it) }
+        assertTrue(Repo.data(c)!!.getJSONArray("planner_items").getJSONObject(0).getBoolean("done"))
+        // Desligar os avisos no aparelho cancela os agendados.
+        Notifier.setEnabled(c, false)
+        assertEquals(0, am.scheduledAlarms.size)
+    }
 }

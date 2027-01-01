@@ -115,4 +115,16 @@ class ParityTest {
         assertEquals(false, toggleListItem(d, "l1", "i2", today))
         assertEquals(JSONArray::class, d.getJSONArray("logs")::class)
     }
+
+    @Test fun avisosDoPlanner() {
+        val r = exp.getJSONObject("reminders")
+        val list = r.getJSONArray("list")
+        val theirs = (0 until list.length()).map { list.getJSONObject(it).let { x -> Reminder(x.getString("tag"), x.getLong("at"), x.getString("title"), x.getString("body")) } }
+        val ours = upcomingReminders(data, java.time.ZoneId.of(r.getString("tz")), r.getLong("from"), r.getLong("to"))
+        assertEquals(theirs, ours)
+        // Avisos desligados: nada.
+        val off = data.apply { getJSONObject("planner_settings").put("alerts_enabled", false) }
+        assertEquals(emptyList(), upcomingReminders(off, java.time.ZoneId.of(r.getString("tz")), r.getLong("from"), r.getLong("to")))
+        assertEquals("p-rep@2027-01-06", ours.first { it.title == "Pilates" }.entryId)
+    }
 }

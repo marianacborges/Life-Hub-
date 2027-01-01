@@ -1,4 +1,47 @@
 {
+  "reminders": {
+    "tz": "America/Sao_Paulo",
+    "from": 1799204400000,
+    "to": 1799463600000,
+    "list": [
+      {
+        "tag": "p-util@2027-01-06|1799230800000",
+        "at": 1799230800000,
+        "title": "Inglês",
+        "body": "Hoje às 07:30"
+      },
+      {
+        "tag": "p-simples|1799233200000",
+        "at": 1799233200000,
+        "title": "Pagar a fatura",
+        "body": "Lembrete do planner · boleto no e-mail"
+      },
+      {
+        "tag": "p-rep@2027-01-06|1799269200000",
+        "at": 1799269200000,
+        "title": "Pilates",
+        "body": "Agora"
+      },
+      {
+        "tag": "p-util@2027-01-07|1799317200000",
+        "at": 1799317200000,
+        "title": "Inglês",
+        "body": "Hoje às 07:30"
+      },
+      {
+        "tag": "p-mes@2027-01-08|1799326800000",
+        "at": 1799326800000,
+        "title": "Aluguel",
+        "body": "08/01 às 10:00"
+      },
+      {
+        "tag": "p-util@2027-01-08|1799403600000",
+        "at": 1799403600000,
+        "title": "Inglês",
+        "body": "Hoje às 07:30"
+      }
+    ]
+  },
   "week": [
     {
       "day": "2027-01-06",

@@ -125,6 +125,27 @@ class ConfigActivity : Activity() {
 
         body.addView(section("Como colocar um widget"))
         body.addView(text("1. Na tela inicial, segure num espaço vazio e toque em Widgets.\n2. Procure \"Life Hub\" e arraste para a tela.\n3. Escolha o que ele vai mostrar.\n\nPara trocar depois: segure o widget e toque em Configurar (ou no lápis)."))
+        body.addView(section("Avisos do planner"))
+        body.addView(option(
+            "Avisos neste aparelho",
+            if (Notifier.enabled(this)) "Ligados: compromissos com \"Avisar\" chegam como notificação, mesmo com o app fechado."
+            else "Desligados neste aparelho.",
+            Notifier.enabled(this),
+        ) {
+            Notifier.setEnabled(this, !Notifier.enabled(this))
+            if (Notifier.enabled(this) && android.os.Build.VERSION.SDK_INT >= 33)
+                requestPermissions(arrayOf(android.Manifest.permission.POST_NOTIFICATIONS), 7)
+            render()
+        })
+        body.addView(muted("Os avisos também precisam estar ligados no Life Hub, em Configurações → Planner e avisos. Se você ativou as notificações no Chrome deste celular, desative lá para não receber duas vezes.").apply {
+            textSize = 13f; setPadding(0, dp(6), 0, dp(12))
+        })
+        body.addView(secondary("Testar um aviso").apply {
+            setOnClickListener {
+                Notifier.show(this@ConfigActivity, "teste|" + System.currentTimeMillis(), "Avisos funcionando! 🎉", "É assim que os compromissos vão chegar.")
+            }
+        })
+        body.addView(space(8))
         body.addView(primary("Abrir o Life Hub").apply {
             setOnClickListener { startActivity(Intent(this@ConfigActivity, MainActivity::class.java)); finish() }
         })

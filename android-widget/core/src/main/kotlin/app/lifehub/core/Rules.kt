@@ -392,3 +392,48 @@ fun togglePause(data: JSONObject, day: LocalDate, kind: String, nowIso: String):
     arr.put(JSONObject().put("id", iso(day)).put("kind", kind).put("updated_at", nowIso))
     return kind
 }
+
+/* ------------------------------ avisos do planner ------------------------------ */
+
+/** Um aviso do planner. `tag` = `<id do dia>|<hora em ms>`, o mesmo do servidor e do site. */
+data class Reminder(val tag: String, val at: Long, val title: String, val body: String) {
+    /** O id do compromisso (ou `id@dia` nas repetições), para o botão "Feito". */
+    val entryId get() = tag.substringBefore("|")
+}
+
+/**
+ * Avisos com hora entre `fromMs` (exclusivo) e `toMs` (inclusivo), no fuso do aparelho.
+ * Mesmas regras de `dueReminders` (supabase/functions/send-reminders/core.ts): só com "Avisar",
+ * só se os avisos estiverem ligados, sem os já feitos, tarefa sem horário avisa às 09:00.
+ */
+fun upcomingReminders(data: JSONObject, zone: java.time.ZoneId, fromMs: Long, toMs: Long): List<Reminder> {
+    if (data.optJSONObject("planner_settings")?.optBoolean("alerts_enabled", false) != true) return emptyList()
+    val today = java.time.Instant.ofEpochMilli(fromMs).atZone(zone).toLocalDate()
+    val out = mutableListOf<Reminder>()
+    var day = today.minusDays(1)
+    val last = java.time.Instant.ofEpochMilli(toMs).atZone(zone).toLocalDate().plusDays(3)
+    while (!day.isAfter(last)) {
+        for (it in data.arr("planner_items")) {
+            if (!it.has("alert") || it.isNull("alert") || !occursOn(it, day)) continue
+            val alert = it.optInt("alert")
+            val recurring = it.optJSONObject("repeat") != null
+            val done = if (recurring) it.strings("done_dates").contains(iso(day)) else it.optBoolean("done")
+            if (done) continue
+            val time = it.str("time")
+            val (h, m) = (time ?: "09:00").split(":").map { p -> p.toInt() }
+            val at = day.atTime(h, m).atZone(zone).toInstant().toEpochMilli() - alert * 60_000L
+            if (at <= fromMs || at > toMs) continue
+            val id = if (recurring) "${it.getString("id")}@${iso(day)}" else it.getString("id")
+            val alertDay = java.time.Instant.ofEpochMilli(at).atZone(zone).toLocalDate()
+            val `when` = when {
+                alert == 0 -> "Agora"
+                time != null -> (if (day == alertDay) "Hoje" else "%02d/%02d".format(day.dayOfMonth, day.monthValue)) + " às $time"
+                else -> "Lembrete do planner"
+            }
+            val notes = it.optString("notes")
+            out += Reminder("$id|$at", at, it.optString("title"), if (notes.isNotEmpty()) "$`when` · $notes" else `when`)
+        }
+        day = day.plusDays(1)
+    }
+    return out.sortedBy { it.at }
+}

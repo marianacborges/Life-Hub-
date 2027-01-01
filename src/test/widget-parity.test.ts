@@ -8,6 +8,7 @@ import { buildCountdowns } from "@/lib/countdowns";
 import { palavraDoDia, parseResumo, tituloProximo } from "@/lib/chines";
 import { setDay } from "@/lib/trackers";
 import type { StoredData } from "@/lib/store";
+import { dueReminders, zonedTime, type PlannerItem as ServerItem } from "../../supabase/functions/send-reminders/core";
 
 /**
  * O widget do Android (android-widget/core) refaz estas contas em Kotlin.
@@ -48,7 +49,20 @@ function expected() {
   flipItem(g, "p-simples");
   togglePause(g, "2027-01-06", "doente");
   setDay(g, "t1", "2027-01-06", "s2");
+  // Avisos dos próximos 3 dias, pela regra do servidor (de hora em hora, janela de 1 hora).
+  const tz = "America/Sao_Paulo";
+  const from = zonedTime(TODAY, "00:00", tz);
+  const reminders = new Map<string, { tag: string; at: number; title: string; body: string }>();
+  for (let now = from + 3_600_000; now <= from + 3 * 86_400_000; now += 3_600_000)
+    for (const r of dueReminders(d.planner_items as unknown as ServerItem[], {
+      alertsEnabled: !!(d as { planner_settings?: { alerts_enabled?: boolean } }).planner_settings?.alerts_enabled,
+      tz,
+      now,
+      windowMs: 3_600_000 - 1,
+    }))
+      if (r.at > from) reminders.set(r.tag, r);
   return {
+    reminders: { tz, from, to: from + 3 * 86_400_000, list: [...reminders.values()].sort((a, b) => a.at - b.at) },
     week,
     habits,
     lists,

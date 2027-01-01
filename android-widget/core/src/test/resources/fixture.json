@@ -1,56 +1,430 @@
 {
-  "period": {}, "areas": [], "display_name": "Mariana", "goals": [
-    {"id":"g1","title":"Correr 5 km","status":"ativa","created_at":"2026-12-01T10:00:00Z","due_date":null,"original_due_date":null,"paused_at":null,"area":"saude","description":""},
-    {"id":"g2","title":"Ler 12 livros","status":"concluida","completed_at":"2027-01-03T10:00:00Z","created_at":"2026-12-01T10:00:00Z","due_date":null,"original_due_date":null,"paused_at":null,"area":"pessoal","description":""}
-  ],
-  "steps": [
-    {"id":"s1","goal_id":"g1","title":"2 km","done":true,"done_at":null,"position":0,"created_at":"x"},
-    {"id":"s2","goal_id":"g1","title":"3 km","done":false,"done_at":null,"position":1,"created_at":"x"},
-    {"id":"s3","goal_id":"g1","title":"5 km","done":false,"done_at":null,"position":2,"created_at":"x"}
-  ],
-  "habits": [
-    {"id":"h1","name":"Ler 20 páginas","area":"pessoal","reminder_time":null,"reminder_enabled":false,"created_at":"2026-12-01T10:00:00Z"},
-    {"id":"h2","name":"Tomar remédio","area":"saude","reminder_time":null,"reminder_enabled":false,"created_at":"2026-12-01T10:00:00Z","pause_exempt":true},
-    {"id":"h3","name":"Treinar","area":"saude","reminder_time":null,"reminder_enabled":false,"created_at":"2026-12-01T10:00:00Z"}
-  ],
-  "logs": [
-    {"habit_id":"h1","day":"2027-01-01"},{"habit_id":"h1","day":"2027-01-02"},{"habit_id":"h1","day":"2027-01-04"},{"habit_id":"h1","day":"2027-01-05"},{"habit_id":"h1","day":"2027-01-06"},
-    {"habit_id":"h2","day":"2027-01-01"},{"habit_id":"h2","day":"2027-01-02"},{"habit_id":"h2","day":"2027-01-04"},{"habit_id":"h2","day":"2027-01-05"},
-    {"habit_id":"h3","day":"2026-12-30"}
-  ],
-  "pause_days": [{"id":"2027-01-03","kind":"doente","updated_at":"x"}],
-  "planner_items": [
-    {"id":"p-simples","date":"2027-01-06","title":"Pagar a fatura","time":null,"notes":"","area":"financas","done":false,"created_at":"2027-01-01T10:00:00Z","priority":2},
-    {"id":"p-alta","date":"2027-01-06","title":"Entregar relatório","time":null,"notes":"","area":null,"done":false,"created_at":"2027-01-02T10:00:00Z","priority":1},
-    {"id":"p-hora","date":"2027-01-06","title":"Dentista","time":"09:00","notes":"","area":"saude","done":true,"created_at":"2027-01-01T10:00:00Z"},
-    {"id":"p-rep","date":"2026-12-01","title":"Pilates","time":"18:00","notes":"","area":"saude","done":false,"created_at":"2026-12-01T10:00:00Z","repeat":{"freq":"weekly","days":[1,3],"until":null},"done_dates":["2027-01-04"],"skip_dates":["2027-01-11"]},
-    {"id":"p-quinzena","date":"2026-12-03","title":"Faxina","time":null,"notes":"","area":null,"done":false,"created_at":"2026-12-01T10:00:00Z","repeat":{"freq":"biweekly","until":null}},
-    {"id":"p-mes","date":"2026-11-08","title":"Aluguel","time":"10:00","notes":"","area":null,"done":false,"created_at":"2026-11-01T10:00:00Z","repeat":{"freq":"monthly","until":null}},
-    {"id":"p-util","date":"2027-01-01","title":"Inglês","time":"07:30","notes":"","area":null,"done":false,"created_at":"2027-01-01T10:00:00Z","repeat":{"freq":"weekdays","until":"2027-01-10"}}
-  ],
-  "planner_events": [
-    {"id":"e1","date":"2000-01-06","title":"Aniversário da Ana","repeat":"yearly","created_at":"x","updated_at":"x"},
-    {"id":"e2","date":"2027-01-06","title":"Reunião","repeat":null,"created_at":"x","updated_at":"x"}
-  ],
-  "checklists": [
-    {"id":"l1","title":"Rotina da manhã","kind":"diario","created_at":"x","items":[{"id":"i1","text":"Cama","done":true,"done_on":"2027-01-06"},{"id":"i2","text":"Água","done":true,"done_on":"2027-01-05"}]},
-    {"id":"l2","title":"Mercado","kind":"reset","created_at":"x","sectioned":true,"sections":["Frios"],"items":[{"id":"i3","text":"Leite","done":false,"qty":"2 L","section":"Frios"},{"id":"i4","text":"Café","done":true}]},
-    {"id":"l3","title":"Objetivos","kind":"reset","group":"lembretes","created_at":"x","items":[{"id":"i5","text":"Pagar o IPTU","done":false}]}
-  ],
-  "countdowns": [
-    {"id":"c1","label":"Viagem","start_date":"2026-10-01","end_date":"2027-01-15","token":"ciano","created_at":"x"},
-    {"id":"c2","label":"Curso","start_date":"2027-02-01","end_date":"2027-06-01","token":"ciano","created_at":"x"},
-    {"id":"c3","label":"Passado","start_date":"2026-01-01","end_date":"2026-12-01","token":"ciano","created_at":"x"},
-    {"id":"c4","label":"Escondida","start_date":"2026-01-01","end_date":"2027-12-01","token":"ciano","created_at":"x","hidden":true}
-  ],
-  "trackers": [{"id":"t1","name":"Humor do dia","emoji":"⭐","created_at":"x","updated_at":"x","states":[{"id":"s1","label":"Ótimo","color":"#7fbf8a"},{"id":"s2","label":"Bom","color":"#bfe3c4"}]}],
-  "tracker_days": [{"id":"t1:2027-01-05","tracker":"t1","date":"2027-01-05","state":"s1","updated_at":"x"}],
-  "books": [
-    {"id":"b1","title":"Torto Arado","status":"lendo","end":null},
-    {"id":"b2","title":"Duna","status":"concluido","end":"2027-01-02"},
-    {"id":"b3","title":"Velho","status":"concluido","end":"2026-11-02"}
-  ],
-  "book_settings": {"genres":[],"goal_books":12,"goal_pages":0,"dark":false},
-  "day_photos": [{"id":"2027-01-05","v":"abc","caption":"Praia","updated_at":"x"},{"id":"2027-01-06","v":null,"caption":"só legenda","updated_at":"x"}],
-  "journal": [], "reminders": null
+ "period": {},
+ "areas": [],
+ "display_name": "Mariana",
+ "goals": [
+  {
+   "id": "g1",
+   "title": "Correr 5 km",
+   "status": "ativa",
+   "created_at": "2026-12-01T10:00:00Z",
+   "due_date": null,
+   "original_due_date": null,
+   "paused_at": null,
+   "area": "saude",
+   "description": ""
+  },
+  {
+   "id": "g2",
+   "title": "Ler 12 livros",
+   "status": "concluida",
+   "completed_at": "2027-01-03T10:00:00Z",
+   "created_at": "2026-12-01T10:00:00Z",
+   "due_date": null,
+   "original_due_date": null,
+   "paused_at": null,
+   "area": "pessoal",
+   "description": ""
+  }
+ ],
+ "steps": [
+  {
+   "id": "s1",
+   "goal_id": "g1",
+   "title": "2 km",
+   "done": true,
+   "done_at": null,
+   "position": 0,
+   "created_at": "x"
+  },
+  {
+   "id": "s2",
+   "goal_id": "g1",
+   "title": "3 km",
+   "done": false,
+   "done_at": null,
+   "position": 1,
+   "created_at": "x"
+  },
+  {
+   "id": "s3",
+   "goal_id": "g1",
+   "title": "5 km",
+   "done": false,
+   "done_at": null,
+   "position": 2,
+   "created_at": "x"
+  }
+ ],
+ "habits": [
+  {
+   "id": "h1",
+   "name": "Ler 20 páginas",
+   "area": "pessoal",
+   "reminder_time": null,
+   "reminder_enabled": false,
+   "created_at": "2026-12-01T10:00:00Z"
+  },
+  {
+   "id": "h2",
+   "name": "Tomar remédio",
+   "area": "saude",
+   "reminder_time": null,
+   "reminder_enabled": false,
+   "created_at": "2026-12-01T10:00:00Z",
+   "pause_exempt": true
+  },
+  {
+   "id": "h3",
+   "name": "Treinar",
+   "area": "saude",
+   "reminder_time": null,
+   "reminder_enabled": false,
+   "created_at": "2026-12-01T10:00:00Z"
+  }
+ ],
+ "logs": [
+  {
+   "habit_id": "h1",
+   "day": "2027-01-01"
+  },
+  {
+   "habit_id": "h1",
+   "day": "2027-01-02"
+  },
+  {
+   "habit_id": "h1",
+   "day": "2027-01-04"
+  },
+  {
+   "habit_id": "h1",
+   "day": "2027-01-05"
+  },
+  {
+   "habit_id": "h1",
+   "day": "2027-01-06"
+  },
+  {
+   "habit_id": "h2",
+   "day": "2027-01-01"
+  },
+  {
+   "habit_id": "h2",
+   "day": "2027-01-02"
+  },
+  {
+   "habit_id": "h2",
+   "day": "2027-01-04"
+  },
+  {
+   "habit_id": "h2",
+   "day": "2027-01-05"
+  },
+  {
+   "habit_id": "h3",
+   "day": "2026-12-30"
+  }
+ ],
+ "pause_days": [
+  {
+   "id": "2027-01-03",
+   "kind": "doente",
+   "updated_at": "x"
+  }
+ ],
+ "planner_items": [
+  {
+   "id": "p-simples",
+   "date": "2027-01-06",
+   "title": "Pagar a fatura",
+   "time": null,
+   "notes": "boleto no e-mail",
+   "area": "financas",
+   "done": false,
+   "created_at": "2027-01-01T10:00:00Z",
+   "priority": 2,
+   "alert": 60
+  },
+  {
+   "id": "p-alta",
+   "date": "2027-01-06",
+   "title": "Entregar relatório",
+   "time": null,
+   "notes": "",
+   "area": null,
+   "done": false,
+   "created_at": "2027-01-02T10:00:00Z",
+   "priority": 1,
+   "alert": null
+  },
+  {
+   "id": "p-hora",
+   "date": "2027-01-06",
+   "title": "Dentista",
+   "time": "09:00",
+   "notes": "",
+   "area": "saude",
+   "done": true,
+   "created_at": "2027-01-01T10:00:00Z",
+   "alert": 30
+  },
+  {
+   "id": "p-rep",
+   "date": "2026-12-01",
+   "title": "Pilates",
+   "time": "18:00",
+   "notes": "",
+   "area": "saude",
+   "done": false,
+   "created_at": "2026-12-01T10:00:00Z",
+   "repeat": {
+    "freq": "weekly",
+    "days": [
+     1,
+     3
+    ],
+    "until": null
+   },
+   "done_dates": [
+    "2027-01-04"
+   ],
+   "skip_dates": [
+    "2027-01-11"
+   ],
+   "alert": 0
+  },
+  {
+   "id": "p-quinzena",
+   "date": "2026-12-03",
+   "title": "Faxina",
+   "time": null,
+   "notes": "",
+   "area": null,
+   "done": false,
+   "created_at": "2026-12-01T10:00:00Z",
+   "repeat": {
+    "freq": "biweekly",
+    "until": null
+   }
+  },
+  {
+   "id": "p-mes",
+   "date": "2026-11-08",
+   "title": "Aluguel",
+   "time": "10:00",
+   "notes": "",
+   "area": null,
+   "done": false,
+   "created_at": "2026-11-01T10:00:00Z",
+   "repeat": {
+    "freq": "monthly",
+    "until": null
+   },
+   "alert": 1440
+  },
+  {
+   "id": "p-util",
+   "date": "2027-01-01",
+   "title": "Inglês",
+   "time": "07:30",
+   "notes": "",
+   "area": null,
+   "done": false,
+   "created_at": "2027-01-01T10:00:00Z",
+   "repeat": {
+    "freq": "weekdays",
+    "until": "2027-01-10"
+   },
+   "alert": 10
+  }
+ ],
+ "planner_events": [
+  {
+   "id": "e1",
+   "date": "2000-01-06",
+   "title": "Aniversário da Ana",
+   "repeat": "yearly",
+   "created_at": "x",
+   "updated_at": "x"
+  },
+  {
+   "id": "e2",
+   "date": "2027-01-06",
+   "title": "Reunião",
+   "repeat": null,
+   "created_at": "x",
+   "updated_at": "x"
+  }
+ ],
+ "checklists": [
+  {
+   "id": "l1",
+   "title": "Rotina da manhã",
+   "kind": "diario",
+   "created_at": "x",
+   "items": [
+    {
+     "id": "i1",
+     "text": "Cama",
+     "done": true,
+     "done_on": "2027-01-06"
+    },
+    {
+     "id": "i2",
+     "text": "Água",
+     "done": true,
+     "done_on": "2027-01-05"
+    }
+   ]
+  },
+  {
+   "id": "l2",
+   "title": "Mercado",
+   "kind": "reset",
+   "created_at": "x",
+   "sectioned": true,
+   "sections": [
+    "Frios"
+   ],
+   "items": [
+    {
+     "id": "i3",
+     "text": "Leite",
+     "done": false,
+     "qty": "2 L",
+     "section": "Frios"
+    },
+    {
+     "id": "i4",
+     "text": "Café",
+     "done": true
+    }
+   ]
+  },
+  {
+   "id": "l3",
+   "title": "Objetivos",
+   "kind": "reset",
+   "group": "lembretes",
+   "created_at": "x",
+   "items": [
+    {
+     "id": "i5",
+     "text": "Pagar o IPTU",
+     "done": false
+    }
+   ]
+  }
+ ],
+ "countdowns": [
+  {
+   "id": "c1",
+   "label": "Viagem",
+   "start_date": "2026-10-01",
+   "end_date": "2027-01-15",
+   "token": "ciano",
+   "created_at": "x"
+  },
+  {
+   "id": "c2",
+   "label": "Curso",
+   "start_date": "2027-02-01",
+   "end_date": "2027-06-01",
+   "token": "ciano",
+   "created_at": "x"
+  },
+  {
+   "id": "c3",
+   "label": "Passado",
+   "start_date": "2026-01-01",
+   "end_date": "2026-12-01",
+   "token": "ciano",
+   "created_at": "x"
+  },
+  {
+   "id": "c4",
+   "label": "Escondida",
+   "start_date": "2026-01-01",
+   "end_date": "2027-12-01",
+   "token": "ciano",
+   "created_at": "x",
+   "hidden": true
+  }
+ ],
+ "trackers": [
+  {
+   "id": "t1",
+   "name": "Humor do dia",
+   "emoji": "⭐",
+   "created_at": "x",
+   "updated_at": "x",
+   "states": [
+    {
+     "id": "s1",
+     "label": "Ótimo",
+     "color": "#7fbf8a"
+    },
+    {
+     "id": "s2",
+     "label": "Bom",
+     "color": "#bfe3c4"
+    }
+   ]
+  }
+ ],
+ "tracker_days": [
+  {
+   "id": "t1:2027-01-05",
+   "tracker": "t1",
+   "date": "2027-01-05",
+   "state": "s1",
+   "updated_at": "x"
+  }
+ ],
+ "books": [
+  {
+   "id": "b1",
+   "title": "Torto Arado",
+   "status": "lendo",
+   "end": null
+  },
+  {
+   "id": "b2",
+   "title": "Duna",
+   "status": "concluido",
+   "end": "2027-01-02"
+  },
+  {
+   "id": "b3",
+   "title": "Velho",
+   "status": "concluido",
+   "end": "2026-11-02"
+  }
+ ],
+ "book_settings": {
+  "genres": [],
+  "goal_books": 12,
+  "goal_pages": 0,
+  "dark": false
+ },
+ "day_photos": [
+  {
+   "id": "2027-01-05",
+   "v": "abc",
+   "caption": "Praia",
+   "updated_at": "x"
+  },
+  {
+   "id": "2027-01-06",
+   "v": null,
+   "caption": "só legenda",
+   "updated_at": "x"
+  }
+ ],
+ "journal": [],
+ "reminders": null,
+ "planner_settings": {
+  "alerts_enabled": true,
+  "default_alert": 10
+ }
 }

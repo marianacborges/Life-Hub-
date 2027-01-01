@@ -85,6 +85,8 @@ object Repo {
     private fun saveData(c: Context, data: JSONObject, version: Long) {
         prefs(c).edit().putString("data", data.toString()).putLong("version", version)
             .putLong("synced_at", System.currentTimeMillis()).remove("error").apply()
+        // Avisos do planner agendados a partir dos dados novos.
+        Notifier.reschedule(c, data)
     }
 
     private fun setError(c: Context, msg: String?) {
