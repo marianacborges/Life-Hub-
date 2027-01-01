@@ -24,6 +24,7 @@ import { checklistsQueryOptions } from "@/lib/checklists";
 import { DailyChecklistsTop } from "@/components/checklists";
 import { CreateDialog, MoreMenu, PageHeader } from "@/components/page-header";
 import iconListas from "@/assets/tab-icons/gatinho-flores.png";
+import iconTracker from "@/assets/tab-icons/habit-tracker.png";
 import { ChristmasTitleSticker } from "@/components/christmas/christmas";
 
 export const Route = createFileRoute("/_app/habitos")({
@@ -167,6 +168,20 @@ function Habitos() {
               </li>
             )}
           </ul>
+
+          <Link
+            to="/habitos/habit-tracker"
+            className="panel group mt-6 flex items-center gap-4 rounded-2xl p-5 transition-colors hover:bg-accent/40"
+          >
+            <img src={iconTracker} alt="" className="size-12 shrink-0 object-contain" />
+            <span className="min-w-0 flex-1">
+              <span className="font-display block text-xl font-medium">Habit tracker</span>
+              <span className="mt-0.5 block text-sm text-muted-foreground">
+                Seus hábitos em quadradinhos, com as suas cores e significados.
+              </span>
+            </span>
+            <ArrowRight className="size-5 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-0.5" />
+          </Link>
 
           <Link
             to="/listas"

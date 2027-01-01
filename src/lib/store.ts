@@ -79,6 +79,9 @@ export interface StoredData {
   day_photos?: import("./day-photos").DayPhoto[];
   /** Dias de pausa (Doente/Compromisso): hábitos ficam neutros nesses dias. */
   pause_days?: import("./pause-days").PauseDay[];
+  /** Registros do ano (Diário → Registros do ano) e os dias marcados neles. */
+  trackers?: import("./trackers").Tracker[];
+  tracker_days?: import("./trackers").TrackerDay[];
   /** Mini Painel: blocos e aparência escolhidos em Configurações. */
   mini_painel?: Partial<import("./mini").MiniSettings>;
   book_settings?: Partial<import("./books").BookSettings>;
