@@ -1,5 +1,5 @@
 {
-  "versionCode": 6,
-  "versionName": "2.3",
-  "notes": "Corrige o app fechando ao abrir no Android 14 ou mais novo."
+  "versionCode": 7,
+  "versionName": "2.4",
+  "notes": "Instalação sem bloqueio do Play Protect."
 }
