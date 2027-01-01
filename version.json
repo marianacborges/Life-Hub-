@@ -1,5 +1,5 @@
 {
-  "versionCode": 5,
-  "versionName": "2.2",
-  "notes": "Avisos do planner pelo app e tela nova de entrar."
+  "versionCode": 6,
+  "versionName": "2.3",
+  "notes": "Corrige o app fechando ao abrir no Android 14 ou mais novo."
 }
