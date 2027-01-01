@@ -3,39 +3,10 @@ import { longestWithPauses } from "./pause-days";
 
 /** Frases de cumprimento por parte do dia. {nome} vira o nome da pessoa (ou some, sem nome). */
 export const GREETINGS = {
-  madrugada: [
-    "Ainda por aqui, {nome}?",
-    "Boa madrugada, {nome}",
-    "Noite longa, {nome}? Descanse um pouco",
-    "Olá, {nome}. O mundo dorme, você planeja",
-  ],
-  manha: [
-    "Bom dia, {nome}",
-    "Bom dia, {nome}! Café já tomado?",
-    "Que a manhã seja leve, {nome}",
-    "Bom dia, {nome}. Um passo de cada vez",
-    "Olá, {nome}! A manhã é sua",
-    "Bom dia, {nome}! Bora começar?",
-    "Manhã nova, {nome}, página em branco",
-  ],
-  tarde: [
-    "Boa tarde, {nome}",
-    "Boa tarde, {nome}! Como está o dia?",
-    "Olá de novo, {nome}",
-    "Boa tarde, {nome}. Ainda dá tempo para muita coisa",
-    "Oi, {nome}! Pausa para respirar?",
-    "Boa tarde, {nome}! Já bebeu água hoje?",
-    "Tarde boa por aí, {nome}?",
-  ],
-  noite: [
-    "Boa noite, {nome}",
-    "Boa noite, {nome}! Hora de desacelerar",
-    "Que bom te ver, {nome}",
-    "Boa noite, {nome}. Como foi o dia?",
-    "Oi, {nome}! O dia rendeu?",
-    "Boa noite, {nome}. Amanhã tem mais",
-    "Noite tranquila, {nome}?",
-  ],
+  madrugada: ["Boa noite", "Oie, {nome}"],
+  manha: ["Bom dia", "Oie, {nome}"],
+  tarde: ["Boa tarde", "Oie, {nome}"],
+  noite: ["Boa noite", "Oie, {nome}"],
 } as const;
 export type DayPart = keyof typeof GREETINGS;
 

@@ -90,11 +90,10 @@ describe("cumprimentos variados", () => {
     const week = new Set(
       Array.from({ length: 14 }, (_, i) => greetingLine("Mariana", new Date(2026, 11, 10 + i, 9))),
     );
-    expect(week.size).toBeGreaterThan(2);
-    for (const g of week) {
-      expect(g).toContain("Mariana");
+    // Só dois cumprimentos possíveis de manhã: "Bom dia" e "Oie, Mariana".
+    expect([...week].sort()).toEqual(["Bom dia", "Oie, Mariana"]);
+    for (const g of week)
       expect(GREETINGS.manha.map((t) => t.replace("{nome}", "Mariana"))).toContain(g);
-    }
   });
 
   it("sem nome, a frase continua natural", async () => {
@@ -105,6 +104,7 @@ describe("cumprimentos variados", () => {
         const g = greetingLine("", new Date(2026, 11, d, h));
         expect(g).not.toMatch(/\{nome\}|,\s*[!?.]|,\s*$|\s{2}/);
       }
-    expect(all.length).toBeGreaterThan(20);
+    expect(new Set(all)).toEqual(new Set(["Bom dia", "Boa tarde", "Boa noite", "Oie, {nome}"]));
+    expect(greetingLine("", new Date(2026, 11, 1, 9))).toMatch(/^(Bom dia|Oie)$/);
   });
 });
