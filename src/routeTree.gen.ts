@@ -29,6 +29,7 @@ import { Route as AppAreasAreaIdRouteImport } from './routes/_app/areas.$areaId'
 import { Route as AppContagensCountdownIdRouteImport } from './routes/_app/contagens_.$countdownId'
 import { Route as AppDiarioFotoDoDiaRouteImport } from './routes/_app/diario_.foto-do-dia'
 import { Route as AppHabitosHabitTrackerRouteImport } from './routes/_app/habitos_.habit-tracker'
+import { Route as AppHabitosHojeRouteImport } from './routes/_app/habitos_.hoje'
 import { Route as AppMetasGoalIdRouteImport } from './routes/_app/metas_.$goalId'
 import { Route as AppTreinosWorkoutIdRouteImport } from './routes/_app/treinos_.$workoutId'
 import { Route as AppTreinosExecutarRouteImport } from './routes/_app/treinos_.executar'
@@ -133,6 +134,11 @@ const AppHabitosHabitTrackerRoute = AppHabitosHabitTrackerRouteImport.update({
   path: '/habitos/habit-tracker',
   getParentRoute: () => AppRouteRoute,
 } as any)
+const AppHabitosHojeRoute = AppHabitosHojeRouteImport.update({
+  id: '/habitos_/hoje',
+  path: '/habitos/hoje',
+  getParentRoute: () => AppRouteRoute,
+} as any)
 const AppMetasGoalIdRoute = AppMetasGoalIdRouteImport.update({
   id: '/metas_/$goalId',
   path: '/metas/$goalId',
@@ -174,6 +180,7 @@ export interface FileRoutesByFullPath {
   '/contagens/$countdownId': typeof AppContagensCountdownIdRoute
   '/diario/foto-do-dia': typeof AppDiarioFotoDoDiaRoute
   '/habitos/habit-tracker': typeof AppHabitosHabitTrackerRoute
+  '/habitos/hoje': typeof AppHabitosHojeRoute
   '/metas/$goalId': typeof AppMetasGoalIdRoute
   '/treinos/$workoutId': typeof AppTreinosWorkoutIdRoute
   '/treinos/executar': typeof AppTreinosExecutarRoute
@@ -199,6 +206,7 @@ export interface FileRoutesByTo {
   '/contagens/$countdownId': typeof AppContagensCountdownIdRoute
   '/diario/foto-do-dia': typeof AppDiarioFotoDoDiaRoute
   '/habitos/habit-tracker': typeof AppHabitosHabitTrackerRoute
+  '/habitos/hoje': typeof AppHabitosHojeRoute
   '/metas/$goalId': typeof AppMetasGoalIdRoute
   '/treinos/$workoutId': typeof AppTreinosWorkoutIdRoute
   '/treinos/executar': typeof AppTreinosExecutarRoute
@@ -226,6 +234,7 @@ export interface FileRoutesById {
   '/_app/contagens_/$countdownId': typeof AppContagensCountdownIdRoute
   '/_app/diario_/foto-do-dia': typeof AppDiarioFotoDoDiaRoute
   '/_app/habitos_/habit-tracker': typeof AppHabitosHabitTrackerRoute
+  '/_app/habitos_/hoje': typeof AppHabitosHojeRoute
   '/_app/metas_/$goalId': typeof AppMetasGoalIdRoute
   '/_app/treinos_/$workoutId': typeof AppTreinosWorkoutIdRoute
   '/_app/treinos_/executar': typeof AppTreinosExecutarRoute
@@ -253,6 +262,7 @@ export interface FileRouteTypes {
     | '/contagens/$countdownId'
     | '/diario/foto-do-dia'
     | '/habitos/habit-tracker'
+    | '/habitos/hoje'
     | '/metas/$goalId'
     | '/treinos/$workoutId'
     | '/treinos/executar'
@@ -278,6 +288,7 @@ export interface FileRouteTypes {
     | '/contagens/$countdownId'
     | '/diario/foto-do-dia'
     | '/habitos/habit-tracker'
+    | '/habitos/hoje'
     | '/metas/$goalId'
     | '/treinos/$workoutId'
     | '/treinos/executar'
@@ -304,6 +315,7 @@ export interface FileRouteTypes {
     | '/_app/contagens_/$countdownId'
     | '/_app/diario_/foto-do-dia'
     | '/_app/habitos_/habit-tracker'
+    | '/_app/habitos_/hoje'
     | '/_app/metas_/$goalId'
     | '/_app/treinos_/$workoutId'
     | '/_app/treinos_/executar'
@@ -458,6 +470,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppHabitosHabitTrackerRouteImport
       parentRoute: typeof AppRouteRoute
     }
+    '/_app/habitos_/hoje': {
+      id: '/_app/habitos_/hoje'
+      path: '/habitos/hoje'
+      fullPath: '/habitos/hoje'
+      preLoaderRoute: typeof AppHabitosHojeRouteImport
+      parentRoute: typeof AppRouteRoute
+    }
     '/_app/metas_/$goalId': {
       id: '/_app/metas_/$goalId'
       path: '/metas/$goalId'
@@ -507,6 +526,7 @@ interface AppRouteRouteChildren {
   AppContagensCountdownIdRoute: typeof AppContagensCountdownIdRoute
   AppDiarioFotoDoDiaRoute: typeof AppDiarioFotoDoDiaRoute
   AppHabitosHabitTrackerRoute: typeof AppHabitosHabitTrackerRoute
+  AppHabitosHojeRoute: typeof AppHabitosHojeRoute
   AppMetasGoalIdRoute: typeof AppMetasGoalIdRoute
   AppTreinosWorkoutIdRoute: typeof AppTreinosWorkoutIdRoute
   AppTreinosExecutarRoute: typeof AppTreinosExecutarRoute
@@ -531,6 +551,7 @@ const AppRouteRouteChildren: AppRouteRouteChildren = {
   AppContagensCountdownIdRoute: AppContagensCountdownIdRoute,
   AppDiarioFotoDoDiaRoute: AppDiarioFotoDoDiaRoute,
   AppHabitosHabitTrackerRoute: AppHabitosHabitTrackerRoute,
+  AppHabitosHojeRoute: AppHabitosHojeRoute,
   AppMetasGoalIdRoute: AppMetasGoalIdRoute,
   AppTreinosWorkoutIdRoute: AppTreinosWorkoutIdRoute,
   AppTreinosExecutarRoute: AppTreinosExecutarRoute,

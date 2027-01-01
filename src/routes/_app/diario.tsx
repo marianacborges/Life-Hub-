@@ -4,7 +4,7 @@ import { PageHeader } from "@/components/page-header";
 
 import iconLivros from "@/assets/planner-stickers/livros.png";
 import iconCamera from "@/assets/tab-icons/camera.png";
-import iconHabitos from "@/assets/tab-icons/flores.png";
+import iconHabitosCha from "@/assets/tab-icons/habitos-cha.png";
 import iconChines from "@/assets/tab-icons/lanterna.png";
 
 export const Route = createFileRoute("/_app/diario")({
@@ -31,11 +31,11 @@ function Diario() {
           to="/habitos"
           className="panel group flex items-center gap-4 rounded-2xl p-5 transition-colors hover:bg-accent/40"
         >
-          <img src={iconHabitos} alt="" className="size-14 shrink-0 object-contain" />
+          <img src={iconHabitosCha} alt="" className="size-14 shrink-0 object-contain" />
           <span className="min-w-0 flex-1">
             <span className="font-display block text-xl font-medium">Hábitos</span>
             <span className="mt-0.5 block text-sm text-muted-foreground">
-              Seus hábitos de hoje, a sequência e a grade do mês.
+              Seu habit tracker e os hábitos de hoje.
             </span>
           </span>
           <ArrowRight className="size-5 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-0.5" />

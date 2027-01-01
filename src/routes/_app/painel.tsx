@@ -297,7 +297,7 @@ function Painel() {
               {habits.length === 0 && (
                 <li className="text-sm text-muted-foreground">
                   Nenhum ainda —{" "}
-                  <Link to="/habitos" className="text-link hover:underline">
+                  <Link to="/habitos/hoje" className="text-link hover:underline">
                     criar o primeiro
                   </Link>
                   .
@@ -305,7 +305,7 @@ function Painel() {
               )}
             </ul>
             {habits.length > 6 && (
-              <Link to="/habitos" className="mt-4 inline-block text-xs text-link hover:underline">
+              <Link to="/habitos/hoje" className="mt-4 inline-block text-xs text-link hover:underline">
                 Ver todos os hábitos
               </Link>
             )}

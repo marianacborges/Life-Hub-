@@ -233,7 +233,7 @@ function HabitTracker({ year, month }: { year: number; month: number }) {
       {habits.length === 0 ? (
         <p className="paper-muted mt-2 text-sm">
           Nenhum hábito ainda.{" "}
-          <Link to="/habitos" className="font-medium text-[var(--paper-accent)] underline">
+          <Link to="/habitos/hoje" className="font-medium text-[var(--paper-accent)] underline">
             Crie na aba Hábitos
           </Link>
           .

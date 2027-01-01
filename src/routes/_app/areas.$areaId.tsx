@@ -108,7 +108,7 @@ function AreaPage() {
           {!progress.goals.length && <p className="py-6 text-sm text-muted-foreground">Ainda não há metas nesta área.</p>}
         </section>
         <section aria-label="Hábitos desta área" className="min-w-0">
-          <div className="mb-5 flex flex-wrap items-center justify-between gap-2"><h2 className="text-xl">Hábitos <span className="text-muted-foreground">· {progress.habits.length}</span></h2><Button asChild size="sm" variant="ghost"><Link to="/habitos">Ver hábitos <ArrowUpRight /></Link></Button></div>
+          <div className="mb-5 flex flex-wrap items-center justify-between gap-2"><h2 className="text-xl">Hábitos <span className="text-muted-foreground">· {progress.habits.length}</span></h2><Button asChild size="sm" variant="ghost"><Link to="/habitos/hoje">Ver hábitos <ArrowUpRight /></Link></Button></div>
           <ul className="divide-y divide-border">
             {progress.habitsProgress.map((habit) => <li key={habit.id} className="py-4 first:pt-0">
               <div className="flex items-start justify-between gap-3"><h3 className="min-w-0 break-words">{habit.name}</h3><span className="shrink-0 text-sm">{habit.percent}%</span></div>
