@@ -19,8 +19,8 @@ android {
         applicationId = "app.lifehub.widget"
         minSdk = 26
         targetSdk = 34
-        versionCode = 4
-        versionName = "2.1"
+        versionCode = 5
+        versionName = "2.2"
     }
 
     signingConfigs {
@@ -61,6 +61,10 @@ android {
 
 dependencies {
     implementation(project(":core"))
+    // Seletor de contas do Google do próprio Android (entrar com o Google sem sair do app).
+    implementation("androidx.credentials:credentials:1.3.0")
+    implementation("androidx.credentials:credentials-play-services-auth:1.3.0")
+    implementation("com.google.android.libraries.identity.googleid:googleid:1.1.1")
     testImplementation("junit:junit:4.13.2")
     testImplementation("org.robolectric:robolectric:4.13")
     testImplementation("androidx.test:core:1.6.1")

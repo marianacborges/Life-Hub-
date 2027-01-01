@@ -47,7 +47,6 @@ class ConfigActivity : Activity() {
             orientation = LinearLayout.VERTICAL
             setPadding(dp(20), dp(28), dp(20), dp(28))
         }
-        setContentView(ScrollView(this).apply { isFillViewport = true; addView(body) })
         render()
     }
 
@@ -55,9 +54,11 @@ class ConfigActivity : Activity() {
 
     private fun render() {
         body.removeAllViews()
+        (body.parent as? ScrollView)?.removeView(body)
+        val needsLogin = Repo.session(this) == null || (!Repo.webReady(this) && intent.getBooleanExtra(FOR_APP, false))
+        if (needsLogin) return renderLogin()
+        setContentView(ScrollView(this).apply { isFillViewport = true; addView(body) })
         when {
-            Repo.session(this) == null -> renderLogin()
-            !Repo.webReady(this) && intent.getBooleanExtra(FOR_APP, false) -> renderLogin()
             isConfigure -> renderChooser()
             else -> renderHome()
         }
@@ -66,50 +67,20 @@ class ConfigActivity : Activity() {
     /* ------------------------------ entrar ------------------------------ */
 
     private fun renderLogin() {
-        body.addView(title("Entrar no Life Hub"))
-        body.addView(
-            muted(
-                if (Repo.session(this) != null) "O app agora tem o Life Hub completo. Entre de novo uma vez para abrir ele aqui."
-                else "Use o mesmo e-mail e senha da sua conta do Life Hub. Você só faz isso uma vez neste aparelho.",
-            ),
-        )
-        body.addView(muted("Não sabe a senha? No site do Life Hub, em Configurações → Conta e sincronização, toque em \"Esqueceu a senha? Criar uma nova\".").apply {
-            setPadding(0, dp(6), 0, 0); textSize = 13f
-        })
-        val email = field("E-mail", InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_EMAIL_ADDRESS)
-        val pass = field("Senha", InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_PASSWORD)
-        val error = muted("").apply { setTextColor(0xFFF2A0A0.toInt()); visibility = View.GONE }
-        val go = primary("Entrar")
-        go.setOnClickListener {
-            val e = email.text.toString().trim()
-            val p = pass.text.toString()
-            if (e.isEmpty() || p.isEmpty()) {
-                error.text = "Preencha o e-mail e a senha."; error.visibility = View.VISIBLE; return@setOnClickListener
+        window.statusBarColor = 0xFFFFF6F2.toInt()
+        window.decorView.systemUiVisibility = View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR
+        val note = if (Repo.session(this) != null) "O app agora tem o Life Hub completo: entre de novo uma vez." else null
+        setContentView(LoginView(this, note) { s, webSession ->
+            window.statusBarColor = getColor(R.color.bg_solid)
+            window.decorView.systemUiVisibility = 0
+            Repo.saveSession(this, s)
+            Repo.saveWebSession(this, webSession)
+            Repo.refresh(this) {
+                if (intent.getBooleanExtra(FOR_APP, false)) {
+                    startActivity(Intent(this, MainActivity::class.java)); finish()
+                } else render()
             }
-            go.isEnabled = false; go.text = "Entrando…"; error.visibility = View.GONE
-            io.execute {
-                // Duas sessões: uma para o widget e outra para o Life Hub de dentro do app.
-                val result = runCatching { Repo.cloud.signIn(e, p) to Repo.cloud.signIn(e, p) }
-                runOnUiThread {
-                    result.onSuccess { (s, webSession) ->
-                        Repo.saveSession(this, s)
-                        Repo.saveWebSession(this, webSession)
-                        go.text = "Buscando seus dados…"
-                        Repo.refresh(this) {
-                            if (intent.getBooleanExtra(FOR_APP, false)) {
-                                startActivity(Intent(this, MainActivity::class.java)); finish()
-                            } else render()
-                        }
-                    }.onFailure { ex ->
-                        go.isEnabled = true; go.text = "Entrar"
-                        error.text = if (ex is app.lifehub.core.Cloud.HttpError && ex.status == 400) "E-mail ou senha incorretos."
-                        else "Sem conexão. Confira a internet e tente de novo."
-                        error.visibility = View.VISIBLE
-                    }
-                }
-            }
-        }
-        body.addView(email); body.addView(pass); body.addView(error); body.addView(go)
+        }.view)
     }
 
     /* ------------------------------ início (ícone do app) ------------------------------ */

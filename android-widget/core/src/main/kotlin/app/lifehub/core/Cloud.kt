@@ -45,6 +45,9 @@ class Cloud(
         const val SUPABASE_URL = "https://oqmxvlwbqwkersgylgtq.supabase.co"
         const val SUPABASE_KEY = "sb_publishable_e7ZIG_v5R71gTsQpeSdhtg_0xrP9V-f"
         const val DEVICE = "widget-android"
+        const val SITE_ENTRAR = "https://marianacborges.github.io/Life-Hub-/entrar"
+        /** ID público do cliente "Aplicativo da Web" do Google (o mesmo configurado no Supabase). */
+        const val GOOGLE_WEB_CLIENT = "627555464206-0gd2bem1fjum1djqiohtu4ooiebi3hji.apps.googleusercontent.com"
     }
 
     data class Session(val accessToken: String, val refreshToken: String, val expiresAt: Long, val userId: String, val email: String) {
@@ -91,6 +94,27 @@ class Cloud(
     fun signIn(email: String, password: String): Session = session(
         JSONObject(json("POST", "/auth/v1/token?grant_type=password", body = JSONObject().put("email", email.trim()).put("password", password).toString())),
     )
+
+    /** Entrar com o Google: troca o token do Google (do seletor de contas do Android) por uma sessão. */
+    fun signInWithGoogle(idToken: String): Session = session(
+        JSONObject(json("POST", "/auth/v1/token?grant_type=id_token", body = JSONObject().put("provider", "google").put("id_token", idToken).toString())),
+    )
+
+    /** Cria a conta. Devolve a sessão, ou null se for preciso confirmar o e-mail antes. */
+    fun signUp(email: String, password: String, name: String?): Session? {
+        val body = JSONObject().put("email", email.trim()).put("password", password)
+        if (!name.isNullOrBlank()) body.put("data", JSONObject().put("display_name", name.trim()))
+        val j = JSONObject(json("POST", "/auth/v1/signup?redirect_to=" + URLEncoder.encode(SITE_ENTRAR, "UTF-8"), body = body.toString()))
+        return if (j.has("access_token")) session(j) else null
+    }
+
+    /** Manda o e-mail com o link para criar uma senha nova (abre a página /entrar do site). */
+    fun recover(email: String) {
+        json(
+            "POST", "/auth/v1/recover?redirect_to=" + URLEncoder.encode("$SITE_ENTRAR?nova-senha=1", "UTF-8"),
+            body = JSONObject().put("email", email.trim()).toString(),
+        )
+    }
 
     fun refresh(s: Session): Session = session(
         JSONObject(json("POST", "/auth/v1/token?grant_type=refresh_token", body = JSONObject().put("refresh_token", s.refreshToken).toString())),

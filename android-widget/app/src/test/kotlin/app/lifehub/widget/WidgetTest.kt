@@ -185,7 +185,24 @@ class WidgetTest {
         Repo.saveSession(c, null)
         val a = Robolectric.buildActivity(ConfigActivity::class.java).setup().get()
         shot(a, "entrar")
-        assertTrue(texts(a.window.decorView).contains("Entrar no Life Hub"))
+        val t = texts(a.window.decorView)
+        assertTrue(t, t.contains("LIFE HUB") && t.contains("Entrar com o Google") && t.contains("Entrar no Life Hub") && t.contains("Esqueci a senha"))
+        // olhinho: mostra e esconde a senha
+        fun find(v: View, desc: String): View? = if (v.contentDescription == desc) v else if (v is ViewGroup) (0 until v.childCount).firstNotNullOfOrNull { find(v.getChildAt(it), desc) } else null
+        val senha = find(a.window.decorView, "Senha") as android.widget.EditText
+        senha.setText("abc123")
+        assertTrue(senha.inputType and android.text.InputType.TYPE_TEXT_VARIATION_PASSWORD != 0)
+        find(a.window.decorView, "Mostrar a senha")!!.performClick()
+        assertTrue(senha.inputType and android.text.InputType.TYPE_TEXT_VARIATION_VISIBLE_PASSWORD != 0)
+        assertEquals("abc123", senha.text.toString())
+        // criar conta e esqueci a senha
+        fun clickText(v: View, t: String): Boolean = if (v is TextView && v.text.toString() == t) { v.performClick(); true } else v is ViewGroup && (0 until v.childCount).any { clickText(v.getChildAt(it), t) }
+        assertTrue(clickText(a.window.decorView, "Ainda não tem conta? Criar conta"))
+        shot(a, "criar-conta")
+        assertTrue(texts(a.window.decorView).contains("Criar minha conta"))
+        assertTrue(clickText(a.window.decorView, "Já tem conta? Entrar"))
+        assertTrue(clickText(a.window.decorView, "Esqueci a senha"))
+        assertTrue(texts(a.window.decorView).contains("Mandar o link"))
     }
 
     @Test fun registrarHojeNoTracker() {
