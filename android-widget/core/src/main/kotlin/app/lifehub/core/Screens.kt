@@ -29,6 +29,8 @@ data class Screen(
     val empty: String? = null,
     val big: String? = null,
     val bigSub: String? = null,
+    /** Ícone grande no lugar do texto `big` ("sol"). */
+    val bigIcon: String? = null,
     /** "photo" ou "tracker" (desenhado pelo app). */
     val image: String? = null,
     val tracker: TrackerView? = null,
@@ -194,7 +196,8 @@ fun screen(kind: String, ref: String?, data: JSONObject?, resumo: JSONObject?, t
             Screen(
                 "Dias de pausa",
                 if (p == null) "Hoje é um dia normal" else "Hoje: pausa (${pauseLabel(p).lowercase()})",
-                big = if (p == null) "☀" else if (p == "doente") "🌡" else "📅",
+                big = if (p == null) null else if (p == "doente") "🌡" else "📅",
+                bigIcon = if (p == null) "sol" else null,
                 bigSub = if (p == null) "Marque uma pausa se precisar. Tocar de novo desfaz."
                 else "Suas ofensivas ficam guardadas. Hábitos feitos hoje contam normalmente.",
                 buttons = listOf(Btn("Doente", "pause", "doente", p == "doente"), Btn("Compromisso", "pause", "compromisso", p == "compromisso")),

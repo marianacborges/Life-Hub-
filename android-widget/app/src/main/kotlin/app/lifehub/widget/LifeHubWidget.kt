@@ -80,7 +80,9 @@ class LifeHubWidget : AppWidgetProvider() {
             v.setViewVisibility(R.id.empty, if (showEmpty) View.VISIBLE else View.GONE)
             v.setTextViewText(R.id.empty, s.empty ?: "")
 
-            v.setViewVisibility(R.id.big_box, if (s.big != null && !hasRows) View.VISIBLE else View.GONE)
+            v.setViewVisibility(R.id.big_box, if ((s.big != null || s.bigIcon != null) && !hasRows) View.VISIBLE else View.GONE)
+            v.setViewVisibility(R.id.big_icon, if (s.bigIcon == "sol") View.VISIBLE else View.GONE)
+            v.setViewVisibility(R.id.big, if (s.big != null) View.VISIBLE else View.GONE)
             v.setTextViewText(R.id.big, s.big ?: "")
             v.setTextViewText(R.id.big_sub, s.bigSub ?: "")
 

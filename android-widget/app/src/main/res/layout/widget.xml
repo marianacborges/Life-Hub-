@@ -74,6 +74,15 @@
             android:orientation="vertical"
             android:visibility="gone">
 
+            <ImageView
+                android:id="@+id/big_icon"
+                android:layout_width="@dimen/big_icon"
+                android:layout_height="@dimen/big_icon"
+                android:layout_marginBottom="6dp"
+                android:contentDescription="Sol: dia normal"
+                android:src="@drawable/sol"
+                android:visibility="gone" />
+
             <TextView
                 android:id="@+id/big"
                 android:layout_width="wrap_content"
