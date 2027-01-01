@@ -2,12 +2,9 @@ package app.lifehub.widget
 
 import android.annotation.SuppressLint
 import android.app.Activity
-import android.app.DownloadManager
-import android.content.BroadcastReceiver
 import android.content.ContentValues
 import android.content.Context
 import android.content.Intent
-import android.content.IntentFilter
 import android.graphics.Typeface
 import android.net.Uri
 import android.os.Build
@@ -47,7 +44,6 @@ class MainActivity : Activity() {
     private var fileCallback: ValueCallback<Array<Uri>>? = null
     private var cameraUri: Uri? = null
     private val io = Executors.newSingleThreadExecutor()
-    private var downloadId = -1L
 
     companion object {
         private const val PICK = 41
@@ -271,47 +267,16 @@ class MainActivity : Activity() {
         banner.visibility = View.VISIBLE
     }
 
-    private val onDownloaded = object : BroadcastReceiver() {
-        override fun onReceive(c: Context, i: Intent) {
-            if (i.getLongExtra(DownloadManager.EXTRA_DOWNLOAD_ID, -2) != downloadId) return
-            val uri = (getSystemService(DOWNLOAD_SERVICE) as DownloadManager).getUriForDownloadedFile(downloadId)
-            runCatching { unregisterReceiver(this) }
-            if (uri == null) { openApkInBrowser(); return }
-            // Abre a instalação; o Android pergunta se pode instalar (só na primeira vez).
-            runCatching {
-                startActivity(
-                    Intent(Intent.ACTION_VIEW).setDataAndType(uri, "application/vnd.android.package-archive")
-                        .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_ACTIVITY_NEW_TASK),
-                )
-            }.onFailure { openApkInBrowser() }
-        }
-    }
-
+    /**
+     * "Atualizar" abre o link do arquivo no navegador; a pessoa instala por cima.
+     * O app não baixa nem instala nada sozinho (o Google Play Protect bloqueia apps que fazem isso).
+     */
     private fun downloadUpdate() {
         banner.visibility = View.GONE
-        Toast.makeText(this, "Baixando a versão nova…", Toast.LENGTH_SHORT).show()
-        runCatching {
-            val dm = getSystemService(DOWNLOAD_SERVICE) as DownloadManager
-            val req = DownloadManager.Request(Uri.parse(APK_URL))
-                .setTitle("Life Hub")
-                .setMimeType("application/vnd.android.package-archive")
-                .setNotificationVisibility(DownloadManager.Request.VISIBILITY_VISIBLE_NOTIFY_COMPLETED)
-                .setDestinationInExternalFilesDir(this, Environment.DIRECTORY_DOWNLOADS, "life-hub-${System.currentTimeMillis()}.apk")
-            val filter = IntentFilter(DownloadManager.ACTION_DOWNLOAD_COMPLETE)
-            if (Build.VERSION.SDK_INT >= 33) registerReceiver(onDownloaded, filter, RECEIVER_EXPORTED)
-            else @Suppress("UnspecifiedRegisterReceiverFlag") registerReceiver(onDownloaded, filter)
-            downloadId = dm.enqueue(req)
-        }.onFailure { openApkInBrowser() }
-    }
-
-    private fun openApkInBrowser() = runOnUiThread {
         runCatching { startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(APK_URL))) }
     }
 
-    override fun onDestroy() {
-        runCatching { unregisterReceiver(onDownloaded) }
-        super.onDestroy()
-    }
+
 }
 
 /** A sessão vai no endereço (como um link de entrada); a página a guarda só neste aparelho. */
