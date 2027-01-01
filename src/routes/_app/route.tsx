@@ -41,7 +41,7 @@ function AppLayout() {
           </div>
           <ChristmasHeaderLights />
         </header>
-        <main className="flex-1 px-4 pb-32 sm:px-8 md:pb-20 lg:px-12">
+        <main className="app-main flex-1 px-4 pb-32 sm:px-8 md:pb-20 lg:px-[3cm]">
           <Outlet />
         </main>
         <MobileTabBar />

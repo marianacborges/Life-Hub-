@@ -661,3 +661,10 @@ button.photo-cal-cell:disabled .photo-cal-day { opacity: 0.4; }
 /* Cartão Lembretes do Painel: a letra diminui conforme aumentam as colunas (definida em reminderLayout). */
 .reminder-cols { font-size: 15px; }
 @media (min-width: 64rem) { .reminder-cols { font-size: var(--reminder-fs, 15px); } }
+
+/* Computador: 3 cm de margem de cada lado (no <main>) e cada página usa a largura entre elas. */
+@media (min-width: 1024px) {
+  .app-main > [class*="max-w-"] {
+    max-width: none;
+  }
+}
