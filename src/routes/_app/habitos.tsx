@@ -23,7 +23,6 @@ import { createHabit, deleteHabit, removeHabitLog, toggleHabitLog } from "@/lib/
 import { checklistsQueryOptions } from "@/lib/checklists";
 import { DailyChecklistsTop } from "@/components/checklists";
 import { CreateDialog, MoreMenu, PageHeader } from "@/components/page-header";
-import iconListas from "@/assets/tab-icons/gatinho-flores.png";
 import iconTracker from "@/assets/tab-icons/habit-tracker.png";
 import { ChristmasTitleSticker } from "@/components/christmas/christmas";
 
@@ -181,17 +180,6 @@ function Habitos() {
               </span>
             </span>
             <ArrowRight className="size-5 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-0.5" />
-          </Link>
-
-          <Link
-            to="/listas"
-            className="panel mt-6 flex items-center gap-3 rounded-2xl p-4 text-sm hover:bg-accent/40"
-          >
-            <img src={iconListas} alt="" className="size-8 object-contain" />
-            <span className="flex-1">
-              Suas listas agora têm uma aba própria: <b>Listas</b>.
-            </span>
-            <ArrowRight className="size-4 text-muted-foreground" />
           </Link>
         </div>
 

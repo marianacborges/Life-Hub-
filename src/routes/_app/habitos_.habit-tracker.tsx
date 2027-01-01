@@ -99,8 +99,6 @@ function RegistrosPage() {
 function TrackerList({ trackers, days }: { trackers: Tracker[]; days: TrackerDay[] }) {
   const today = todayISO();
   const [day, setDay] = useState<{ tracker: Tracker; date: string } | null>(null);
-  const ym = today.slice(0, 7);
-  const monthDays = daysIn(+ym.slice(0, 4), +ym.slice(5, 7) - 1);
   return (
     <>
       <Link
@@ -135,11 +133,9 @@ function TrackerList({ trackers, days }: { trackers: Tracker[]; days: TrackerDay
           {trackers.map((t) => {
             const map = yearMap(days, t.id, +today.slice(0, 4));
             const todayState = t.states.find((s) => s.id === map.get(today)?.state);
-            const color = (iso: string) =>
-              t.states.find((s) => s.id === map.get(iso)?.state)?.color;
             return (
               <article key={t.id} aria-label={t.name} className="panel min-w-0 rounded-2xl p-4">
-                <div className="flex items-start gap-3">
+                <div className="flex items-center gap-3">
                   <Link
                     to="/habitos/habit-tracker"
                     search={{ r: t.id }}
@@ -148,9 +144,6 @@ function TrackerList({ trackers, days }: { trackers: Tracker[]; days: TrackerDay
                     <h2 className="font-display truncate text-lg font-medium">
                       <span aria-hidden>{t.emoji}</span> {t.name}
                     </h2>
-                    <p className="truncate text-xs text-muted-foreground">
-                      {t.states.map((s) => s.label).join(" · ")}
-                    </p>
                   </Link>
                   <button
                     type="button"
@@ -161,28 +154,6 @@ function TrackerList({ trackers, days }: { trackers: Tracker[]; days: TrackerDay
                     {todayState ? `Hoje: ${todayState.label}` : "Registrar hoje"}
                   </button>
                 </div>
-                <Link
-                  to="/habitos/habit-tracker"
-                  search={{ r: t.id }}
-                  aria-label={`Abrir ${t.name}: ${map.size} dias registrados este ano`}
-                  className="mt-3 grid grid-cols-[repeat(16,minmax(0,1fr))] gap-[3px]"
-                >
-                  {Array.from({ length: monthDays }, (_, i) => {
-                    const iso = `${ym}-${pad(i + 1)}`;
-                    const c = color(iso);
-                    return (
-                      <i
-                        key={iso}
-                        className={`block aspect-square rounded-[3px] ${c ? "" : "bg-muted"} ${iso === today ? "ring-2 ring-foreground/70" : ""}`}
-                        style={c ? { background: c } : undefined}
-                      />
-                    );
-                  })}
-                </Link>
-                <p className="mt-2 text-xs text-muted-foreground">
-                  {MONTHS_LONG[+ym.slice(5, 7) - 1]} · {map.size} {map.size === 1 ? "dia" : "dias"}{" "}
-                  no ano
-                </p>
               </article>
             );
           })}
