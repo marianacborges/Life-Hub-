@@ -116,12 +116,13 @@ function TrackerList({ trackers, days }: { trackers: Tracker[]; days: TrackerDay
             ? "Crie trackers com as suas cores e o que cada uma significa."
             : `${trackers.length} ${trackers.length === 1 ? "tracker" : "trackers"} · ${today.slice(0, 4)}`
         }
-        action={
-          <CreateDialog label="Novo tracker" title="Novo tracker">
-            {(close) => <NewTrackerForm onDone={close} />}
-          </CreateDialog>
-        }
       />
+      {/* O botão "Novo tracker" fica embaixo do título, não ao lado. */}
+      <div className="mt-3">
+        <CreateDialog label="Novo tracker" title="Novo tracker">
+          {(close) => <NewTrackerForm onDone={close} />}
+        </CreateDialog>
+      </div>
       {trackers.length === 0 ? (
         <p className="panel mt-6 rounded-2xl p-8 text-center text-sm text-muted-foreground">
           Nenhum tracker ainda. Toque em “Novo tracker”, dê um nome, escolha as cores e escreva o
